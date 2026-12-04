@@ -71,3 +71,39 @@ def test_page_templates_translate_with_underscore() -> None:
     assert body.startswith("<!DOCTYPE html>")
     assert '<body class="touch-hideconfig">' in body
     assert "What is this page?" in body
+
+
+def _serve(path: str, query: str = "") -> str:
+    from boxes.scripts.boxesserver import BServer
+
+    env = {"PATH_INFO": path, "QUERY_STRING": query, "wsgi.url_scheme": "http",
+           "HTTP_HOST": "localhost", "HTTP_ACCEPT_LANGUAGE": "en"}
+    return b"".join(BServer().serve(env, lambda status, headers: None)).decode()
+
+
+def test_header_escapes_back_url() -> None:
+    from boxes.scripts.boxesserver import BServer
+
+    header = BServer()._touch_header_html(gettext.NullTranslations(), back_url="x'\"><script>", back_icon_only=True)
+    assert "<script>" not in header.split("</script>", 1)[1]
+    assert "&#34;&gt;&lt;script&gt;" in header
+
+
+def test_generator_page_escapes_form_values() -> None:
+    body = _serve("/ABox", 'x=1"><script>alert(1)</script>')
+    assert '"><script>alert(1)' not in body
+    assert "&lt;script&gt;alert(1)" in body
+
+
+def test_generator_page_lists_presets_and_tabs() -> None:
+    body = _serve("/SlidingLidBox")
+    assert "var GENERATOR_TEMPLATES=[{" in body
+    assert 'id="template-select"' in body
+    assert "switchTab(event,'configuration')" in body
+    assert body.count('<table role="presentation"') >= 2
+
+
+def test_error_page_escapes_message() -> None:
+    body = _serve("/ABox", "render=1&x=<b>bad</b>")
+    assert "<b>bad</b>" not in body
+    assert "An error occurred!" in body

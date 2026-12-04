@@ -5,12 +5,8 @@
              links (list of (url, label)), deploy_fingerprint, welcome_html.
 #}
 {% extends "base.html" %}
-{% from "_macros.html" import tag_badges with context %}
-{% block head_meta %}
-{% for code in languages %}
-    <link rel="alternate" hreflang="{{ code|replace("_", "-") }}" href="https://boxes.hackerspace-bamberg.de/?language={{ code }}">
-{% endfor %}
-{% endblock %}
+{% from "_macros.html" import tag_badges, alternate_links with context %}
+{% block head_meta %}{{ alternate_links() }}{% endblock %}
 {% block content %}
 <div class="th-shell">
 

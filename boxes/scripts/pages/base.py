@@ -21,7 +21,6 @@ Page mixins inherit from it instead of re-declaring stubs.
 """
 from __future__ import annotations
 
-import html
 from typing import Any
 
 from markupsafe import Markup
@@ -46,7 +45,7 @@ HTML_HEADERS: list[tuple[str, str]] = [
 
 
 class PageBase:
-    """Shared ``<head>`` assets, language helpers and badges for all pages."""
+    """Template rendering and attributes shared by all page mixins."""
 
     # Attributes set by BServer.__init__
     static_url: str
@@ -74,145 +73,20 @@ class PageBase:
             "special_tags": SPECIAL_TAGS,
         }
 
-    def render_fragment(self, name: str, lang: object, **context: Any) -> Markup:
+    def render_fragment(self, template: str, lang: object, /, **context: Any) -> Markup:
         """Render a partial template (``_<name>.html``) to safe HTML for another template."""
         values = self._template_values(lang)
         values.update(context)
-        return Markup(environment().get_template(name).render(values))
+        return Markup(environment().get_template(template).render(values))
 
-    def render_template(self, name: str, lang: object, **context: Any) -> list[bytes]:
-        """Render ``pages/templates/<name>`` and return the WSGI body.
+    def render_template(self, template: str, lang: object, /, **context: Any) -> list[bytes]:
+        """Render ``pages/templates/<template>`` and return the WSGI body.
 
         Every template gets ``_`` (gettext), ``static_url``, ``html_lang``,
         ``langparam`` (``?language=xx`` or ``""``), ``languages``,
-        ``current_language`` and ``assets`` (the shared ``<head>`` snippets,
-        already safe HTML). *context* adds or overrides variables; wrap
-        pre-built HTML in :class:`markupsafe.Markup`.
+        ``current_language`` and ``special_tags``. *context* adds or overrides
+        variables; wrap pre-built HTML in :class:`markupsafe.Markup`.
         """
         values = self._template_values(lang)
-        values["assets"] = {
-            "meta": Markup(self.genHTMLMeta()),
-            "theme_init": Markup(self.genHTMLThemeInit()),
-            "css": Markup(self.genHTMLCSS()),
-            "touch_css": Markup(self.genHTMLTouchCSS()),
-            "js": Markup(self.genHTMLJS()),
-            "touch_js": Markup(self.genHTMLTouchJS()),
-            "shop_js": Markup(self.genHTMLShopJS()),
-        }
         values.update(context)
-        return [environment().get_template(name).render(values).encode("utf-8")]
-
-    # <head> building blocks
-
-    def genHTMLStart(self, lang: object) -> str:
-        lang_attr = lang.info().get("language", "")  # type: ignore[attr-defined]
-        if lang_attr:
-            return f'<!DOCTYPE html><html lang="{lang_attr.replace("_", "-")}">'
-        return "<!DOCTYPE html><html>"
-
-    def genHTMLMeta(self) -> str:
-        return f"""
-    <meta charset="utf-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1">
-    <link rel="icon" id="favicon-link" type="image/svg+xml" href="{self.static_url}/theme/logo-boxes.svg" sizes="any">
-    <link rel="icon" type="image/x-icon" href="{self.static_url}/favicon.ico">
-"""
-
-    def genHTMLMetaLanguageLink(self) -> str:
-        """Generates meta language list for search engines."""
-        s = ""
-        for language in self.getLanguages():
-            s += (
-                f'    <link rel="alternate" hreflang="{language.replace("_", "-")}" '
-                f'href="https://boxes.hackerspace-bamberg.de/?language={language}">\n'
-            )
-        return s
-
-    def genHTMLCSS(self) -> str:
-        return f'<link rel="stylesheet" href="{self.static_url}/self.css">'
-
-    def genHTMLJS(self) -> str:
-        return (
-            f'<script src="{self.static_url}/sheet_fit.js"></script>'
-            f'<script src="{self.static_url}/self.js"></script>'
-        )
-
-    def _stylesheet(self, name: str) -> str:
-        return f'<link rel="stylesheet" href="{self.static_url}/{name}.css">'
-
-    def genHTMLTouchCSS(self) -> str:
-        return self._stylesheet("touch")
-
-    def genHTMLGeneratorCSS(self) -> str:
-        return self._stylesheet("generator")
-
-    def genHTMLCategoriesCSS(self) -> str:
-        return self._stylesheet("categories")
-
-    def genHTMLColorsCSS(self) -> str:
-        return self._stylesheet("colors")
-
-    def genHTMLMachineCSS(self) -> str:
-        return self._stylesheet("machine")
-
-    def genHTMLHideConfigCSS(self) -> str:
-        return self._stylesheet("hideconfig")
-
-    def genHTMLTouchJS(self) -> str:
-        return f'<script src="{self.static_url}/touch.js"></script>'
-
-    def genHTMLShopJS(self) -> str:
-        return f'<script src="{self.static_url}/shop.js"></script>'
-
-    def genHTMLThemeInit(self) -> str:
-        """Theme assets: static_url hint, theme.js, and an inline snippet that
-        re-applies the last cached theme's CSS vars *before* stylesheets paint
-        (avoids a flash of the wrong theme while themes.json is fetched).
-        """
-        return (
-            f'<script>window.BOXES_STATIC_URL={self.static_url!r};</script>\n'
-            f'  <script src="{self.static_url}/theme.js"></script>\n'
-            '  <script>try{applyCachedThemeInstantly();}catch(e){}</script>'
-        )
-
-    # Language and badges
-
-    def genHTMLLanguageSelection(self, lang: object) -> str:
-        """Generates a dropdown selection for language change."""
-        current_language = lang.info().get("language", "")  # type: ignore[attr-defined]
-        languages = self.getLanguages()
-        if len(languages) < 2:
-            return "<!-- No other languages to select found. -->"
-        html_option = ""
-        for language in languages:
-            sel = " selected" if language == current_language else ""
-            html_option += f"\t\t\t\t<option value='{language}'{sel}>{language}</option>\n"
-        # Navigate directly: keep current path, replace only the language param.
-        onchange = (
-            "var v=this.value;"
-            "var p=window.location.pathname;"
-            "window.location.href=p+(v?('?language='+encodeURIComponent(v)):'');"
-        )
-        return (
-            f'\n        <select name="language" onchange="{onchange}">\n'
-            + html_option
-            + "        </select>\n"
-        )
-
-    @staticmethod
-    def tag_badges_html(box: type) -> str:
-        """Return HTML badge span(s) for every tag declared on *box*."""
-        tags: list[str] = getattr(box, "tags", [])
-        if not tags:
-            return ""
-        parts: list[str] = []
-        for tag in tags:
-            if tag in SPECIAL_TAGS:
-                icon, tip = SPECIAL_TAGS[tag]
-                parts.append(
-                    f'<span class="tag-badge tag-{html.escape(tag)}" title="{html.escape(tip)}">'
-                    f"{icon}</span>"
-                )
-            else:
-                parts.append(f'<span class="tag-badge">{html.escape(tag)}</span>')
-        return " " + "".join(parts)
+        return [environment().get_template(template).render(values).encode("utf-8")]

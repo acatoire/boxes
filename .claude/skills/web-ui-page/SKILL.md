@@ -13,12 +13,12 @@ description: Add or change a page of the Boxes.py touch web UI – page mixin in
 
 | Module                 | Content                                                                          |
 |------------------------|----------------------------------------------------------------------------------|
-| `pages/base.py`        | `PageBase`: `<head>` assets (`genHTMLStart`, `genHTMLMeta`, `genHTML<Page>CSS`, JS, theme init), language selector, tag badges, `HTML_HEADERS` |
-| `pages/header.py`      | `TouchHeaderMixin._touch_header_html`: header bar and menu dropdown               |
-| `pages/hub.py`         | Home page with the category sidebar                                              |
-| `pages/welcome_modal.py` | First-visit modal (template and markdown in `pages/welcome/`)                  |
-| `pages/generator.py`   | Generator form, `arg2html`, preview                                              |
-| `pages/errors.py`      | HTML and SVG error pages                                                         |
+| `pages/base.py`        | `PageBase`: `render_template`, `render_fragment`, `HTML_HEADERS`, `SPECIAL_TAGS` |
+| `pages/templating.py`  | Shared Jinja2 environment                                                        |
+| `pages/header.py`      | `TouchHeaderMixin._touch_header_html`: header bar (`_header.html`)               |
+| `pages/hub.py`         | Home page (`hub.html`) and first-visit modal (`_welcome_modal.html` + `pages/welcome/*.md`) |
+| `pages/generator.py`   | Generator form data (`_arg_row`, `_form_sections`), presets, `generator.html`    |
+| `pages/errors.py`      | HTML (`error.html`) and SVG error pages                                          |
 
 Every page mixin inherits from `TouchHeaderMixin` (and so from `PageBase`): shared helpers are real methods, never
 re-declared stubs. See `pages/hide_config.py` + `pages/templates/hideconfig.html` for a small complete page.
@@ -26,15 +26,17 @@ re-declared stubs. See `pages/hide_config.py` + `pages/templates/hideconfig.html
 ## HTML lives in Jinja2 templates
 
 Python prepares the data; the markup lives in `boxes/scripts/pages/templates/*.html` (Jinja2, see
-`pages/templating.py`). Every page extends `base.html`, which renders the `<head>`, the header bar and
-`<body class="touch-<page>">`; the page only fills `title`, `body_attrs` and `content` blocks.
+`pages/templating.py`). Every page extends `base.html`, which renders the `<head>` (meta, theme, shared CSS/JS),
+the header bar and `<body class="touch-<page>">`; the page fills the `title`, `head_meta`, `head_scripts`,
+`body_attrs` and `content` blocks it needs. Partials start with `_` (`_header.html`, `_meta.html`,
+`_language_select.html`, `_welcome_modal.html`…) and shared macros live in `_macros.html`.
 
 ```python
 start_response("200 OK", HTML_HEADERS)
 return self.render_template(
     "machine.html", lang,
     page_css="machine",                       # static/machine.css and body class touch-machine
-    header=Markup(self._touch_header_html(lang, back_url=home_url, back_icon_only=True)),
+    header=self._touch_header_html(lang, back_url=home_url, back_icon_only=True),  # already Markup
     home_url=home_url,                        # any extra variable the template needs
 )
 ```
@@ -44,9 +46,10 @@ return self.render_template(
 - Loops and conditions go in the template (`{% for %}`, `{% if %}`), not in Python string building.
 - Missing variables raise an error (`StrictUndefined`): pass everything the template uses.
 - Start each template with a `{# ... #}` comment listing its variables.
-- Python may still build *tiny* fragments (one `<option>`, one badge); anything longer belongs in a template.
-- Pages not migrated yet still build HTML with f-strings: when you touch one substantially, migrate it and check
-  the rendered HTML is unchanged (normalised for whitespace) before and after.
+- A fragment another template needs (header tabs…) is a partial rendered with `self.render_fragment("_x.html", lang,
+  ...)`, which returns `Markup`. The only HTML still built in Python is the widgets of the argument types in
+  `boxes/args.py` (`html()` methods, shared with upstream).
+- When you refactor a page, check the rendered HTML is unchanged (normalised for whitespace) before and after.
 
 ## Adding a page
 
@@ -55,7 +58,7 @@ return self.render_template(
 2. `boxes/scripts/pages/templates/<page>.html` extending `base.html`, and `static/<page>.css` for its styles.
 3. Behaviour in an existing or new JS file in `static/`; no inline `<style>`, keep inline JS to small handlers.
 4. Register the mixin in the `BServer` bases and add the route in `serve()`.
-5. Link it from the header dropdown in `_touch_header_html` (add `data-hide-on-shop` if it is a configuration
+5. Link it from the header dropdown in `templates/_header.html` (add `data-hide-on-shop` if it is a configuration
    page that shops should hide).
 6. New strings: follow the `update-translations` skill.
 
@@ -66,13 +69,12 @@ categories `categories.css`, colors `colors.css`, machine `machine.css`, hide co
 
 Reusable fragments (modals, dialogs, banners) are Jinja templates too, pulled in with `{% include %}`. Long
 multi-language content goes in `.md` files rendered with `markdown.markdown(text, extensions=["extra"])` and
-passed as `Markup`. The welcome modal (`pages/welcome/`) still uses `string.Template`; move it to Jinja when it
-is next changed.
+passed as `Markup`, like the welcome modal (`pages/welcome/welcome_<locale>.md`).
 
 ## Security
 
-- In templates, rely on autoescape and never `Markup()` user input. In remaining Python-built HTML, `html.escape()`
-  every translated, user-provided or query-string value.
+- In templates, rely on autoescape and never `Markup()` user input; `|safe` only on trusted msgids that already
+  contain entities. Values in inline JS go through `|tojson`.
 - Static files are served from `static/`; never build a filesystem path from the URL without checking it stays
   inside that folder.
 - Never mutate class attributes or module globals per request (see `Color.overridden()`).

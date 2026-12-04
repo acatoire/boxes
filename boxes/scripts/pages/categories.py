@@ -6,8 +6,6 @@
 #   (at your option) any later version.
 from __future__ import annotations
 
-from markupsafe import Markup
-
 from boxes.scripts.pages.base import HTML_HEADERS
 from boxes.scripts.pages.header import TouchHeaderMixin
 
@@ -43,7 +41,7 @@ class CategoriesUIMixin(TouchHeaderMixin):
             lang,
             page_css="categories",
             body_class="touch-cat",
-            header=Markup(self._touch_header_html(lang, back_url=home_url, back_icon_only=True)),
+            header=self._touch_header_html(lang, back_url=home_url, back_icon_only=True),
             categories=categories,
             labels=labels,
             no_label_count=no_label_count,

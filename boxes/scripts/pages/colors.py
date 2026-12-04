@@ -6,8 +6,6 @@
 #   (at your option) any later version.
 from __future__ import annotations
 
-from markupsafe import Markup
-
 from boxes.scripts.pages.base import HTML_HEADERS
 from boxes.scripts.pages.header import TouchHeaderMixin
 
@@ -54,7 +52,7 @@ class ColorsUIMixin(TouchHeaderMixin):
             "colors.html",
             lang,
             page_css="colors",
-            header=Markup(header),
+            header=header,
             left_roles=rows("OUTER_CUT", "INNER_CUT", "ANNOTATIONS"),
             right_roles=rows("SOLID_FILL", "ETCHING", "ETCHING_DEEP"),
             named_colors=self.NAMED_COLORS,

@@ -32,7 +32,7 @@ TEMPLATE_DIR = Path(__file__).resolve().parent / "templates"
 @functools.cache
 def environment() -> Environment:
     """Return the shared, cached Jinja2 environment."""
-    return Environment(
+    env = Environment(
         loader=FileSystemLoader(TEMPLATE_DIR),
         autoescape=select_autoescape(["html"]),
         undefined=StrictUndefined,  # a missing variable is an error, not ""
@@ -40,3 +40,6 @@ def environment() -> Environment:
         lstrip_blocks=True,
         keep_trailing_newline=True,
     )
+    # |tojson keeps dict order (JSON presets are applied in file order) and stays compact.
+    env.policies["json.dumps_kwargs"] = {"sort_keys": False, "separators": (",", ":")}
+    return env

@@ -7,12 +7,13 @@
 from __future__ import annotations
 
 import argparse
-import html as _html
 import inspect
 import json
 from pathlib import Path
+from typing import Any
 
 import markdown
+from markupsafe import Markup
 
 from boxes.Color import Color
 from boxes.generators import ui_groups_by_name, ui_groups
@@ -22,10 +23,10 @@ from boxes.scripts.pages.header import TouchHeaderMixin
 class GeneratorUIMixin(TouchHeaderMixin):
     """Mixin that renders the touch-mode generator configuration page (/GeneratorName)."""
 
-    def arg2html(self, a: argparse.Action, prefix: str | None, defaults: dict | None = None, _=lambda s: s) -> str:
+    @staticmethod
+    def _arg_row(a: argparse.Action, prefix: str | None, defaults: dict | None, _: Any) -> dict[str, Any]:
+        """Data of one form row (label, input, help) for ``generator.html``."""
         name = a.option_strings[0].replace("-", "")
-        if isinstance(a, argparse._HelpAction):
-            return ""
         viewname = name
         if prefix and name.startswith(prefix + "_"):
             viewname = name[len(prefix) + 1:]
@@ -33,98 +34,98 @@ class GeneratorUIMixin(TouchHeaderMixin):
         if display_name is not None:
             viewname = display_name
 
-        _defaults = defaults or {}
-        default = _defaults.get(name, None)
-        help_html = "" if not a.help else markdown.markdown(_(a.help))
-        # gettext maps msgid "" to the .po file's own header block, not "" --
-        # never run an empty label (e.g. a deliberately blanked display_name)
-        # through the translator or it prints that metadata instead of nothing.
-        translated_viewname = _(viewname) if viewname else ""
-        if a.help:
-            label_html = (
-                f'<label for="{name}" class="help-label"'
-                f" onclick=\"openHelpModal('{name}_description')\">{translated_viewname}</label>"
-            )
-        else:
-            label_html = f'<label for="{name}">{translated_viewname}</label>'
-        row_head = (
-            f'<tr>'
-            f'<td id="{name}_id">{label_html}</td>'
-            f"<td>"
-        )
-        row_tail = (
-            f'</td>'
-            f'<td id="{name}_description" style="display:none">{help_html}</td>'
-            f"</tr>\n"
-        )
+        default = (defaults or {}).get(name, None)
+        value = default or a.default
+        input_: dict[str, Any]
         if isinstance(a, argparse._StoreAction) and hasattr(a.type, "html"):
-            input_html = a.type.html(name, default or a.default, _)  # type: ignore[union-attr]
+            # Argument types of boxes/args.py render their own widget.
+            input_ = {"kind": "custom", "html": Markup(a.type.html(name, value, _))}  # type: ignore[union-attr]
         elif a.type == str and "\n" in a.default:
-            val = (default or a.default).split("\n")
-            input_html = (
-                '<textarea name="%s" id="%s" aria-labeledby="%s %s" cols="%s" rows="%s">%s</textarea>'
-                % (
-                    name,
-                    name,
-                    name + "_id",
-                    name + "_description",
-                    max(len(l) for l in val) + 10,
-                    len(val) + 1,
-                    default or a.default,
-                )
-            )
+            lines = value.split("\n")
+            input_ = {"kind": "textarea", "value": value,
+                      "cols": max(len(line) for line in lines) + 10, "rows": len(lines) + 1}
         elif a.choices:
-            options = "\n".join(
-                '    <option value="%s"%s>%s</option>'
-                % (
-                    e,
-                    ' selected="selected"'
-                    if (e == (default or a.default)) or (str(e) == str(default or a.default))
-                    else "",
-                    _(e),
-                )
-                for e in a.choices
-            )
-            input_html = (
-                '<select name="{}" id="{}" aria-labeledby="{} {}" size="1">\n{}</select>\n'.format(
-                    name, name, name + "_id", name + "_description", options
-                )
-            )
+            input_ = {"kind": "select", "options": [
+                (e, _(e), e == value or str(e) == str(value)) for e in a.choices
+            ]}
         else:
-            input_html = (
-                '<input name="%s" id="%s" aria-labeledby="%s %s" type="text" value="%s">'
-                % (name, name, name + "_id", name + "_description", default or a.default)
-            )
+            input_ = {"kind": "text", "value": value}
+        return {
+            "name": name,
+            # gettext maps msgid "" to the .po header: never translate an empty label.
+            "label": _(viewname) if viewname else "",
+            "help_html": Markup(markdown.markdown(_(a.help))) if a.help else "",
+            "input": input_,
+        }
 
-        return row_head + input_html + row_tail
+    def _form_sections(self, box: Any, defaults: dict | None, _: Any) -> list[dict[str, Any]]:
+        """Group the generator's argparse groups for ``generator.html``.
 
-    def _gen_breadcrumb_html(self, box: object, name: str, _=lambda s: s) -> str:
-        """Return the «Category › GeneratorName» breadcrumb HTML with a clickable category link."""
+        Consecutive groups tagged by ``settingsGroup()`` (same ``super_group``)
+        share one section under an umbrella toggle; other groups get a section
+        without one. Settings groups (``prefix`` set) start collapsed.
+        """
+        sections: list[dict[str, Any]] = []
+        groupid = 0
+        supergroupid = 0
+        for group in box.argparser._action_groups[3:] + box.argparser._action_groups[:3]:
+            actions = [a for a in group._group_actions if not isinstance(a, argparse._HelpAction)]
+            if not actions:
+                continue
+            super_group = getattr(group, "super_group", None)
+            if not sections or super_group != sections[-1]["super_title"]:
+                super_ = None
+                if super_group is not None:
+                    super_ = {"id": f"sg{supergroupid}", "title": super_group}
+                    supergroupid += 1
+                sections.append({"super_title": super_group, "super": super_, "groups": []})
+            prefix = getattr(group, "prefix", None)
+            sections[-1]["groups"].append({
+                # "g" prefix: numeric ids would collide with the category ids
+                # applyHiddenCategoriesMenu() reads from localStorage.
+                "id": f"g{groupid}",
+                "title": group.title,
+                "nested": super_group is not None,
+                "collapsed": prefix is not None,
+                "rows": [
+                    self._arg_row(a, prefix, defaults, _)
+                    for a in actions
+                    if a.dest not in ("input", "output", "language")
+                ],
+            })
+            groupid += 1
+        return sections
+
+    @staticmethod
+    def _presets(box: object) -> list[dict[str, Any]]:
+        """JSON parameter presets stored next to the generator source."""
+        presets: list[dict[str, Any]] = []
+        try:
+            gen_file = Path(inspect.getfile(type(box)))
+        except (TypeError, OSError):
+            return presets
+        for jf in sorted(gen_file.parent.glob("*.json")):
+            try:
+                presets.append({"name": jf.stem, "data": json.loads(jf.read_text(encoding="utf-8"))})
+            except (ValueError, OSError):
+                pass
+        return presets
+
+    @staticmethod
+    def _breadcrumb(box: object) -> dict[str, Any] | None:
+        """Category of the generator, for the «Category › Generator» breadcrumb."""
         ui_group_name: str = getattr(box, "ui_group", "")
         group = ui_groups_by_name.get(ui_group_name)
-        category_title: str = group.title if group else ui_group_name
-        if not category_title:
-            return ""
-        try:
-            group_id = next(i for i, g in enumerate(ui_groups) if g.name == ui_group_name)
-        except StopIteration:
-            group_id = 0
-        cat = _html.escape(_(category_title))
-        gen = _html.escape(name)
-        return (
-            f'<div class="gen-category-breadcrumb">'
-            f'<a class="gen-bc-cat" href="TouchHub"'
-            f' onclick="thNavToGroup({group_id});return false;">{cat}</a>'
-            f'<span class="gen-bc-sep"> › </span>'
-            f'<span class="gen-bc-name">{gen}</span>'
-            f'</div>'
-        )
+        title: str = group.title if group else ui_group_name
+        if not title:
+            return None
+        group_id = next((i for i, g in enumerate(ui_groups) if g.name == ui_group_name), 0)
+        return {"group_id": group_id, "title": title}
 
-    # Generator config page
     def genTouchArgs(
         self,
         name: str,
-        box: object,
+        box: Any,
         lang: object,
         action: str = "",
         defaults: dict | None = None,
@@ -134,221 +135,38 @@ class GeneratorUIMixin(TouchHeaderMixin):
         _ = lang.gettext  # type: ignore[attr-defined]
         lang_name = lang.info().get("language", None)  # type: ignore[attr-defined]
         langparam = f"?language={lang_name}" if lang_name else ""
-        resolved_back = back_url if back_url else f"TouchHub{langparam}"
-        no_img_msg = _(
-            "There is no image yet. Please donate an image of your project on "
-            '<a href=&quot;https://github.com/florianfesti/boxes/issues/628&quot; '
-            'target=&quot;_blank&quot; rel=&quot;noopener&quot;>GitHub</a>!'
-        )
-        desc_html = (
-            markdown.markdown(_(box.description), extensions=["extra"])  # type: ignore[attr-defined]
-            .replace('src="static/', f'src="{self.static_url}/')
-        ) if box.description else ""  # type: ignore[attr-defined]
-        form_rows: list[str] = []
-        groupid = 0
-        supergroupid = 0
-        current_super_group: str | None = None
-        for group in box.argparser._action_groups[3:] + box.argparser._action_groups[:3]:  # type: ignore[attr-defined]
-            if not group._group_actions:
-                continue
-            if len(group._group_actions) == 1 and isinstance(
-                group._group_actions[0], argparse._HelpAction
-            ):
-                continue
-            # Groups tagged via settingsGroup() (same super_group label, added
-            # consecutively) get nested under one umbrella toggle instead of
-            # each showing up as its own top-level section.
-            super_group = getattr(group, "super_group", None)
-            if super_group != current_super_group:
-                if current_super_group is not None:
-                    form_rows.append("</div>\n")
-                if super_group is not None:
-                    sgid = f"sg{supergroupid}"
-                    supergroupid += 1
-                    form_rows.append(
-                        f'<h3 id="h-{sgid}" data-id="{sgid}" role="button" '
-                        f'aria-expanded="true" tabindex="0" class="toggle open settings-supergroup-title">'
-                        f"{_(super_group)}</h3>\n"
-                        f'<div role="presentation" id="{sgid}" class="settings-supergroup">\n'
-                    )
-                current_super_group = super_group
-
-            prefix = getattr(group, "prefix", None)
-            sid = f"g{groupid}"
-            if super_group is not None:
-                # Nested inside a settingsGroup(): just a plain title, no
-                # fold/unfold of its own -- the umbrella toggle already
-                # covers show/hide for everything in here.
-                form_rows.append(
-                    f'<h3 class="settings-subgroup-title">{_(group.title)}</h3>\n'
-                    f'<table role="presentation" id="{sid}">\n'
-                )
-            else:
-                # Groups added via addSettingsArgs (prefix is not None) start collapsed;
-                # only the generator's own params group (prefix=None) starts expanded.
-                start_collapsed = prefix is not None
-                h3_cls      = "toggle" if start_collapsed else "toggle open"
-                h3_expanded = "false" if start_collapsed else "true"
-                tbl_style   = ' style="display:none"' if start_collapsed else ""
-                # Prefix IDs with "g" to avoid collision with numeric category IDs
-                # that applyHiddenCategoriesMenu() reads from localStorage.
-                form_rows.append(
-                    f'<h3 id="h-{sid}" data-id="{sid}" role="button" '
-                    f'aria-expanded="{h3_expanded}" tabindex="0" class="{h3_cls}">'
-                    f"{_(group.title)}</h3>\n"
-                    f'<table role="presentation" id="{sid}"{tbl_style}>\n'
-                )
-            for a in group._group_actions:
-                if a.dest in ("input", "output", "language"):
-                    continue
-                form_rows.append(self.arg2html(a, prefix, defaults, _))
-            form_rows.append("</table>")
-            groupid += 1
-        if current_super_group is not None:
-            form_rows.append("</div>\n")
-        num_hide = 0  # all groups start expanded; users can collapse what they don't need
-        # Discover JSON template files next to the generator source
-        templates: list[tuple[str, dict]] = []
-        try:
-            gen_file = Path(inspect.getfile(type(box)))
-            for jf in sorted(gen_file.parent.glob("*.json")):
-                try:
-                    templates.append((jf.stem, json.loads(jf.read_text(encoding="utf-8"))))
-                except (ValueError, OSError):
-                    pass
-        except (TypeError, OSError):
-            pass
-        templates_js = json.dumps([{"name": n, "data": d} for n, d in templates], separators=(",", ":"))
-        templates_script = f'<script>var GENERATOR_TEMPLATES={templates_js};</script>' if templates else ""
-        # Default laser-role colors, for the preview's client-side "show fill" toggle
-        # (it needs to know which stroke color counts as SOLID_FILL; localStorage
-        # overrides from the color settings page take precedence over this).
-        default_role_colors_js = json.dumps(
-            {role: Color.to_hex(getattr(Color, role)) for role in Color.ROLE_LABELS},
-            separators=(",", ":"),
-        )
-        role_colors_script = f'<script>var DEFAULT_ROLE_COLORS={default_role_colors_js};</script>'
-        # Build the unified controls bar (template dropdown + zoom + info slots)
-        template_section = ""
-        if templates:
-            opts = "\n".join(
-                f'<option value="{i}">{t[0]}</option>'
-                for i, t in enumerate(templates)
+        description_html = ""
+        if box.description:
+            description_html = Markup(
+                markdown.markdown(_(box.description), extensions=["extra"])
+                .replace('src="static/', f'src="{self.static_url}/')
             )
-            template_section = (
-                f'<select id="template-select" class="template-select" onchange="applyTemplatePreset(this.value)">'
-                f'<option value="">{_("Load template")}\u2026</option>{opts}'
-                f'</select>\n'
-                f'  <span class="controls-bar-sep"></span>\n'
-            )
-        controls_bar_html = (
-            f'<div class="controls-bar">\n'
-            f'  {template_section}'
-            f'  <div id="preview-ctrl-card" class="preview-ctrl-card">\n'
-            f'    <button type="button" title="{_("Zoom out")}" onclick="preview_scale/=1.2; setPreviewZoom(preview_scale);">🔍➖</button>\n'
-            f'    <button type="button" title="{_("Zoom in")}" onclick="preview_scale*= 1.2; setPreviewZoom(preview_scale);">🔍➕</button>\n'
-            f'    <button type="button" title="{_("Reset zoom")}" onclick="preview_scale=100; setPreviewZoom(preview_scale);">↺</button>\n'
-            f'    <label class="preview-fill-toggle" title="{_("Show SOLID_FILL colored areas filled in, preview only -- the cut file is unaffected")}">'
-            f'<input type="checkbox" id="preview-fill-toggle" checked onchange="onPreviewFillToggleChange()"> {_("Show fill")}</label>\n'
-            f'  </div>\n'
-            f'  <div id="surface-info-bar" class="surface-info-bar"></div>\n'
-            f'  <div id="price-info-bar" class="price-info-bar"></div>\n'
-            f'  <div id="fit-info-bar" class="fit-info-bar"></div>\n'
-            f'  <details id="parts-info-details" class="parts-info-details" style="display:none">'
-            f'<summary></summary><div class="parts-info-list"></div></details>\n'
-            f'</div>\n'
+        header = self._touch_header_html(
+            lang,
+            back_url=back_url or f"TouchHub{langparam}",
+            back_icon_only=True,
+            center_html=self.render_fragment("_generator_tabs.html", lang),
         )
-        # Tab buttons go in the header center
-        tabs_html = (
-            f'<button class="tabbtn th-tab-btn active" onclick="switchTab(event,\'description\')">'
-            f'{_("Description")}</button>'
-            f'<button class="tabbtn th-tab-btn" onclick="switchTab(event,\'configuration\')">'
-            f'{_("Configuration")}</button>'
+        return self.render_template(
+            "generator.html",
+            lang,
+            page_css="generator",
+            body_class="touch-args",
+            header=header,
+            name=name,
+            doc=box.__doc__ or "",
+            description_html=description_html,
+            image_url=f"{self.static_url}/samples/{box.__class__.__name__}.jpg",
+            no_img_msg=_(
+                "There is no image yet. Please donate an image of your project on "
+                '<a href=&quot;https://github.com/florianfesti/boxes/issues/628&quot; '
+                'target=&quot;_blank&quot; rel=&quot;noopener&quot;>GitHub</a>!'
+            ),
+            breadcrumb=self._breadcrumb(box),
+            action=action,
+            sections=self._form_sections(box, defaults, _),
+            presets=self._presets(box),
+            # Default role colors for the preview's "show fill" toggle; the color
+            # settings saved in localStorage take precedence.
+            default_role_colors={role: Color.to_hex(getattr(Color, role)) for role in Color.ROLE_LABELS},
         )
-        header_html = self._touch_header_html(
-            lang, back_url=resolved_back, back_icon_only=True, center_html=tabs_html
-        )
-        page = (
-            self.genHTMLStart(lang) + "\n"
-            "<head>\n"
-            f"  <title>{_('%s - Boxes') % _(name)}</title>\n"
-            f"  {self.genHTMLMeta()}\n"
-            f"{self.genHTMLMetaLanguageLink()}\n"
-            f"  {self.genHTMLThemeInit()}\n"
-            f"  {self.genHTMLCSS()}\n"
-            f"  {self.genHTMLTouchCSS()}\n"
-            f"  {self.genHTMLGeneratorCSS()}\n"
-            f"  {self.genHTMLJS()}\n"
-            f"  {self.genHTMLTouchJS()}\n"
-            f"  {self.genHTMLShopJS()}\n"
-            f"  {templates_script}\n"
-            f"  {role_colors_script}\n"
-            f'  <script src="{self.static_url}/generator.js"></script>\n'
-            "</head>\n"
-            f'<body class="touch-args" onload="initTouchArgs({num_hide})">\n'
-            f"\n{header_html}\n\n"
-            '<div class="touch-args-body">\n'
-            f'  <div class="gen-doc-row">\n'
-            f'    {self._gen_breadcrumb_html(box, name, _)}\n'
-            f'    <p class="touch-gen-doc">{_(box.__doc__) if box.__doc__ else ""}</p>\n'
-            f'  </div>\n'
-            f'  <div id="tab-description" class="tab-panel">\n'
-            "    <div class=\"description\">\n"
-            f"      {desc_html}\n"
-            "      <div>\n"
-            f'        <img style="width:100%;max-width:480px;" src="{self.static_url}/samples/{box.__class__.__name__}.jpg"\n'
-            f"             onerror=\"this.parentElement.innerHTML = '{no_img_msg}';\" alt=\"Picture of box.\">\n"
-            "      </div>\n"
-            "    </div>\n"
-            "  </div>\n"
-            '\n  <div id="tab-configuration" class="tab-panel" style="display:none">\n'
-            f"{controls_bar_html}"
-            '    <div class="config-layout">\n'
-            '      <div class="config-form">\n'
-            f'        <form id="arguments" action="{action}" method="GET" rel="nofollow">\n'
-            f'          {"".join(form_rows)}\n'
-            f'          <input type="hidden" name="language" id="language" value="{lang_name or ""}">\n'
-            "        </form>\n"
-            "      </div>\n"
-            '      <div id="preview" class="config-preview">\n'
-            '        <div id="preview-container" class="preview-container">\n'
-            '          <div id="preview-loading" class="preview-loading" role="status" aria-label="Loading\u2026"></div>\n'
-            '          <figure id="preview_figure">\n'
-            f'            <img id="preview_img" style="width:100%" src="{self.static_url}/nothing.png">\n'
-            '            <div id="preview_svg_inline" style="width:100%;display:none"></div>\n'
-            "          </figure>\n"
-            "        </div>\n"
-            "      </div>\n"
-            "    </div>\n"
-            "  </div>\n"
-            "\n</div><!-- /touch-args-body -->\n"
-            "\n<!-- Sticky bottom action bar -->\n"
-            '<div class="touch-action-bar">\n'
-            f'  <button class="touch-action-btn" data-render="1" data-target="_blank">{_("Generate")}</button>\n'
-            f'  <span id="slide-me-wrap" class="slide-me-wrap"\n'
-            f'        title="{_("Drag this onto your laser software -- works regardless of the Show fill toggle")}">\n'
-            f'    <img id="slide-me-icon" class="slide-me-icon" draggable="true"\n'
-            f'         alt="{_("Slide me")}" src="{self.static_url}/nothing.png">\n'
-            f'    <span class="slide-me-label" aria-hidden="true">{_("Grab me")}</span>\n'
-            f'  </span>\n'
-            f'  <button class="touch-action-btn secondary" data-render="2" data-target="_self">{_("Download")}</button>\n'
-            f'  <button class="touch-action-btn secondary" data-render="0" data-target="_self">{_("URL")}</button>\n'
-            f'  <button class="touch-action-btn secondary" data-render="3" data-target="_blank">{_("QR")}</button>\n'
-            f'  <button class="touch-action-btn secondary" type="button" onclick="saveParamsAsJson()">{_("Save")}</button>\n'
-            f'  <label class="touch-action-btn secondary" style="cursor:pointer;">{_("Import")}'
-            f'<input type="file" accept=".json" style="display:none" onchange="loadParamsFromJson(this)"></label>\n'
-            "</div>\n"
-            "\n<!-- Help modal -->\n"
-            '<div id="help-modal" class="help-modal-overlay" onclick="closeHelpModal()">\n'
-            '  <div class="help-modal-box" onclick="event.stopPropagation()">\n'
-            '    <div id="help-modal-content" class="help-modal-content"></div>\n'
-            '    <button type="button" class="stepper-btn help-modal-close" onclick="closeHelpModal()">Close</button>\n'
-            "  </div>\n"
-            "</div>\n"
-            "\n<!-- Image modal -->\n"
-            '<div id="img-modal" class="img-modal-overlay" onclick="closeImgModal()">\n'
-            '  <img id="img-modal-img" src="" alt="">\n'
-            "</div>\n"
-            "\n</body>\n</html>\n"
-        )
-        return [page.encode("utf-8")]
