@@ -8,7 +8,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: PACKAGE VERSION\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-04 23:41+0100\n"
+"POT-Creation-Date: 2026-12-04 23:53+0100\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: LANGUAGE <LL@li.org>\n"
@@ -3929,8 +3929,7 @@ msgstr ""
 #: boxes/generators/display/label.py
 msgid ""
 "Size of every line after the first, as a fraction of the primary size (for "
-"multi-line text entered via \"\n"
-"\")"
+"multi-line text entered via \"\\n\")"
 msgstr ""
 
 #. parameter name for Font
@@ -12904,12 +12903,12 @@ msgstr ""
 
 #. parameter name
 #: boxes/generators/tray/typetray.py
-msgid "label_file"
+msgid "label_text"
 msgstr ""
 
-#. help for parameter label_file
+#. help for parameter label_text
 #: boxes/generators/tray/typetray.py
-msgid "file with compartment labels. One line per compartment"
+msgid "Every line is the text for one compartment. Beginning with front left"
 msgstr ""
 
 msgid "Settings for FingerHoleEdge"

@@ -1,9 +1,11 @@
-"""Translations of the web UI: extraction, French coverage, compiled files, language kept in links."""
+"""Translations: extraction, coverage (French complete, web UI in every language), compiled files, links."""
 from __future__ import annotations
 
 import ast
 import gettext
+import importlib.machinery
 import re
+import types
 from functools import cache
 from pathlib import Path
 
@@ -15,6 +17,8 @@ PAGES = ROOT / "boxes" / "scripts" / "pages"
 TEMPLATES = PAGES / "templates"
 PYTHON_UI_SOURCES = [*sorted(PAGES.glob("*.py")), ROOT / "boxes" / "Color.py"]
 LANGUAGES = sorted(p.stem for p in (ROOT / "po").glob("*.po"))
+# Languages whose web UI must be fully translated (en is the source language).
+UI_LANGUAGES = ["de", "fr", "zh_CN"]
 
 
 @cache
@@ -69,18 +73,43 @@ def test_ui_strings_are_extracted() -> None:
     assert not missing, f"regenerate po/boxes.py.pot (update-translations skill): {missing}"
 
 
-def test_french_ui_is_complete() -> None:
+def test_generator_strings_are_extracted() -> None:
+    """Docstrings, descriptions and argparse texts of every generator are in the .pot."""
+    loader = importlib.machinery.SourceFileLoader("boxes2pot", str(ROOT / "scripts" / "boxes2pot"))
+    module = types.ModuleType(loader.name)
+    loader.exec_module(module)
+    extractor = module.Boxes2pot()
+    extractor.readBoxes()
+    pot = read_po(ROOT / "po" / "boxes.py.pot")
+    missing = sorted(m for m, _, _ in extractor.messages if m not in pot)
+    assert not missing, f"regenerate po/boxes.py.pot (update-translations skill): {missing[:10]}"
+
+
+@pytest.mark.parametrize("lang", UI_LANGUAGES)
+def test_web_ui_is_translated(lang: str) -> None:
+    po = read_po(ROOT / "po" / f"{lang}.po")
+    untranslated = sorted(m for m in ui_msgids() if not po.get(m, ("", False))[0] or po[m][1])
+    assert not untranslated, f"translate (and unfuzzy) in po/{lang}.po: {untranslated}"
+
+
+def test_french_is_complete() -> None:
+    """French covers everything: web UI and every generator text."""
     fr = read_po(ROOT / "po" / "fr.po")
-    untranslated = sorted(m for m in ui_msgids() if not fr.get(m, ("", False))[0] or fr[m][1])
-    assert not untranslated, f"translate (and unfuzzy) in po/fr.po: {untranslated}"
+    untranslated = sorted(m for m in read_po(ROOT / "po" / "boxes.py.pot") if not fr.get(m, ("", False))[0])
+    assert not untranslated, f"{len(untranslated)} strings to translate in po/fr.po, e.g. {untranslated[:5]}"
+
+
+@pytest.mark.parametrize("lang", LANGUAGES)
+def test_no_fuzzy_translations(lang: str) -> None:
+    fuzzy = sorted(m for m, (_, is_fuzzy) in read_po(ROOT / "po" / f"{lang}.po").items() if is_fuzzy)
+    assert not fuzzy, f"review the #, fuzzy entries of po/{lang}.po: {fuzzy[:5]}"
 
 
 @pytest.mark.parametrize("lang", LANGUAGES)
 def test_translations_keep_placeholders(lang: str) -> None:
-    po = read_po(ROOT / "po" / f"{lang}.po")
-    broken = [m for m in ui_msgids() if po.get(m, ("", True))[0] and not po[m][1]
-              and placeholders(m) != placeholders(po[m][0])]
-    assert not broken, f"po/{lang}.po changes the {{name}} / %s placeholders of: {broken}"
+    broken = [m for m, (s, fuzzy) in read_po(ROOT / "po" / f"{lang}.po").items()
+              if s and not fuzzy and placeholders(m) != placeholders(s)]
+    assert not broken, f"po/{lang}.po changes the {{name}} / %s placeholders of: {broken[:5]}"
 
 
 @pytest.mark.parametrize("lang", LANGUAGES)

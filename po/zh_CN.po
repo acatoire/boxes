@@ -3,7 +3,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version:  boxes.py\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-04 23:41+0100\n"
+"POT-Creation-Date: 2026-12-04 23:53+0100\n"
 "PO-Revision-Date: 2019-01-01 00:00+0000\n"
 "Last-Translator: 裘炯涛 <qiujiongtao@163.com>\n"
 "Language-Team: qiujiongtao@163.com\n"
@@ -496,7 +496,6 @@ msgstr "货架"
 
 #. title of group Shelf
 #: boxes/generators/__init__.py
-#, fuzzy
 msgid "Shelves"
 msgstr "架子"
 
@@ -527,9 +526,8 @@ msgstr "零件和样品"
 
 #. name of generator group
 #: boxes/generators/__init__.py
-#, fuzzy
 msgid "Electronic"
-msgstr "电子盒"
+msgstr "电子产品"
 
 #. name of generator group
 #: boxes/generators/__init__.py
@@ -548,9 +546,8 @@ msgstr ""
 
 #. name of generator group
 #: boxes/generators/__init__.py
-#, fuzzy
 msgid "Game"
-msgstr "皇家游戏"
+msgstr "游戏"
 
 #. description of group Game
 #: boxes/generators/__init__.py
@@ -754,9 +751,8 @@ msgid "thickness"
 msgstr "厚度"
 
 #. help for parameter thickness
-#, fuzzy
 msgid "Thickness of the material [mm]"
-msgstr "木板厚度（mm）"
+msgstr "材料厚度 [mm]"
 
 #. parameter name
 msgid "burn"
@@ -771,9 +767,8 @@ msgid "format"
 msgstr "格式"
 
 #. help for parameter format
-#, fuzzy
 msgid "Format of the resulting file"
-msgstr "角落里三角形的短边"
+msgstr "输出文件的格式"
 
 #. possible choice for format
 msgid "svg"
@@ -796,9 +791,8 @@ msgid "labels"
 msgstr "标签"
 
 #. help for parameter labels
-#, fuzzy
 msgid "Label the parts (where available)"
-msgstr "给零件贴上标签（如果有）"
+msgstr "为零件添加标签（如可用）"
 
 #. parameter name
 msgid "reference"
@@ -809,9 +803,8 @@ msgid "Reference rectangle length [mm]"
 msgstr ""
 
 #. parameter name
-#, fuzzy
 msgid "reference_print"
-msgstr "定位框"
+msgstr "参考打印"
 
 #. help for parameter reference_print
 msgid "Print the reference rectangle"
@@ -822,9 +815,8 @@ msgid "tabs"
 msgstr "切割缝隙"
 
 #. help for parameter tabs
-#, fuzzy
 msgid "Width of tabs holding parts in place [mm]"
-msgstr "锁紧螺母的宽度（mm）"
+msgstr "固定零件的连接片宽度 [mm]"
 
 #. parameter name
 msgid "qr_code"
@@ -839,9 +831,8 @@ msgid "inner_corners"
 msgstr "内角"
 
 #. help for parameter inner_corners
-#, fuzzy
 msgid "Style for inner corners"
-msgstr "内角"
+msgstr "内角样式"
 
 #. possible choice for inner_corners
 msgid "loop"
@@ -860,9 +851,8 @@ msgid "spacing"
 msgstr "间距"
 
 #. help for parameter spacing
-#, fuzzy
 msgid "Spacing around parts (multiples of thickness [: extra space in mm])"
-msgstr "连接器周围的空间（厚度的倍数）"
+msgstr "零件间距（厚度的倍数 [：额外间距，单位 mm]）"
 
 #. parameter name
 msgid "debug"
@@ -1381,33 +1371,28 @@ msgid ""
 "Use *drawer_h* to control drawer height independently from *h* / *hi*.\n"
 msgstr ""
 
-#, fuzzy
 msgid "BoxWithDrawer Settings"
-msgstr "滑动抽屉设置"
+msgstr "BoxWithDrawer 设置"
 
 #. help for parameter play
 #: boxes/generators/boxes/boxwithdrawer.py
-#, fuzzy
 msgid "play between fitting parts as multiple of the wall thickness"
-msgstr "两部分之间的间隙为壁厚的倍数"
+msgstr "配合零件之间的间隙，以壁厚的倍数表示"
 
 #. parameter name
 #: boxes/generators/boxes/boxwithdrawer.py
-#, fuzzy
 msgid "drawer_h"
-msgstr "抽屉"
+msgstr "drawer_h"
 
 #. help for parameter drawer_h
 #: boxes/generators/boxes/boxwithdrawer.py
-#, fuzzy
 msgid "height of the inner drawer [mm]"
-msgstr "网口/usb口的高度（mm）"
+msgstr "内部抽屉的高度 [mm]"
 
 #. parameter name
 #: boxes/generators/boxes/boxwithdrawer.py
-#, fuzzy
 msgid "drawer_opening"
-msgstr "后开口"
+msgstr "抽屉开口"
 
 #. help for parameter drawer_opening
 #: boxes/generators/boxes/boxwithdrawer.py
@@ -1421,9 +1406,8 @@ msgstr ""
 
 #. help for parameter magnet_nb
 #: boxes/generators/boxes/boxwithdrawer.py
-#, fuzzy
 msgid "number of magnets on the front walls (0 = none)"
-msgstr "外墙件数（每侧0件）"
+msgstr "前壁上的磁铁数量（0 = 无）"
 
 #. parameter name
 #: boxes/generators/boxes/boxwithdrawer.py
@@ -1432,15 +1416,13 @@ msgstr "磁铁直径"
 
 #. help for parameter magnet_diameter
 #: boxes/generators/boxes/boxwithdrawer.py
-#, fuzzy
 msgid "diameter of each magnet hole [mm]"
-msgstr "风扇孔直径"
+msgstr "每个磁铁孔的直径 [mm]"
 
 #. parameter name
 #: boxes/generators/boxes/boxwithdrawer.py
-#, fuzzy
 msgid "magnet_distance"
-msgstr "额外距离"
+msgstr "磁铁间距"
 
 #. help for parameter magnet_distance
 #: boxes/generators/boxes/boxwithdrawer.py
@@ -1450,21 +1432,18 @@ msgstr ""
 
 #. parameter name
 #: boxes/generators/boxes/boxwithdrawer.py
-#, fuzzy
 msgid "magnet_h"
-msgstr "磁铁直径"
+msgstr "magnet_h"
 
 #. help for parameter magnet_h
 #: boxes/generators/boxes/boxwithdrawer.py
-#, fuzzy
 msgid "vertical offset of magnet holes from the auto position (0 = auto) [mm]"
-msgstr "文本与默认居中位置的垂直偏移量（mm）"
+msgstr "磁铁孔相对自动位置的垂直偏移（0 = 自动）[mm]"
 
 #. parameter name
 #: boxes/generators/boxes/boxwithdrawer.py
-#, fuzzy
 msgid "side_magnet_diameter"
-msgstr "磁铁直径"
+msgstr "侧面磁铁直径"
 
 #. help for parameter side_magnet_diameter
 #: boxes/generators/boxes/boxwithdrawer.py
@@ -2686,14 +2665,14 @@ msgstr "纸盒"
 
 #. description of PaperBox
 #: boxes/generators/boxes/paperbox.py
-#, fuzzy
 msgid ""
 "\n"
 "    Box made of paper, with lid.\n"
 "    "
 msgstr ""
 "\n"
-"纸做的盒子，有盖子。\n"
+"    纸质盒子，带盖。\n"
+"    "
 
 #. long description of PaperBox in markdown
 #: boxes/generators/boxes/paperbox.py
@@ -3910,9 +3889,8 @@ msgstr ""
 
 #. help for parameter longueur
 #: boxes/generators/display/label.py
-#, fuzzy
 msgid "Width of the label [mm]"
-msgstr "平面宽度"
+msgstr "标签宽度 [mm]"
 
 #. parameter name for Label
 #: boxes/generators/display/label.py
@@ -3921,9 +3899,8 @@ msgstr ""
 
 #. help for parameter hauteur
 #: boxes/generators/display/label.py
-#, fuzzy
 msgid "Height of the label [mm]"
-msgstr "手柄高度"
+msgstr "标签高度 [mm]"
 
 #. help for parameter radius
 #: boxes/generators/display/label.py
@@ -3950,15 +3927,13 @@ msgstr ""
 msgid "Gap between the outer cut and the inner border line [mm]"
 msgstr ""
 
-#, fuzzy
 msgid "Text Settings"
-msgstr "设置"
+msgstr "文字设置"
 
 #. parameter name for Text
 #: boxes/generators/display/label.py
-#, fuzzy
 msgid "text"
-msgstr "字体大小"
+msgstr "文字"
 
 #. help for parameter text
 #: boxes/generators/display/label.py
@@ -4085,9 +4060,8 @@ msgstr ""
 
 #. possible choice for font
 #: boxes/generators/display/label.py
-#, fuzzy
 msgid "brailleDisplay"
-msgstr "显示"
+msgstr "盲文显示"
 
 #. possible choice for font
 #: boxes/generators/display/label.py
@@ -4131,16 +4105,14 @@ msgstr ""
 
 #. parameter name for Font
 #: boxes/generators/display/label.py
-#, fuzzy
 msgid "secondary_size_coef"
-msgstr "二次电源"
+msgstr "次级字号系数"
 
 #. help for parameter secondary_size_coef
 #: boxes/generators/display/label.py
 msgid ""
 "Size of every line after the first, as a fraction of the primary size (for "
-"multi-line text entered via \"\n"
-"\")"
+"multi-line text entered via \"\\n\")"
 msgstr ""
 
 #. parameter name for Font
@@ -4165,9 +4137,8 @@ msgstr ""
 
 #. parameter name for Font
 #: boxes/generators/display/label.py
-#, fuzzy
 msgid "font_as_path"
-msgstr "前面板"
+msgstr "字体转路径"
 
 #. help for parameter font_as_path
 #: boxes/generators/display/label.py
@@ -4241,14 +4212,14 @@ msgstr "手机支架"
 
 #. description of PhoneHolder
 #: boxes/generators/display/phoneholder.py
-#, fuzzy
 msgid ""
 "\n"
 "    Smartphone desk holder\n"
 "    "
 msgstr ""
 "\n"
-"智能手机桌面支架\n"
+"    智能手机桌面支架\n"
+"    "
 
 #. long description of PhoneHolder in markdown
 #: boxes/generators/display/phoneholder.py
@@ -4350,7 +4321,6 @@ msgstr "相框"
 
 #. description of PhotoFrame
 #: boxes/generators/display/photoframe.py
-#, fuzzy
 msgid ""
 "\n"
 "    3-layer photo frame with a slot at the top to slide matboard/acrylic/"
@@ -4358,7 +4328,8 @@ msgid ""
 "    "
 msgstr ""
 "\n"
-"三层相框，顶部有一个插槽，可以在粘合后将床板/丙烯酸/玻璃滑到照片上。\n"
+"    三层相框，顶部带有插槽，可在胶合后将卡纸/亚克力/玻璃滑入照片上方。\n"
+"    "
 
 #. long description of PhotoFrame in markdown
 #: boxes/generators/display/photoframe.py
@@ -5498,7 +5469,6 @@ msgstr "七段式时钟，带LED条带"
 
 #. long description of SevenSegmentClock in markdown
 #: boxes/generators/electronic/sevensegmentclock.py
-#, fuzzy
 msgid ""
 "You need a LED stripe that is wound through all segments in an S pattern and "
 "then continuing to the next digit while the stripe being upright on its "
@@ -5507,13 +5477,10 @@ msgid ""
 "Adding a diffuser on top or at the bottom of the segment holes will probably "
 "enhance the visuals. Just using paper may be enough.\n"
 msgstr ""
-"你需要一个LED条带，它以S图案缠绕在所有部分上，然后在条带侧面直立的情况下继续"
-"到下一个数字。选择*debug*可以更好地了解事物是如何组合在一起的。\n"
+"您需要一条 LED 灯带，以 S 形穿过所有段，然后继续连接到下一个数字，灯带侧立竖"
+"直放置。选择 *debug* 可以更好地了解各部分如何配合。\n"
 "\n"
-"在分段孔的顶部或底部添加扩散器可能会增强视觉效果。仅仅使用纸张可能就足够"
-"了。\n"
-"\n"
-"目前没有太多的电子空间，而且这种发电机还没有经过测试。祝你好运\n"
+"在段孔的顶部或底部添加漫射片可能会改善视觉效果。仅使用纸张可能就足够了。\n"
 
 msgid "SevenSegmentClock Settings"
 msgstr "七段数码管时钟设置"
@@ -5618,9 +5585,8 @@ msgstr "是否将内壁凹进，以便更容易移除物体"
 
 #. name of box generator
 #: boxes/generators/flex/flexbox.py
-#, fuzzy
 msgid "FlexBox"
-msgstr "柔性盒子2"
+msgstr "FlexBox"
 
 #. description of FlexBox
 #: boxes/generators/flex/flexbox.py
@@ -6033,14 +5999,14 @@ msgstr ""
 
 #. description of AgricolaInsert
 #: boxes/generators/game/agricolainsert.py
-#, fuzzy
 msgid ""
 "\n"
 "    Agricola Revised Edition game box insert, including some expansions.\n"
 "    "
 msgstr ""
 "\n"
-"Agricola修订版游戏盒插页，包括一些扩展。\n"
+"    《农场主》（Agricola）修订版游戏盒内衬，包含部分扩展。\n"
+"    "
 
 #. long description of AgricolaInsert in markdown
 #: boxes/generators/game/agricolainsert.py
@@ -6368,15 +6334,13 @@ msgstr ""
 
 #. parameter name
 #: boxes/generators/game/game_counter_coins.py
-#, fuzzy
 msgid "coin_diameter"
-msgstr "最小直径"
+msgstr "硬币直径"
 
 #. help for parameter coin_diameter
 #: boxes/generators/game/game_counter_coins.py
-#, fuzzy
 msgid "Outer diameter of both discs [mm]"
-msgstr "瓶颈孔外径"
+msgstr "两个圆盘的外径 [mm]"
 
 #. help for parameter magnet_diameter
 #: boxes/generators/game/game_counter_coins.py
@@ -6436,9 +6400,8 @@ msgstr ""
 
 #. parameter name
 #: boxes/generators/game/game_counter_coins.py
-#, fuzzy
 msgid "notch_count"
-msgstr "机架数"
+msgstr "缺口数量"
 
 #. help for parameter notch_count
 #: boxes/generators/game/game_counter_coins.py
@@ -6535,39 +6498,33 @@ msgid ""
 "3. Spin the rings to track scores independently.\n"
 msgstr ""
 
-#, fuzzy
 msgid "GameCounterDual Settings"
-msgstr "设置"
+msgstr "GameCounterDual 设置"
 
 #. parameter name
 #: boxes/generators/game/game_counter_dual.py
-#, fuzzy
 msgid "wheel1_outer_diameter"
-msgstr "外径"
+msgstr "转轮1外径"
 
 #. help for parameter wheel1_outer_diameter
 #: boxes/generators/game/game_counter_dual.py
-#, fuzzy
 msgid "Outer diameter of wheel 1 ring [mm]"
-msgstr "硬币的直径（毫米）"
+msgstr "转轮1圆环外径 [mm]"
 
 #. parameter name
 #: boxes/generators/game/game_counter_dual.py
-#, fuzzy
 msgid "wheel2_outer_diameter"
-msgstr "外径"
+msgstr "转轮2外径"
 
 #. help for parameter wheel2_outer_diameter
 #: boxes/generators/game/game_counter_dual.py
-#, fuzzy
 msgid "Outer diameter of wheel 2 ring [mm]"
-msgstr "硬币的直径（毫米）"
+msgstr "转轮2圆环外径 [mm]"
 
 #. parameter name
 #: boxes/generators/game/game_counter_dual.py
-#, fuzzy
 msgid "board_margin"
-msgstr "边缘"
+msgstr "底板边距"
 
 #. help for parameter board_margin
 #: boxes/generators/game/game_counter_dual.py
@@ -6576,9 +6533,8 @@ msgstr ""
 
 #. parameter name
 #: boxes/generators/game/game_counter_dual.py
-#, fuzzy
 msgid "board_shape"
-msgstr "形状"
+msgstr "底板形状"
 
 #. help for parameter board_shape
 #: boxes/generators/game/game_counter_dual.py
@@ -6598,15 +6554,13 @@ msgstr ""
 
 #. help for parameter magnet_diameter
 #: boxes/generators/game/game_counter_dual.py
-#, fuzzy
 msgid "Diameter of the central magnet hole on each wheel (0 = no hole) [mm]"
-msgstr "螺孔直径（mm）（无螺钉时设置为0）"
+msgstr "每个转轮中央磁铁孔的直径（0 = 无孔）[mm]"
 
 #. parameter name
 #: boxes/generators/game/game_counter_dual.py
-#, fuzzy
 msgid "wheel_distance"
-msgstr "孔距"
+msgstr "转轮间距"
 
 #. help for parameter wheel_distance
 #: boxes/generators/game/game_counter_dual.py
@@ -6614,17 +6568,14 @@ msgid ""
 "Centre-to-centre distance between wheels [mm]. auto = ro1 + spacing + ro2"
 msgstr ""
 
-#, fuzzy
 msgid "Score Wheel 1 Settings"
-msgstr "储物架设置"
+msgstr "计分转轮1设置"
 
-#, fuzzy
 msgid "Score Wheel 2 Settings"
-msgstr "储物架设置"
+msgstr "计分转轮2设置"
 
-#, fuzzy
 msgid "Crenel Wheel 1 Settings"
-msgstr "设置"
+msgstr "垛口转轮1设置"
 
 #. parameter name for crenel1
 #: boxes/generators/game/game_counter_dual.py
@@ -6691,9 +6642,8 @@ msgstr ""
 msgid "Corner radius for rounded crenels [mm]"
 msgstr ""
 
-#, fuzzy
 msgid "Crenel Wheel 2 Settings"
-msgstr "设置"
+msgstr "垛口转轮2设置"
 
 #. name of box generator
 #: boxes/generators/game/game_counter_ring.py
@@ -6750,9 +6700,8 @@ msgstr "外径"
 
 #. help for parameter outer_diameter
 #: boxes/generators/game/game_counter_ring.py
-#, fuzzy
 msgid "Outer diameter of the ring frame [mm]"
-msgstr "硬币的直径（毫米）"
+msgstr "环形框架的外径 [mm]"
 
 #. parameter name
 #: boxes/generators/game/game_counter_ring.py
@@ -6761,9 +6710,8 @@ msgstr "内径"
 
 #. help for parameter inner_diameter
 #: boxes/generators/game/game_counter_ring.py
-#, fuzzy
 msgid "Inner diameter of the ring / diameter of the dial disc [mm]"
-msgstr "o形圈的直径"
+msgstr "圆环内径 / 刻度盘圆盘直径 [mm]"
 
 #. parameter name
 #: boxes/generators/game/game_counter_ring.py
@@ -7263,21 +7211,18 @@ msgid ""
 "trusting a new file."
 msgstr ""
 
-#, fuzzy
 msgid "MiniatureWorkshop Settings"
-msgstr "通用盒子设置"
+msgstr "MiniatureWorkshop 设置"
 
 #. help for parameter gap
 #: boxes/generators/miniature.py
-#, fuzzy
 msgid "Space between pieces on the board [mm]"
-msgstr "装饰板之间的间距（mm）"
+msgstr "底板上各件之间的间隔 [mm]"
 
 #. parameter name
 #: boxes/generators/miniature.py
-#, fuzzy
 msgid "Base_invert_pet_hole_side"
-msgstr "固定孔边缘"
+msgstr "底座反转宠物孔侧"
 
 #. help for parameter Base_invert_pet_hole_side
 #: boxes/generators/miniature.py
@@ -7288,9 +7233,8 @@ msgstr ""
 
 #. parameter name
 #: boxes/generators/miniature.py
-#, fuzzy
 msgid "Board_corner_radius"
-msgstr "转角半径"
+msgstr "底板圆角半径"
 
 #. help for parameter Board_corner_radius
 #: boxes/generators/miniature.py
@@ -7299,9 +7243,8 @@ msgstr ""
 
 #. parameter name
 #: boxes/generators/miniature.py
-#, fuzzy
 msgid "Auto_label"
-msgstr "标签"
+msgstr "自动标签"
 
 #. help for parameter Auto_label
 #: boxes/generators/miniature.py
@@ -7310,15 +7253,13 @@ msgid ""
 "edit it freely without it being overwritten"
 msgstr ""
 
-#, fuzzy
 msgid "Main character Settings"
-msgstr "乐高分选器设置"
+msgstr "主角设置"
 
 #. parameter name for Character
 #: boxes/generators/miniature.py
-#, fuzzy
 msgid "resource"
-msgstr "源代码"
+msgstr "资源"
 
 #. help for parameter resource
 #: boxes/generators/miniature.py
@@ -7327,9 +7268,8 @@ msgstr ""
 
 #. possible choice for resource
 #: boxes/generators/miniature.py
-#, fuzzy
 msgid "dragon"
-msgstr "六边形"
+msgstr "龙"
 
 #. possible choice for resource
 #: boxes/generators/miniature.py
@@ -7343,9 +7283,8 @@ msgstr ""
 
 #. possible choice for resource
 #: boxes/generators/miniature.py
-#, fuzzy
 msgid "elf-ranger"
-msgstr "榫头"
+msgstr "精灵游侠"
 
 #. possible choice for resource
 #: boxes/generators/miniature.py
@@ -7442,9 +7381,8 @@ msgstr ""
 msgid "treant"
 msgstr ""
 
-#, fuzzy
 msgid "Pet Settings"
-msgstr "滑轮设置"
+msgstr "宠物设置"
 
 #. help for parameter resource
 #: boxes/generators/miniature.py
@@ -7463,9 +7401,8 @@ msgstr ""
 
 #. possible choice for resource
 #: boxes/generators/miniature.py
-#, fuzzy
 msgid "bug"
-msgstr "边框"
+msgstr "虫子"
 
 #. possible choice for resource
 #: boxes/generators/miniature.py
@@ -7489,15 +7426,13 @@ msgstr ""
 
 #. possible choice for resource
 #: boxes/generators/miniature.py
-#, fuzzy
 msgid "gold-left"
-msgstr "黄金比例"
+msgstr "金色-左"
 
 #. possible choice for resource
 #: boxes/generators/miniature.py
-#, fuzzy
 msgid "gold-right"
-msgstr "右侧"
+msgstr "金色-右"
 
 #. possible choice for resource
 #: boxes/generators/miniature.py
@@ -7511,9 +7446,8 @@ msgstr ""
 
 #. possible choice for resource
 #: boxes/generators/miniature.py
-#, fuzzy
 msgid "rat"
-msgstr "格式"
+msgstr "老鼠"
 
 #. possible choice for resource
 #: boxes/generators/miniature.py
@@ -7530,18 +7464,16 @@ msgstr ""
 msgid "wolf-mini"
 msgstr ""
 
-#, fuzzy
 msgid "Second pet Settings"
-msgstr "鞋设置"
+msgstr "第二只宠物设置"
 
 #. help for parameter resource
 #: boxes/generators/miniature.py
 msgid "Second pet to use"
 msgstr ""
 
-#, fuzzy
 msgid "Base Settings"
-msgstr "设置"
+msgstr "底座设置"
 
 #. help for parameter resource
 #: boxes/generators/miniature.py
@@ -7671,9 +7603,8 @@ msgstr ""
 msgid "create holes on the right"
 msgstr ""
 
-#, fuzzy
 msgid " Settings for walls of BeeQueenCage"
-msgstr "手柄边缘设置"
+msgstr " BeeQueenCage 的壁设置"
 
 #. parameter name for BeeQueenCageWall
 #: boxes/generators/misc/beequeencage.py
@@ -8082,7 +8013,6 @@ msgstr ""
 
 #. long description of FatBallDispenser in markdown
 #: boxes/generators/misc/fatballdispenser.py
-#, fuzzy
 msgid ""
 "\n"
 "### Description\n"
@@ -8173,58 +8103,68 @@ msgid ""
 "    "
 msgstr ""
 "\n"
-"###说明\n"
-"喂乳头的肥球很常见。在这里，您可以构建一个分配器，保护脂肪球免受雨雪侵袭。该"
-"设计使用4mm胶合板作为主要结构部件进行了测试。对于锁定机构的垫片，已经堆叠了两"
-"层3mm的胶合板。电杆由直径8毫米、长19厘米的山毛榉杆制成。对不同的数字进行了一"
-"些基本的一致性检查，但只建立了默认值。\n"
+"### Description\n"
+"山雀很喜欢啄食脂肪球。您可以用它制作一个喂食器，保护\n"
+"脂肪球免受雨雪侵袭。该设计使用 4mm 胶合板制作\n"
+"主要结构件。锁定机构的垫片由两层 3mm\n"
+"胶合板叠合而成。立柱采用直径 8mm 的山毛榉圆棒制成，长度为 19cm。\n"
+"针对不同的数量做过一些基本的一致性检查，\n"
+"但只制作过默认参数的版本。\n"
 "\n"
-"最终的分配器由两个相互滑动的部分组成。你可以装一个钩子把它挂在树上。所有角度"
-"不同于90度（倒角）的边缘都有雕刻的引导线，指示角度。你必须打磨边缘，使碎片拼"
-"凑在一起。\n"
+"最终的喂食器由两个相互滑入的部分组成。您可以安装\n"
+"挂钩将其挂在树上。所有角度不是 90 度的边（倒角）\n"
+"都刻有指示角度的引导线。您需要打磨边缘，\n"
+"使各部件能够配合。\n"
 "\n"
-"N面分配器的顶部（屋顶）由以下元件组成：\n"
+"上部（屋顶）对于 N 边形喂食器包含以下部件：\n"
 "\n"
-"*支撑屋顶瓦片的N侧屋顶底板。它有一个组装所需的中央切口，在底部有一条雕刻线，"
-"指示安装支架的位置。\n"
-"*N个三角形构成屋顶。它们的尖端也有一个小弧形（roof_hole_dimeter），如果你想安"
-"装钩子，它可以作为钻孔导向器。\n"
-"*N侧车顶支撑件，其中心有一个钩子孔。它通过屋顶底板上的孔安装在屋顶瓦片上，以"
-"支撑屋顶瓦片，并作为钩子的安装板。\n"
-"*垫片；在参考构建中，使用了2个使用3mm胶合板的垫片。垫片需要比天花板厚一点（见"
-"下文）。这是较小的“U”形部分，粘在屋顶底板的底侧。\n"
-"*支架也是“U”形的，比垫片宽一点。这是粘在垫片底部并固定笼子（底部）的。\n"
+"  * N 边形屋顶底板，用于支撑屋顶瓦片。它中央有一个切口，\n"
+"    用于装配，底面刻有一条线，指示\n"
+"    安装支架的位置。\n"
+"  * N 个构成屋顶的三角形。它们的尖端还有一个小圆弧（roof_hole_diameter），\n"
+"  如果您想安装挂钩，可作为钻孔引导。\n"
+"  * N 边形屋顶支撑件，中央有一个挂钩孔。它通过屋顶底板上的孔\n"
+"  安装到屋顶瓦片上，以支撑屋顶\n"
+"  瓦片，并作为挂钩的安装板。\n"
+"  * 垫片；参考制作中使用了 2 片 3mm 胶合板垫片。垫片\n"
+"  需要比顶板（见下文）稍厚一些。它是较小的\n"
+"  “U”形部件，胶合在屋顶底板的底面。\n"
+"  * 支架同样是“U”形，比垫片稍宽。它胶合在\n"
+"  垫片底部，用于固定笼体（下部）。\n"
 "\n"
-"底部（笼子）由以下元件组成：\n"
+"下部（笼体）包含以下部件：\n"
 "\n"
-"*天花板的N面设有中央再充装孔和N个较小的孔，电杆安装在这些孔中。\n"
-"*N面地板部分，阳台墙壁有指接，电杆有孔。还可以增加一个中心孔来排放雨水。\n"
-"*N个阳台的墙壁环绕着地板。\n"
-"*连接地板和天花板的N杆（不在图纸中）\n"
+"  * 顶板为 N 边形，中央有加料孔，另有 N 个较小的孔，\n"
+"  用于插入立柱。\n"
+"  * N 边形底板，带有与阳台壁连接的榫卯结构和\n"
+"  立柱孔。还可以在中央加一个排雨水孔。\n"
+"  * N 块围绕底板的阳台壁。\n"
+"  * N 根连接底板和顶板的立柱（不在图纸中）\n"
 "\n"
-"组装所需的其他零件：\n"
+"装配所需的其他部件：\n"
 "\n"
-"*木杆（N倍杆长）。\n"
-"*一个钩子（例如M5x50mm）\n"
-"*一个垫圈，用于将钩子的负载分配到支撑件上\n"
-"*一个或两个螺母来固定钩子\n"
-"*可选，一片铁丝网\n"
+"  * 木棒（N 倍立柱长度）。\n"
+"  * 挂钩（例如 M5x50mm）\n"
+"  * 垫圈，将挂钩的负荷分散到支撑件上\n"
+"  * 一两个螺母，用于固定挂钩\n"
+"  * 可选，一块金属丝网\n"
 "\n"
-"组装：\n"
+"装配：\n"
 "\n"
-"*打磨所有倒角\n"
-"*将阳台墙壁粘在地板上\n"
-"*将成对的屋顶瓦片粘在一起，用屋顶底板作为夹具，可以用热胶粘合零件。\n"
-"*把所有的屋顶瓦片粘在一起形成屋顶\n"
-"*将垫片和支架粘成一堆\n"
-"*将屋顶瓦片粘到屋顶底板上，并连接支撑件\n"
-"*把烟囱粘到屋顶底板上\n"
-"*把电杆剪成一定长度\n"
-"*如果你现在想使用多种颜色画画，否则你也可以稍后画画\n"
-"*涂漆后，您可能需要使用钻头再次将油漆从杆孔中取出\n"
-"*把杆子粘到地板和天花板上\n"
-"*连接吊架\n"
-"*连接铁丝网\n"
+"  * 打磨所有倒角\n"
+"  * 将阳台壁胶合到底板上\n"
+"  * 成对胶合屋顶瓦片，并以屋顶底板为夹具，可使用热熔胶\n"
+"    临时固定各部件。\n"
+"  * 将所有屋顶瓦片胶合成屋顶\n"
+"  * 将垫片和支架胶合成一叠\n"
+"  * 将屋顶瓦片胶合到屋顶底板上并安装支撑件\n"
+"  * 将该叠胶合到屋顶底板上\n"
+"  * 将立柱切割到所需长度\n"
+"  * 如果想使用多种颜色，现在上漆，否则也可以稍后上漆\n"
+"  * 上漆后可能需要用钻头清除立柱孔中的油漆\n"
+"  * 将立柱胶合到底板和顶板中\n"
+"  * 安装挂件\n"
+"  * 安装金属丝网\n"
 "    "
 
 msgid "FatBallDispenser Settings"
@@ -9406,7 +9346,6 @@ msgstr "银器"
 
 #. description of Silverware
 #: boxes/generators/misc/silverwarebox.py
-#, fuzzy
 msgid ""
 "\n"
 "    Cuttlery stand with carrying grip\n"
@@ -9414,8 +9353,9 @@ msgid ""
 "    "
 msgstr ""
 "\n"
-"带提手的刀具架\n"
-"使用flex处理圆角\n"
+"    餐具架，带提手，\n"
+"    采用弹性板制作圆角\n"
+"    "
 
 msgid "Silverware Settings"
 msgstr "银器设置"
@@ -10991,13 +10931,12 @@ msgstr "圆形手柄外有丝状突起，便于抓握"
 
 #. long description of ConcaveKnob in markdown
 #: boxes/generators/part/concaveknob.py
-#, fuzzy
 msgid ""
 "\n"
 "![Six fluted variant](static/samples/ConcaveKnob-2.jpg)\n"
 msgstr ""
 "\n"
-"![Lids off](static/samples/RoundedRegularBox2.jpg)\n"
+"![六沟槽款](static/samples/ConcaveKnob-2.jpg)\n"
 
 msgid "ConcaveKnob Settings"
 msgstr "凹面旋钮设置"
@@ -11866,11 +11805,12 @@ msgstr "波浪形旋钮"
 
 #. long description of WavyKnob in markdown
 #: boxes/generators/part/wavyknob.py
-#, fuzzy
 msgid ""
 "\n"
 "![Bottom view](static/samples/WavyKnob-2.jpg)\n"
-msgstr "![Open box](static/samples/RegularStarBox-2.jpg)"
+msgstr ""
+"\n"
+"![底视图](static/samples/WavyKnob-2.jpg)\n"
 
 msgid "WavyKnob Settings"
 msgstr "波浪形旋钮设置"
@@ -12255,7 +12195,6 @@ msgstr "将瓶子放在冰箱里"
 
 #. long description of BottleStack in markdown
 #: boxes/generators/shelves/bottlestack.py
-#, fuzzy
 msgid ""
 "When rendered with the \"double\" option the parts with the double slots get "
 "connected the shorter beams in the asymmetrical slots.\n"
@@ -12264,9 +12203,11 @@ msgid ""
 "\n"
 "![Empty stack](static/samples/BottleStack-2.jpg)\n"
 msgstr ""
-"当使用“双”选项渲染时，具有双槽的零件会连接到非对称槽中的较短梁。\n"
+"使用“double”选项渲染时，带双槽的零件会与不对称槽中较短的横梁连接。\n"
 "\n"
-"如果没有“双重”选项，展位会有点窄。\n"
+"不使用“double”选项时，支架会稍窄一些。\n"
+"\n"
+"![空堆叠](static/samples/BottleStack-2.jpg)\n"
 
 msgid "BottleStack Settings"
 msgstr "酒瓶叠设置"
@@ -12368,26 +12309,25 @@ msgstr "胶囊咖啡收纳板"
 
 #. description of CoffeeCapsuleHolder
 #: boxes/generators/shelves/coffeecapsulesholder.py
-#, fuzzy
 msgid ""
 "\n"
 "    Coffee capsule holder\n"
 "    "
 msgstr ""
 "\n"
-"咖啡胶囊架\n"
+"    咖啡胶囊架\n"
+"    "
 
 #. long description of CoffeeCapsuleHolder in markdown
 #: boxes/generators/shelves/coffeecapsulesholder.py
-#, fuzzy
 msgid ""
 "\n"
 "You can store your coffee capsule near your espresso machine with this. It "
 "works both vertically, or upside down under a shelf.\n"
 msgstr ""
 "\n"
-"你可以用这个把咖啡胶囊放在浓缩咖啡机附近。它既可以垂直工作，也可以在架子下倒"
-"置工作。\n"
+"您可以用它把咖啡胶囊放在意式咖啡机旁边。它既可以竖直放置，也可以倒挂在搁板下"
+"方。\n"
 
 msgid "CoffeeCapsuleHolder Settings"
 msgstr "设置"
@@ -13150,7 +13090,6 @@ msgstr "日式连环画剧（日式纸戏剧）"
 
 #. long description of Kamishibai in markdown
 #: boxes/generators/toy/kamishibai.py
-#, fuzzy
 msgid ""
 "\n"
 "    This is a kamishibai butai (japanese image theatre), with several "
@@ -13225,44 +13164,53 @@ msgid ""
 "    "
 msgstr ""
 "\n"
-"这是一个日式连环画剧（日式纸戏剧），在收起时有几种覆盖不同孔洞的选择。\n"
-"洋红色切割应在蓝色切割之前进行。\n"
-"建议的木材厚度至少为5毫米，特别是如果你选择大尺寸（A4或A3可以很好地使用）。如"
-"果使用3mm，则不应使用螺钉选项（默认禁用），\n"
-"所以你可以用胶水组装你的盒子，或者把碎片压在一起（使用更大的燃烧参数）。\n"
-"请注意，使用螺钉选项通常意味着增加脚部（例如，可以3D打印）。它使盒子更容易安"
-"装和拆卸以进行维修，脚部也能保护\n"
-"螺钉与小框架厚度（即边缘较小的板材）不兼容。\n"
-"组装盒子时，请按照以下步骤操作：\n"
-"1.将前侧片和后侧片分别安装到前后面板的前后\n"
-"2.将顶部手柄件组装在一起，将其中两块板插入两个孔中（居中）；然后将组装好的把"
-"手插入天花板，并添加另外两块板\n"
-"3.将前后面板插入底板\n"
-"4.将手柄连接在前后面板的顶部之间，然后添加顶部面板，但不要拧紧，只需在顶部保"
-"持松散即可\n"
-"5.如果启用，将锁组装到车门上：\n"
-"5.1带钥匙的锁：锁前-锁外-从门上切下的板（现在也添加了门）-锁内\n"
-"5.2锁简单：锁把手-锁外部-从门上切下的板（现在也添加了门）-锁内部\n"
-"5.3顶部和底部的小型额外锁：锁夹-从门上切下的板（现在也添加门）-锁内部-锁垫片-"
-"锁柜\n"
-"6.如果需要，在门上添加铰链（适用于两扇窗格前门）\n"
-"7.固定顶部\n"
-"8.用两个钉子将两个侧板内板连接到侧板上（必要时使用胶水），并重复第二次\n"
-"9.如果您使用带钥匙的锁，请将最后一个短钉添加到背板上（您可能想在另一半上撒一"
-"点沙子，这样钥匙就可以很容易地连接起来，但也不应该脱落）\n"
-"10.你现在应该可以关上和打开所有的门了\n"
-"使用建议：\n"
-"1.从一侧或另一侧添加纸张（通常您会将左侧或右侧关闭，具体取决于哪一侧更舒"
-"适）\n"
-"2.厚纸更容易处理；如果你在家用打印机上打印，请使用打印机能打印的最厚的打印机"
-"（大约每平方米200克）；如果你想要额外的质量，去印刷厂\n"
-"并要求他们每平方米打印300克\n"
-"3.你也可以购买原始画纸来写自己的故事\n"
-"4.如果你决定用钥匙开锁，你可以让其中一名参与者打开盒子，这真的有助于沉浸在脚"
-"趾故事中\n"
-"5.如果你需要一个kamishibai在导游期间展示图像，你可以选择使用单面板的正面，并"
-"在背面和正面使用透明的丙烯酸来保持你的床单\n"
-"防止小雨；您可能需要用防雨材料（外部兼容的胶合板或丙烯酸）切割盒子\n"
+"    这是一个纸芝居舞台（kamishibai butai，日本图像剧场），带有多种选项，用于"
+"在收起时遮盖不同的\n"
+"    孔洞。\n"
+"    品红色切割应在蓝色切割之前进行。\n"
+"    建议木板厚度至少为 5 mm，尤其是大尺寸时（A4 或 A3\n"
+"    效果很好）。如果使用 3 mm，则不应使用螺丝选项（默认禁用），\n"
+"    这样可以用胶水组装盒子，或将各部件强行压合（使用更大的激光补偿参数）。\n"
+"    请注意，使用螺丝选项通常意味着需要添加脚垫（例如可以\n"
+"    3D 打印）。这使盒子更便于安装和拆卸以进行维修，脚垫还能保护\n"
+"    木材不受盒子所放置表面的影响。螺丝与较小的边框\n"
+"    厚度（即边距较小的板材）不兼容。\n"
+"    组装盒子时，请按以下步骤操作：\n"
+"    1. 将正面和背面部件分别装到前后面板的\n"
+"    正面和背面\n"
+"    2. 将顶部提手部件组装在一起，并将其中两块板插入两个孔中（居中）；\n"
+"    然后将组装好的提手插入顶棚，再装上另外两块板\n"
+"    3. 将前后面板插入底板\n"
+"    4. 将提手装在前后面板顶部之间，然后放上顶板，但先不要\n"
+"    固定，只需松放在上面\n"
+"    5. 如已启用，将锁与门组装在一起：\n"
+"       5.1 带钥匙的锁：锁前部 - 锁外部 - 门上切下的板（此时也装上门） -\n"
+"       锁内部\n"
+"       5.2 简易锁：锁把手 - 锁外部 - 门上切下的板（此时也装上门） -\n"
+"       锁内部\n"
+"       5.3 顶部和底部的小型附加锁：锁把手 - 门上切下的板（此时也装上\n"
+"       门） - 锁内部 - 锁垫片 - 锁扣\n"
+"    6. 如有需要，为门装上铰链（用于双扇前门）\n"
+"    7. 固定顶部\n"
+"    8. 用两个销钉将两块侧板内板装到一块侧板上（必要时使用胶水），然后\n"
+"    再重复一次\n"
+"    9. 如果使用带钥匙的锁，将最后一个短销钉装到背板上（您可能需要将另一半稍微"
+"打磨一下\n"
+"    以便钥匙容易装上，但也不能掉下来）\n"
+"    10. 现在您应该可以关闭和打开所有的门了\n"
+"    使用建议：\n"
+"    1. 从一侧或另一侧放入纸张（通常左侧或右侧保持关闭，\n"
+"    取决于哪种对您更方便）\n"
+"    2. 厚纸更容易处理；如果用家用打印机打印，请使用打印机能处理的最厚纸张\n"
+"    （大约每平方米 200 克）；如果想要更高质量，可以去打印店\n"
+"    要求用每平方米 300 克的纸张打印\n"
+"    3. 您也可以购买空白绘画纸来书写自己的故事\n"
+"    4. 如果您选择带钥匙的锁，可以请一位参与者来解锁盒子，\n"
+"    这确实有助于沉浸到故事中\n"
+"    5. 如果您需要在导览中使用纸芝居展示图像，可以选择使用\n"
+"    单面板正面，并使用透明亚克力作为前后面板，以保护您的纸张\n"
+"    免受小雨影响；您可能需要用防雨材料制作盒子\n"
+"    （户外用胶合板或亚克力）\n"
 "    "
 
 msgid "Kamishibai Settings"
@@ -13753,13 +13701,13 @@ msgstr "开始在正面贴上分隔标签"
 
 #. parameter name
 #: boxes/generators/tray/typetray.py
-msgid "label_file"
-msgstr "标签文件"
+msgid "label_text"
+msgstr "label_text"
 
-#. help for parameter label_file
+#. help for parameter label_text
 #: boxes/generators/tray/typetray.py
-msgid "file with compartment labels. One line per compartment"
-msgstr "带隔间标签的文件。每个隔间一条线"
+msgid "Every line is the text for one compartment. Beginning with front left"
+msgstr ""
 
 msgid "Settings for FingerHoleEdge"
 msgstr "指孔边缘设置"
@@ -14384,7 +14332,6 @@ msgstr "设置"
 
 #. help for parameter layout
 #: boxes/generators/tray/traylayout.py
-#, fuzzy
 msgid ""
 "* Set **sx** and **sy** before editing this!\n"
 "* You can still change measurements afterwards\n"
@@ -14394,11 +14341,13 @@ msgid ""
 "to remove the floor for this compartment.\n"
 "* Resize text area if necessary."
 msgstr ""
-"这是一个两步过程。这是第二步。\n"
-"编辑布局文本图形以调整托盘。\n"
-"输入每列和每行的尺寸。您可以用空格字符替换代表墙的连字符和垂直条，以删除"
-"墙。\n"
-"您可以将代表地板的空格字符替换为“X”，以删除此隔间的地板。\n"
+"* 编辑之前请先设置 **sx** 和 **sy**！\n"
+"* 之后仍然可以更改尺寸\n"
+"* 您可以将表示墙壁的连字符和竖线\n"
+"替换为空格以去除墙壁。\n"
+"* 您可以将表示底板的空格字符替换为“X”\n"
+"以去除该隔间的底板。\n"
+"* 如有必要，请调整文本区域大小。"
 
 #. name of box generator
 #: boxes/generators/tray/hobbycase.py
@@ -14640,7 +14589,6 @@ msgstr "不带地板和外墙的托盘插入件-仅允许连续墙"
 
 #. long description of TrayInsert in markdown
 #: boxes/generators/tray/trayinsert.py
-#, fuzzy
 msgid ""
 "## Tray/Box insert dividers.\n"
 "Tray insert with extra margin for that perfect fit.\n"
@@ -14676,32 +14624,31 @@ msgid ""
 "![Tray Extra](static/samples/TrayInsert-3.jpg)\n"
 "    "
 msgstr ""
-"##托盘/盒子插入分隔器。\n"
-"托盘插入件具有额外的余量，可实现完美贴合。\n"
+"## 托盘/盒子内衬隔板。\n"
+"带有额外余量的托盘内衬，实现完美配合。\n"
 "\n"
-"您可以使用标准的“（sx，sy）”格式指定网格大小，这允许使用nice\n"
-"可变行和列。如果你勾选“外部”框\n"
-"托盘插入最终是所有sx/sy值的总和。但是，如果你想要一个\n"
-"一致的细胞大小，并取消勾选外部，那么最终的总体尺寸\n"
-"增大“（n-1）*变厚”，为墙壁腾出空间。\n"
+"您可以用标准的 `(sx, sy)` 格式指定网格尺寸，这样可以方便地设置\n"
+"可变的行和列。如果您勾选 `outside` 框，托盘内衬的完整外部尺寸\n"
+"就是所有 sx/sy 值之和。但是，如果您想要\n"
+"统一的格子尺寸并取消勾选 outside，则总尺寸会\n"
+"增加 `(n-1)*thickness`，为墙壁留出空间。\n"
 "\n"
-"如果你愿意，你可以指定`x`和`y`参数，只需使它们大于\n"
-"“（sx，sy）”的总和是多少，墙会自动延伸到\n"
-"准确填满托盘或盒子的内部。\n"
+"您也可以指定 `x` 和 `y` 参数，只要使其大于\n"
+"`(sx, sy)` 之和即可，墙壁会自动延伸\n"
+"以恰好填满托盘或盒子的内部。\n"
 "\n"
-"例如，如果你正在安装“30mm x 40mm”的物品，并希望它们\n"
-"安装在“250mm x 300mm”的盒子里，您可以指定\n"
+"例如，如果您要放入 `30mm x 40mm` 的物品，并希望它们\n"
+"装进一个 `250mm x 300mm` 的盒子，可以这样指定\n"
 "\n"
-"sx=30*8\n"
-"sy=40*7\n"
-"取消选中外部\n"
-"x=250\n"
-"y=300\n"
+"    sx = 30*8\n"
+"    sy = 40*7\n"
+"    uncheck outside\n"
+"    x=250\n"
+"    y=300\n"
 "\n"
-"这让你的头脑可以单独思考单元大小与整体盒子大小。\n"
+"这样您就可以分别考虑格子尺寸和盒子整体尺寸。\n"
 "\n"
 "![Tray Extra](static/samples/TrayInsert-3.jpg)\n"
-"\n"
 "    "
 
 msgid "TrayInsert Settings"
@@ -14730,12 +14677,11 @@ msgstr ""
 
 #: boxes/scripts/pages/templates/_generator_tabs.html:2
 msgid "Description"
-msgstr ""
+msgstr "说明"
 
 #: boxes/scripts/pages/templates/_generator_tabs.html:2
-#, fuzzy
 msgid "Configuration"
-msgstr "开盖方向"
+msgstr "配置"
 
 #: boxes/scripts/pages/templates/_header.html:8
 msgid "Menu"
@@ -14746,83 +14692,76 @@ msgid "Boxes.py"
 msgstr "Boxes.py"
 
 #: boxes/scripts/pages/templates/_header.html:19
-#, fuzzy
 msgid "Back"
-msgstr "为项目贡献力量"
+msgstr "返回"
 
 #: boxes/scripts/pages/templates/_header.html:20
-#, fuzzy
 msgid "Home"
-msgstr "作者主页"
+msgstr "首页"
 
 #: boxes/scripts/pages/templates/_header.html:30
 msgid "Colors"
-msgstr ""
+msgstr "颜色"
 
 #: boxes/scripts/pages/templates/_header.html:31
 msgid "Machine"
-msgstr ""
+msgstr "机器"
 
 #: boxes/scripts/pages/templates/_header.html:32
-#, fuzzy
 msgid "Selection"
-msgstr "连接"
+msgstr "选择"
 
 #: boxes/scripts/pages/templates/_header.html:33
 msgid "Hide Configuration"
-msgstr ""
+msgstr "隐藏配置"
 
 #: boxes/scripts/pages/templates/_header.html:34
 msgid "Shop:"
-msgstr ""
+msgstr "店铺："
 
 #: boxes/scripts/pages/templates/_header.html:36
 msgid "Language:"
-msgstr ""
+msgstr "语言："
 
 #: boxes/scripts/pages/templates/_header.html:39
-#, fuzzy
 msgid "Instance:"
-msgstr "距离"
+msgstr "实例："
 
 #: boxes/scripts/pages/templates/_welcome_modal.html:16
-#, fuzzy
 msgid "Close"
 msgstr "关闭"
 
 #: boxes/scripts/pages/templates/_welcome_modal.html:26
 msgid "Don't show this message again"
-msgstr ""
+msgstr "不再显示此消息"
 
 #: boxes/scripts/pages/templates/categories.html:15
 msgid "Show all"
-msgstr ""
+msgstr "全部显示"
 
 #: boxes/scripts/pages/templates/categories.html:16
 msgid "Save &amp; back"
-msgstr ""
+msgstr "保存&amp;返回"
 
 #: boxes/scripts/pages/templates/categories.html:19
 msgid "Uncheck categories or labels to hide generators from the interface."
-msgstr ""
+msgstr "取消勾选类别或标签即可在界面中隐藏相应的生成器。"
 
 #: boxes/scripts/pages/templates/categories.html:21
 msgid "Categories"
-msgstr ""
+msgstr "类别"
 
 #: boxes/scripts/pages/templates/categories.html:28
-#, fuzzy
 msgid "Labels"
 msgstr "标签"
 
 #: boxes/scripts/pages/templates/categories.html:33
-#, fuzzy
 msgid "No label"
-msgstr "标签"
+msgstr "无标签"
 
 #: boxes/scripts/pages/templates/categories.html:36
 msgid "How filtering works:"
-msgstr ""
+msgstr "筛选方式："
 
 #: boxes/scripts/pages/templates/categories.html:36
 msgid ""
@@ -14831,54 +14770,55 @@ msgid ""
 "of its labels is checked. Generators with no label are controlled by the "
 "\"No label\" toggle."
 msgstr ""
+"首先应用类别：只显示已勾选类别中的生成器。然后标签进一步筛选结果：只要生成器"
+"至少有一个标签被勾选，它就可见。没有标签的生成器由“无标签”开关控制。"
 
 #: boxes/scripts/pages/templates/colors.html:25
 msgid ""
 "Choose the SVG stroke color for each laser operation. Changes are saved "
 "instantly in your browser."
-msgstr ""
+msgstr "为每种激光操作选择 SVG 描边颜色。更改会立即保存在您的浏览器中。"
 
 #: boxes/scripts/pages/templates/colors.html:27
 msgid "UI Theme"
-msgstr ""
+msgstr "界面主题"
 
 #: boxes/scripts/pages/templates/colors.html:28
 msgid ""
 "Pick a color theme for the whole interface (background, buttons, headers)."
-msgstr ""
+msgstr "为整个界面（背景、按钮、标题）选择配色主题。"
 
 #: boxes/scripts/pages/templates/colors.html:31
 msgid "Saved."
-msgstr ""
+msgstr "已保存。"
 
 #: boxes/scripts/pages/templates/colors.html:32
 msgid "Reset to default"
-msgstr ""
+msgstr "恢复默认"
 
 #: boxes/scripts/pages/templates/colors.html:35
 msgid "Show filled areas in preview"
-msgstr ""
+msgstr "在预览中显示填充区域"
 
 #: boxes/scripts/pages/templates/colors.html:42
-#, fuzzy
 msgid "Live preview"
-msgstr "预览"
+msgstr "实时预览"
 
 #: boxes/scripts/pages/templates/colors.html:53
 msgid "Save"
-msgstr ""
+msgstr "保存"
 
 #: boxes/scripts/pages/templates/colors.html:54
 msgid "Export JSON"
-msgstr ""
+msgstr "导出 JSON"
 
 #: boxes/scripts/pages/templates/colors.html:55
 msgid "Import JSON"
-msgstr ""
+msgstr "导入 JSON"
 
 #: boxes/scripts/pages/templates/colors.html:57
 msgid "Reset to defaults"
-msgstr ""
+msgstr "恢复默认设置"
 
 #: boxes/scripts/pages/templates/error.html:7
 msgid "Error generating %s"
@@ -14894,41 +14834,37 @@ msgstr "%s - Boxes"
 
 #: boxes/scripts/pages/templates/generator.html:54
 msgid "Picture of box."
-msgstr ""
+msgstr "盒子图片。"
 
 #: boxes/scripts/pages/templates/generator.html:62
 msgid "Load template"
-msgstr ""
+msgstr "加载模板"
 
 #: boxes/scripts/pages/templates/generator.html:70
-#, fuzzy
 msgid "Zoom out"
-msgstr "缩放:"
+msgstr "缩小"
 
 #: boxes/scripts/pages/templates/generator.html:71
-#, fuzzy
 msgid "Zoom in"
-msgstr "缩放:"
+msgstr "放大"
 
 #: boxes/scripts/pages/templates/generator.html:72
-#, fuzzy
 msgid "Reset zoom"
-msgstr "重置"
+msgstr "重置缩放"
 
 #: boxes/scripts/pages/templates/generator.html:73
 msgid ""
 "Show SOLID_FILL colored areas filled in, preview only -- the cut file is "
 "unaffected"
-msgstr ""
+msgstr "以填充方式显示 SOLID_FILL 颜色区域，仅用于预览——切割文件不受影响"
 
 #: boxes/scripts/pages/templates/generator.html:73
-#, fuzzy
 msgid "Show fill"
-msgstr "无填充"
+msgstr "显示填充"
 
 #: boxes/scripts/pages/templates/generator.html:108
 msgid "Loading…"
-msgstr ""
+msgstr "加载中…"
 
 #: boxes/scripts/pages/templates/generator.html:122
 msgid "Generate"
@@ -14938,15 +14874,15 @@ msgstr "生成"
 msgid ""
 "Drag this onto your laser software -- works regardless of the Show fill "
 "toggle"
-msgstr ""
+msgstr "将此拖到您的激光软件中——与“显示填充”开关无关"
 
 #: boxes/scripts/pages/templates/generator.html:126
 msgid "Slide me"
-msgstr ""
+msgstr "滑动我"
 
 #: boxes/scripts/pages/templates/generator.html:127
 msgid "Grab me"
-msgstr ""
+msgstr "抓住我"
 
 #: boxes/scripts/pages/templates/generator.html:129
 msgid "Download"
@@ -14954,260 +14890,257 @@ msgstr "下载"
 
 #: boxes/scripts/pages/templates/generator.html:130
 msgid "URL"
-msgstr ""
+msgstr "URL"
 
 #: boxes/scripts/pages/templates/generator.html:131
-#, fuzzy
 msgid "QR"
-msgstr "Q"
+msgstr "二维码"
 
 #: boxes/scripts/pages/templates/generator.html:133
 msgid "Import"
-msgstr ""
+msgstr "导入"
 
 #: boxes/scripts/pages/templates/hideconfig.html:10
 msgid "What is this page?"
-msgstr ""
+msgstr "此页面是什么？"
 
 #: boxes/scripts/pages/templates/hideconfig.html:11
 msgid ""
 "When you select a shop, some configuration options are hidden from the menu "
 "to simplify the experience for customers. This includes:"
 msgstr ""
+"选择店铺后，部分配置选项会从菜单中隐藏，以简化客户的操作体验。其中包括："
 
 #: boxes/scripts/pages/templates/hideconfig.html:13
 msgid "Colors page"
-msgstr ""
+msgstr "颜色页面"
 
 #: boxes/scripts/pages/templates/hideconfig.html:14
 msgid "Machine settings (including margin coefficient)"
-msgstr ""
+msgstr "机器设置（包括利润系数）"
 
 #: boxes/scripts/pages/templates/hideconfig.html:15
 msgid "Selection/Categories menu"
-msgstr ""
+msgstr "选择/类别菜单"
 
 #: boxes/scripts/pages/templates/hideconfig.html:16
 msgid "Shop selection dropdown"
-msgstr ""
+msgstr "店铺选择下拉菜单"
 
 #: boxes/scripts/pages/templates/hideconfig.html:18
 msgid ""
 "This streamlined view helps customers focus on creating their designs "
 "without being overwhelmed by technical settings."
-msgstr ""
+msgstr "这种精简视图可帮助客户专注于创建设计，而不会被技术设置困扰。"
 
 #: boxes/scripts/pages/templates/hideconfig.html:19
 msgid "How to unhide the menu"
-msgstr ""
+msgstr "如何取消隐藏菜单"
 
 #: boxes/scripts/pages/templates/hideconfig.html:20
 msgid ""
 "If you need to access the hidden configuration options, use the secret "
 "action:"
-msgstr ""
+msgstr "如果您需要访问隐藏的配置选项，请使用秘密操作："
 
 #: boxes/scripts/pages/templates/hideconfig.html:22
 msgid "Click on the \"Language:\" label 10 times in quick succession."
-msgstr ""
+msgstr "快速连续点击“语言：”标签 10 次。"
 
 #: boxes/scripts/pages/templates/hideconfig.html:24
 msgid ""
 "This will return you to the full menu with all configuration options visible."
-msgstr ""
+msgstr "这将带您返回显示所有配置选项的完整菜单。"
 
 #: boxes/scripts/pages/templates/hideconfig.html:27
 msgid "Re-activate hidden feature"
-msgstr ""
+msgstr "重新激活隐藏功能"
 
 #: boxes/scripts/pages/templates/hub.html:14
 msgid "Generator categories"
-msgstr ""
+msgstr "生成器类别"
 
 #: boxes/scripts/pages/templates/machine.html:17
 msgid ""
 "Set your laser engraving zone size. Used on the generator page to check if "
 "the design fits."
-msgstr ""
+msgstr "设置激光雕刻区域的尺寸。在生成器页面中用于检查设计是否适合。"
 
 #: boxes/scripts/pages/templates/machine.html:19
 msgid "Custom size"
-msgstr ""
+msgstr "自定义尺寸"
 
 #: boxes/scripts/pages/templates/machine.html:21
 msgid "Width (mm)"
-msgstr ""
+msgstr "宽度 (mm)"
 
 #: boxes/scripts/pages/templates/machine.html:22
-#, fuzzy
 msgid "Height (mm)"
-msgstr "易拉罐高度"
+msgstr "高度 (mm)"
 
 #: boxes/scripts/pages/templates/machine.html:26
-#, fuzzy
 msgid "Wood size"
-msgstr "大小"
+msgstr "木板尺寸"
 
 #: boxes/scripts/pages/templates/machine.html:31
 msgid "Material pricing"
-msgstr ""
+msgstr "材料定价"
 
 #: boxes/scripts/pages/templates/machine.html:32
 msgid "Select a material to get a cost estimate on the generator page."
-msgstr ""
+msgstr "选择材料即可在生成器页面获得成本估算。"
 
 #: boxes/scripts/pages/templates/machine.html:37
 msgid "Margin coefficient"
-msgstr ""
+msgstr "利润系数"
 
 #: boxes/scripts/pages/templates/machine.html:38
 msgid "Multiply the material cost by this factor (e.g. 1.5 for a 50% margin)."
-msgstr ""
+msgstr "将材料成本乘以该系数（例如 1.5 表示 50% 的利润）。"
 
 #: boxes/scripts/pages/templates/machine.html:40
 msgid "Coefficient"
-msgstr ""
+msgstr "系数"
 
 #: boxes/Color.py:77
 msgid "Outer Cut"
-msgstr ""
+msgstr "外切割"
 
 #: boxes/Color.py:77
 msgid "Perimeter cuts – the material contour that falls out."
-msgstr ""
+msgstr "周边切割——脱落的材料轮廓。"
 
 #: boxes/Color.py:78
 msgid "Inner Cut"
-msgstr ""
+msgstr "内切割"
 
 #: boxes/Color.py:78
 msgid "Interior cuts – holes, pockets and slots."
-msgstr ""
+msgstr "内部切割——孔、凹槽和槽口。"
 
 #: boxes/Color.py:79
 msgid "Annotations"
-msgstr ""
+msgstr "注释"
 
 #: boxes/Color.py:79
 msgid "Assembly guides and debug marks – never sent to the laser."
-msgstr ""
+msgstr "装配指南和调试标记——绝不会发送到激光机。"
 
 #: boxes/Color.py:80
 msgid "Etching"
-msgstr ""
+msgstr "蚀刻"
 
 #: boxes/Color.py:80
 msgid "Surface engravings, score numbers and decorative marks."
-msgstr ""
+msgstr "表面雕刻、计分数字和装饰标记。"
 
 #: boxes/Color.py:81
 msgid "Deep Etching"
-msgstr ""
+msgstr "深蚀刻"
 
 #: boxes/Color.py:81
 msgid "Deep engravings that go further into the material surface."
-msgstr ""
+msgstr "更深入材料表面的深度雕刻。"
 
 #: boxes/Color.py:82
 msgid "Solid Fill"
-msgstr ""
+msgstr "实心填充"
 
 #: boxes/Color.py:82
 msgid "Solid-filled areas used by some generators."
-msgstr ""
+msgstr "部分生成器使用的实心填充区域。"
 
 #: boxes/scripts/pages/base.py:33
 msgid "Unstable – may not work correctly"
-msgstr ""
+msgstr "不稳定——可能无法正常工作"
 
 #: boxes/scripts/pages/base.py:34
 msgid "Work in progress"
-msgstr ""
+msgstr "开发中"
 
 #: boxes/scripts/pages/base.py:35
 msgid "New generator"
-msgstr ""
+msgstr "新生成器"
 
 #: boxes/scripts/pages/colors.py:18
 msgid "Black"
-msgstr ""
+msgstr "黑色"
 
 #: boxes/scripts/pages/colors.py:19
 msgid "White"
-msgstr ""
+msgstr "白色"
 
 #: boxes/scripts/pages/colors.py:20
 msgid "Red"
-msgstr ""
+msgstr "红色"
 
 #: boxes/scripts/pages/colors.py:21
 msgid "Green"
-msgstr ""
+msgstr "绿色"
 
 #: boxes/scripts/pages/colors.py:22
 msgid "Blue"
-msgstr ""
+msgstr "蓝色"
 
 #: boxes/scripts/pages/colors.py:23
 msgid "Cyan"
-msgstr ""
+msgstr "青色"
 
 #: boxes/scripts/pages/colors.py:24
 msgid "Magenta"
-msgstr ""
+msgstr "品红色"
 
 #: boxes/scripts/pages/colors.py:25
 msgid "Yellow"
-msgstr ""
+msgstr "黄色"
 
 #: boxes/scripts/pages/colors.py:26
 msgid "Orange"
-msgstr ""
+msgstr "橙色"
 
 #: boxes/scripts/pages/colors.py:27
 msgid "Purple"
-msgstr ""
+msgstr "紫色"
 
 #: boxes/scripts/pages/colors.py:28
 msgid "Pink"
-msgstr ""
+msgstr "粉色"
 
 #: boxes/scripts/pages/colors.py:29
 msgid "Gray"
-msgstr ""
+msgstr "灰色"
 
 #: boxes/scripts/pages/colors.py:30
 msgid "Light Gray"
-msgstr ""
+msgstr "浅灰色"
 
 #: boxes/scripts/pages/colors.py:31
 msgid "Brown"
-msgstr ""
+msgstr "棕色"
 
 #: boxes/scripts/pages/colors.py:32
 msgid "Lime"
-msgstr ""
+msgstr "酸橙色"
 
 #: boxes/scripts/pages/colors.py:33
 msgid "Navy"
-msgstr ""
+msgstr "海军蓝"
 
 #: boxes/scripts/pages/colors.py:34
 msgid "Olive"
-msgstr ""
+msgstr "橄榄色"
 
 #: boxes/scripts/pages/colors.py:35
 msgid "Teal"
-msgstr ""
+msgstr "青绿色"
 
 #: boxes/scripts/pages/colors.py:36
 msgid "Maroon"
-msgstr ""
+msgstr "栗色"
 
 #: boxes/scripts/pages/colors.py:37
-#, fuzzy
 msgid "Silver"
-msgstr "银器"
+msgstr "银色"
 
 #: boxes/scripts/pages/generator.py:161
 msgid ""
@@ -15225,62 +15158,66 @@ msgstr "文档"
 
 #: boxes/scripts/pages/header.py:43 boxes/scripts/pages/hub.py:65
 msgid "Legal"
-msgstr ""
+msgstr "法律信息"
 
 #: boxes/scripts/pages/js_strings.py:26
 #, python-brace-format
 msgid "No results for \"{query}\""
-msgstr ""
+msgstr "未找到“{query}”的结果"
 
 #: boxes/scripts/pages/js_strings.py:27
 #, python-brace-format
 msgid "{count} part"
-msgstr ""
+msgstr "{count} 个零件"
 
 #: boxes/scripts/pages/js_strings.py:28
 #, python-brace-format
 msgid "{count} parts"
-msgstr ""
+msgstr "{count} 个零件"
 
 #: boxes/scripts/pages/js_strings.py:29
-#, fuzzy
 msgid "Sheet:"
-msgstr "板材宽度"
+msgstr "板材："
 
 #: boxes/scripts/pages/js_strings.py:30
 msgid "Fits on 1 sheet"
-msgstr ""
+msgstr "适合 1 张板材"
 
 #: boxes/scripts/pages/js_strings.py:31
 #, python-brace-format
 msgid "Needs ~{count} sheets (estimated from {parts} parts)"
-msgstr ""
+msgstr "需要约 {count} 张板材（根据 {parts} 个零件估算）"
 
 #: boxes/scripts/pages/js_strings.py:32
 #, python-brace-format
 msgid "Needs {count} sheets ({grid} grid)"
-msgstr ""
+msgstr "需要 {count} 张板材（{grid} 网格）"
 
 #: boxes/scripts/pages/js_strings.py:33
 msgid "Turn off material calculation"
-msgstr ""
+msgstr "关闭材料计算"
 
 #: boxes/scripts/pages/js_strings.py:34
-#, fuzzy
 msgid "Custom"
 msgstr "自定义"
 
 #: boxes/scripts/pages/js_strings.py:35
 msgid "No shop"
-msgstr ""
+msgstr "无店铺"
 
 #: boxes/scripts/pages/js_strings.py:36
 msgid "Invalid JSON file."
-msgstr ""
+msgstr "无效的 JSON 文件。"
 
 #: boxes/scripts/pages/js_strings.py:37
 msgid "You have manually updated the Layout.  Do you wish to regenerate it?"
-msgstr ""
+msgstr "您已手动更改了布局。是否要重新生成？"
+
+#~ msgid "label_file"
+#~ msgstr "标签文件"
+
+#~ msgid "file with compartment labels. One line per compartment"
+#~ msgstr "带隔间标签的文件。每个隔间一条线"
 
 #~ msgid "Unstable"
 #~ msgstr "松弛"

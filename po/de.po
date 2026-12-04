@@ -7,7 +7,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: PACKAGE VERSION\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-04 23:41+0100\n"
+"POT-Creation-Date: 2026-12-04 23:53+0100\n"
 "PO-Revision-Date: 2019-08-23 19:42+0200\n"
 "Last-Translator: Florian Festi <florian@festi.info>\n"
 "Language-Team: Deutsch\n"
@@ -500,9 +500,8 @@ msgstr "Ablage"
 
 #. title of group Shelf
 #: boxes/generators/__init__.py
-#, fuzzy
 msgid "Shelves"
-msgstr "Ablagen"
+msgstr "Regale"
 
 #. name of generator group
 #: boxes/generators/__init__.py
@@ -531,9 +530,8 @@ msgstr "Bauteile und Muster"
 
 #. name of generator group
 #: boxes/generators/__init__.py
-#, fuzzy
 msgid "Electronic"
-msgstr "Elektronik-Gehäuse"
+msgstr "Elektronik"
 
 #. name of generator group
 #: boxes/generators/__init__.py
@@ -552,9 +550,8 @@ msgstr ""
 
 #. name of generator group
 #: boxes/generators/__init__.py
-#, fuzzy
 msgid "Game"
-msgstr "Königliche Spiel von Ur"
+msgstr "Spiel"
 
 #. description of group Game
 #: boxes/generators/__init__.py
@@ -752,27 +749,24 @@ msgid "thickness"
 msgstr "Stärke"
 
 #. help for parameter thickness
-#, fuzzy
 msgid "Thickness of the material [mm]"
-msgstr "Materialstärke"
+msgstr "Materialstärke [mm]"
 
 #. parameter name
 msgid "burn"
 msgstr "burn"
 
 #. help for parameter burn
-#, fuzzy
 msgid "Burn correction [mm] (bigger values for tighter fit)"
-msgstr "Brennpunktkorrektur in mm (höherer Wert für engere Passung)"
+msgstr "Brennkorrektur [mm] (höhere Werte für engere Passung)"
 
 #. parameter name
 msgid "format"
 msgstr "Format"
 
 #. help for parameter format
-#, fuzzy
 msgid "Format of the resulting file"
-msgstr "Format der konvertierten Datei"
+msgstr "Format der erzeugten Datei"
 
 #. possible choice for format
 msgid "svg"
@@ -807,9 +801,8 @@ msgid "Reference rectangle length [mm]"
 msgstr ""
 
 #. parameter name
-#, fuzzy
 msgid "reference_print"
-msgstr "Referenz"
+msgstr "Referenzdruck"
 
 #. help for parameter reference_print
 msgid "Print the reference rectangle"
@@ -820,11 +813,8 @@ msgid "tabs"
 msgstr "Laschen"
 
 #. help for parameter tabs
-#, fuzzy
 msgid "Width of tabs holding parts in place [mm]"
-msgstr ""
-"Breite der Laschen, die die Teile an Ort und Stelle halten, in mm (wird "
-"nicht überall unterstützt)"
+msgstr "Breite der Haltestege, die die Teile an Ort und Stelle halten [mm]"
 
 #. parameter name
 msgid "qr_code"
@@ -839,9 +829,8 @@ msgid "inner_corners"
 msgstr ""
 
 #. help for parameter inner_corners
-#, fuzzy
 msgid "Style for inner corners"
-msgstr "Einstellung für Fingerzinken"
+msgstr "Stil der Innenecken"
 
 #. possible choice for inner_corners
 msgid "loop"
@@ -860,18 +849,18 @@ msgid "spacing"
 msgstr "Mindesabstand"
 
 #. help for parameter spacing
-#, fuzzy
 msgid "Spacing around parts (multiples of thickness [: extra space in mm])"
-msgstr "Anschlüsse umgebender Abstand (als mehrfaches der Dicke)"
+msgstr ""
+"Abstand um die Teile (Vielfaches der Materialstärke [: zusätzlicher Abstand "
+"in mm])"
 
 #. parameter name
 msgid "debug"
 msgstr "debug"
 
 #. help for parameter debug
-#, fuzzy
 msgid "Print surrounding boxes for some structures"
-msgstr "Drucke umgebende Box für etwas Struktur"
+msgstr "Umgebende Kästen für einige Strukturen drucken"
 
 msgid "Settings for Finger Joints"
 msgstr "Einstellung für Fingerzinken"
@@ -1376,15 +1365,14 @@ msgid ""
 "Use *drawer_h* to control drawer height independently from *h* / *hi*.\n"
 msgstr ""
 
-#, fuzzy
 msgid "BoxWithDrawer Settings"
-msgstr "Einstellungen Rotary"
+msgstr "Einstellungen BoxWithDrawer"
 
 #. help for parameter play
 #: boxes/generators/boxes/boxwithdrawer.py
-#, fuzzy
 msgid "play between fitting parts as multiple of the wall thickness"
-msgstr "Spiel zwischen den beiden Teilen als Vielfaches der Wandstärke"
+msgstr ""
+"Spiel zwischen ineinander passenden Teilen als Vielfaches der Wandstärke"
 
 #. parameter name
 #: boxes/generators/boxes/boxwithdrawer.py
@@ -1393,9 +1381,8 @@ msgstr ""
 
 #. help for parameter drawer_h
 #: boxes/generators/boxes/boxwithdrawer.py
-#, fuzzy
 msgid "height of the inner drawer [mm]"
-msgstr "Höhe der vorderen linken Ecke in mm"
+msgstr "Höhe der inneren Schublade [mm]"
 
 #. parameter name
 #: boxes/generators/boxes/boxwithdrawer.py
@@ -1424,15 +1411,13 @@ msgstr ""
 
 #. help for parameter magnet_diameter
 #: boxes/generators/boxes/boxwithdrawer.py
-#, fuzzy
 msgid "diameter of each magnet hole [mm]"
-msgstr "Durchmesser des Bolzenlochs in mm"
+msgstr "Durchmesser jedes Magnetlochs [mm]"
 
 #. parameter name
 #: boxes/generators/boxes/boxwithdrawer.py
-#, fuzzy
 msgid "magnet_distance"
-msgstr "Entfernung"
+msgstr "Magnetabstand"
 
 #. help for parameter magnet_distance
 #: boxes/generators/boxes/boxwithdrawer.py
@@ -1452,9 +1437,8 @@ msgstr ""
 
 #. parameter name
 #: boxes/generators/boxes/boxwithdrawer.py
-#, fuzzy
 msgid "side_magnet_diameter"
-msgstr "Abflusslochdurchmesser"
+msgstr "Seitenmagnet-Durchmesser"
 
 #. help for parameter side_magnet_diameter
 #: boxes/generators/boxes/boxwithdrawer.py
@@ -3059,7 +3043,6 @@ msgstr ""
 
 #. help for parameter play
 #: boxes/generators/boxes/slidingdrawer.py
-#, fuzzy
 msgid "play between the two parts as multiple of the wall thickness"
 msgstr "Spiel zwischen den beiden Teilen als Vielfaches der Wandstärke"
 
@@ -3730,9 +3713,8 @@ msgstr ""
 
 #. help for parameter longueur
 #: boxes/generators/display/label.py
-#, fuzzy
 msgid "Width of the label [mm]"
-msgstr "Platzhalterbreite"
+msgstr "Breite des Etiketts [mm]"
 
 #. parameter name for Label
 #: boxes/generators/display/label.py
@@ -3741,9 +3723,8 @@ msgstr ""
 
 #. help for parameter hauteur
 #: boxes/generators/display/label.py
-#, fuzzy
 msgid "Height of the label [mm]"
-msgstr "Höhe des Tragegriffs"
+msgstr "Höhe des Etiketts [mm]"
 
 #. help for parameter radius
 #: boxes/generators/display/label.py
@@ -3770,9 +3751,8 @@ msgstr ""
 msgid "Gap between the outer cut and the inner border line [mm]"
 msgstr ""
 
-#, fuzzy
 msgid "Text Settings"
-msgstr "Einstellung für FlexTest"
+msgstr "Texteinstellungen"
 
 #. parameter name for Text
 #: boxes/generators/display/label.py
@@ -3904,9 +3884,8 @@ msgstr ""
 
 #. possible choice for font
 #: boxes/generators/display/label.py
-#, fuzzy
 msgid "brailleDisplay"
-msgstr "Auslage"
+msgstr "Braille-Anzeige"
 
 #. possible choice for font
 #: boxes/generators/display/label.py
@@ -3957,8 +3936,7 @@ msgstr ""
 #: boxes/generators/display/label.py
 msgid ""
 "Size of every line after the first, as a fraction of the primary size (for "
-"multi-line text entered via \"\n"
-"\")"
+"multi-line text entered via \"\\n\")"
 msgstr ""
 
 #. parameter name for Font
@@ -5338,9 +5316,8 @@ msgstr ""
 
 #. name of box generator
 #: boxes/generators/flex/flexbox.py
-#, fuzzy
 msgid "FlexBox"
-msgstr "FlexBox2"
+msgstr "FlexBox"
 
 #. description of FlexBox
 #: boxes/generators/flex/flexbox.py
@@ -5982,15 +5959,13 @@ msgstr ""
 
 #. parameter name
 #: boxes/generators/game/game_counter_coins.py
-#, fuzzy
 msgid "coin_diameter"
-msgstr "Dosendurchmesser"
+msgstr "Münzdurchmesser"
 
 #. help for parameter coin_diameter
 #: boxes/generators/game/game_counter_coins.py
-#, fuzzy
 msgid "Outer diameter of both discs [mm]"
-msgstr "Schreubendurchmesser in mm"
+msgstr "Außendurchmesser beider Scheiben [mm]"
 
 #. help for parameter magnet_diameter
 #: boxes/generators/game/game_counter_coins.py
@@ -6148,33 +6123,28 @@ msgid ""
 "3. Spin the rings to track scores independently.\n"
 msgstr ""
 
-#, fuzzy
 msgid "GameCounterDual Settings"
-msgstr "Einstellungen NEMA-Halterung"
+msgstr "Einstellungen GameCounterDual"
 
 #. parameter name
 #: boxes/generators/game/game_counter_dual.py
-#, fuzzy
 msgid "wheel1_outer_diameter"
-msgstr "Nutdurchmesser"
+msgstr "Rad1-Außendurchmesser"
 
 #. help for parameter wheel1_outer_diameter
 #: boxes/generators/game/game_counter_dual.py
-#, fuzzy
 msgid "Outer diameter of wheel 1 ring [mm]"
-msgstr "Stiftdurchmesser in mm"
+msgstr "Außendurchmesser des Rings von Rad 1 [mm]"
 
 #. parameter name
 #: boxes/generators/game/game_counter_dual.py
-#, fuzzy
 msgid "wheel2_outer_diameter"
-msgstr "Nutdurchmesser"
+msgstr "Rad2-Außendurchmesser"
 
 #. help for parameter wheel2_outer_diameter
 #: boxes/generators/game/game_counter_dual.py
-#, fuzzy
 msgid "Outer diameter of wheel 2 ring [mm]"
-msgstr "Stiftdurchmesser in mm"
+msgstr "Außendurchmesser des Rings von Rad 2 [mm]"
 
 #. parameter name
 #: boxes/generators/game/game_counter_dual.py
@@ -6214,9 +6184,8 @@ msgstr ""
 
 #. parameter name
 #: boxes/generators/game/game_counter_dual.py
-#, fuzzy
 msgid "wheel_distance"
-msgstr "Lochabstand"
+msgstr "Radabstand"
 
 #. help for parameter wheel_distance
 #: boxes/generators/game/game_counter_dual.py
@@ -6224,17 +6193,14 @@ msgid ""
 "Centre-to-centre distance between wheels [mm]. auto = ro1 + spacing + ro2"
 msgstr ""
 
-#, fuzzy
 msgid "Score Wheel 1 Settings"
-msgstr "Einstellungen Aufbewahrungskiste"
+msgstr "Einstellungen Punkterad 1"
 
-#, fuzzy
 msgid "Score Wheel 2 Settings"
-msgstr "Einstellungen Aufbewahrungskiste"
+msgstr "Einstellungen Punkterad 2"
 
-#, fuzzy
 msgid "Crenel Wheel 1 Settings"
-msgstr "Einstellungen Aufbewahrungskiste"
+msgstr "Einstellungen Zinnenrad 1"
 
 #. parameter name for crenel1
 #: boxes/generators/game/game_counter_dual.py
@@ -6301,9 +6267,8 @@ msgstr ""
 msgid "Corner radius for rounded crenels [mm]"
 msgstr ""
 
-#, fuzzy
 msgid "Crenel Wheel 2 Settings"
-msgstr "Einstellungen Aufbewahrungskiste"
+msgstr "Einstellungen Zinnenrad 2"
 
 #. name of box generator
 #: boxes/generators/game/game_counter_ring.py
@@ -6360,9 +6325,8 @@ msgstr ""
 
 #. help for parameter outer_diameter
 #: boxes/generators/game/game_counter_ring.py
-#, fuzzy
 msgid "Outer diameter of the ring frame [mm]"
-msgstr "Stiftdurchmesser in mm"
+msgstr "Außendurchmesser des Ringrahmens [mm]"
 
 #. parameter name
 #: boxes/generators/game/game_counter_ring.py
@@ -6371,9 +6335,8 @@ msgstr ""
 
 #. help for parameter inner_diameter
 #: boxes/generators/game/game_counter_ring.py
-#, fuzzy
 msgid "Inner diameter of the ring / diameter of the dial disc [mm]"
-msgstr "Durchmesser der Fäden der O-Ringe"
+msgstr "Innendurchmesser des Rings / Durchmesser der Anzeigescheibe [mm]"
 
 #. parameter name
 #: boxes/generators/game/game_counter_ring.py
@@ -6796,9 +6759,8 @@ msgid ""
 "trusting a new file."
 msgstr ""
 
-#, fuzzy
 msgid "MiniatureWorkshop Settings"
-msgstr "Einstellungen Universalkiste"
+msgstr "Einstellungen MiniatureWorkshop"
 
 #. help for parameter gap
 #: boxes/generators/miniature.py
@@ -6819,9 +6781,8 @@ msgstr ""
 
 #. parameter name
 #: boxes/generators/miniature.py
-#, fuzzy
 msgid "Board_corner_radius"
-msgstr "Kantenradius"
+msgstr "Brett-Eckenradius"
 
 #. help for parameter Board_corner_radius
 #: boxes/generators/miniature.py
@@ -6840,9 +6801,8 @@ msgid ""
 "edit it freely without it being overwritten"
 msgstr ""
 
-#, fuzzy
 msgid "Main character Settings"
-msgstr "Einstellungen Farbenregal"
+msgstr "Einstellungen Hauptfigur"
 
 #. parameter name for Character
 #: boxes/generators/miniature.py
@@ -6871,9 +6831,8 @@ msgstr ""
 
 #. possible choice for resource
 #: boxes/generators/miniature.py
-#, fuzzy
 msgid "elf-ranger"
-msgstr "Zapfen"
+msgstr "Elfen-Waldläufer"
 
 #. possible choice for resource
 #: boxes/generators/miniature.py
@@ -6970,9 +6929,8 @@ msgstr ""
 msgid "treant"
 msgstr ""
 
-#, fuzzy
 msgid "Pet Settings"
-msgstr "Einstellungen Riemenscheibe"
+msgstr "Einstellungen Haustier"
 
 #. help for parameter resource
 #: boxes/generators/miniature.py
@@ -6991,9 +6949,8 @@ msgstr ""
 
 #. possible choice for resource
 #: boxes/generators/miniature.py
-#, fuzzy
 msgid "bug"
-msgstr "debug"
+msgstr "Käfer"
 
 #. possible choice for resource
 #: boxes/generators/miniature.py
@@ -7017,15 +6974,13 @@ msgstr ""
 
 #. possible choice for resource
 #: boxes/generators/miniature.py
-#, fuzzy
 msgid "gold-left"
-msgstr "links"
+msgstr "Gold links"
 
 #. possible choice for resource
 #: boxes/generators/miniature.py
-#, fuzzy
 msgid "gold-right"
-msgstr "rechts"
+msgstr "Gold rechts"
 
 #. possible choice for resource
 #: boxes/generators/miniature.py
@@ -7039,9 +6994,8 @@ msgstr ""
 
 #. possible choice for resource
 #: boxes/generators/miniature.py
-#, fuzzy
 msgid "rat"
-msgstr "Format"
+msgstr "Ratte"
 
 #. possible choice for resource
 #: boxes/generators/miniature.py
@@ -7058,18 +7012,16 @@ msgstr ""
 msgid "wolf-mini"
 msgstr ""
 
-#, fuzzy
 msgid "Second pet Settings"
-msgstr "Einstellungen für den Arcade-Automaten"
+msgstr "Einstellungen zweites Haustier"
 
 #. help for parameter resource
 #: boxes/generators/miniature.py
 msgid "Second pet to use"
 msgstr ""
 
-#, fuzzy
 msgid "Base Settings"
-msgstr "Einstellung der Burg"
+msgstr "Einstellungen Basis"
 
 #. help for parameter resource
 #: boxes/generators/miniature.py
@@ -7199,9 +7151,8 @@ msgstr ""
 msgid "create holes on the right"
 msgstr ""
 
-#, fuzzy
 msgid " Settings for walls of BeeQueenCage"
-msgstr "Einstellungen des Kastengelenks"
+msgstr " Einstellungen für die Wände des BeeQueenCage"
 
 #. parameter name for BeeQueenCageWall
 #: boxes/generators/misc/beequeencage.py
@@ -7599,7 +7550,6 @@ msgstr "Vogelhäuschen für Meisenknödel."
 
 #. long description of FatBallDispenser in markdown
 #: boxes/generators/misc/fatballdispenser.py
-#, fuzzy
 msgid ""
 "\n"
 "### Description\n"
@@ -7691,84 +7641,90 @@ msgid ""
 msgstr ""
 "\n"
 "### Beschreibung\n"
-"Meisenknödel werden gerne verwendet, um Meisen durch den Winter zu bringen. "
-"Hier kannst Du ein Vogelhäuschen bauen, das die Meisenknödel vor Regen und "
-"Schnee schützt. Das Design wurde mit 4mm Pappelsperrholz für die "
-"Hauptkomponenten getestet. Für den Abstandshalter der 'Kupplung' wurden 2 "
-"Lagen 3mm Sperrholz verwendet. Die Stangen sind aus 8mm Dübel(stange) und "
-"19cm lang. Für das Design wurden Tests für verschiedene Parameterwerte "
-"durchgeführt. Gebaut wurden aber nur Häuser mit den Vorgabewerten für die "
-"Parameter.\n"
+"Meisenknödel sind sehr beliebt, um Meisen zu füttern. Hier können Sie einen "
+"Spender bauen, der\n"
+"die Meisenknödel vor Regen und Schnee schützt. Das Design wurde mit 4 mm "
+"Sperrholz für die\n"
+"tragenden Hauptteile getestet. Für den Abstandshalter des "
+"Verschlussmechanismus wurden zwei Lagen 3 mm\n"
+"Sperrholz gestapelt. Die Stangen wurden aus 8 mm starkem Buchenrundstab "
+"gefertigt und sind 19 cm\n"
+"lang. Für verschiedene Anzahlen wurden einige grundlegende "
+"Konsistenzprüfungen durchgeführt, aber\n"
+"gebaut wurden bisher nur die Standardwerte.\n"
 "\n"
-"Das Vogelhäuschen besteht aus zwei Teilen, die sich ineinander schieben "
-"lassen. Zum Aufhängen kann ein Haken/Öse im Dach montiert werden, um es in "
-"einen Baum hängen zu können. An allen Kanten die mit einer Fase versehen "
-"werden müssen sind Markierungen angebracht um das Schleifen zu erleichtern. "
-"Diese Kanten müssen noch nachbearbeitet werden damit die Teile zusammen "
-"passen.\n"
+"Der fertige Spender besteht aus zwei Teilen, die ineinander geschoben "
+"werden. Sie können\n"
+"einen Haken anbringen, um ihn in einen Baum zu hängen. Alle Kanten mit einem "
+"Winkel ungleich 90 Grad (Fasen)\n"
+"haben eingravierte Hilfslinien, die den Winkel anzeigen. Sie müssen die "
+"Kante so schleifen,\n"
+"dass die Teile zusammenpassen.\n"
 "\n"
-"Das obere Teil (Dach) besteht aus den folgenden Teilen (für ein N-seitiges "
-"Häuschen):\n"
+"Das obere Teil (Dach) besteht für einen N-seitigen Spender aus den folgenden "
+"Elementen:\n"
 "\n"
-"  * Der N-seitige Dachboden (roof bottom plate), der die Dachplatten trägt. "
-"Er hat mittig ein Locha, das für den Zusammenbau benötigt wird.     Auf der "
-"Unterseite ist eine Gravur, die die Positionierung der Kupplung angibt.\n"
-"  * N Dreiecke (roof tile) die das Dach bilden. An der oberen Ecke befindet "
-"sich ein kleiner Kreisbogen der als Bohrhilfe für die     Aufhängung dient. "
-"(Dachbohrungs-Durchmesser). \n"
-"  * Die N-seitige Dachverstärkung (roof support) mit einem mittigen Loch für "
-"die Aufhängung. Sie wird von unten durch das Loch im Dachboden an     die "
-"Dachplatten geleimt, um das Dach zu verstärken und den Haken zu stützen.\n"
-"  * Abstandshalter (spacer); Im auf dem Foto abgebildeten Häuschen wurden 2 "
-"Abstandshalter aus 3mm Sperrholz verwendet.     Der Abstandshalter muss "
-"etwas dicker als die Decke sein (siehe unten). \n"
-"    Das ist das schmälere von den \"U\"-förmigen Teilen und wird von unten "
-"an den Dachboden geleimt.\n"
-"  * Die Halterung (bracket) ist auch \"U\"-förmig und etwas breiter als der "
-"Abstandshalter.     Sie wird von unten an den Abstandshalter geleimt und "
-"hält später den Käfig (unteres Teil).\n"
+"  * Die N-seitige Dachbodenplatte, die die Dachplatten trägt. Sie hat einen "
+"zentralen Ausschnitt,\n"
+"    der für den Zusammenbau benötigt wird, und auf der Unterseite eine "
+"eingravierte Linie, die die\n"
+"    Position des Montagebügels anzeigt.\n"
+"  * N Dreiecke, die das Dach bilden. Sie haben außerdem einen kleinen Bogen "
+"an der Spitze (roof_hole_diameter),\n"
+"  der als Bohrhilfe dient, wenn Sie einen Haken anbringen möchten.\n"
+"  * Das N-seitige Dachstützteil mit einem zentralen Loch für den Haken. Es "
+"wird\n"
+"  durch das Loch in der Dachbodenplatte an den Dachplatten befestigt, stützt "
+"die Dachplatten\n"
+"  und dient als Montageplatte für den Haken.\n"
+"  * Abstandshalter; bei den Referenzbauten wurden 2 Abstandshalter aus 3 mm "
+"Sperrholz verwendet. Der Abstandshalter\n"
+"  muss etwas dicker sein als die Decke (siehe unten). Das ist das kleinere\n"
+"  „U“-förmige Teil, das an die Unterseite der Dachbodenplatte geklebt wird.\n"
+"  * Der Bügel ist ebenfalls „U“-förmig und etwas breiter als der "
+"Abstandshalter. Er wird an die\n"
+"  Unterseite des Abstandshalters geklebt und hält den Käfig (unteres Teil).\n"
 "\n"
-"Das untere Teil (Käfig) besteht aus den folgenden Komponenten:\n"
+"Das untere Teil (Käfig) besteht aus den folgenden Elementen:\n"
 "\n"
-"  * Die Decke (ceiling) ist N-seitig mit einer großen Nachfüllöffnung in der "
-"Mitte und N kleineren Löchern in die die Stangen passen.\n"
-"  * Der N-seitige Boden (floor) mit Fingerzinken für die Balkonwände und "
-"Löchern für die Stangen.     Mittig gibt es noch ein kleines Loch durch das "
-"Wasser ablaufen kann.\n"
-"  * N Balkonwände (balcony wall), die um den Boden geleimt werden.\n"
-"  * N Stangen (pole), die Boden und Decke verbinden (nicht Teil der "
-"generierten Zeichnung).\n"
+"  * Die Decke ist N-seitig, mit der zentralen Einfüllöffnung und N kleineren "
+"Löchern, in die\n"
+"  die Stangen gesteckt werden.\n"
+"  * Der N-seitige Boden mit Fingerzinken für die Balkonwände und Löchern "
+"für\n"
+"  die Stangen. Ein zentrales Loch zum Ablaufen von Regenwasser kann "
+"ebenfalls ergänzt werden.\n"
+"  * N Balkonwände, die den Boden umgeben.\n"
+"  * N Stangen, die Boden und Decke verbinden (nicht Teil der Zeichnung)\n"
 "\n"
-"Weitere Teile die sonst noch benötigt werden:\n"
+"Weitere für den Zusammenbau benötigte Teile:\n"
 "\n"
-"  * Rundstab (N mal die Länge der Stangen).\n"
-"  * Ein Haken / Schrauböse (z.B. M5x50mm)\n"
-"  * Eine Unterlegscheibe, um die Last vom Haken auf die Dachverstärkung zu "
+"  * Holzrundstab (N mal die Länge der Stangen).\n"
+"  * Ein Haken (z. B. M5x50mm)\n"
+"  * Eine Unterlegscheibe, um die Last des Hakens auf das Stützteil zu "
 "verteilen\n"
-"  * Ein oder zwei Muttern, um den Haken zu fixieren\n"
+"  * Eine oder zwei Muttern zur Sicherung des Hakens\n"
 "  * Optional ein Stück Maschendraht\n"
 "\n"
 "Zusammenbau:\n"
 "\n"
-"  * Alle Fasen schleifen / schnitzen\n"
-"  * Balkonwände an den Boden leimen\n"
-"  * Die Dachplatten paarweise verleimen. Der Dachboden kann als Lehre für "
-"den Winkel benutzt werden.    Ggfs. hilft etwas Heißkleber, die Teile zu "
-"fixieren so lange der Leim noch nicht hält.\n"
-"  * Die Dachplattenpaare zusammenleimen.\n"
-"  * Die Abstandshalter und die Halterung als Stapel verleimen.\n"
-"  * Die verleimten Dachplatten und den Dachboden verleimen. Dabei auch die "
-"Dachverstärkung von unten im Dach verleimen.\n"
-"  * Den Stapel aus Abstandshalter(n) und Halterung von unten gegen den "
-"Dachboden leimen.\n"
-"  * Die Stangen zusägen.\n"
-"  * Wenn die Stangen in einer anderen Farbe lackiert werden sollen, jetzt "
-"alles lackieren. Ansonsten kann das auch noch     später passieren.\n"
-"  * Nach dem lackieren ggfs. die Löcher für die Stangen mit einem Bohrer "
-"wieder auf die richtige Größe bringen.\n"
-"  * Die Stangen mit Boden und Decke verleimen.\n"
-"  * Den Haken montieren\n"
-"  * Das Drahtgitter einbauen\n"
+"  * Alle Fasen schleifen\n"
+"  * Balkonwände an den Boden kleben\n"
+"  * Dachplatten paarweise verkleben und die Dachbodenplatte als Lehre "
+"verwenden, mit Heißkleber können\n"
+"    die Teile fixiert werden.\n"
+"  * Alle Dachplatten zum Dach verkleben\n"
+"  * Abstandshalter und Bügel zu einem Stapel verkleben\n"
+"  * Dachplatten an die Dachbodenplatte kleben und das Stützteil anbringen\n"
+"  * Den Stapel an die Dachbodenplatte kleben\n"
+"  * Die Stangen auf Länge schneiden\n"
+"  * Wenn Sie mehrere Farben verwenden möchten, jetzt lackieren, sonst können "
+"Sie auch später lackieren\n"
+"  * Nach dem Lackieren müssen Sie eventuell die Farbe mit einem Bohrer "
+"wieder aus den Stangenlöchern entfernen\n"
+"  * Die Stangen in Bodenplatte und Decke einkleben\n"
+"  * Den Aufhänger anbringen\n"
+"  * Das Maschendrahtgitter anbringen\n"
 "    "
 
 msgid "FatBallDispenser Settings"
@@ -7858,13 +7814,12 @@ msgstr "Spiel im Verschluss"
 
 #. help for parameter slide_clearance
 #: boxes/generators/misc/fatballdispenser.py
-#, fuzzy
 msgid ""
 "The gap between the parts that slide into each other\n"
 "                    in the locking mechanism in mm."
 msgstr ""
-"Das (horizontale) Spiel zwischen den Verschlussteilen die ineinander gleiten "
-"in mm."
+"Der Spalt zwischen den Teilen, die im Verschlussmechanismus\n"
+"                    ineinander gleiten, in mm."
 
 #. parameter name
 #: boxes/generators/misc/fatballdispenser.py
@@ -8401,9 +8356,8 @@ msgstr ""
 
 #. help for parameter Margin
 #: boxes/generators/misc/nightlightbox.py
-#, fuzzy
 msgid "Margin for moving parts in mm"
-msgstr "Überhang der Zinken in mm"
+msgstr "Spielraum für bewegliche Teile in mm"
 
 msgid ""
 "Night lightbox diffuser plate lock to prevent unwanted access to the "
@@ -10463,15 +10417,13 @@ msgstr "Anzahl der Zähne"
 
 #. help for parameter rounded
 #: boxes/generators/part/concaveknob.py
-#, fuzzy
 msgid "Amount of circumference used for non convex parts"
-msgstr "Breite der Zahnkontur"
+msgstr "Anteil des Umfangs für nicht konvexe Teile"
 
 #. help for parameter angle
 #: boxes/generators/part/concaveknob.py
-#, fuzzy
 msgid "Angle between convex and concave parts"
-msgstr "Tiefe der Verzahnung"
+msgstr "Winkel zwischen konvexen und konkaven Teilen"
 
 #. parameter name
 #: boxes/generators/part/concaveknob.py
@@ -11281,7 +11233,6 @@ msgstr "Strahldicke"
 
 #. help for parameter beamwidth
 #: boxes/generators/part/rotary.py
-#, fuzzy
 msgid "width of the (aluminium) profile connecting the parts"
 msgstr "Breite des (Aluminium-)Profils, das die Teile verbindet"
 
@@ -11292,7 +11243,6 @@ msgstr "Strahlhöhe"
 
 #. help for parameter beamheight
 #: boxes/generators/part/rotary.py
-#, fuzzy
 msgid "height of the (aluminium) profile connecting the parts"
 msgstr "Höhe des (Aluminium-)Profils, das die Teile verbindet"
 
@@ -12459,18 +12409,18 @@ msgstr "Eine Klemme um Material auf einem Messertisch zu halten"
 
 #. long description of LaserClamp in markdown
 #: boxes/generators/tool/laserclamp.py
-#, fuzzy
 msgid ""
 "You need a tension spring of the proper length to make the clamp work.\n"
 "Increase extraheight to get more space for the spring and to make the\n"
 "sliding mechanism less likely to bind. You may need to add some wax on the\n"
 "parts sliding on each other to reduce friction.\n"
 msgstr ""
-"Damit die Klemme funktioniert, braucht man noch eine passende Feder.\n"
-"Vergrößere die Zusatzhöhe um mehr Spiel für die Feder zu bekommen und um\n"
-"den Gleitmechanismus lockerer zu gestalten. Eventuell musst du etwas Wachs "
-"an\n"
-"die Gleitteile anbringen, um Reibung zu minimieren.\n"
+"Damit die Klemme funktioniert, benötigen Sie eine Zugfeder passender Länge.\n"
+"Erhöhen Sie extraheight, um mehr Platz für die Feder zu schaffen und damit\n"
+"sich der Gleitmechanismus weniger leicht verklemmt. Eventuell müssen Sie "
+"die\n"
+"aneinander gleitenden Teile mit etwas Wachs einreiben, um die Reibung zu "
+"verringern.\n"
 
 msgid "LaserClamp Settings"
 msgstr "Einstellungen Laserklemme"
@@ -13086,12 +13036,12 @@ msgstr ""
 
 #. parameter name
 #: boxes/generators/tray/typetray.py
-msgid "label_file"
+msgid "label_text"
 msgstr ""
 
-#. help for parameter label_file
+#. help for parameter label_text
 #: boxes/generators/tray/typetray.py
-msgid "file with compartment labels. One line per compartment"
+msgid "Every line is the text for one compartment. Beginning with front left"
 msgstr ""
 
 msgid "Settings for FingerHoleEdge"
@@ -13978,16 +13928,15 @@ msgstr ""
 
 #: boxes/scripts/pages/templates/_generator_tabs.html:2
 msgid "Description"
-msgstr ""
+msgstr "Beschreibung"
 
 #: boxes/scripts/pages/templates/_generator_tabs.html:2
-#, fuzzy
 msgid "Configuration"
-msgstr "Tonfall"
+msgstr "Konfiguration"
 
 #: boxes/scripts/pages/templates/_header.html:8
 msgid "Menu"
-msgstr ""
+msgstr "Menü"
 
 #: boxes/scripts/pages/templates/_header.html:11
 msgid "Boxes.py"
@@ -13995,78 +13944,77 @@ msgstr "Boxes.py"
 
 #: boxes/scripts/pages/templates/_header.html:19
 msgid "Back"
-msgstr ""
+msgstr "Zurück"
 
 #: boxes/scripts/pages/templates/_header.html:20
 msgid "Home"
-msgstr ""
+msgstr "Startseite"
 
 #: boxes/scripts/pages/templates/_header.html:30
 msgid "Colors"
-msgstr ""
+msgstr "Farben"
 
 #: boxes/scripts/pages/templates/_header.html:31
 msgid "Machine"
-msgstr ""
+msgstr "Maschine"
 
 #: boxes/scripts/pages/templates/_header.html:32
-#, fuzzy
 msgid "Selection"
-msgstr "Verbindung"
+msgstr "Auswahl"
 
 #: boxes/scripts/pages/templates/_header.html:33
 msgid "Hide Configuration"
-msgstr ""
+msgstr "Konfiguration ausblenden"
 
 #: boxes/scripts/pages/templates/_header.html:34
 msgid "Shop:"
-msgstr ""
+msgstr "Shop:"
 
 #: boxes/scripts/pages/templates/_header.html:36
 msgid "Language:"
-msgstr ""
+msgstr "Sprache:"
 
 #: boxes/scripts/pages/templates/_header.html:39
-#, fuzzy
 msgid "Instance:"
-msgstr "Entfernung"
+msgstr "Instanz:"
 
 #: boxes/scripts/pages/templates/_welcome_modal.html:16
-#, fuzzy
 msgid "Close"
-msgstr "Geschlossen"
+msgstr "Schließen"
 
 #: boxes/scripts/pages/templates/_welcome_modal.html:26
 msgid "Don't show this message again"
-msgstr ""
+msgstr "Diese Meldung nicht mehr anzeigen"
 
 #: boxes/scripts/pages/templates/categories.html:15
 msgid "Show all"
-msgstr ""
+msgstr "Alle anzeigen"
 
 #: boxes/scripts/pages/templates/categories.html:16
 msgid "Save &amp; back"
-msgstr ""
+msgstr "Speichern &amp; zurück"
 
 #: boxes/scripts/pages/templates/categories.html:19
 msgid "Uncheck categories or labels to hide generators from the interface."
 msgstr ""
+"Deaktivieren Sie Kategorien oder Labels, um Generatoren in der Oberfläche "
+"auszublenden."
 
 #: boxes/scripts/pages/templates/categories.html:21
 msgid "Categories"
-msgstr ""
+msgstr "Kategorien"
 
 #: boxes/scripts/pages/templates/categories.html:28
 msgid "Labels"
-msgstr ""
+msgstr "Labels"
 
 #: boxes/scripts/pages/templates/categories.html:33
 msgid "No label"
-msgstr ""
+msgstr "Kein Label"
 
 #: boxes/scripts/pages/templates/categories.html:36
 msgid "How filtering works:"
-msgstr ""
+msgstr "So funktioniert die Filterung:"
 
 #: boxes/scripts/pages/templates/categories.html:36
 msgid ""
@@ -14075,53 +14023,61 @@ msgid ""
 "of its labels is checked. Generators with no label are controlled by the "
 "\"No label\" toggle."
 msgstr ""
+"Zuerst werden die Kategorien angewendet – es werden nur Generatoren aus "
+"aktivierten Kategorien angezeigt. Labels verfeinern dann das Ergebnis: Ein "
+"Generator ist sichtbar, wenn mindestens eines seiner Labels aktiviert ist. "
+"Generatoren ohne Label werden über den Schalter \"Kein Label\" gesteuert."
 
 #: boxes/scripts/pages/templates/colors.html:25
 msgid ""
 "Choose the SVG stroke color for each laser operation. Changes are saved "
 "instantly in your browser."
 msgstr ""
+"Wählen Sie die SVG-Linienfarbe für jeden Laservorgang. Änderungen werden "
+"sofort in Ihrem Browser gespeichert."
 
 #: boxes/scripts/pages/templates/colors.html:27
 msgid "UI Theme"
-msgstr ""
+msgstr "Oberflächen-Design"
 
 #: boxes/scripts/pages/templates/colors.html:28
 msgid ""
 "Pick a color theme for the whole interface (background, buttons, headers)."
 msgstr ""
+"Wählen Sie ein Farbschema für die gesamte Oberfläche (Hintergrund, "
+"Schaltflächen, Kopfzeilen)."
 
 #: boxes/scripts/pages/templates/colors.html:31
 msgid "Saved."
-msgstr ""
+msgstr "Gespeichert."
 
 #: boxes/scripts/pages/templates/colors.html:32
 msgid "Reset to default"
-msgstr ""
+msgstr "Auf Standard zurücksetzen"
 
 #: boxes/scripts/pages/templates/colors.html:35
 msgid "Show filled areas in preview"
-msgstr ""
+msgstr "Gefüllte Flächen in der Vorschau anzeigen"
 
 #: boxes/scripts/pages/templates/colors.html:42
 msgid "Live preview"
-msgstr ""
+msgstr "Live-Vorschau"
 
 #: boxes/scripts/pages/templates/colors.html:53
 msgid "Save"
-msgstr ""
+msgstr "Speichern"
 
 #: boxes/scripts/pages/templates/colors.html:54
 msgid "Export JSON"
-msgstr ""
+msgstr "JSON exportieren"
 
 #: boxes/scripts/pages/templates/colors.html:55
 msgid "Import JSON"
-msgstr ""
+msgstr "JSON importieren"
 
 #: boxes/scripts/pages/templates/colors.html:57
 msgid "Reset to defaults"
-msgstr ""
+msgstr "Auf Standardwerte zurücksetzen"
 
 #: boxes/scripts/pages/templates/error.html:7
 msgid "Error generating %s"
@@ -14132,43 +14088,44 @@ msgid "An error occurred!"
 msgstr "Ein Fehler ist aufgetreten!"
 
 #: boxes/scripts/pages/templates/generator.html:30
-#, fuzzy
 msgid "%s - Boxes"
-msgstr "Kisten"
+msgstr "%s - Boxes"
 
 #: boxes/scripts/pages/templates/generator.html:54
 msgid "Picture of box."
-msgstr ""
+msgstr "Bild der Kiste."
 
 #: boxes/scripts/pages/templates/generator.html:62
 msgid "Load template"
-msgstr ""
+msgstr "Vorlage laden"
 
 #: boxes/scripts/pages/templates/generator.html:70
 msgid "Zoom out"
-msgstr ""
+msgstr "Verkleinern"
 
 #: boxes/scripts/pages/templates/generator.html:71
 msgid "Zoom in"
-msgstr ""
+msgstr "Vergrößern"
 
 #: boxes/scripts/pages/templates/generator.html:72
 msgid "Reset zoom"
-msgstr ""
+msgstr "Zoom zurücksetzen"
 
 #: boxes/scripts/pages/templates/generator.html:73
 msgid ""
 "Show SOLID_FILL colored areas filled in, preview only -- the cut file is "
 "unaffected"
 msgstr ""
+"SOLID_FILL-gefärbte Flächen gefüllt anzeigen, nur Vorschau -- die "
+"Schneidedatei bleibt unverändert"
 
 #: boxes/scripts/pages/templates/generator.html:73
 msgid "Show fill"
-msgstr ""
+msgstr "Füllung anzeigen"
 
 #: boxes/scripts/pages/templates/generator.html:108
 msgid "Loading…"
-msgstr ""
+msgstr "Lädt …"
 
 #: boxes/scripts/pages/templates/generator.html:122
 msgid "Generate"
@@ -14179,274 +14136,291 @@ msgid ""
 "Drag this onto your laser software -- works regardless of the Show fill "
 "toggle"
 msgstr ""
+"Ziehen Sie dies in Ihre Lasersoftware -- funktioniert unabhängig vom "
+"Schalter „Füllung anzeigen“"
 
 #: boxes/scripts/pages/templates/generator.html:126
 msgid "Slide me"
-msgstr ""
+msgstr "Zieh mich"
 
 #: boxes/scripts/pages/templates/generator.html:127
 msgid "Grab me"
-msgstr ""
+msgstr "Pack mich"
 
 #: boxes/scripts/pages/templates/generator.html:129
 msgid "Download"
-msgstr ""
+msgstr "Herunterladen"
 
 #: boxes/scripts/pages/templates/generator.html:130
 msgid "URL"
-msgstr ""
+msgstr "URL"
 
 #: boxes/scripts/pages/templates/generator.html:131
-#, fuzzy
 msgid "QR"
-msgstr "Q"
+msgstr "QR"
 
 #: boxes/scripts/pages/templates/generator.html:133
 msgid "Import"
-msgstr ""
+msgstr "Importieren"
 
 #: boxes/scripts/pages/templates/hideconfig.html:10
 msgid "What is this page?"
-msgstr ""
+msgstr "Was ist diese Seite?"
 
 #: boxes/scripts/pages/templates/hideconfig.html:11
 msgid ""
 "When you select a shop, some configuration options are hidden from the menu "
 "to simplify the experience for customers. This includes:"
 msgstr ""
+"Wenn Sie einen Shop auswählen, werden einige Konfigurationsoptionen im Menü "
+"ausgeblendet, um die Bedienung für Kunden zu vereinfachen. Dazu gehören:"
 
 #: boxes/scripts/pages/templates/hideconfig.html:13
 msgid "Colors page"
-msgstr ""
+msgstr "Farbenseite"
 
 #: boxes/scripts/pages/templates/hideconfig.html:14
 msgid "Machine settings (including margin coefficient)"
-msgstr ""
+msgstr "Maschineneinstellungen (einschließlich Margenfaktor)"
 
 #: boxes/scripts/pages/templates/hideconfig.html:15
 msgid "Selection/Categories menu"
-msgstr ""
+msgstr "Menü Auswahl/Kategorien"
 
 #: boxes/scripts/pages/templates/hideconfig.html:16
 msgid "Shop selection dropdown"
-msgstr ""
+msgstr "Shop-Auswahlliste"
 
 #: boxes/scripts/pages/templates/hideconfig.html:18
 msgid ""
 "This streamlined view helps customers focus on creating their designs "
 "without being overwhelmed by technical settings."
 msgstr ""
+"Diese vereinfachte Ansicht hilft Kunden, sich auf die Erstellung ihrer "
+"Entwürfe zu konzentrieren, ohne von technischen Einstellungen überfordert zu "
+"werden."
 
 #: boxes/scripts/pages/templates/hideconfig.html:19
 msgid "How to unhide the menu"
-msgstr ""
+msgstr "So blenden Sie das Menü wieder ein"
 
 #: boxes/scripts/pages/templates/hideconfig.html:20
 msgid ""
 "If you need to access the hidden configuration options, use the secret "
 "action:"
 msgstr ""
+"Wenn Sie auf die ausgeblendeten Konfigurationsoptionen zugreifen müssen, "
+"verwenden Sie die geheime Aktion:"
 
 #: boxes/scripts/pages/templates/hideconfig.html:22
 msgid "Click on the \"Language:\" label 10 times in quick succession."
 msgstr ""
+"Klicken Sie 10 Mal schnell hintereinander auf die Beschriftung „Sprache:“."
 
 #: boxes/scripts/pages/templates/hideconfig.html:24
 msgid ""
 "This will return you to the full menu with all configuration options visible."
 msgstr ""
+"Damit gelangen Sie zurück zum vollständigen Menü mit allen sichtbaren "
+"Konfigurationsoptionen."
 
 #: boxes/scripts/pages/templates/hideconfig.html:27
 msgid "Re-activate hidden feature"
-msgstr ""
+msgstr "Ausgeblendete Funktion wieder aktivieren"
 
 #: boxes/scripts/pages/templates/hub.html:14
 msgid "Generator categories"
-msgstr ""
+msgstr "Generator-Kategorien"
 
 #: boxes/scripts/pages/templates/machine.html:17
 msgid ""
 "Set your laser engraving zone size. Used on the generator page to check if "
 "the design fits."
 msgstr ""
+"Legen Sie die Größe Ihres Laser-Gravurbereichs fest. Wird auf der "
+"Generatorseite verwendet, um zu prüfen, ob der Entwurf passt."
 
 #: boxes/scripts/pages/templates/machine.html:19
 msgid "Custom size"
-msgstr ""
+msgstr "Eigene Größe"
 
 #: boxes/scripts/pages/templates/machine.html:21
 msgid "Width (mm)"
-msgstr ""
+msgstr "Breite (mm)"
 
 #: boxes/scripts/pages/templates/machine.html:22
 msgid "Height (mm)"
-msgstr ""
+msgstr "Höhe (mm)"
 
 #: boxes/scripts/pages/templates/machine.html:26
-#, fuzzy
 msgid "Wood size"
-msgstr "Größe"
+msgstr "Holzgröße"
 
 #: boxes/scripts/pages/templates/machine.html:31
 msgid "Material pricing"
-msgstr ""
+msgstr "Materialpreise"
 
 #: boxes/scripts/pages/templates/machine.html:32
 msgid "Select a material to get a cost estimate on the generator page."
 msgstr ""
+"Wählen Sie ein Material, um auf der Generatorseite eine Kostenschätzung zu "
+"erhalten."
 
 #: boxes/scripts/pages/templates/machine.html:37
 msgid "Margin coefficient"
-msgstr ""
+msgstr "Margenfaktor"
 
 #: boxes/scripts/pages/templates/machine.html:38
 msgid "Multiply the material cost by this factor (e.g. 1.5 for a 50% margin)."
 msgstr ""
+"Multipliziert die Materialkosten mit diesem Faktor (z. B. 1,5 für 50 % "
+"Marge)."
 
 #: boxes/scripts/pages/templates/machine.html:40
 msgid "Coefficient"
-msgstr ""
+msgstr "Faktor"
 
 #: boxes/Color.py:77
 msgid "Outer Cut"
-msgstr ""
+msgstr "Außenschnitt"
 
 #: boxes/Color.py:77
 msgid "Perimeter cuts – the material contour that falls out."
-msgstr ""
+msgstr "Konturschnitte – die Materialkontur, die herausfällt."
 
 #: boxes/Color.py:78
 msgid "Inner Cut"
-msgstr ""
+msgstr "Innenschnitt"
 
 #: boxes/Color.py:78
 msgid "Interior cuts – holes, pockets and slots."
-msgstr ""
+msgstr "Innenschnitte – Löcher, Taschen und Schlitze."
 
 #: boxes/Color.py:79
 msgid "Annotations"
-msgstr ""
+msgstr "Anmerkungen"
 
 #: boxes/Color.py:79
 msgid "Assembly guides and debug marks – never sent to the laser."
 msgstr ""
+"Montagehilfen und Debug-Markierungen – werden nie an den Laser gesendet."
 
 #: boxes/Color.py:80
 msgid "Etching"
-msgstr ""
+msgstr "Gravur"
 
 #: boxes/Color.py:80
 msgid "Surface engravings, score numbers and decorative marks."
-msgstr ""
+msgstr "Oberflächengravuren, Punktzahlen und Zierelemente."
 
 #: boxes/Color.py:81
 msgid "Deep Etching"
-msgstr ""
+msgstr "Tiefgravur"
 
 #: boxes/Color.py:81
 msgid "Deep engravings that go further into the material surface."
-msgstr ""
+msgstr "Tiefe Gravuren, die weiter in die Materialoberfläche eindringen."
 
 #: boxes/Color.py:82
 msgid "Solid Fill"
-msgstr ""
+msgstr "Vollfüllung"
 
 #: boxes/Color.py:82
 msgid "Solid-filled areas used by some generators."
 msgstr ""
+"Vollflächig gefüllte Bereiche, die von einigen Generatoren verwendet werden."
 
 #: boxes/scripts/pages/base.py:33
 msgid "Unstable – may not work correctly"
-msgstr ""
+msgstr "Instabil – funktioniert eventuell nicht korrekt"
 
 #: boxes/scripts/pages/base.py:34
 msgid "Work in progress"
-msgstr ""
+msgstr "In Arbeit"
 
 #: boxes/scripts/pages/base.py:35
 msgid "New generator"
-msgstr ""
+msgstr "Neuer Generator"
 
 #: boxes/scripts/pages/colors.py:18
 msgid "Black"
-msgstr ""
+msgstr "Schwarz"
 
 #: boxes/scripts/pages/colors.py:19
 msgid "White"
-msgstr ""
+msgstr "Weiß"
 
 #: boxes/scripts/pages/colors.py:20
 msgid "Red"
-msgstr ""
+msgstr "Rot"
 
 #: boxes/scripts/pages/colors.py:21
 msgid "Green"
-msgstr ""
+msgstr "Grün"
 
 #: boxes/scripts/pages/colors.py:22
 msgid "Blue"
-msgstr ""
+msgstr "Blau"
 
 #: boxes/scripts/pages/colors.py:23
 msgid "Cyan"
-msgstr ""
+msgstr "Cyan"
 
 #: boxes/scripts/pages/colors.py:24
 msgid "Magenta"
-msgstr ""
+msgstr "Magenta"
 
 #: boxes/scripts/pages/colors.py:25
 msgid "Yellow"
-msgstr ""
+msgstr "Gelb"
 
 #: boxes/scripts/pages/colors.py:26
 msgid "Orange"
-msgstr ""
+msgstr "Orange"
 
 #: boxes/scripts/pages/colors.py:27
 msgid "Purple"
-msgstr ""
+msgstr "Violett"
 
 #: boxes/scripts/pages/colors.py:28
 msgid "Pink"
-msgstr ""
+msgstr "Rosa"
 
 #: boxes/scripts/pages/colors.py:29
 msgid "Gray"
-msgstr ""
+msgstr "Grau"
 
 #: boxes/scripts/pages/colors.py:30
 msgid "Light Gray"
-msgstr ""
+msgstr "Hellgrau"
 
 #: boxes/scripts/pages/colors.py:31
 msgid "Brown"
-msgstr ""
+msgstr "Braun"
 
 #: boxes/scripts/pages/colors.py:32
 msgid "Lime"
-msgstr ""
+msgstr "Limettengrün"
 
 #: boxes/scripts/pages/colors.py:33
 msgid "Navy"
-msgstr ""
+msgstr "Marineblau"
 
 #: boxes/scripts/pages/colors.py:34
 msgid "Olive"
-msgstr ""
+msgstr "Oliv"
 
 #: boxes/scripts/pages/colors.py:35
 msgid "Teal"
-msgstr ""
+msgstr "Blaugrün"
 
 #: boxes/scripts/pages/colors.py:36
 msgid "Maroon"
-msgstr ""
+msgstr "Kastanienbraun"
 
 #: boxes/scripts/pages/colors.py:37
-#, fuzzy
 msgid "Silver"
-msgstr "Besteckkorb"
+msgstr "Silber"
 
 #: boxes/scripts/pages/generator.py:161
 msgid ""
@@ -14454,68 +14428,70 @@ msgid ""
 "href=&quot;https://github.com/florianfesti/boxes/issues/628&quot; "
 "target=&quot;_blank&quot; rel=&quot;noopener&quot;>GitHub</a>!"
 msgstr ""
+"Es gibt noch kein Bild. Bitte spenden Sie ein Bild Ihres Projekts auf <a "
+"href=&quot;https://github.com/florianfesti/boxes/issues/628&quot; "
+"target=&quot;_blank&quot; rel=&quot;noopener&quot;>GitHub</a>!"
 
 #: boxes/scripts/pages/header.py:40 boxes/scripts/pages/hub.py:62
-#, fuzzy
 msgid "Documentation"
-msgstr "Tonfall"
+msgstr "Dokumentation"
 
 #: boxes/scripts/pages/header.py:43 boxes/scripts/pages/hub.py:65
 msgid "Legal"
-msgstr ""
+msgstr "Impressum"
 
 #: boxes/scripts/pages/js_strings.py:26
 #, python-brace-format
 msgid "No results for \"{query}\""
-msgstr ""
+msgstr "Keine Ergebnisse für \"{query}\""
 
 #: boxes/scripts/pages/js_strings.py:27
 #, python-brace-format
 msgid "{count} part"
-msgstr ""
+msgstr "{count} Teil"
 
 #: boxes/scripts/pages/js_strings.py:28
 #, python-brace-format
 msgid "{count} parts"
-msgstr ""
+msgstr "{count} Teile"
 
 #: boxes/scripts/pages/js_strings.py:29
 msgid "Sheet:"
-msgstr ""
+msgstr "Platte:"
 
 #: boxes/scripts/pages/js_strings.py:30
 msgid "Fits on 1 sheet"
-msgstr ""
+msgstr "Passt auf 1 Platte"
 
 #: boxes/scripts/pages/js_strings.py:31
 #, python-brace-format
 msgid "Needs ~{count} sheets (estimated from {parts} parts)"
-msgstr ""
+msgstr "Benötigt ca. {count} Platten (geschätzt aus {parts} Teilen)"
 
 #: boxes/scripts/pages/js_strings.py:32
 #, python-brace-format
 msgid "Needs {count} sheets ({grid} grid)"
-msgstr ""
+msgstr "Benötigt {count} Platten (Raster {grid})"
 
 #: boxes/scripts/pages/js_strings.py:33
 msgid "Turn off material calculation"
-msgstr ""
+msgstr "Materialberechnung ausschalten"
 
 #: boxes/scripts/pages/js_strings.py:34
 msgid "Custom"
-msgstr ""
+msgstr "Eigene"
 
 #: boxes/scripts/pages/js_strings.py:35
 msgid "No shop"
-msgstr ""
+msgstr "Kein Shop"
 
 #: boxes/scripts/pages/js_strings.py:36
 msgid "Invalid JSON file."
-msgstr ""
+msgstr "Ungültige JSON-Datei."
 
 #: boxes/scripts/pages/js_strings.py:37
 msgid "You have manually updated the Layout.  Do you wish to regenerate it?"
-msgstr ""
+msgstr "Sie haben das Layout manuell geändert.  Möchten Sie es neu generieren?"
 
 #~ msgid "SlatWall"
 #~ msgstr "SlatWall\" \""

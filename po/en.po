@@ -7,7 +7,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: PACKAGE VERSION\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-04 23:41+0100\n"
+"POT-Creation-Date: 2026-12-04 23:53+0100\n"
 "PO-Revision-Date: 2019-08-23 19:42+0200\n"
 "Last-Translator: Florian Festi <florian@festi.info>\n"
 "Language-Team: English\n"
@@ -500,9 +500,8 @@ msgstr "Shelf"
 
 #. title of group Shelf
 #: boxes/generators/__init__.py
-#, fuzzy
 msgid "Shelves"
-msgstr "shelves"
+msgstr ""
 
 #. name of generator group
 #: boxes/generators/__init__.py
@@ -531,9 +530,8 @@ msgstr "Parts and Samples"
 
 #. name of generator group
 #: boxes/generators/__init__.py
-#, fuzzy
 msgid "Electronic"
-msgstr "ElectronicsBox"
+msgstr ""
 
 #. name of generator group
 #: boxes/generators/__init__.py
@@ -552,9 +550,8 @@ msgstr ""
 
 #. name of generator group
 #: boxes/generators/__init__.py
-#, fuzzy
 msgid "Game"
-msgstr "RoyalGame"
+msgstr ""
 
 #. description of group Game
 #: boxes/generators/__init__.py
@@ -752,27 +749,24 @@ msgid "thickness"
 msgstr "thickness"
 
 #. help for parameter thickness
-#, fuzzy
 msgid "Thickness of the material [mm]"
-msgstr "thickness of the material"
+msgstr ""
 
 #. parameter name
 msgid "burn"
 msgstr "burn"
 
 #. help for parameter burn
-#, fuzzy
 msgid "Burn correction [mm] (bigger values for tighter fit)"
-msgstr "burn correction in mm (bigger values for tighter fit)"
+msgstr ""
 
 #. parameter name
 msgid "format"
 msgstr "format"
 
 #. help for parameter format
-#, fuzzy
 msgid "Format of the resulting file"
-msgstr "format of resulting file"
+msgstr ""
 
 #. possible choice for format
 msgid "svg"
@@ -807,9 +801,8 @@ msgid "Reference rectangle length [mm]"
 msgstr ""
 
 #. parameter name
-#, fuzzy
 msgid "reference_print"
-msgstr "reference"
+msgstr ""
 
 #. help for parameter reference_print
 msgid "Print the reference rectangle"
@@ -820,10 +813,8 @@ msgid "tabs"
 msgstr "tabs"
 
 #. help for parameter tabs
-#, fuzzy
 msgid "Width of tabs holding parts in place [mm]"
 msgstr ""
-"width of tabs holding the parts in place in mm (not supported everywhere)"
 
 #. parameter name
 msgid "qr_code"
@@ -838,9 +829,8 @@ msgid "inner_corners"
 msgstr ""
 
 #. help for parameter inner_corners
-#, fuzzy
 msgid "Style for inner corners"
-msgstr "Settings for Finger Joints"
+msgstr ""
 
 #. possible choice for inner_corners
 msgid "loop"
@@ -859,18 +849,16 @@ msgid "spacing"
 msgstr "spacing"
 
 #. help for parameter spacing
-#, fuzzy
 msgid "Spacing around parts (multiples of thickness [: extra space in mm])"
-msgstr "space surrounding connectors (in multiples of thickness)"
+msgstr ""
 
 #. parameter name
 msgid "debug"
 msgstr "debug"
 
 #. help for parameter debug
-#, fuzzy
 msgid "Print surrounding boxes for some structures"
-msgstr "print surrounding boxes for some structures"
+msgstr ""
 
 msgid "Settings for Finger Joints"
 msgstr "Settings for Finger Joints"
@@ -1375,15 +1363,13 @@ msgid ""
 "Use *drawer_h* to control drawer height independently from *h* / *hi*.\n"
 msgstr ""
 
-#, fuzzy
 msgid "BoxWithDrawer Settings"
-msgstr "Rotary Settings"
+msgstr ""
 
 #. help for parameter play
 #: boxes/generators/boxes/boxwithdrawer.py
-#, fuzzy
 msgid "play between fitting parts as multiple of the wall thickness"
-msgstr "play between the two parts as multipleof the wall thickness"
+msgstr ""
 
 #. parameter name
 #: boxes/generators/boxes/boxwithdrawer.py
@@ -1392,9 +1378,8 @@ msgstr ""
 
 #. help for parameter drawer_h
 #: boxes/generators/boxes/boxwithdrawer.py
-#, fuzzy
 msgid "height of the inner drawer [mm]"
-msgstr "height of the front left corner in mm"
+msgstr ""
 
 #. parameter name
 #: boxes/generators/boxes/boxwithdrawer.py
@@ -1423,15 +1408,13 @@ msgstr ""
 
 #. help for parameter magnet_diameter
 #: boxes/generators/boxes/boxwithdrawer.py
-#, fuzzy
 msgid "diameter of each magnet hole [mm]"
-msgstr "diameter of the pin hole in mm"
+msgstr ""
 
 #. parameter name
 #: boxes/generators/boxes/boxwithdrawer.py
-#, fuzzy
 msgid "magnet_distance"
-msgstr "distance"
+msgstr ""
 
 #. help for parameter magnet_distance
 #: boxes/generators/boxes/boxwithdrawer.py
@@ -1451,9 +1434,8 @@ msgstr ""
 
 #. parameter name
 #: boxes/generators/boxes/boxwithdrawer.py
-#, fuzzy
 msgid "side_magnet_diameter"
-msgstr "drain hole diameter"
+msgstr ""
 
 #. help for parameter side_magnet_diameter
 #: boxes/generators/boxes/boxwithdrawer.py
@@ -3729,9 +3711,8 @@ msgstr ""
 
 #. help for parameter longueur
 #: boxes/generators/display/label.py
-#, fuzzy
 msgid "Width of the label [mm]"
-msgstr "width of the plane"
+msgstr ""
 
 #. parameter name for Label
 #: boxes/generators/display/label.py
@@ -3740,9 +3721,8 @@ msgstr ""
 
 #. help for parameter hauteur
 #: boxes/generators/display/label.py
-#, fuzzy
 msgid "Height of the label [mm]"
-msgstr "Height of the handle"
+msgstr ""
 
 #. help for parameter radius
 #: boxes/generators/display/label.py
@@ -3769,9 +3749,8 @@ msgstr ""
 msgid "Gap between the outer cut and the inner border line [mm]"
 msgstr ""
 
-#, fuzzy
 msgid "Text Settings"
-msgstr "FlexTest Settings"
+msgstr ""
 
 #. parameter name for Text
 #: boxes/generators/display/label.py
@@ -3903,9 +3882,8 @@ msgstr ""
 
 #. possible choice for font
 #: boxes/generators/display/label.py
-#, fuzzy
 msgid "brailleDisplay"
-msgstr "Display"
+msgstr ""
 
 #. possible choice for font
 #: boxes/generators/display/label.py
@@ -3956,8 +3934,7 @@ msgstr ""
 #: boxes/generators/display/label.py
 msgid ""
 "Size of every line after the first, as a fraction of the primary size (for "
-"multi-line text entered via \"\n"
-"\")"
+"multi-line text entered via \"\\n\")"
 msgstr ""
 
 #. parameter name for Font
@@ -5335,9 +5312,8 @@ msgstr ""
 
 #. name of box generator
 #: boxes/generators/flex/flexbox.py
-#, fuzzy
 msgid "FlexBox"
-msgstr "FlexBox2"
+msgstr ""
 
 #. description of FlexBox
 #: boxes/generators/flex/flexbox.py
@@ -5978,15 +5954,13 @@ msgstr ""
 
 #. parameter name
 #: boxes/generators/game/game_counter_coins.py
-#, fuzzy
 msgid "coin_diameter"
-msgstr "candiameter"
+msgstr ""
 
 #. help for parameter coin_diameter
 #: boxes/generators/game/game_counter_coins.py
-#, fuzzy
 msgid "Outer diameter of both discs [mm]"
-msgstr "diameter of the screw in mm"
+msgstr ""
 
 #. help for parameter magnet_diameter
 #: boxes/generators/game/game_counter_coins.py
@@ -6144,33 +6118,28 @@ msgid ""
 "3. Spin the rings to track scores independently.\n"
 msgstr ""
 
-#, fuzzy
 msgid "GameCounterDual Settings"
-msgstr "NemaMount Settings"
+msgstr ""
 
 #. parameter name
 #: boxes/generators/game/game_counter_dual.py
-#, fuzzy
 msgid "wheel1_outer_diameter"
-msgstr "flutediameter"
+msgstr ""
 
 #. help for parameter wheel1_outer_diameter
 #: boxes/generators/game/game_counter_dual.py
-#, fuzzy
 msgid "Outer diameter of wheel 1 ring [mm]"
-msgstr "diameter of the pin in mm"
+msgstr ""
 
 #. parameter name
 #: boxes/generators/game/game_counter_dual.py
-#, fuzzy
 msgid "wheel2_outer_diameter"
-msgstr "flutediameter"
+msgstr ""
 
 #. help for parameter wheel2_outer_diameter
 #: boxes/generators/game/game_counter_dual.py
-#, fuzzy
 msgid "Outer diameter of wheel 2 ring [mm]"
-msgstr "diameter of the pin in mm"
+msgstr ""
 
 #. parameter name
 #: boxes/generators/game/game_counter_dual.py
@@ -6210,9 +6179,8 @@ msgstr ""
 
 #. parameter name
 #: boxes/generators/game/game_counter_dual.py
-#, fuzzy
 msgid "wheel_distance"
-msgstr "holedistance"
+msgstr ""
 
 #. help for parameter wheel_distance
 #: boxes/generators/game/game_counter_dual.py
@@ -6220,17 +6188,14 @@ msgid ""
 "Centre-to-centre distance between wheels [mm]. auto = ro1 + spacing + ro2"
 msgstr ""
 
-#, fuzzy
 msgid "Score Wheel 1 Settings"
-msgstr "StorageShelf Settings"
+msgstr ""
 
-#, fuzzy
 msgid "Score Wheel 2 Settings"
-msgstr "StorageShelf Settings"
+msgstr ""
 
-#, fuzzy
 msgid "Crenel Wheel 1 Settings"
-msgstr "StorageShelf Settings"
+msgstr ""
 
 #. parameter name for crenel1
 #: boxes/generators/game/game_counter_dual.py
@@ -6297,9 +6262,8 @@ msgstr ""
 msgid "Corner radius for rounded crenels [mm]"
 msgstr ""
 
-#, fuzzy
 msgid "Crenel Wheel 2 Settings"
-msgstr "StorageShelf Settings"
+msgstr ""
 
 #. name of box generator
 #: boxes/generators/game/game_counter_ring.py
@@ -6356,9 +6320,8 @@ msgstr ""
 
 #. help for parameter outer_diameter
 #: boxes/generators/game/game_counter_ring.py
-#, fuzzy
 msgid "Outer diameter of the ring frame [mm]"
-msgstr "diameter of the pin in mm"
+msgstr ""
 
 #. parameter name
 #: boxes/generators/game/game_counter_ring.py
@@ -6367,9 +6330,8 @@ msgstr ""
 
 #. help for parameter inner_diameter
 #: boxes/generators/game/game_counter_ring.py
-#, fuzzy
 msgid "Inner diameter of the ring / diameter of the dial disc [mm]"
-msgstr "diameter of the strings of the O rings"
+msgstr ""
 
 #. parameter name
 #: boxes/generators/game/game_counter_ring.py
@@ -6792,9 +6754,8 @@ msgid ""
 "trusting a new file."
 msgstr ""
 
-#, fuzzy
 msgid "MiniatureWorkshop Settings"
-msgstr "UniversalBox Settings"
+msgstr ""
 
 #. help for parameter gap
 #: boxes/generators/miniature.py
@@ -6815,9 +6776,8 @@ msgstr ""
 
 #. parameter name
 #: boxes/generators/miniature.py
-#, fuzzy
 msgid "Board_corner_radius"
-msgstr "cornerradius"
+msgstr ""
 
 #. help for parameter Board_corner_radius
 #: boxes/generators/miniature.py
@@ -6836,9 +6796,8 @@ msgid ""
 "edit it freely without it being overwritten"
 msgstr ""
 
-#, fuzzy
 msgid "Main character Settings"
-msgstr "PaintStorage Settings"
+msgstr ""
 
 #. parameter name for Character
 #: boxes/generators/miniature.py
@@ -6867,9 +6826,8 @@ msgstr ""
 
 #. possible choice for resource
 #: boxes/generators/miniature.py
-#, fuzzy
 msgid "elf-ranger"
-msgstr "finger"
+msgstr ""
 
 #. possible choice for resource
 #: boxes/generators/miniature.py
@@ -6966,9 +6924,8 @@ msgstr ""
 msgid "treant"
 msgstr ""
 
-#, fuzzy
 msgid "Pet Settings"
-msgstr "Pulley Settings"
+msgstr ""
 
 #. help for parameter resource
 #: boxes/generators/miniature.py
@@ -6987,9 +6944,8 @@ msgstr ""
 
 #. possible choice for resource
 #: boxes/generators/miniature.py
-#, fuzzy
 msgid "bug"
-msgstr "debug"
+msgstr ""
 
 #. possible choice for resource
 #: boxes/generators/miniature.py
@@ -7013,15 +6969,13 @@ msgstr ""
 
 #. possible choice for resource
 #: boxes/generators/miniature.py
-#, fuzzy
 msgid "gold-left"
-msgstr "left"
+msgstr ""
 
 #. possible choice for resource
 #: boxes/generators/miniature.py
-#, fuzzy
 msgid "gold-right"
-msgstr "right"
+msgstr ""
 
 #. possible choice for resource
 #: boxes/generators/miniature.py
@@ -7035,9 +6989,8 @@ msgstr ""
 
 #. possible choice for resource
 #: boxes/generators/miniature.py
-#, fuzzy
 msgid "rat"
-msgstr "format"
+msgstr ""
 
 #. possible choice for resource
 #: boxes/generators/miniature.py
@@ -7054,18 +7007,16 @@ msgstr ""
 msgid "wolf-mini"
 msgstr ""
 
-#, fuzzy
 msgid "Second pet Settings"
-msgstr "Arcade Settings"
+msgstr ""
 
 #. help for parameter resource
 #: boxes/generators/miniature.py
 msgid "Second pet to use"
 msgstr ""
 
-#, fuzzy
 msgid "Base Settings"
-msgstr "Castle Settings"
+msgstr ""
 
 #. help for parameter resource
 #: boxes/generators/miniature.py
@@ -7195,9 +7146,8 @@ msgstr ""
 msgid "create holes on the right"
 msgstr ""
 
-#, fuzzy
 msgid " Settings for walls of BeeQueenCage"
-msgstr "Settings for Chest Hinges"
+msgstr ""
 
 #. parameter name for BeeQueenCageWall
 #: boxes/generators/misc/beequeencage.py
@@ -12983,12 +12933,12 @@ msgstr ""
 
 #. parameter name
 #: boxes/generators/tray/typetray.py
-msgid "label_file"
+msgid "label_text"
 msgstr ""
 
-#. help for parameter label_file
+#. help for parameter label_text
 #: boxes/generators/tray/typetray.py
-msgid "file with compartment labels. One line per compartment"
+msgid "Every line is the text for one compartment. Beginning with front left"
 msgstr ""
 
 msgid "Settings for FingerHoleEdge"
@@ -13879,9 +13829,8 @@ msgid "Description"
 msgstr ""
 
 #: boxes/scripts/pages/templates/_generator_tabs.html:2
-#, fuzzy
 msgid "Configuration"
-msgstr "intonation"
+msgstr ""
 
 #: boxes/scripts/pages/templates/_header.html:8
 msgid "Menu"
@@ -13908,9 +13857,8 @@ msgid "Machine"
 msgstr ""
 
 #: boxes/scripts/pages/templates/_header.html:32
-#, fuzzy
 msgid "Selection"
-msgstr "connection"
+msgstr ""
 
 #: boxes/scripts/pages/templates/_header.html:33
 msgid "Hide Configuration"
@@ -13925,14 +13873,12 @@ msgid "Language:"
 msgstr ""
 
 #: boxes/scripts/pages/templates/_header.html:39
-#, fuzzy
 msgid "Instance:"
-msgstr "distance"
+msgstr ""
 
 #: boxes/scripts/pages/templates/_welcome_modal.html:16
-#, fuzzy
 msgid "Close"
-msgstr "closed"
+msgstr ""
 
 #: boxes/scripts/pages/templates/_welcome_modal.html:26
 msgid "Don't show this message again"
@@ -14030,9 +13976,8 @@ msgid "An error occurred!"
 msgstr "An error occurred!"
 
 #: boxes/scripts/pages/templates/generator.html:30
-#, fuzzy
 msgid "%s - Boxes"
-msgstr "Boxes"
+msgstr ""
 
 #: boxes/scripts/pages/templates/generator.html:54
 msgid "Picture of box."
@@ -14095,9 +14040,8 @@ msgid "URL"
 msgstr ""
 
 #: boxes/scripts/pages/templates/generator.html:131
-#, fuzzy
 msgid "QR"
-msgstr "Q"
+msgstr ""
 
 #: boxes/scripts/pages/templates/generator.html:133
 msgid "Import"
@@ -14181,9 +14125,8 @@ msgid "Height (mm)"
 msgstr ""
 
 #: boxes/scripts/pages/templates/machine.html:26
-#, fuzzy
 msgid "Wood size"
-msgstr "size"
+msgstr ""
 
 #: boxes/scripts/pages/templates/machine.html:31
 msgid "Material pricing"
@@ -14342,9 +14285,8 @@ msgid "Maroon"
 msgstr ""
 
 #: boxes/scripts/pages/colors.py:37
-#, fuzzy
 msgid "Silver"
-msgstr "Silverware"
+msgstr ""
 
 #: boxes/scripts/pages/generator.py:161
 msgid ""
@@ -14354,9 +14296,8 @@ msgid ""
 msgstr ""
 
 #: boxes/scripts/pages/header.py:40 boxes/scripts/pages/hub.py:62
-#, fuzzy
 msgid "Documentation"
-msgstr "intonation"
+msgstr ""
 
 #: boxes/scripts/pages/header.py:43 boxes/scripts/pages/hub.py:65
 msgid "Legal"

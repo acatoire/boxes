@@ -47,7 +47,10 @@ class Boxes2pot:
     def __init__(self) -> None:
         self.messages: list[Any] = []
         self.message_set: set[Any] = set()
-        self.boxes = {b.__name__: b() for b in boxes.generators.getAllBoxGenerators().values() if b.webinterface}
+        generators = [b for b in boxes.generators.getAllBoxGenerators().values() if b.webinterface]
+        for b in generators:
+            b.UI = "web"  # translations serve the web UI, which may add arguments of its own
+        self.boxes = {b.__name__: b() for b in generators}
         self.groups = boxes.generators.ui_groups
         self.groups_by_name = boxes.generators.ui_groups_by_name
         self._readEdgeDescriptions()
@@ -147,12 +150,12 @@ msgstr ""
                     f.write("#. %s\n" % comment)
                 if reference:
                     f.write("#: %s\n" % reference)
-                msg = msg.split("\n")
-                for i in range(len(msg) - 1):
-                    msg[i] += "\\n"
+                lines = [line.replace("\\", "\\\\").replace('"', '\\"') for line in msg.split("\n")]
+                for i in range(len(lines) - 1):
+                    lines[i] += "\\n"
                 f.write('msgid ')
-                for m in msg:
-                    f.write(' "%s"\n' % m.replace('"', '\\"'))
+                for line in lines:
+                    f.write(' "%s"\n' % line)
                 f.write('msgstr ""\n')
 
 
