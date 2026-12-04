@@ -1,0 +1,8 @@
+{#
+  Small macros shared by several pages. Import with
+  {% from "_macros.html" import tag_badges with context %}.
+#}
+{# Badges after a generator name: icon for special tags (special_tags), text otherwise. #}
+{% macro tag_badges(tags) %}
+{% if tags %} {% for tag in tags %}{% if tag in special_tags %}<span class="tag-badge tag-{{ tag }}" title="{{ special_tags[tag][1] }}">{{ special_tags[tag][0] }}</span>{% else %}<span class="tag-badge">{{ tag }}</span>{% endif %}{% endfor %}{% endif %}
+{% endmacro %}

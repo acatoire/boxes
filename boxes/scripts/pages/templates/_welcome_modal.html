@@ -1,0 +1,28 @@
+{#
+  First-visit welcome modal of the hub.
+  Variables: welcome_html (dict locale -> Markup rendered from pages/welcome/welcome_<locale>.md).
+  Styling in static/touch.css (.th-modal*), behaviour (show/hide, language switch,
+  localStorage) in static/touch.js.
+#}
+<div id="welcome-modal-overlay" class="th-modal-overlay">
+  <div class="th-modal" role="dialog" aria-modal="true" aria-labelledby="welcome-modal-title">
+    <div class="th-modal-header">
+      <div class="th-modal-lang-switch">
+        <button type="button" class="th-modal-lang-btn active" data-lang="fr" onclick="welcomeModalSetLang('fr')">FR</button>
+        <button type="button" class="th-modal-lang-btn" data-lang="en" onclick="welcomeModalSetLang('en')">EN</button>
+      </div>
+      <button type="button" class="th-modal-close" onclick="closeWelcomeModal()" aria-label="{{ _("Close") }}">&times;</button>
+    </div>
+    <div class="th-modal-body">
+      <div class="th-modal-content" data-lang="fr">{{ welcome_html.fr }}</div>
+      <div class="th-modal-content" data-lang="en" style="display:none;">{{ welcome_html.en }}</div>
+    </div>
+    <div class="th-modal-footer">
+      <label class="th-modal-checkbox">
+        <input type="checkbox" id="welcome-modal-hide-checkbox">
+        {{ _("Ne plus afficher ce message") }}
+      </label>
+      <button type="button" class="th-mode-btn" onclick="closeWelcomeModal()">{{ _("Fermer") }}</button>
+    </div>
+  </div>
+</div>

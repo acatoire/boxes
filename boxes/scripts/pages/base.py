@@ -61,29 +61,43 @@ class PageBase:
 
     # Templates
 
-    def render_template(self, name: str, lang: object, **context: Any) -> list[bytes]:
-        """Render ``pages/templates/<name>`` and return the WSGI body.
-
-        Every template gets ``_`` (gettext), ``static_url``, ``html_lang``,
-        ``langparam`` (``?language=xx`` or ``""``) and ``assets`` (the shared
-        ``<head>`` snippets, already safe HTML). *context* adds or overrides
-        variables; wrap pre-built HTML in :class:`markupsafe.Markup`.
-        """
+    def _template_values(self, lang: object) -> dict[str, Any]:
+        """Variables available to every template and fragment."""
         lang_name = lang.info().get("language", None)  # type: ignore[attr-defined]
-        values: dict[str, Any] = {
+        return {
             "_": lang.gettext,  # type: ignore[attr-defined]
             "static_url": self.static_url,
             "html_lang": lang_name.replace("_", "-") if lang_name else "",
             "langparam": f"?language={lang_name}" if lang_name else "",
-            "assets": {
-                "meta": Markup(self.genHTMLMeta()),
-                "theme_init": Markup(self.genHTMLThemeInit()),
-                "css": Markup(self.genHTMLCSS()),
-                "touch_css": Markup(self.genHTMLTouchCSS()),
-                "js": Markup(self.genHTMLJS()),
-                "touch_js": Markup(self.genHTMLTouchJS()),
-                "shop_js": Markup(self.genHTMLShopJS()),
-            },
+            "languages": self.getLanguages(),
+            "current_language": lang_name or "",
+            "special_tags": SPECIAL_TAGS,
+        }
+
+    def render_fragment(self, name: str, lang: object, **context: Any) -> Markup:
+        """Render a partial template (``_<name>.html``) to safe HTML for another template."""
+        values = self._template_values(lang)
+        values.update(context)
+        return Markup(environment().get_template(name).render(values))
+
+    def render_template(self, name: str, lang: object, **context: Any) -> list[bytes]:
+        """Render ``pages/templates/<name>`` and return the WSGI body.
+
+        Every template gets ``_`` (gettext), ``static_url``, ``html_lang``,
+        ``langparam`` (``?language=xx`` or ``""``), ``languages``,
+        ``current_language`` and ``assets`` (the shared ``<head>`` snippets,
+        already safe HTML). *context* adds or overrides variables; wrap
+        pre-built HTML in :class:`markupsafe.Markup`.
+        """
+        values = self._template_values(lang)
+        values["assets"] = {
+            "meta": Markup(self.genHTMLMeta()),
+            "theme_init": Markup(self.genHTMLThemeInit()),
+            "css": Markup(self.genHTMLCSS()),
+            "touch_css": Markup(self.genHTMLTouchCSS()),
+            "js": Markup(self.genHTMLJS()),
+            "touch_js": Markup(self.genHTMLTouchJS()),
+            "shop_js": Markup(self.genHTMLShopJS()),
         }
         values.update(context)
         return [environment().get_template(name).render(values).encode("utf-8")]

@@ -1,18 +1,22 @@
 {#
   Layout shared by every page.
-  Variables: _, static_url, html_lang, langparam, assets (from PageBase.render_template),
-             header (Markup of the header bar), page_css (name of the page stylesheet),
+  Variables: _, static_url, html_lang, langparam, languages, current_language, special_tags,
+             assets (from PageBase.render_template), header (Markup of the header bar),
+             page_css (name of the page stylesheet, "" for none),
              body_class (optional, default "touch-<page_css>").
-  Blocks:    title, body_attrs, content.
+  Blocks:    title, head_meta, body_attrs, content.
 #}
 <!DOCTYPE html><html{% if html_lang %} lang="{{ html_lang }}"{% endif %}>
 <head>
   <title>{% block title %}{{ _("Boxes.py") }}{% endblock %}</title>
   {{ assets.meta }}
+{% block head_meta %}{% endblock %}
   {{ assets.theme_init }}
   {{ assets.css }}
   {{ assets.touch_css }}
+{% if page_css %}
   <link rel="stylesheet" href="{{ static_url }}/{{ page_css }}.css">
+{% endif %}
   {{ assets.js }}
   {{ assets.touch_js }}
   {{ assets.shop_js }}

@@ -1,0 +1,69 @@
+{#
+  Hub (/ and /TouchHub): category sidebar, one panel of generator cards per group,
+  first-visit welcome modal.
+  Variables: groups (list of {title, generators: [{name, title, doc, tags, shop}]}),
+             links (list of (url, label)), deploy_fingerprint, welcome_html.
+#}
+{% extends "base.html" %}
+{% from "_macros.html" import tag_badges with context %}
+{% block head_meta %}
+{% for code in languages %}
+    <link rel="alternate" hreflang="{{ code|replace("_", "-") }}" href="https://boxes.hackerspace-bamberg.de/?language={{ code }}">
+{% endfor %}
+{% endblock %}
+{% block content %}
+<div class="th-shell">
+
+  <!-- Left sidebar -->
+  <nav class="th-sidebar" id="th-sidebar" role="navigation" aria-label="{{ _("Generator categories") }}">
+    <div class="th-sidenav-categories" role="tablist">
+{% for group in groups %}
+      <button class="th-sidenav-item {% if loop.first %}active{% endif %}" role="tab" aria-selected="{{ loop.first|lower }}" data-group="{{ loop.index0 }}" onclick="thSwitchTab({{ loop.index0 }})" title="{{ _(group.title) }}"><span class="th-sidenav-label">{{ _(group.title) }}</span><span class="th-sidenav-count">{{ group.generators|length }}</span></button>
+{% endfor %}
+    </div>
+    <div class="th-sidenav-footer">
+{% for url, label in links %}
+      <a class="th-sidenav-link" href="{{ url }}" target="_blank" rel="noopener">{{ label }}</a>
+{% endfor %}
+      <a class="th-sidenav-link" href="colors{{ langparam }}" data-hide-on-shop>🎨 {{ _("Colors") }}</a>
+      <a class="th-sidenav-link" href="machine{{ langparam }}" data-hide-on-shop>⚙️ {{ _("Machine") }}</a>
+      <a class="th-sidenav-link" href="categories{{ langparam }}" data-hide-on-shop>📂 {{ _("Selection") }}</a>
+      <a class="th-sidenav-link" href="hideconfig{{ langparam }}" data-hide-on-shop>🔒 {{ _("Hide Configuration") }}</a>
+      <div class="th-sidenav-shop" data-hide-on-shop>🛒 {{ _("Shop:") }} <select id="shop-select-sidebar" onchange="onShopChange(this)"></select></div>
+{% if languages|length > 1 %}
+      <hr class="th-sidenav-sep">
+      <div class="th-sidenav-lang">🌐 {{ _("Language:") }} {% include "_language_select.html" %}</div>
+{% endif %}
+{% if deploy_fingerprint %}
+      <span class="th-sidenav-fingerprint">Instance: {{ deploy_fingerprint }}</span>
+{% endif %}
+    </div>
+  </nav>
+
+  <!-- Mobile overlay to close sidebar -->
+  <div class="th-sidebar-overlay" id="th-sidebar-overlay" onclick="thCloseSidebar()" aria-hidden="true"></div>
+
+  <!-- Content area -->
+  <main class="th-content" id="th-content">
+{% for group in groups %}
+    <div class="th-panel {% if loop.first %}active{% endif %}" data-group="{{ loop.index0 }}" id="th-panel-{{ loop.index0 }}" role="tabpanel" style="display:{{ "block" if loop.first else "none" }}">
+      <div class="th-grid">
+{% for gen in group.generators %}
+        <a class="th-card" href="{{ gen.name }}{{ langparam }}" id="tc_{{ gen.name }}" title="{{ _(gen.name) }}" data-tags="{{ gen.tags|join(" ") }}" data-shop="{{ gen.shop|join(" ") }}"><img class="th-card-thumb" src="{{ static_url }}/samples/{{ gen.name }}-thumb.jpg" alt="{{ _(gen.name) }}" loading="lazy" onerror="this.outerHTML='<div class=&quot;th-card-thumb-missing&quot;>&#128230;</div>'"><div class="th-card-info"><span class="th-card-name">{{ _(gen.name) }}{{ tag_badges(gen.tags) }}</span><span class="th-card-doc">{{ _(gen.doc) if gen.doc else "" }}</span></div></a>
+{% endfor %}
+      </div>
+    </div>
+{% endfor %}
+  </main>
+
+  <!-- Run tab/category/label/shop filtering as soon as the sidebar and cards exist,
+       instead of waiting for body onload (which only fires once every thumbnail has
+       loaded, so the unfiltered catalog would flash before shop filtering). -->
+  <script>try{initTouchHub();}catch(e){}</script>
+
+</div>
+
+{% include "_welcome_modal.html" %}
+  <script>try{initWelcomeModal();}catch(e){}</script>
+
+{% endblock %}
