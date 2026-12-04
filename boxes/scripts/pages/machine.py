@@ -14,8 +14,6 @@
 #   along with this program.  If not, see <http://www.gnu.org/licenses/>.
 from __future__ import annotations
 
-from markupsafe import Markup
-
 from boxes.scripts.pages.base import HTML_HEADERS
 from boxes.scripts.pages.header import TouchHeaderMixin
 
@@ -33,6 +31,6 @@ class MachineUIMixin(TouchHeaderMixin):
             "machine.html",
             lang,
             page_css="machine",
-            header=Markup(self._touch_header_html(lang, back_url=home_url, back_icon_only=True)),
+            header=self._touch_header_html(lang, back_url=home_url, back_icon_only=True),
             home_url=home_url,
         )
