@@ -14,6 +14,9 @@
 #   along with this program.  If not, see <http://www.gnu.org/licenses/>.
 from __future__ import annotations
 
+from markupsafe import Markup
+
+from boxes.scripts.pages.base import HTML_HEADERS
 from boxes.scripts.pages.header import TouchHeaderMixin
 
 
@@ -23,57 +26,13 @@ class HideConfigUIMixin(TouchHeaderMixin):
     def serveHideConfig(
         self, environ: object, start_response: object, lang: object
     ) -> list[bytes]:
-        """Render the /hideconfig (Hide Configuration) help page."""
-        _ = lang.gettext  # type: ignore[attr-defined]
+        """Render the /hideconfig help page (template ``hideconfig.html``)."""
         lang_name = lang.info().get("language", None)  # type: ignore[attr-defined]
         langparam = f"?language={lang_name}" if lang_name else ""
-
-        touch_header = self._touch_header_html(
-            lang, back_url=f"TouchHub{langparam}", back_icon_only=True
+        start_response("200 OK", HTML_HEADERS)  # type: ignore[operator]
+        return self.render_template(
+            "hideconfig.html",
+            lang,
+            page_css="hideconfig",
+            header=Markup(self._touch_header_html(lang, back_url=f"TouchHub{langparam}", back_icon_only=True)),
         )
-
-        secret_text = _("Click on the \"Language:\" label 10 times in quick succession.")
-
-        page = (
-            self.genHTMLStart(lang)
-            + "\n"
-            "<head>\n"
-            f"  <title>{_('Hide Configuration')} \u2013 {_('Boxes.py')}</title>\n"
-            f"  {self.genHTMLMeta()}\n"
-            f"  {self.genHTMLThemeInit()}\n"
-            f"  {self.genHTMLCSS()}\n"
-            f"  {self.genHTMLTouchCSS()}\n"
-            f"  {self.genHTMLHideConfigCSS()}\n"
-            f"  {self.genHTMLJS()}\n"
-            f"  {self.genHTMLTouchJS()}\n"
-            f"  {self.genHTMLShopJS()}\n"
-            "</head>\n"
-            f'<body class="touch-hideconfig">\n'
-            f"\n{touch_header}\n\n"
-            '<div class="hc-body">\n'
-            f"  <h2>🔧 {_('Hide Configuration')}</h2>\n"
-            f"  <div class=\"hc-content\">\n"
-            f"    <h3>{_('What is this page?')}</h3>\n"
-            f"    <p>{_('When you select a shop, some configuration options are hidden from the menu to simplify the experience for customers. This includes:')}</p>\n"
-            f"    <ul>\n"
-            f"      <li>{_('Colors page')}</li>\n"
-            f"      <li>{_('Machine settings (including margin coefficient)')}</li>\n"
-            f"      <li>{_('Selection/Categories menu')}</li>\n"
-            f"      <li>{_('Shop selection dropdown')}</li>\n"
-            f"    </ul>\n"
-            f"    <p>{_('This streamlined view helps customers focus on creating their designs without being overwhelmed by technical settings.')}</p>\n"
-            f"    <h3>{_('How to unhide the menu')}</h3>\n"
-            f"    <p>{_('If you need to access the hidden configuration options, use the secret action:')}</p>\n"
-            '    <div class="hc-secret">\n'
-            f"      <strong>{secret_text}</strong>\n"
-            "    </div>\n"
-            f"    <p>{_('This will return you to the full menu with all configuration options visible.')}</p>\n"
-            "  </div>\n"
-            "  <div class=\"hc-actions\">\n"
-            f'    <button class="hc-btn" onclick="reactivateHiddenFeatures()">{_("Re-activate hidden feature")}</button>\n'
-            "  </div>\n"
-            "</div>\n\n"
-            "</body>\n</html>\n"
-        )
-        start_response("200 OK", [("Content-type", "text/html; charset=utf-8")])  # type: ignore[operator]
-        return [page.encode("utf-8")]

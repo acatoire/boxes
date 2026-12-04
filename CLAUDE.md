@@ -19,6 +19,7 @@ its reference SVG and photos, and many new generators (games, miniatures, labels
 | `boxes/generators/_template.py`             | Starting point for a new generator                                          |
 | `boxes/scripts/boxesserver.py`              | WSGI app (`BServer`): routing, static files, rendering                      |
 | `boxes/scripts/pages/*.py`                  | One mixin per web page; shared code in `base.py` and `header.py`            |
+| `boxes/scripts/pages/templates/`            | Jinja2 templates of the web pages (`base.html` layout)                      |
 | `static/`                                   | CSS/JS per page, `theme/*.json`, `shops/*.json`                             |
 | `tests/test_svg.py`                         | Renders every generator and compares byte-for-byte with its reference SVG   |
 | `examples.yml`                              | Extra test cases with non-default args, skipped/broken generators           |
@@ -68,8 +69,10 @@ attributes or module globals while rendering; use `Color.overridden({...})` for 
 parameters with metric defaults; use `self.thickness` and `self.burn` (e.g. `r - self.burn` for exact holes);
 `@restore` keeps the coordinate system, `@holeCol` switches to `INNER_CUT`.
 
-**Web UI** – page markup in a mixin under `boxes/scripts/pages/`, styling in that page's own CSS file in `static/`,
-behaviour in its JS file. No inline `<style>`. Escape every translated or user-provided string with `html.escape()`.
+**Web UI** – HTML lives in Jinja2 templates (`boxes/scripts/pages/templates/`, autoescaped); the page mixin in
+`boxes/scripts/pages/` only prepares data and calls `self.render_template(...)`. No multi-line HTML in Python
+f-strings: only tiny fragments, escaped with `html.escape()`. Styling in the page's own CSS file in `static/`,
+behaviour in its JS file, no inline `<style>`. Details in the `web-ui-page` skill.
 
 **Files** – every new `.py` file carries the GPL-3.0-or-later header (copy it from `_template.py`). No `eval()`.
 New dependencies must be added to `requirements.txt`, `pyproject.toml`, `documentation/src/install.rst`,

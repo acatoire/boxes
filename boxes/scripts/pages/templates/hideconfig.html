@@ -1,0 +1,31 @@
+{#
+  /hideconfig – explains which menus a shop hides and how to show them again.
+#}
+{% extends "base.html" %}
+{% block title %}{{ _("Hide Configuration") }} – {{ _("Boxes.py") }}{% endblock %}
+{% block content %}
+<div class="hc-body">
+  <h2>🔧 {{ _("Hide Configuration") }}</h2>
+  <div class="hc-content">
+    <h3>{{ _("What is this page?") }}</h3>
+    <p>{{ _("When you select a shop, some configuration options are hidden from the menu to simplify the experience for customers. This includes:") }}</p>
+    <ul>
+      <li>{{ _("Colors page") }}</li>
+      <li>{{ _("Machine settings (including margin coefficient)") }}</li>
+      <li>{{ _("Selection/Categories menu") }}</li>
+      <li>{{ _("Shop selection dropdown") }}</li>
+    </ul>
+    <p>{{ _("This streamlined view helps customers focus on creating their designs without being overwhelmed by technical settings.") }}</p>
+    <h3>{{ _("How to unhide the menu") }}</h3>
+    <p>{{ _("If you need to access the hidden configuration options, use the secret action:") }}</p>
+    <div class="hc-secret">
+      <strong>{{ _("Click on the \"Language:\" label 10 times in quick succession.") }}</strong>
+    </div>
+    <p>{{ _("This will return you to the full menu with all configuration options visible.") }}</p>
+  </div>
+  <div class="hc-actions">
+    <button class="hc-btn" onclick="reactivateHiddenFeatures()">{{ _("Re-activate hidden feature") }}</button>
+  </div>
+</div>
+
+{% endblock %}

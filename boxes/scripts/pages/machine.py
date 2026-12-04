@@ -14,6 +14,9 @@
 #   along with this program.  If not, see <http://www.gnu.org/licenses/>.
 from __future__ import annotations
 
+from markupsafe import Markup
+
+from boxes.scripts.pages.base import HTML_HEADERS
 from boxes.scripts.pages.header import TouchHeaderMixin
 
 
@@ -21,77 +24,15 @@ class MachineUIMixin(TouchHeaderMixin):
     """Mixin that renders the /machine (laser engraving zone) settings page."""
 
     def serveMachine(self, environ: object, start_response: object, lang: object) -> list[bytes]:
-        """Render the /machine settings page (touch style)."""
-        _ = lang.gettext  # type: ignore[attr-defined]
+        """Render the /machine settings page (template ``machine.html``)."""
         lang_name = lang.info().get("language", None)  # type: ignore[attr-defined]
         langparam = f"?language={lang_name}" if lang_name else ""
-
-        touch_header = self._touch_header_html(lang, back_url=f"TouchHub{langparam}", back_icon_only=True)
-
-        page = (
-            self.genHTMLStart(lang) + "\n"
-            "<head>\n"
-            f"  <title>{_('Machine')} \u2013 {_('Boxes.py')}</title>\n"
-            f"  {self.genHTMLMeta()}\n"
-            f"  {self.genHTMLThemeInit()}\n"
-            f"  {self.genHTMLCSS()}\n"
-            f"  {self.genHTMLTouchCSS()}\n"
-            f"  {self.genHTMLMachineCSS()}\n"
-            f"  {self.genHTMLJS()}\n"
-            f"  {self.genHTMLTouchJS()}\n"
-            f"  {self.genHTMLShopJS()}\n"
-            "</head>\n"
-            f'<body class="touch-machine" onload="initMachineConfigPanel(); initMachineRadios()">\n'
-            f"\n{touch_header}\n\n"
-            '<div class="ms-body">\n'
-            '  <div class="ms-title-row">\n'
-            f"    <h2>\u2699 {_('Machine')}</h2>\n"
-            '    <div class="ms-title-actions">\n'
-            f'      <button class="ms-reset-btn" onclick="resetMachineSettingsPage()">{_("Reset to default")}</button>\n'
-            f'      <button class="ms-save-btn" onclick="saveMachineSettingsPage()">{_("Save")}</button>\n'
-            "    </div>\n"
-            "  </div>\n"
-            f"  <p>{_('Set your laser engraving zone size. Used on the generator page to check if the design fits.')}</p>\n"
-            '  <div class="ms-section">\n'
-            f"    <h3>\U0001F4D0 {_('Custom size')}</h3>\n"
-            '    <div class="ms-dims">\n'
-            f'      <label>{_("Width (mm)")}<input type="number" id="machine-w" min="1" max="9999" step="1" value="297"></label>\n'
-            f'      <label>{_("Height (mm)")}<input type="number" id="machine-h" min="1" max="9999" step="1" value="210"></label>\n'
-            "    </div>\n"
-            "  </div>\n"
-            '  <div class="ms-section">\n'
-            f"    <h3>\U0001FAB5 {_('Wood size')}</h3>\n"
-            f'    <select id="machine-preset" class="ms-preset-select" hidden></select>\n'
-            f'    <div id="machine-preset-radios" class="ms-radio-list"></div>\n'
-            "  </div>\n"
-            '  <div class="ms-section">\n'
-            f"    <h3>\U0001F4B6 {_('Material pricing')}</h3>\n"
-            f"    <p style=\"font-size:.88em;color:#666;margin:0 0 10px\">{_('Select a material to get a cost estimate on the generator page.')}</p>\n"
-            f'    <select id="machine-material" class="ms-mat-select" hidden></select>\n'
-            f'    <div id="machine-material-radios" class="ms-radio-list"></div>\n'
-            "  </div>\n"
-            '  <div class="ms-section">\n'
-            f"    <h3>\U0001F4CA {_('Margin coefficient')}</h3>\n"
-            f"    <p style=\"font-size:.88em;color:#666;margin:0 0 10px\">{_('Multiply the material cost by this factor (e.g. 1.5 for a 50% margin).')}</p>\n"
-            '    <div class="ms-coef-row">\n'
-            f'      <label>{_("Coefficient")} : <input type="number" id="machine-margin-coef" min="1" max="100" step="0.1" value="2.0"></label>\n'
-            "    </div>\n"
-            "  </div>\n"
-            "</div>\n\n"
-            "<script>\n"
-            f"const MS_HOME_URL = 'TouchHub{langparam}';\n"
-            "function saveMachineSettingsPage() {\n"
-            "    window.location.href = MS_HOME_URL;\n"
-            "}\n"
-            "function resetMachineSettingsPage() {\n"
-            "    localStorage.removeItem('boxes-machine-config');\n"
-            "    initMachineConfigPanel();\n"
-            "    initMachineRadios();\n"
-            "    const btn = document.querySelector('.ms-reset-btn');\n"
-            "    if (btn) { const t = btn.textContent; btn.textContent = '\u2713'; setTimeout(() => { btn.textContent = t; }, 1200); }\n"
-            "}\n"
-            "</script>\n"
-            "</body>\n</html>\n"
+        home_url = f"TouchHub{langparam}"
+        start_response("200 OK", HTML_HEADERS)  # type: ignore[operator]
+        return self.render_template(
+            "machine.html",
+            lang,
+            page_css="machine",
+            header=Markup(self._touch_header_html(lang, back_url=home_url, back_icon_only=True)),
+            home_url=home_url,
         )
-        start_response("200 OK", [("Content-type", "text/html; charset=utf-8")])  # type: ignore[operator]
-        return [page.encode("utf-8")]

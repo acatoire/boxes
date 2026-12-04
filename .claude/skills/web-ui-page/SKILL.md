@@ -21,14 +21,38 @@ description: Add or change a page of the Boxes.py touch web UI – page mixin in
 | `pages/errors.py`      | HTML and SVG error pages                                                         |
 
 Every page mixin inherits from `TouchHeaderMixin` (and so from `PageBase`): shared helpers are real methods, never
-re-declared stubs. See `pages/hide_config.py` for a small complete page.
+re-declared stubs. See `pages/hide_config.py` + `pages/templates/hideconfig.html` for a small complete page.
+
+## HTML lives in Jinja2 templates
+
+Python prepares the data; the markup lives in `boxes/scripts/pages/templates/*.html` (Jinja2, see
+`pages/templating.py`). Every page extends `base.html`, which renders the `<head>`, the header bar and
+`<body class="touch-<page>">`; the page only fills `title`, `body_attrs` and `content` blocks.
+
+```python
+start_response("200 OK", HTML_HEADERS)
+return self.render_template(
+    "machine.html", lang,
+    page_css="machine",                       # static/machine.css and body class touch-machine
+    header=Markup(self._touch_header_html(lang, back_url=home_url, back_icon_only=True)),
+    home_url=home_url,                        # any extra variable the template needs
+)
+```
+
+- Autoescape is on: `{{ value }}` is HTML-escaped. Only wrap HTML you built and trust in `Markup(...)`.
+- Strings: `{{ _("Text") }}`; never concatenate translated fragments. Values for inline JS: `{{ value|tojson }}`.
+- Loops and conditions go in the template (`{% for %}`, `{% if %}`), not in Python string building.
+- Missing variables raise an error (`StrictUndefined`): pass everything the template uses.
+- Start each template with a `{# ... #}` comment listing its variables.
+- Python may still build *tiny* fragments (one `<option>`, one badge); anything longer belongs in a template.
+- Pages not migrated yet still build HTML with f-strings: when you touch one substantially, migrate it and check
+  the rendered HTML is unchanged (normalised for whitespace) before and after.
 
 ## Adding a page
 
 1. `boxes/scripts/pages/<page>.py`: a `<Page>UIMixin(TouchHeaderMixin)` with a
-   `serve<Page>(self, environ, start_response, lang) -> list[bytes]` method. Use `_ = lang.gettext` for every
-   user-visible string and set `<body class="touch-<page>">`.
-2. `static/<page>.css` for its styles, and `genHTML<Page>CSS()` in `PageBase` (`return self._stylesheet("<page>")`).
+   `serve<Page>(self, environ, start_response, lang) -> list[bytes]` method that calls `render_template`.
+2. `boxes/scripts/pages/templates/<page>.html` extending `base.html`, and `static/<page>.css` for its styles.
 3. Behaviour in an existing or new JS file in `static/`; no inline `<style>`, keep inline JS to small handlers.
 4. Register the mixin in the `BServer` bases and add the route in `serve()`.
 5. Link it from the header dropdown in `_touch_header_html` (add `data-hide-on-shop` if it is a configuration
@@ -38,16 +62,17 @@ re-declared stubs. See `pages/hide_config.py` for a small complete page.
 Existing pages and their CSS: hub `touch.css` (also holds the `:root` theme variables), generator `generator.css`,
 categories `categories.css`, colors `colors.css`, machine `machine.css`, hide configuration `hideconfig.css`.
 
-## HTML fragments (modals, dialogs, banners)
+## Fragments and long content
 
-Anything more than a few tags goes in a `.html` file next to the mixin, rendered with `string.Template`
-(`${name}` slots, never f-string braces) and cached with `functools.lru_cache`. Multi-language content goes in
-`.md` files rendered with `markdown.markdown(text, extensions=["extra"])`. Example:
-`boxes/scripts/pages/welcome/` (`welcome_modal.html`, `welcome_fr.md`, `welcome_en.md`).
+Reusable fragments (modals, dialogs, banners) are Jinja templates too, pulled in with `{% include %}`. Long
+multi-language content goes in `.md` files rendered with `markdown.markdown(text, extensions=["extra"])` and
+passed as `Markup`. The welcome modal (`pages/welcome/`) still uses `string.Template`; move it to Jinja when it
+is next changed.
 
 ## Security
 
-- `html.escape()` every translated, user-provided or query-string value before putting it in HTML or a template.
+- In templates, rely on autoescape and never `Markup()` user input. In remaining Python-built HTML, `html.escape()`
+  every translated, user-provided or query-string value.
 - Static files are served from `static/`; never build a filesystem path from the URL without checking it stays
   inside that folder.
 - Never mutate class attributes or module globals per request (see `Color.overridden()`).
