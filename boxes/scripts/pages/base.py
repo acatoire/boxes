@@ -15,9 +15,8 @@
 """Base class shared by every page mixin of the web UI.
 
 It declares the attributes that :class:`~boxes.scripts.boxesserver.BServer`
-sets, and implements the ``<head>`` building blocks (doctype, meta tags,
-stylesheets, scripts), the language selector and the generator tag badges.
-Page mixins inherit from it instead of re-declaring stubs.
+sets and renders the Jinja2 templates of ``pages/templates``. Page mixins
+inherit from it instead of declaring their own stubs.
 """
 from __future__ import annotations
 

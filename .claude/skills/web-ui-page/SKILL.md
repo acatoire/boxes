@@ -21,7 +21,7 @@ description: Add or change a page of the Boxes.py touch web UI – page mixin in
 | `pages/errors.py`      | HTML (`error.html`) and SVG error pages                                          |
 
 Every page mixin inherits from `TouchHeaderMixin` (and so from `PageBase`): shared helpers are real methods, never
-re-declared stubs. See `pages/hide_config.py` + `pages/templates/hideconfig.html` for a small complete page.
+copied stubs. See `pages/hide_config.py` + `pages/templates/hideconfig.html` for a small complete page.
 
 ## HTML lives in Jinja2 templates
 
