@@ -58,3 +58,44 @@ def test_server_invalid_color_does_not_leak() -> None:
     server.serve(environ, lambda status, headers: statuses.append(status))
     assert statuses and not statuses[0].startswith("200")
     assert _snapshot() == before
+
+
+def test_overridden_is_isolated_between_threads() -> None:
+    import threading
+
+    inside = threading.Event()
+    release = threading.Event()
+    seen_in_other_thread: list[list[float]] = []
+
+    def render_with_override() -> None:
+        with Color.overridden({"OUTER_CUT": "#00ff00"}):
+            assert Color.OUTER_CUT == [0.0, 1.0, 0.0]
+            inside.set()
+            release.wait(5)
+
+    def render_without_override() -> None:
+        inside.wait(5)
+        seen_in_other_thread.append(list(Color.OUTER_CUT))
+        release.set()
+
+    t1 = threading.Thread(target=render_with_override)
+    t2 = threading.Thread(target=render_without_override)
+    t1.start()
+    t2.start()
+    t1.join(5)
+    t2.join(5)
+
+    assert seen_in_other_thread == [list(Color.RED)]
+    assert Color.OUTER_CUT == Color.RED
+
+
+def test_class_assignment_still_changes_default() -> None:
+    original = Color.OUTER_CUT
+    try:
+        Color.OUTER_CUT = Color.BLUE
+        assert Color.OUTER_CUT == Color.BLUE
+        with Color.overridden({"OUTER_CUT": "#00ff00"}):
+            assert Color.OUTER_CUT == [0.0, 1.0, 0.0]
+        assert Color.OUTER_CUT == Color.BLUE
+    finally:
+        Color.OUTER_CUT = original
