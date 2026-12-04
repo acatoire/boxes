@@ -1,0 +1,39 @@
+{#
+  /categories (Selection) – choose which categories and labels are shown in the hub.
+  Variables: categories (list of {id, count, title}), labels (list of {tag, count}),
+             no_label_count, home_url.
+#}
+{% extends "base.html" %}
+{% block title %}{{ _("Selection") }} – {{ _("Boxes.py") }}{% endblock %}
+{% block body_attrs %} onload="initCategorySettingsPage()"{% endblock %}
+{% block content %}
+<div class="cat-body">
+  <div class="cat-title-row">
+    <h2>{{ _("Selection") }}</h2>
+    <div class="cat-title-actions">
+      <span id="sel-settings-status" style="display:none">✓</span>
+      <button class="cat-btn secondary" onclick="resetAllSelectionSettings()">{{ _("Show all") }}</button>
+      <button class="cat-btn" onclick="saveCategorySettingsExplicit()">{{ _("Save &amp; back")|safe }}</button>
+    </div>
+  </div>
+  <p>{{ _("Uncheck categories or labels to hide generators from the interface.") }}</p>
+
+  <h3 class="sel-section-title">{{ _("Categories") }}</h3>
+  <ul class="sel-list">
+{% for cat in categories %}
+    <li class="sel-item"><label class="sel-row"><input type="checkbox" data-cat-id="{{ cat.id }}" onchange="onCategoryCheckboxChange(this)" checked><span class="sel-count">{{ cat.count }}</span><span class="sel-label">{{ _(cat.title) }}</span></label></li>
+{% endfor %}
+  </ul>
+
+  <h3 class="sel-section-title">{{ _("Labels") }}</h3>
+  <ul class="sel-list">
+{% for label in labels %}
+    <li class="sel-item"><label class="sel-row"><input type="checkbox" data-label-id="{{ label.tag }}" onchange="onLabelCheckboxChange(this)" checked><span class="sel-count">{{ label.count }}</span><span class="sel-label">{{ label.tag }}</span></label></li>
+{% endfor %}
+    <li class="sel-item"><label class="sel-row"><input type="checkbox" data-label-id="__no_label__" onchange="onLabelCheckboxChange(this)" checked><span class="sel-count">{{ no_label_count }}</span><span class="sel-label sel-nolabel">{{ _("No label") }}</span></label></li>
+  </ul>
+<script>const CAT_HOME_URL = {{ home_url|tojson }};</script>
+  <p class="sel-help-note"><strong>{{ _("How filtering works:") }}</strong> {{ _('Categories are applied first — only generators from checked categories are shown. Labels then refine the result: a generator is visible if at least one of its labels is checked. Generators with no label are controlled by the "No label" toggle.') }}</p>
+</div>
+
+{% endblock %}

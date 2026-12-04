@@ -1,7 +1,8 @@
 {#
   Layout shared by every page.
   Variables: _, static_url, html_lang, langparam, assets (from PageBase.render_template),
-             header (Markup of the header bar), page_css (name of the page stylesheet).
+             header (Markup of the header bar), page_css (name of the page stylesheet),
+             body_class (optional, default "touch-<page_css>").
   Blocks:    title, body_attrs, content.
 #}
 <!DOCTYPE html><html{% if html_lang %} lang="{{ html_lang }}"{% endif %}>
@@ -16,7 +17,7 @@
   {{ assets.touch_js }}
   {{ assets.shop_js }}
 </head>
-<body class="touch-{{ page_css }}"{% block body_attrs %}{% endblock %}>
+<body class="{{ body_class|default("touch-" ~ page_css) }}"{% block body_attrs %}{% endblock %}>
 
 {{ header }}
 
