@@ -255,7 +255,7 @@ function loadParamsFromJson(input) {
             window._suppressPreview = false;
             if (typeof refreshPreview === 'function') refreshPreview();
         } catch (_) {
-            alert('Invalid JSON file.');
+            alert(bxT('Invalid JSON file.'));
         }
     };
     reader.readAsText(file);

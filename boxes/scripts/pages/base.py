@@ -24,13 +24,15 @@ from typing import Any
 
 from markupsafe import Markup
 
+from boxes.i18n import N_
+from boxes.scripts.pages.js_strings import JS_MSGIDS
 from boxes.scripts.pages.templating import environment
 
 # Special generator tags: tag -> (emoji, tooltip)
 SPECIAL_TAGS: dict[str, tuple[str, str]] = {
-    "unstable": ("⚠", "Unstable – may not work correctly"),
-    "wip": ("🚧", "Work in progress"),
-    "new": ("✨", "New generator"),
+    "unstable": ("⚠", N_("Unstable – may not work correctly")),
+    "wip": ("🚧", N_("Work in progress")),
+    "new": ("✨", N_("New generator")),
 }
 
 # Standard headers for HTML pages.
@@ -62,14 +64,16 @@ class PageBase:
     def _template_values(self, lang: object) -> dict[str, Any]:
         """Variables available to every template and fragment."""
         lang_name = lang.info().get("language", None)  # type: ignore[attr-defined]
+        gettext = lang.gettext  # type: ignore[attr-defined]
         return {
-            "_": lang.gettext,  # type: ignore[attr-defined]
+            "_": gettext,
             "static_url": self.static_url,
             "html_lang": lang_name.replace("_", "-") if lang_name else "",
             "langparam": f"?language={lang_name}" if lang_name else "",
             "languages": self.getLanguages(),
             "current_language": lang_name or "",
             "special_tags": SPECIAL_TAGS,
+            "js_strings": {msgid: gettext(msgid) for msgid in JS_MSGIDS},
         }
 
     def render_fragment(self, template: str, lang: object, /, **context: Any) -> Markup:
@@ -83,7 +87,7 @@ class PageBase:
 
         Every template gets ``_`` (gettext), ``static_url``, ``html_lang``,
         ``langparam`` (``?language=xx`` or ``""``), ``languages``,
-        ``current_language`` and ``special_tags``. *context* adds or overrides
+        ``current_language``, ``special_tags`` and ``js_strings``. *context* adds or overrides
         variables; wrap pre-built HTML in :class:`markupsafe.Markup`.
         """
         values = self._template_values(lang)

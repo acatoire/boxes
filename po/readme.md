@@ -1,101 +1,42 @@
 # Translation files
 
-## Overview
+Boxes.py uses GNU gettext. The web server loads the compiled `.mo` files at startup.
 
-This directory contains the gettext translation files for Boxes.py.
+| File                                       | Purpose                                                               |
+|--------------------------------------------|-----------------------------------------------------------------------|
+| `boxes.py.pot`                             | Template: every translatable string, extracted from the sources       |
+| `<lang>.po`                                | Translations of one language (`de`, `en`, `fr`, `zh_CN`)              |
+| `../locale/<lang>/LC_MESSAGES/boxes.py.mo` | Compiled translations, loaded by the server                           |
 
-| File                                       | Purpose                                                              |
-|--------------------------------------------|----------------------------------------------------------------------|
-| `boxes.py.pot`                             | Master template – all translatable strings extracted from the source |
-| `<lang>.po`                                | Human-readable translations for each language                        |
-| `../locale/<lang>/LC_MESSAGES/boxes.py.mo` | Compiled binary loaded by the server at runtime                      |
+`en.po` only holds English rewordings of upstream texts; leave its `msgstr` empty to keep the source text.
 
-Supported languages: `de` (German), `en` (English), `fr` (French), `zh_CN` (Simplified Chinese).
+## Where strings come from
 
----
+- Python: `_("...")`, and `N_("...")` (from `boxes/i18n.py`) for strings stored in constants and translated later.
+- Jinja2 templates of the web UI (`boxes/scripts/pages/templates/`): `{{ _("...") }}`.
+- JavaScript: texts listed in `boxes/scripts/pages/js_strings.py`, read in JS with `bxT("...", {name: value})`.
+- Generators: class docstrings, `description` and argparse `help` texts.
 
-## ⚠️ Zanata is dead – do not use it
+## Workflow
 
-The original workflow relied on **Zanata** as an online translation platform.
-**Zanata has been unmaintained since August 2018** and the platform is no longer
-operational – the website does not respond and the project repository
-(`github.com/zanata/zanata-platform`) has been archived.
+Needs the GNU gettext tools (`xgettext`, `msgmerge`, `msgfmt`).
 
-> Do **not** use `zanata-cli push` / `zanata-cli pull`.
-> All translation work is now done directly in the `.po` files in this directory.
-
----
-
-## How to update translations
-
-### 1 – Regenerate the `.pot` template after source changes
-
-Run this from the repo root whenever you add or change a user-visible string
-(generator description, argparse `help=`, UI label in `boxesserver.py`,
-color role label in `Color.py`, …):
-
-```powershell
-python scripts/boxes2pot po/boxes.py.pot
-```
-
-`boxes2pot` instantiates every generator, reads their argparsers, and also
-calls `readServerStrings()` to capture UI strings from the web server and
-`Color.ROLE_LABELS`.
-
-### 2 – Merge new strings into every `.po` and recompile `.mo`
-
-```powershell
+```bash
+python scripts/boxes2pot po/boxes.py.pot     # generators + Jinja templates
+xgettext -L Python -kN_ -j --from-code=utf-8 -o po/boxes.py.pot boxes/*.py boxes/scripts/pages/*.py \
+    scripts/boxesserver scripts/boxes      # Python sources
+python scripts/update_po.py                  # merge into every .po, compile the .mo files
+# fill the empty msgstr (and review the "#, fuzzy" ones) in po/<lang>.po, then:
 python scripts/update_po.py
 ```
 
-This script:
+When an English text changes, `msgmerge` keeps the old translation as a `#, fuzzy` suggestion. Fuzzy entries are not
+used until a translator checks them and removes the flag.
 
-- Parses the freshly generated `boxes.py.pot`
-- Adds any missing `msgid` entries (with empty `msgstr ""`) to each `.po`
-- Recompiles every `.mo` binary under `locale/`
-- Prints a summary: `+N new strings | translated/total | .mo written`
+`tests/test_translations.py`, run in CI, fails when a web UI string is missing from `boxes.py.pot`, when the French
+UI has an untranslated or fuzzy string, or when a compiled `.mo` does not match its `.po`.
 
-### 3 – Fill in the translations
+## Adding a language
 
-Open the relevant `.po` file (e.g. `po/fr.po`) and fill in the `msgstr` for
-every entry where it is empty. Each block looks like:
-
-```po
-#. color role label for OUTER_CUT
-#: boxes/Color.py
-msgid "Outer Cut"
-msgstr "Découpe extérieure"
-```
-
-### 4 – Recompile after editing a `.po`
-
-```powershell
-python scripts/update_po.py
-```
-
-Run this again so the `.mo` files pick up the new `msgstr` values.
-The server reads the `.mo` at startup – restart it to see the changes.
-
----
-
-## Adding a new language
-
-1. Copy an existing `.po` as a starting point:
-   ```powershell
-   Copy-Item po\en.po po\es.po
-   ```
-2. Edit the header in `po/es.po` (language code, team, etc.).
-3. Add `"es"` to the `LANGUAGES` tuple in `scripts/update_po.py`.
-4. Run `python scripts/update_po.py` to compile the `.mo`.
-
----
-
-## Quick-reference cheat sheet
-
-```powershell
-# Full workflow after touching any source string:
-python scripts/boxes2pot po/boxes.py.pot
-python scripts/update_po.py
-# Edit po/<lang>.po to fill msgstr values
-python scripts/update_po.py   # recompile .mo
-```
+Create `po/<lang>.po` with `msginit -i po/boxes.py.pot -l <lang> -o po/<lang>.po`, translate it, then run
+`python scripts/update_po.py`. The server lists every language that has a `.mo` file.

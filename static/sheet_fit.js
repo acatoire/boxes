@@ -49,13 +49,13 @@ function _renderPartsDetails() {
     }
     const total = _svgParts.reduce((s, p) => s + p.w * p.h, 0);
     const cfg = loadMachineConfig();
-    summary.textContent = `\ud83e\udde9 ${_svgParts.length} part${_svgParts.length > 1 ? 's' : ''}`
+    summary.textContent = '\ud83e\udde9 ' + bxT(_svgParts.length > 1 ? '{count} parts' : '{count} part', {count: _svgParts.length})
         + ` \u2022 ${(total / 1_000_000).toLocaleString(undefined, {minimumFractionDigits: 2, maximumFractionDigits: 2})} m\u00b2`;
     const rows = _svgParts.map((p, i) =>
         `<tr><td>${i + 1}</td><td>${p.w.toFixed(1)} \u00d7 ${p.h.toFixed(1)} mm</td>`
         + `<td>${(p.w * p.h / 1_000_000).toFixed(3)} m\u00b2</td></tr>`).join('');
     list.innerHTML =
-        `<div class="parts-info-sheet">\ud83d\udccf Sheet: ${cfg.w} \u00d7 ${cfg.h} mm`
+        `<div class="parts-info-sheet">\ud83d\udccf ${bxT('Sheet:')} ${cfg.w} \u00d7 ${cfg.h} mm`
         + ` (${(cfg.w * cfg.h / 1_000_000).toFixed(3)} m\u00b2 = 1m\u00b2/${Math.round(1_000_000 / (cfg.w * cfg.h))})</div>`
         + `<table><tbody>${rows}</tbody></table>`;
     box.style.display = '';
@@ -68,8 +68,8 @@ function _partsSheetEstimate(mw, mh) {
     if (!allFit) return null;
     const area = _svgParts.reduce((s, p) => s + p.w * p.h, 0);
     const sheets = Math.max(1, Math.ceil(area / (mw * mh * PACKING_EFFICIENCY)));
-    if (sheets === 1) return {ok: true, text: '\u2705 Fits on 1 sheet'};
-    return {ok: false, text: `\u26a0\ufe0f Needs ~${sheets} sheets (estimated from ${_svgParts.length} parts)`};
+    if (sheets === 1) return {ok: true, text: '\u2705 ' + bxT('Fits on 1 sheet')};
+    return {ok: false, text: '\u26a0\ufe0f ' + bxT('Needs ~{count} sheets (estimated from {parts} parts)', {count: sheets, parts: _svgParts.length})};
 }
 /** Total area (m2) of all parts; falls back to the whole drawing area. */
 function _usedAreaM2() {
@@ -144,7 +144,7 @@ function _renderMaterialRadios() {
     const box = document.getElementById('machine-material-radios');
     if (!sel || !box) return;
     const cfg = loadMachineConfig();
-    let html = _radioRow('machine-material-r', '', !cfg.material, 'Turn off material calculation', '');
+    let html = _radioRow('machine-material-r', '', !cfg.material, bxT('Turn off material calculation'), '');
     for (const m of MATERIALS) {
         html += _radioRow('machine-material-r', m.id, cfg.material === m.id, m.label,
             `${m.price_per_m2} \u20ac/m\u00b2`);
