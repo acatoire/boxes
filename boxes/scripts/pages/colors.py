@@ -1,34 +1,16 @@
-﻿# Copyright (C) 2016-2017 Florian Festi
+# Copyright (C) 2016-2017 Florian Festi
 #
 #   This program is free software: you can redistribute it and/or modify
 #   it under the terms of the GNU General Public License as published by
 #   the Free Software Foundation, either version 3 of the License, or
 #   (at your option) any later version.
 from __future__ import annotations
-pass
-class ColorsUIMixin:
+
+from boxes.scripts.pages.header import TouchHeaderMixin
+
+
+class ColorsUIMixin(TouchHeaderMixin):
     """Mixin that renders the /settings (Colors) page in touch style."""
-    static_url: str
-    def genHTMLStart(self, lang: object) -> str:
-        raise NotImplementedError
-    def genHTMLMeta(self) -> str:
-        raise NotImplementedError
-    def genHTMLCSS(self) -> str:
-        raise NotImplementedError
-    def genHTMLJS(self) -> str:
-        raise NotImplementedError
-    def genHTMLTouchCSS(self) -> str:
-        raise NotImplementedError
-    def genHTMLColorsCSS(self) -> str:
-        raise NotImplementedError
-    def genHTMLTouchJS(self) -> str:
-        raise NotImplementedError
-    def genHTMLShopJS(self) -> str:
-        raise NotImplementedError
-    def genHTMLThemeInit(self) -> str:
-        raise NotImplementedError
-    def _touch_header_html(self, lang: object, back_url: str = "", back_icon_only: bool = False, center_html: str = "", show_dropdown: bool = True) -> str:
-        raise NotImplementedError
     def _colorPreviewSVG(self) -> str:
         """Build a small inline SVG example that uses every color role.
 

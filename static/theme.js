@@ -17,7 +17,7 @@
 
    A small synchronous "cache" of the last-applied theme's CSS vars is
    also kept in localStorage (`boxes-theme-cache`) so an inline snippet
-   emitted in <head> (see genHTMLThemeInit() in home_touch.py) can
+   emitted in <head> (see genHTMLThemeInit() in pages/base.py) can
    re-apply it *before* the stylesheets paint, avoiding a flash of the
    wrong theme while the theme JSON is being fetched.
    ================================================================ */
