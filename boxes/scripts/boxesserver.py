@@ -137,7 +137,7 @@ class BServer(
     This class handles routing, static files and rendering; the HTML of each
     page comes from a mixin in :mod:`boxes.scripts.pages`:
 
-    * ``base``        – shared ``<head>`` assets, language selector, tag badges
+    * ``base``        – template rendering (``render_template``, ``render_fragment``)
     * ``header``      – header bar shared by every page
     * ``hub``         – home page (``/``, ``/TouchHub``) with the welcome modal
     * ``generator``   – generator form and preview (``/<GeneratorName>``)
