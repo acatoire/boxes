@@ -1,0 +1,149 @@
+{#
+  /<Generator> – description and configuration form of one generator, live preview.
+  Variables: name, doc, description_html (Markup), image_url, no_img_msg,
+             breadcrumb ({group_id, title} or None), action, sections, presets,
+             default_role_colors, tabs (Markup, header center).
+  sections: list of {super ({id, title} or None),
+                     groups: [{id, title, nested, collapsed, rows}]}.
+  rows: {name, label, help_html (Markup or ""), input} where input.kind is
+        custom (input.html), textarea (value, cols, rows), select (options) or text (value).
+#}
+{% extends "base.html" %}
+{% from "_macros.html" import alternate_links with context %}
+{% macro arg_row(row) %}
+<tr><td id="{{ row.name }}_id">
+{%- if row.help_html %}<label for="{{ row.name }}" class="help-label" onclick="openHelpModal('{{ row.name }}_description')">{{ row.label }}</label>
+{%- else %}<label for="{{ row.name }}">{{ row.label }}</label>{% endif -%}
+</td><td>
+{%- set i = row.input %}
+{%- if i.kind == "custom" %}{{ i.html }}
+{%- elif i.kind == "textarea" %}<textarea name="{{ row.name }}" id="{{ row.name }}" aria-labeledby="{{ row.name }}_id {{ row.name }}_description" cols="{{ i.cols }}" rows="{{ i.rows }}">{{ i.value }}</textarea>
+{%- elif i.kind == "select" %}<select name="{{ row.name }}" id="{{ row.name }}" aria-labeledby="{{ row.name }}_id {{ row.name }}_description" size="1">
+{% for value, label, selected in i.options %}
+    <option value="{{ value }}"{% if selected %} selected="selected"{% endif %}>{{ label }}</option>
+{% endfor %}
+</select>
+{%- else %}<input name="{{ row.name }}" id="{{ row.name }}" aria-labeledby="{{ row.name }}_id {{ row.name }}_description" type="text" value="{{ i.value }}">
+{%- endif -%}
+</td><td id="{{ row.name }}_description" style="display:none">{{ row.help_html }}</td></tr>
+{% endmacro %}
+{% block title %}{{ _("%s - Boxes")|format(_(name)) }}{% endblock %}
+{% block head_meta %}{{ alternate_links() }}{% endblock %}
+{% block head_scripts %}
+{% if presets %}
+  <script>var GENERATOR_TEMPLATES={{ presets|tojson }};</script>
+{% endif %}
+  <script>var DEFAULT_ROLE_COLORS={{ default_role_colors|tojson }};</script>
+  <script src="{{ static_url }}/generator.js"></script>
+{% endblock %}
+{% block body_attrs %} onload="initTouchArgs(0)"{% endblock %}
+{% block content %}
+<div class="touch-args-body">
+  <div class="gen-doc-row">
+{% if breadcrumb %}
+    <div class="gen-category-breadcrumb"><a class="gen-bc-cat" href="TouchHub" onclick="thNavToGroup({{ breadcrumb.group_id }});return false;">{{ _(breadcrumb.title) }}</a><span class="gen-bc-sep"> › </span><span class="gen-bc-name">{{ name }}</span></div>
+{% endif %}
+    <p class="touch-gen-doc">{{ _(doc) if doc else "" }}</p>
+  </div>
+  <div id="tab-description" class="tab-panel">
+    <div class="description">
+      {{ description_html }}
+      <div>
+        {# no_img_msg is a trusted msgid whose quotes are already &quot; entities #}
+        <img style="width:100%;max-width:480px;" src="{{ image_url }}"
+             onerror="this.parentElement.innerHTML = '{{ no_img_msg|safe }}';" alt="Picture of box.">
+      </div>
+    </div>
+  </div>
+
+  <div id="tab-configuration" class="tab-panel" style="display:none">
+<div class="controls-bar">
+{% if presets %}
+  <select id="template-select" class="template-select" onchange="applyTemplatePreset(this.value)"><option value="">{{ _("Load template") }}…</option>
+{% for preset in presets %}
+<option value="{{ loop.index0 }}">{{ preset.name }}</option>
+{% endfor %}
+</select>
+  <span class="controls-bar-sep"></span>
+{% endif %}
+  <div id="preview-ctrl-card" class="preview-ctrl-card">
+    <button type="button" title="{{ _("Zoom out") }}" onclick="preview_scale/=1.2; setPreviewZoom(preview_scale);">🔍➖</button>
+    <button type="button" title="{{ _("Zoom in") }}" onclick="preview_scale*= 1.2; setPreviewZoom(preview_scale);">🔍➕</button>
+    <button type="button" title="{{ _("Reset zoom") }}" onclick="preview_scale=100; setPreviewZoom(preview_scale);">↺</button>
+    <label class="preview-fill-toggle" title="{{ _("Show SOLID_FILL colored areas filled in, preview only -- the cut file is unaffected") }}"><input type="checkbox" id="preview-fill-toggle" checked onchange="onPreviewFillToggleChange()"> {{ _("Show fill") }}</label>
+  </div>
+  <div id="surface-info-bar" class="surface-info-bar"></div>
+  <div id="price-info-bar" class="price-info-bar"></div>
+  <div id="fit-info-bar" class="fit-info-bar"></div>
+  <details id="parts-info-details" class="parts-info-details" style="display:none"><summary></summary><div class="parts-info-list"></div></details>
+</div>
+    <div class="config-layout">
+      <div class="config-form">
+        <form id="arguments" action="{{ action }}" method="GET" rel="nofollow">
+{% for section in sections %}
+{% if section.super %}
+<h3 id="h-{{ section.super.id }}" data-id="{{ section.super.id }}" role="button" aria-expanded="true" tabindex="0" class="toggle open settings-supergroup-title">{{ _(section.super.title) }}</h3>
+<div role="presentation" id="{{ section.super.id }}" class="settings-supergroup">
+{% endif %}
+{% for group in section.groups %}
+{% if group.nested %}
+<h3 class="settings-subgroup-title">{{ _(group.title) }}</h3>
+<table role="presentation" id="{{ group.id }}">
+{% else %}
+<h3 id="h-{{ group.id }}" data-id="{{ group.id }}" role="button" aria-expanded="{{ "false" if group.collapsed else "true" }}" tabindex="0" class="{{ "toggle" if group.collapsed else "toggle open" }}">{{ _(group.title) }}</h3>
+<table role="presentation" id="{{ group.id }}"{% if group.collapsed %} style="display:none"{% endif %}>
+{% endif %}
+{% for row in group.rows %}{{ arg_row(row) }}{% endfor %}
+</table>
+{% endfor %}
+{% if section.super %}
+</div>
+{% endif %}
+{% endfor %}
+          <input type="hidden" name="language" id="language" value="{{ current_language }}">
+        </form>
+      </div>
+      <div id="preview" class="config-preview">
+        <div id="preview-container" class="preview-container">
+          <div id="preview-loading" class="preview-loading" role="status" aria-label="Loading…"></div>
+          <figure id="preview_figure">
+            <img id="preview_img" style="width:100%" src="{{ static_url }}/nothing.png">
+            <div id="preview_svg_inline" style="width:100%;display:none"></div>
+          </figure>
+        </div>
+      </div>
+    </div>
+  </div>
+
+</div><!-- /touch-args-body -->
+
+<!-- Sticky bottom action bar -->
+<div class="touch-action-bar">
+  <button class="touch-action-btn" data-render="1" data-target="_blank">{{ _("Generate") }}</button>
+  <span id="slide-me-wrap" class="slide-me-wrap"
+        title="{{ _("Drag this onto your laser software -- works regardless of the Show fill toggle") }}">
+    <img id="slide-me-icon" class="slide-me-icon" draggable="true"
+         alt="{{ _("Slide me") }}" src="{{ static_url }}/nothing.png">
+    <span class="slide-me-label" aria-hidden="true">{{ _("Grab me") }}</span>
+  </span>
+  <button class="touch-action-btn secondary" data-render="2" data-target="_self">{{ _("Download") }}</button>
+  <button class="touch-action-btn secondary" data-render="0" data-target="_self">{{ _("URL") }}</button>
+  <button class="touch-action-btn secondary" data-render="3" data-target="_blank">{{ _("QR") }}</button>
+  <button class="touch-action-btn secondary" type="button" onclick="saveParamsAsJson()">{{ _("Save") }}</button>
+  <label class="touch-action-btn secondary" style="cursor:pointer;">{{ _("Import") }}<input type="file" accept=".json" style="display:none" onchange="loadParamsFromJson(this)"></label>
+</div>
+
+<!-- Help modal -->
+<div id="help-modal" class="help-modal-overlay" onclick="closeHelpModal()">
+  <div class="help-modal-box" onclick="event.stopPropagation()">
+    <div id="help-modal-content" class="help-modal-content"></div>
+    <button type="button" class="stepper-btn help-modal-close" onclick="closeHelpModal()">Close</button>
+  </div>
+</div>
+
+<!-- Image modal -->
+<div id="img-modal" class="img-modal-overlay" onclick="closeImgModal()">
+  <img id="img-modal-img" src="" alt="">
+</div>
+
+{% endblock %}

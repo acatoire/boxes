@@ -15,8 +15,6 @@
 """Error pages shown when a generator cannot be rendered."""
 from __future__ import annotations
 
-import html
-
 import boxes
 from boxes.scripts.pages.base import PageBase
 
@@ -26,20 +24,9 @@ class ErrorPagesMixin(PageBase):
 
     def genPageError(self, name: str, e: Exception, lang: object) -> list[bytes]:
         """Generates an error page."""
-        _ = lang.gettext  # type: ignore[attr-defined]
-        h = f"""{self.genHTMLStart(lang)}
-<head>
-  <title>{_("Error generating %s") % _(name)}</title>
-  {self.genHTMLMeta()}
-  <meta name="robots" content="noindex">
-</head>
-<body>
-<h1>{_("An error occurred!")}</h1>
-"""
-        for s in str(e).split("\n"):
-            h += f"<p>{html.escape(s)}</p>\n"
-        h += "</body></html>"
-        return [h.encode("utf-8")]
+        return self.render_template(
+            "error.html", lang, name=name, lines=str(e).split("\n")
+        )
 
     def genPageErrorSVG(self, name: str, e: Exception, lang: object) -> object:
         """Generates an SVG error page."""

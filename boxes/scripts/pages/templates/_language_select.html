@@ -1,0 +1,9 @@
+{#
+  Language dropdown: reloads the current page with ?language=<code>.
+  Variables: languages (list of codes), current_language.
+#}
+<select name="language" onchange="var v=this.value;var p=window.location.pathname;window.location.href=p+(v?('?language='+encodeURIComponent(v)):'');">
+{% for code in languages %}
+  <option value="{{ code }}"{% if code == current_language %} selected{% endif %}>{{ code }}</option>
+{% endfor %}
+</select>

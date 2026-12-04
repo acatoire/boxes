@@ -1,0 +1,62 @@
+{#
+  /settings – stroke color per laser role, UI theme, live preview.
+  Variables: left_roles, right_roles (lists of {role, label, hex}),
+             named_colors (list of (name, hex)), hexes (role -> current hex).
+#}
+{% extends "base.html" %}
+{% macro color_row(row) %}
+  <div class="cs-row">
+    <div class="cs-label-swatch">
+      <label for="color_{{ row.role }}">{{ row.label }}</label>
+      <span class="color-swatch" style="background: {{ row.hex }}"></span>
+    </div>
+    <select class="cs-select" id="color_{{ row.role }}" data-role="{{ row.role }}" onchange="onColorChange(this)">
+{% for name, value in named_colors %}
+        <option value="{{ value }}"{% if value == row.hex %} selected{% endif %}>{{ name }} ({{ value }})</option>
+{% endfor %}
+    </select>
+  </div>
+{% endmacro %}
+{% block title %}{{ _("Colors") }} – {{ _("Boxes.py") }}{% endblock %}
+{% block body_attrs %} onload="initColorSettingsPage()"{% endblock %}
+{% block content %}
+<div class="cs-body">
+  <h2>{{ _("Colors") }}</h2>
+  <p>{{ _("Choose the SVG stroke color for each laser operation. Changes are saved instantly in your browser.") }}</p>
+  <div class="cs-theme-section">
+    <h3 style="margin:0;padding:0;width:auto;cursor:default;">🎨 {{ _("UI Theme") }}</h3>
+    <p style="margin:0;color:var(--th-text-muted);font-size:.9em;">{{ _("Pick a color theme for the whole interface (background, buttons, headers).") }}</p>
+    <div class="cs-theme-row">
+      <select id="theme-select" class="cs-select" style="width:auto" onchange="onThemeChange(this)"></select>
+      <span id="theme-settings-status" style="display:none">{{ _("Saved.") }}</span>
+      <button class="cs-btn secondary" onclick="resetThemeSettings()">{{ _("Reset to default") }}</button>
+    </div>
+  </div>
+  <label class="cs-toggle-label"><input type="checkbox" id="cs-show-fill" onchange="toggleShowFill()"> {{ _("Show filled areas in preview") }}</label>
+  <div class="cs-layout">
+    <div class="cs-column">
+{% for row in left_roles %}{{ color_row(row) }}{% endfor %}
+    </div>
+    <div class="cs-preview-column">
+      <div class="cs-label-swatch">
+        <label>{{ _("Live preview") }}</label>
+      </div>
+      <div class="cs-preview">
+{% include "_colors_preview.html" %}
+      </div>
+    </div>
+    <div class="cs-column">
+{% for row in right_roles %}{{ color_row(row) }}{% endfor %}
+    </div>
+  </div>
+  <div class="cs-actions">
+    <button class="cs-btn" onclick="saveColorSettingsExplicit()">{{ _("Save") }}</button>
+    <button class="cs-btn secondary" onclick="exportColorSettings()">{{ _("Export JSON") }}</button>
+    <button class="cs-btn secondary" onclick="document.getElementById('import-file').click()">{{ _("Import JSON") }}</button>
+    <input type="file" id="import-file" accept=".json,application/json" onchange="importColorSettings(this)">
+    <button class="cs-btn secondary" onclick="resetColorSettings()">{{ _("Reset to defaults") }}</button>
+    <span id="color-settings-status" style="display:none">{{ _("Saved.") }}</span>
+  </div>
+</div>
+
+{% endblock %}
