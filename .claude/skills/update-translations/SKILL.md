@@ -5,7 +5,8 @@ description: Refresh Boxes.py translations after adding or changing user-visible
 
 # Update translations
 
-Strings are marked with `_("...")` (web pages use `_ = lang.gettext`). Generator class docstrings, `description`
+Strings are marked with `_("...")`: in Python (`_ = lang.gettext`) and in Jinja templates (`{{ _("...") }}`, the
+`_` variable is provided by `PageBase.render_template`). `xgettext -L Python` extracts both. Generator class docstrings, `description`
 and argparse `help` texts are extracted too. Supported languages live in `locale/<lang>/LC_MESSAGES/`
 (currently `de`, `en`, `fr`, `zh_CN`).
 
@@ -15,7 +16,8 @@ and argparse `help` texts are extracted too. Supported languages live in `locale
 
    ```bash
    python scripts/boxes2pot po/boxes.py.pot
-   xgettext -L Python -j --from-code=utf-8 -o po/boxes.py.pot boxes/*.py scripts/boxesserver scripts/boxes
+   xgettext -L Python -j --from-code=utf-8 -o po/boxes.py.pot boxes/*.py boxes/scripts/pages/*.py \
+       boxes/scripts/pages/templates/*.html scripts/boxesserver scripts/boxes
    ```
 
 2. Merge it into every `.po` and recompile the `.mo` files (needs `pip install babel`):
