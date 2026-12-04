@@ -14,7 +14,6 @@
 #   You should have received a copy of the GNU General Public License
 #   along with this program.  If not, see <http://www.gnu.org/licenses/>.
 
-from datetime import date
 
 from boxes import *
 
@@ -82,7 +81,7 @@ See also LBeam that can serve as compact BurnTest and FlexTest for testing flex 
         font_meta = font.copy()
         font_meta["fontsize"] = font["fontsize"] * 0.75
 
-        today = date.today().strftime("%Y-%m-%d")
+        today = self.dateStamp()
 
         x, s = self.x, self.step
         t = self.thickness
