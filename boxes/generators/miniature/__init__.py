@@ -15,7 +15,6 @@
 
 from __future__ import annotations
 
-import datetime
 import pathlib
 from types import SimpleNamespace
 from typing import Protocol, cast
@@ -345,7 +344,7 @@ class MiniatureWorkshop(Boxes):
         ctx.set_font("sans-serif")
         date_inset = margin / 2.0
         self.text(
-            datetime.date.today().isoformat(),
+            self.dateStamp(),
             x=max_x + margin - date_inset,
             y=min_y - margin + date_inset,
             align="bottom right",

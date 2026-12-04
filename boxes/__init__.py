@@ -363,6 +363,21 @@ class Boxes:
         """
         self.ctx.set_font(style, bold, italic, as_path)
 
+    REPRODUCIBLE_DATE_STAMP = "YYYY-MM-DD"
+
+    def dateStamp(self, fmt: str = "%Y-%m-%d") -> str:
+        """Date to etch on the parts.
+
+        Uses ``metadata["creation_date"]``. In reproducible mode (tests,
+        reference SVGs) a fixed placeholder of the same length is returned
+        instead, so the output does not change from one day to the next.
+        """
+        if self.metadata["reproducible"]:
+            return self.REPRODUCIBLE_DATE_STAMP
+        creation_date = self.metadata["creation_date"]
+        assert isinstance(creation_date, datetime.datetime)
+        return creation_date.strftime(fmt)
+
     def open(self):
         """
         Prepare for rendering
