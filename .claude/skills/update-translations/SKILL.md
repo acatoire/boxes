@@ -29,7 +29,8 @@ argparse `help`) and the Jinja templates; `xgettext -L Python -kN_` extracts the
    ```
 
 3. Translate the new empty `msgstr` entries in the `.po` files and review the `#, fuzzy` ones (old translation of
-   a changed English text: fix it and remove the flag). French must cover the whole web UI:
+   a changed English text: fix it and remove the flag). French must be complete (web UI and every
+   generator text), `de` and `zh_CN` must cover the web UI, and no `#, fuzzy` entry may remain:
    `tests/test_translations.py` fails otherwise. Then run `python scripts/update_po.py` again to rebuild the `.mo`.
 4. Restart the server and check the page with `?language=fr`.
 

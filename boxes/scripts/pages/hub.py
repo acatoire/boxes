@@ -16,6 +16,7 @@
 from __future__ import annotations
 
 import functools
+import inspect
 from pathlib import Path
 from typing import Any
 
@@ -49,7 +50,7 @@ class HubPageMixin(TouchHeaderMixin):
                 "generators": [
                     {
                         "name": box.__name__,
-                        "doc": box.__doc__ or "",
+                        "doc": inspect.cleandoc(box.__doc__ or ""),
                         "tags": list(getattr(box, "tags", [])),
                         "shop": list(getattr(box, "shop", [])),
                     }

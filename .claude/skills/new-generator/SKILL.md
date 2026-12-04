@@ -100,6 +100,12 @@ To test non-default arguments, add an entry to `examples.yml` (`box_type` + `arg
 `python scripts/regen_svg.py --examples`; it writes `<snake_name>_<hash8>.svg` next to the generator. Follow the
 `update-reference-svg` skill to review the result. The generator must print nothing.
 
+## 5b. Translations
+
+The CI requires French to be complete: regenerate `po/boxes.py.pot`, then translate the docstring, `description`,
+parameter names and help texts of the new generator in `po/fr.po` (`update-translations` skill). Otherwise
+`tests/test_translations.py` fails.
+
 ## 6. Photo and thumbnail (optional)
 
 Compress the photo (e.g. TinyPNG), save it as `<snake_name>.jpg`, then create the thumbnail next to it:
