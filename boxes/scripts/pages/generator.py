@@ -1,4 +1,4 @@
-﻿# Copyright (C) 2016-2017 Florian Festi
+# Copyright (C) 2016-2017 Florian Festi
 #
 #   This program is free software: you can redistribute it and/or modify
 #   it under the terms of the GNU General Public License as published by
@@ -16,64 +16,87 @@ import markdown
 
 from boxes.Color import Color
 from boxes.generators import ui_groups_by_name, ui_groups
+from boxes.scripts.pages.header import TouchHeaderMixin
 
 
-class GeneratorUIMixin:
+class GeneratorUIMixin(TouchHeaderMixin):
     """Mixin that renders the touch-mode generator configuration page (/GeneratorName)."""
 
-    static_url: str
+    def arg2html(self, a: argparse.Action, prefix: str | None, defaults: dict | None = None, _=lambda s: s) -> str:
+        name = a.option_strings[0].replace("-", "")
+        if isinstance(a, argparse._HelpAction):
+            return ""
+        viewname = name
+        if prefix and name.startswith(prefix + "_"):
+            viewname = name[len(prefix) + 1:]
+        display_name = getattr(a, "display_name", None)
+        if display_name is not None:
+            viewname = display_name
 
-    def genHTMLStart(self, lang: object) -> str:
-        raise NotImplementedError
+        _defaults = defaults or {}
+        default = _defaults.get(name, None)
+        help_html = "" if not a.help else markdown.markdown(_(a.help))
+        # gettext maps msgid "" to the .po file's own header block, not "" --
+        # never run an empty label (e.g. a deliberately blanked display_name)
+        # through the translator or it prints that metadata instead of nothing.
+        translated_viewname = _(viewname) if viewname else ""
+        if a.help:
+            label_html = (
+                f'<label for="{name}" class="help-label"'
+                f" onclick=\"openHelpModal('{name}_description')\">{translated_viewname}</label>"
+            )
+        else:
+            label_html = f'<label for="{name}">{translated_viewname}</label>'
+        row_head = (
+            f'<tr>'
+            f'<td id="{name}_id">{label_html}</td>'
+            f"<td>"
+        )
+        row_tail = (
+            f'</td>'
+            f'<td id="{name}_description" style="display:none">{help_html}</td>'
+            f"</tr>\n"
+        )
+        if isinstance(a, argparse._StoreAction) and hasattr(a.type, "html"):
+            input_html = a.type.html(name, default or a.default, _)  # type: ignore[union-attr]
+        elif a.type == str and "\n" in a.default:
+            val = (default or a.default).split("\n")
+            input_html = (
+                '<textarea name="%s" id="%s" aria-labeledby="%s %s" cols="%s" rows="%s">%s</textarea>'
+                % (
+                    name,
+                    name,
+                    name + "_id",
+                    name + "_description",
+                    max(len(l) for l in val) + 10,
+                    len(val) + 1,
+                    default or a.default,
+                )
+            )
+        elif a.choices:
+            options = "\n".join(
+                '    <option value="%s"%s>%s</option>'
+                % (
+                    e,
+                    ' selected="selected"'
+                    if (e == (default or a.default)) or (str(e) == str(default or a.default))
+                    else "",
+                    _(e),
+                )
+                for e in a.choices
+            )
+            input_html = (
+                '<select name="{}" id="{}" aria-labeledby="{} {}" size="1">\n{}</select>\n'.format(
+                    name, name, name + "_id", name + "_description", options
+                )
+            )
+        else:
+            input_html = (
+                '<input name="%s" id="%s" aria-labeledby="%s %s" type="text" value="%s">'
+                % (name, name, name + "_id", name + "_description", default or a.default)
+            )
 
-    def genHTMLMeta(self) -> str:
-        raise NotImplementedError
-
-    def genHTMLMetaLanguageLink(self) -> str:
-        raise NotImplementedError
-
-    def genHTMLCSS(self) -> str:
-        raise NotImplementedError
-
-    def genHTMLJS(self) -> str:
-        raise NotImplementedError
-
-    def genHTMLTouchCSS(self) -> str:
-        raise NotImplementedError
-
-    def genHTMLGeneratorCSS(self) -> str:
-        raise NotImplementedError
-
-    def genHTMLTouchJS(self) -> str:
-        raise NotImplementedError
-
-    def genHTMLShopJS(self) -> str:
-        raise NotImplementedError
-
-    def genHTMLThemeInit(self) -> str:
-        raise NotImplementedError
-
-    def _touch_header_html(
-        self,
-        lang: object,
-        back_url: str = "",
-        back_icon_only: bool = False,
-        center_html: str = "",
-        show_dropdown: bool = True,
-    ) -> str:
-        raise NotImplementedError
-
-    def arg2html(
-        self,
-        a: argparse.Action,
-        prefix: str | None,
-        defaults: dict | None = None,
-        _=lambda s: s,
-    ) -> str:
-        raise NotImplementedError
-
-    def tag_badges_html(self, box: type) -> str:
-        raise NotImplementedError
+        return row_head + input_html + row_tail
 
     def _gen_breadcrumb_html(self, box: object, name: str, _=lambda s: s) -> str:
         """Return the «Category › GeneratorName» breadcrumb HTML with a clickable category link."""

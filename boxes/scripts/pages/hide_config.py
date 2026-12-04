@@ -14,48 +14,11 @@
 #   along with this program.  If not, see <http://www.gnu.org/licenses/>.
 from __future__ import annotations
 
+from boxes.scripts.pages.header import TouchHeaderMixin
 
-class HideConfigUIMixin:
+
+class HideConfigUIMixin(TouchHeaderMixin):
     """Mixin that renders the /hideconfig (Hide Configuration) help page."""
-
-    static_url: str
-
-    def genHTMLStart(self, lang: object) -> str:
-        raise NotImplementedError
-
-    def genHTMLMeta(self) -> str:
-        raise NotImplementedError
-
-    def genHTMLCSS(self) -> str:
-        raise NotImplementedError
-
-    def genHTMLJS(self) -> str:
-        raise NotImplementedError
-
-    def genHTMLTouchCSS(self) -> str:
-        raise NotImplementedError
-
-    def genHTMLTouchJS(self) -> str:
-        raise NotImplementedError
-
-    def genHTMLShopJS(self) -> str:
-        raise NotImplementedError
-
-    def genHTMLThemeInit(self) -> str:
-        raise NotImplementedError
-
-    def genHTMLHideConfigCSS(self) -> str:
-        raise NotImplementedError
-
-    def _touch_header_html(
-        self,
-        lang: object,
-        back_url: str = "",
-        back_icon_only: bool = False,
-        center_html: str = "",
-        show_dropdown: bool = True,
-    ) -> str:
-        raise NotImplementedError
 
     def serveHideConfig(
         self, environ: object, start_response: object, lang: object
