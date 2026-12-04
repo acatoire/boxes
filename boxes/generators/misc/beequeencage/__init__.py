@@ -53,7 +53,7 @@ class BeeQueenCageWallSettings(edges.Settings):
 
     @classmethod
     def parserArguments(cls, parser, prefix=None, **defaults):
-        name = cls.NAME or cls.__doc__.split("\n")[0]
+        name = cls.NAME or cls.__doc__.split("\n")[0].strip()
         if not prefix:
             prefix = cls.PREFIX or cls.__name__[:-len("Settings")]
         group = parser.add_argument_group(name)

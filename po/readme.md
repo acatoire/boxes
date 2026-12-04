@@ -33,8 +33,11 @@ python scripts/update_po.py
 When an English text changes, `msgmerge` keeps the old translation as a `#, fuzzy` suggestion. Fuzzy entries are not
 used until a translator checks them and removes the flag.
 
-`tests/test_translations.py`, run in CI, fails when a web UI string is missing from `boxes.py.pot`, when the French
-UI has an untranslated or fuzzy string, or when a compiled `.mo` does not match its `.po`.
+`tests/test_translations.py`, run in CI, fails when:
+- a web UI or generator string is missing from `boxes.py.pot`;
+- French is incomplete, or the web UI is incomplete in `de` or `zh_CN`;
+- a `#, fuzzy` entry remains, or a translation loses a `{name}` / `%s` placeholder;
+- a compiled `.mo` does not match its `.po`.
 
 ## Adding a language
 

@@ -190,7 +190,7 @@ class Settings:
             if m:
                 descriptions[m.group(1)] = m.group(2)
 
-        group = parser.add_argument_group(lines[0] or lines[1])
+        group = parser.add_argument_group((lines[0] or lines[1]).strip())
         group.prefix = prefix
         for name, default in (sorted(cls.absolute_params.items()) +
                               sorted(cls.relative_params.items())):

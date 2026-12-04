@@ -16,6 +16,7 @@
 from __future__ import annotations
 
 import argparse
+import inspect
 import os.path
 import sys
 from typing import Any
@@ -47,7 +48,10 @@ class Boxes2pot:
     def __init__(self) -> None:
         self.messages: list[Any] = []
         self.message_set: set[Any] = set()
-        self.boxes = {b.__name__: b() for b in boxes.generators.getAllBoxGenerators().values() if b.webinterface}
+        generators = [b for b in boxes.generators.getAllBoxGenerators().values() if b.webinterface]
+        for b in generators:
+            b.UI = "web"  # translations serve the web UI, which may add arguments of its own
+        self.boxes = {b.__name__: b() for b in generators}
         self.groups = boxes.generators.ui_groups
         self.groups_by_name = boxes.generators.ui_groups_by_name
         self._readEdgeDescriptions()
@@ -102,7 +106,8 @@ class Boxes2pot:
             location = self.filename_from_module(box.__module__)
             self.add(name, "name of box generator", location)
             if box.__doc__:
-                self.add(box.__doc__, "description of " + name, location)
+                # cleandoc: Python 3.13+ dedents docstrings itself, older versions do not
+                self.add(inspect.cleandoc(box.__doc__), "description of " + name, location)
             if box.description:
                 self.add(box.description, "long description of " + name + " in markdown", location)
             self.addBoxParams(name, box, location)
@@ -147,12 +152,12 @@ msgstr ""
                     f.write("#. %s\n" % comment)
                 if reference:
                     f.write("#: %s\n" % reference)
-                msg = msg.split("\n")
-                for i in range(len(msg) - 1):
-                    msg[i] += "\\n"
+                lines = [line.replace("\\", "\\\\").replace('"', '\\"') for line in msg.split("\n")]
+                for i in range(len(lines) - 1):
+                    lines[i] += "\\n"
                 f.write('msgid ')
-                for m in msg:
-                    f.write(' "%s"\n' % m.replace('"', '\\"'))
+                for line in lines:
+                    f.write(' "%s"\n' % line)
                 f.write('msgstr ""\n')
 
 
