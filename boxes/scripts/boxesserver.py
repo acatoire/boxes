@@ -272,8 +272,25 @@ class BServer(HomeLegacyMixin, MenuUIMixin, HomeGalleryMixin, HomeTouchMixin, Co
 
     #  Static file serving
 
+    @staticmethod
+    def _file_inside(root: str, relative: str) -> str | None:
+        """Return the path of *relative* under *root* if it is an existing file
+        that stays inside *root* once resolved (no ``..`` or symlink escape),
+        else ``None``."""
+        base = Path(root).resolve()
+        candidate = (base / relative).resolve()
+        if not candidate.is_relative_to(base) or not candidate.is_file():
+            return None
+        return str(candidate)
+
+    @staticmethod
+    def _not_found(start_response: Any) -> list[bytes]:
+        start_response("404 Not Found", [("Content-type", "text/plain")])
+        return [b"Not found"]
+
     def serveStatic(self, environ: dict, start_response: Any) -> Any:
         filename = environ["PATH_INFO"][len("/static/"):]
+        path: str | None
 
         if filename.startswith("samples/"):
             basename = filename[len("samples/"):]
@@ -281,20 +298,16 @@ class BServer(HomeLegacyMixin, MenuUIMixin, HomeGalleryMixin, HomeTouchMixin, Co
             if gen_path is not None and gen_path.exists():
                 path = str(gen_path)
             else:
-                path = os.path.join(self.staticdir, filename)
-                if not os.path.exists(path):
-                    if basename.endswith("-thumb.jpg"):
-                        path = os.path.join(self.staticdir, "needs-image.png")
-                    else:
-                        start_response("404 Not Found", [("Content-type", "text/plain")])
-                        return [b"Not found"]
+                path = self._file_inside(self.staticdir, filename)
+                if path is None and basename.endswith("-thumb.jpg"):
+                    path = self._file_inside(self.staticdir, "needs-image.png")
+        elif re.fullmatch(r"[a-zA-Z0-9_/.-]+\.[a-zA-Z0-9]+", filename):
+            path = self._file_inside(self.staticdir, filename)
         else:
-            if not re.match(r"[a-zA-Z0-9_/-]+\.[a-zA-Z0-9]+", filename) or not os.path.exists(
-                os.path.join(self.staticdir, filename)
-            ):
-                start_response("404 Not Found", [("Content-type", "text/plain")])
-                return [b"Not found"]
-            path = os.path.join(self.staticdir, filename)
+            path = None
+
+        if path is None:
+            return self._not_found(start_response)
 
         type_, encoding = mimetypes.guess_type(filename)
         if encoding is None:
@@ -330,15 +343,12 @@ class BServer(HomeLegacyMixin, MenuUIMixin, HomeGalleryMixin, HomeTouchMixin, Co
         the actual ``boxes/fonts/`` directory inside the package.
         """
         rel = environ["PATH_INFO"][len("/boxes/fonts/"):]
-        # Safety: no path traversal
-        if not re.match(r"[a-zA-Z0-9_-]+/[a-zA-Z0-9_.-]+$", rel):
-            start_response("404 Not Found", [("Content-type", "text/plain")])
-            return [b"Not found"]
         fonts_dir = os.path.join(os.path.dirname(os.path.dirname(__file__)), "fonts")
-        path = os.path.join(fonts_dir, rel)
-        if not os.path.isfile(path):
-            start_response("404 Not Found", [("Content-type", "text/plain")])
-            return [b"Not found"]
+        path = None
+        if re.fullmatch(r"[a-zA-Z0-9_-]+/[a-zA-Z0-9_.-]+", rel):
+            path = self._file_inside(fonts_dir, rel)
+        if path is None:
+            return self._not_found(start_response)
         type_, encoding = mimetypes.guess_type(rel)
         ct = type_ or "application/octet-stream"
         start_response("200 OK", [
