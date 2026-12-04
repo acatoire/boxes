@@ -1,0 +1,15 @@
+{
+  "permissions": {
+    "allow": [
+      "Bash(python -m pytest:*)",
+      "Bash(pytest:*)",
+      "Bash(python -m mypy:*)",
+      "Bash(mypy:*)",
+      "Bash(python scripts/regen_svg.py:*)",
+      "Bash(pre-commit run:*)",
+      "Bash(git diff:*)",
+      "Bash(git status:*)",
+      "Bash(git log:*)"
+    ]
+  }
+}
