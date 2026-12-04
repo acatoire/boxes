@@ -22,6 +22,20 @@
    wrong theme while the theme JSON is being fetched.
    ================================================================ */
 
+/**
+ * Translate a UI text. *msgid* is the English text listed in
+ * boxes/scripts/pages/js_strings.py; base.html provides the translations in
+ * window.BOXES_I18N. {name} placeholders are replaced by params.name.
+ */
+function bxT(msgid, params) {
+    var text = (window.BOXES_I18N && window.BOXES_I18N[msgid]) || msgid;
+    if (params) {
+        Object.keys(params).forEach(function (k) { text = text.split('{' + k + '}').join(String(params[k])); });
+    }
+    return text;
+}
+
+
 var THEME_STORAGE_KEY = 'boxes-theme';
 var THEME_CACHE_KEY = 'boxes-theme-cache';
 var THEME_DEFAULT = 'boxes';

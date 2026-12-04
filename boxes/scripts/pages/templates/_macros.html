@@ -4,7 +4,7 @@
 #}
 {# Badges after a generator name: icon for special tags (special_tags), text otherwise. #}
 {% macro tag_badges(tags) %}
-{% if tags %} {% for tag in tags %}{% if tag in special_tags %}<span class="tag-badge tag-{{ tag }}" title="{{ special_tags[tag][1] }}">{{ special_tags[tag][0] }}</span>{% else %}<span class="tag-badge">{{ tag }}</span>{% endif %}{% endfor %}{% endif %}
+{% if tags %} {% for tag in tags %}{% if tag in special_tags %}<span class="tag-badge tag-{{ tag }}" title="{{ _(special_tags[tag][1]) }}">{{ special_tags[tag][0] }}</span>{% else %}<span class="tag-badge">{{ tag }}</span>{% endif %}{% endfor %}{% endif %}
 {% endmacro %}
 
 {# <link rel="alternate"> for every language, for search engines. #}

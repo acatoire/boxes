@@ -41,7 +41,7 @@
 <div class="touch-args-body">
   <div class="gen-doc-row">
 {% if breadcrumb %}
-    <div class="gen-category-breadcrumb"><a class="gen-bc-cat" href="TouchHub" onclick="thNavToGroup({{ breadcrumb.group_id }});return false;">{{ _(breadcrumb.title) }}</a><span class="gen-bc-sep"> › </span><span class="gen-bc-name">{{ name }}</span></div>
+    <div class="gen-category-breadcrumb"><a class="gen-bc-cat" href="TouchHub{{ langparam }}" onclick="thNavToGroup({{ breadcrumb.group_id }});return false;">{{ _(breadcrumb.title) }}</a><span class="gen-bc-sep"> › </span><span class="gen-bc-name">{{ name }}</span></div>
 {% endif %}
     <p class="touch-gen-doc">{{ _(doc) if doc else "" }}</p>
   </div>
@@ -51,7 +51,7 @@
       <div>
         {# no_img_msg is a trusted msgid whose quotes are already &quot; entities #}
         <img style="width:100%;max-width:480px;" src="{{ image_url }}"
-             onerror="this.parentElement.innerHTML = '{{ no_img_msg|safe }}';" alt="Picture of box.">
+             onerror="this.parentElement.innerHTML = '{{ no_img_msg|safe }}';" alt="{{ _("Picture of box.") }}">
       </div>
     </div>
   </div>
@@ -105,7 +105,7 @@
       </div>
       <div id="preview" class="config-preview">
         <div id="preview-container" class="preview-container">
-          <div id="preview-loading" class="preview-loading" role="status" aria-label="Loading…"></div>
+          <div id="preview-loading" class="preview-loading" role="status" aria-label="{{ _("Loading…") }}"></div>
           <figure id="preview_figure">
             <img id="preview_img" style="width:100%" src="{{ static_url }}/nothing.png">
             <div id="preview_svg_inline" style="width:100%;display:none"></div>
@@ -137,7 +137,7 @@
 <div id="help-modal" class="help-modal-overlay" onclick="closeHelpModal()">
   <div class="help-modal-box" onclick="event.stopPropagation()">
     <div id="help-modal-content" class="help-modal-content"></div>
-    <button type="button" class="stepper-btn help-modal-close" onclick="closeHelpModal()">Close</button>
+    <button type="button" class="stepper-btn help-modal-close" onclick="closeHelpModal()">{{ _("Close") }}</button>
   </div>
 </div>
 

@@ -26,6 +26,8 @@ from boxes.scripts.pages.base import HTML_HEADERS
 from boxes.scripts.pages.header import TouchHeaderMixin
 
 WELCOME_DIR = Path(__file__).resolve().parent / "welcome"
+# Languages of the first-visit modal, in button order: one welcome_<locale>.md each.
+WELCOME_LOCALES: tuple[str, ...] = ("fr", "en")
 
 
 @functools.cache
@@ -61,6 +63,8 @@ class HubPageMixin(TouchHeaderMixin):
         ]
         if self.legal_url:
             links.append((self.legal_url, _("Legal")))
+        lang_name = lang.info().get("language", None) or ""  # type: ignore[attr-defined]
+        welcome_lang = next((loc for loc in WELCOME_LOCALES if lang_name.startswith(loc)), "en")
         return self.render_template(
             "hub.html",
             lang,
@@ -70,7 +74,8 @@ class HubPageMixin(TouchHeaderMixin):
             groups=groups,
             links=links,
             deploy_fingerprint=self.deploy_fingerprint,
-            welcome_html={locale: welcome_markdown_html(locale) for locale in ("fr", "en")},
+            welcome_html={locale: welcome_markdown_html(locale) for locale in WELCOME_LOCALES},
+            welcome_lang=welcome_lang,
         )
 
     def serveTouchHub(self, environ: object, start_response: object, lang: object) -> list[bytes]:
