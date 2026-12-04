@@ -7,7 +7,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: PACKAGE VERSION\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-04 23:53+0100\n"
+"POT-Creation-Date: 2026-12-04 23:59+0100\n"
 "PO-Revision-Date: 2019-08-23 19:42+0200\n"
 "Last-Translator: Florian Festi <florian@festi.info>\n"
 "Language-Team: English\n"
@@ -2560,10 +2560,7 @@ msgstr ""
 
 #. description of PaperBox
 #: boxes/generators/boxes/paperbox.py
-msgid ""
-"\n"
-"    Box made of paper, with lid.\n"
-"    "
+msgid "Box made of paper, with lid."
 msgstr ""
 
 #. long description of PaperBox in markdown
@@ -4034,10 +4031,7 @@ msgstr ""
 
 #. description of PhoneHolder
 #: boxes/generators/display/phoneholder.py
-msgid ""
-"\n"
-"    Smartphone desk holder\n"
-"    "
+msgid "Smartphone desk holder"
 msgstr ""
 
 #. long description of PhoneHolder in markdown
@@ -4133,10 +4127,8 @@ msgstr ""
 #. description of PhotoFrame
 #: boxes/generators/display/photoframe.py
 msgid ""
-"\n"
-"    3-layer photo frame with a slot at the top to slide matboard/acrylic/"
-"glass over the photo after glue-up.\n"
-"    "
+"3-layer photo frame with a slot at the top to slide matboard/acrylic/glass "
+"over the photo after glue-up."
 msgstr ""
 
 #. long description of PhotoFrame in markdown
@@ -5704,10 +5696,7 @@ msgstr ""
 
 #. description of AgricolaInsert
 #: boxes/generators/game/agricolainsert.py
-msgid ""
-"\n"
-"    Agricola Revised Edition game box insert, including some expansions.\n"
-"    "
+msgid "Agricola Revised Edition game box insert, including some expansions."
 msgstr ""
 
 #. long description of AgricolaInsert in markdown
@@ -6741,7 +6730,7 @@ msgstr ""
 #: boxes/generators/miniature.py
 msgid ""
 "Pick a main character, up to two optional pets and a base -- get one\n"
-"    board with all pieces laid out ready to laser in a single job."
+"board with all pieces laid out ready to laser in a single job."
 msgstr ""
 
 #. long description of MiniatureWorkshop in markdown
@@ -7146,7 +7135,7 @@ msgstr ""
 msgid "create holes on the right"
 msgstr ""
 
-msgid " Settings for walls of BeeQueenCage"
+msgid "Settings for walls of BeeQueenCage"
 msgstr ""
 
 #. parameter name for BeeQueenCageWall
@@ -8781,15 +8770,11 @@ msgstr "Silverware"
 #. description of Silverware
 #: boxes/generators/misc/silverwarebox.py
 msgid ""
-"\n"
-"    Cuttlery stand with carrying grip\n"
-"    using flex for rounded corners\n"
-"    "
+"Cuttlery stand with carrying grip\n"
+"using flex for rounded corners"
 msgstr ""
-"\n"
-"    Cuttlery stand with carrying grip\n"
-"    using flex for rounded corners\n"
-"    "
+"Cuttlery stand with carrying grip\n"
+"using flex for rounded corners"
 
 msgid "Silverware Settings"
 msgstr "Silverware Settings"
@@ -11624,10 +11609,7 @@ msgstr ""
 
 #. description of CoffeeCapsuleHolder
 #: boxes/generators/shelves/coffeecapsulesholder.py
-msgid ""
-"\n"
-"    Coffee capsule holder\n"
-"    "
+msgid "Coffee capsule holder"
 msgstr ""
 
 #. long description of CoffeeCapsuleHolder in markdown
@@ -14295,11 +14277,11 @@ msgid ""
 "target=&quot;_blank&quot; rel=&quot;noopener&quot;>GitHub</a>!"
 msgstr ""
 
-#: boxes/scripts/pages/header.py:40 boxes/scripts/pages/hub.py:62
+#: boxes/scripts/pages/header.py:40 boxes/scripts/pages/hub.py:63
 msgid "Documentation"
 msgstr ""
 
-#: boxes/scripts/pages/header.py:43 boxes/scripts/pages/hub.py:65
+#: boxes/scripts/pages/header.py:43 boxes/scripts/pages/hub.py:66
 msgid "Legal"
 msgstr ""
 

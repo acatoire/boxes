@@ -16,6 +16,7 @@
 from __future__ import annotations
 
 import argparse
+import inspect
 import os.path
 import sys
 from typing import Any
@@ -105,7 +106,8 @@ class Boxes2pot:
             location = self.filename_from_module(box.__module__)
             self.add(name, "name of box generator", location)
             if box.__doc__:
-                self.add(box.__doc__, "description of " + name, location)
+                # cleandoc: Python 3.13+ dedents docstrings itself, older versions do not
+                self.add(inspect.cleandoc(box.__doc__), "description of " + name, location)
             if box.description:
                 self.add(box.description, "long description of " + name + " in markdown", location)
             self.addBoxParams(name, box, location)

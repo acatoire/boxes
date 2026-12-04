@@ -3,7 +3,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version:  boxes.py\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-04 23:53+0100\n"
+"POT-Creation-Date: 2026-12-04 23:59+0100\n"
 "PO-Revision-Date: 2019-01-01 00:00+0000\n"
 "Last-Translator: 裘炯涛 <qiujiongtao@163.com>\n"
 "Language-Team: qiujiongtao@163.com\n"
@@ -2665,14 +2665,8 @@ msgstr "纸盒"
 
 #. description of PaperBox
 #: boxes/generators/boxes/paperbox.py
-msgid ""
-"\n"
-"    Box made of paper, with lid.\n"
-"    "
-msgstr ""
-"\n"
-"    纸质盒子，带盖。\n"
-"    "
+msgid "Box made of paper, with lid."
+msgstr "纸质盒子，带盖。"
 
 #. long description of PaperBox in markdown
 #: boxes/generators/boxes/paperbox.py
@@ -4212,14 +4206,8 @@ msgstr "手机支架"
 
 #. description of PhoneHolder
 #: boxes/generators/display/phoneholder.py
-msgid ""
-"\n"
-"    Smartphone desk holder\n"
-"    "
-msgstr ""
-"\n"
-"    智能手机桌面支架\n"
-"    "
+msgid "Smartphone desk holder"
+msgstr "智能手机桌面支架"
 
 #. long description of PhoneHolder in markdown
 #: boxes/generators/display/phoneholder.py
@@ -4322,14 +4310,9 @@ msgstr "相框"
 #. description of PhotoFrame
 #: boxes/generators/display/photoframe.py
 msgid ""
-"\n"
-"    3-layer photo frame with a slot at the top to slide matboard/acrylic/"
-"glass over the photo after glue-up.\n"
-"    "
-msgstr ""
-"\n"
-"    三层相框，顶部带有插槽，可在胶合后将卡纸/亚克力/玻璃滑入照片上方。\n"
-"    "
+"3-layer photo frame with a slot at the top to slide matboard/acrylic/glass "
+"over the photo after glue-up."
+msgstr "三层相框，顶部带有插槽，可在胶合后将卡纸/亚克力/玻璃滑入照片上方。"
 
 #. long description of PhotoFrame in markdown
 #: boxes/generators/display/photoframe.py
@@ -5999,14 +5982,8 @@ msgstr ""
 
 #. description of AgricolaInsert
 #: boxes/generators/game/agricolainsert.py
-msgid ""
-"\n"
-"    Agricola Revised Edition game box insert, including some expansions.\n"
-"    "
-msgstr ""
-"\n"
-"    《农场主》（Agricola）修订版游戏盒内衬，包含部分扩展。\n"
-"    "
+msgid "Agricola Revised Edition game box insert, including some expansions."
+msgstr "《农场主》（Agricola）修订版游戏盒内衬，包含部分扩展。"
 
 #. long description of AgricolaInsert in markdown
 #: boxes/generators/game/agricolainsert.py
@@ -7198,7 +7175,7 @@ msgstr ""
 #: boxes/generators/miniature.py
 msgid ""
 "Pick a main character, up to two optional pets and a base -- get one\n"
-"    board with all pieces laid out ready to laser in a single job."
+"board with all pieces laid out ready to laser in a single job."
 msgstr ""
 
 #. long description of MiniatureWorkshop in markdown
@@ -7603,8 +7580,8 @@ msgstr ""
 msgid "create holes on the right"
 msgstr ""
 
-msgid " Settings for walls of BeeQueenCage"
-msgstr " BeeQueenCage 的壁设置"
+msgid "Settings for walls of BeeQueenCage"
+msgstr "BeeQueenCage 的壁设置"
 
 #. parameter name for BeeQueenCageWall
 #: boxes/generators/misc/beequeencage.py
@@ -9347,15 +9324,11 @@ msgstr "银器"
 #. description of Silverware
 #: boxes/generators/misc/silverwarebox.py
 msgid ""
-"\n"
-"    Cuttlery stand with carrying grip\n"
-"    using flex for rounded corners\n"
-"    "
+"Cuttlery stand with carrying grip\n"
+"using flex for rounded corners"
 msgstr ""
-"\n"
-"    餐具架，带提手，\n"
-"    采用弹性板制作圆角\n"
-"    "
+"餐具架，带提手，\n"
+"采用弹性板制作圆角"
 
 msgid "Silverware Settings"
 msgstr "银器设置"
@@ -12309,14 +12282,8 @@ msgstr "胶囊咖啡收纳板"
 
 #. description of CoffeeCapsuleHolder
 #: boxes/generators/shelves/coffeecapsulesholder.py
-msgid ""
-"\n"
-"    Coffee capsule holder\n"
-"    "
-msgstr ""
-"\n"
-"    咖啡胶囊架\n"
-"    "
+msgid "Coffee capsule holder"
+msgstr "咖啡胶囊架"
 
 #. long description of CoffeeCapsuleHolder in markdown
 #: boxes/generators/shelves/coffeecapsulesholder.py
@@ -15152,11 +15119,11 @@ msgstr ""
 "628&quot; target=&quot;_blank&quot; rel=&quot;noopener&quot;>GitHub</a>捐赠你"
 "的图片!"
 
-#: boxes/scripts/pages/header.py:40 boxes/scripts/pages/hub.py:62
+#: boxes/scripts/pages/header.py:40 boxes/scripts/pages/hub.py:63
 msgid "Documentation"
 msgstr "文档"
 
-#: boxes/scripts/pages/header.py:43 boxes/scripts/pages/hub.py:65
+#: boxes/scripts/pages/header.py:43 boxes/scripts/pages/hub.py:66
 msgid "Legal"
 msgstr "法律信息"
 
@@ -15212,6 +15179,15 @@ msgstr "无效的 JSON 文件。"
 #: boxes/scripts/pages/js_strings.py:37
 msgid "You have manually updated the Layout.  Do you wish to regenerate it?"
 msgstr "您已手动更改了布局。是否要重新生成？"
+
+#~ msgid ""
+#~ "\n"
+#~ "    Coffee capsule holder\n"
+#~ "    "
+#~ msgstr ""
+#~ "\n"
+#~ "    咖啡胶囊架\n"
+#~ "    "
 
 #~ msgid "label_file"
 #~ msgstr "标签文件"

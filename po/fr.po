@@ -7,7 +7,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: PACKAGE VERSION\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-04 23:53+0100\n"
+"POT-Creation-Date: 2026-12-04 23:59+0100\n"
 "PO-Revision-Date: 2019-10-27 22:58+0100\n"
 "Last-Translator: Georges Khaznadar <georgesk@debian.org>\n"
 "Language-Team: French\n"
@@ -2775,14 +2775,8 @@ msgstr "PaperBox"
 
 #. description of PaperBox
 #: boxes/generators/boxes/paperbox.py
-msgid ""
-"\n"
-"    Box made of paper, with lid.\n"
-"    "
-msgstr ""
-"\n"
-"    Boîte en papier, avec couvercle.\n"
-"    "
+msgid "Box made of paper, with lid."
+msgstr "Boîte en papier, avec couvercle."
 
 #. long description of PaperBox in markdown
 #: boxes/generators/boxes/paperbox.py
@@ -4416,14 +4410,8 @@ msgstr "PhoneHolder"
 
 #. description of PhoneHolder
 #: boxes/generators/display/phoneholder.py
-msgid ""
-"\n"
-"    Smartphone desk holder\n"
-"    "
-msgstr ""
-"\n"
-"    Support de bureau pour smartphone\n"
-"    "
+msgid "Smartphone desk holder"
+msgstr "Support de bureau pour smartphone"
 
 #. long description of PhoneHolder in markdown
 #: boxes/generators/display/phoneholder.py
@@ -4531,15 +4519,11 @@ msgstr "PhotoFrame"
 #. description of PhotoFrame
 #: boxes/generators/display/photoframe.py
 msgid ""
-"\n"
-"    3-layer photo frame with a slot at the top to slide matboard/acrylic/"
-"glass over the photo after glue-up.\n"
-"    "
+"3-layer photo frame with a slot at the top to slide matboard/acrylic/glass "
+"over the photo after glue-up."
 msgstr ""
-"\n"
-"    Cadre photo à 3 couches avec une fente en haut pour glisser un passe-"
-"partout/acrylique/verre sur la photo après collage.\n"
-"    "
+"Cadre photo à 3 couches avec une fente en haut pour glisser un passe-partout/"
+"acrylique/verre sur la photo après collage."
 
 #. long description of PhotoFrame in markdown
 #: boxes/generators/display/photoframe.py
@@ -6299,15 +6283,10 @@ msgstr "AgricolaInsert"
 
 #. description of AgricolaInsert
 #: boxes/generators/game/agricolainsert.py
-msgid ""
-"\n"
-"    Agricola Revised Edition game box insert, including some expansions.\n"
-"    "
+msgid "Agricola Revised Edition game box insert, including some expansions."
 msgstr ""
-"\n"
-"    Rangement pour la boîte du jeu Agricola Édition révisée, y compris "
-"quelques extensions.\n"
-"    "
+"Rangement pour la boîte du jeu Agricola Édition révisée, y compris quelques "
+"extensions."
 
 #. long description of AgricolaInsert in markdown
 #: boxes/generators/game/agricolainsert.py
@@ -7658,12 +7637,12 @@ msgstr "MiniatureWorkshop"
 #: boxes/generators/miniature.py
 msgid ""
 "Pick a main character, up to two optional pets and a base -- get one\n"
-"    board with all pieces laid out ready to laser in a single job."
+"board with all pieces laid out ready to laser in a single job."
 msgstr ""
 "Choisissez un personnage principal, jusqu’à deux animaux optionnels et un "
 "socle -- obtenez une\n"
-"    planche avec toutes les pièces disposées, prête à être découpée en un "
-"seul travail."
+"planche avec toutes les pièces disposées, prête à être découpée en un seul "
+"travail."
 
 #. long description of MiniatureWorkshop in markdown
 #: boxes/generators/miniature.py
@@ -8099,8 +8078,8 @@ msgstr "holes_right"
 msgid "create holes on the right"
 msgstr "créer des trous sur la droite"
 
-msgid " Settings for walls of BeeQueenCage"
-msgstr " Réglages des parois de BeeQueenCage"
+msgid "Settings for walls of BeeQueenCage"
+msgstr "Réglages des parois de BeeQueenCage"
 
 #. parameter name for BeeQueenCageWall
 #: boxes/generators/misc/beequeencage.py
@@ -9998,12 +9977,9 @@ msgstr "Argenterie"
 #. description of Silverware
 #: boxes/generators/misc/silverwarebox.py
 msgid ""
-"\n"
-"    Cuttlery stand with carrying grip\n"
-"    using flex for rounded corners\n"
-"    "
+"Cuttlery stand with carrying grip\n"
+"using flex for rounded corners"
 msgstr ""
-"\n"
 "Support à couteaux avec une poignée de portage\n"
 "utilisant des coins arrondi en flex"
 
@@ -13041,14 +13017,8 @@ msgstr "CoffeeCapsuleHolder"
 
 #. description of CoffeeCapsuleHolder
 #: boxes/generators/shelves/coffeecapsulesholder.py
-msgid ""
-"\n"
-"    Coffee capsule holder\n"
-"    "
-msgstr ""
-"\n"
-"    Porte-capsules de café\n"
-"    "
+msgid "Coffee capsule holder"
+msgstr "Porte-capsules de café"
 
 #. long description of CoffeeCapsuleHolder in markdown
 #: boxes/generators/shelves/coffeecapsulesholder.py
@@ -16047,11 +16017,11 @@ msgstr ""
 "href=&quot;https://github.com/florianfesti/boxes/issues/628&quot; "
 "target=&quot;_blank&quot; rel=&quot;noopener&quot;>GitHub</a> !"
 
-#: boxes/scripts/pages/header.py:40 boxes/scripts/pages/hub.py:62
+#: boxes/scripts/pages/header.py:40 boxes/scripts/pages/hub.py:63
 msgid "Documentation"
 msgstr "Documentation"
 
-#: boxes/scripts/pages/header.py:43 boxes/scripts/pages/hub.py:65
+#: boxes/scripts/pages/header.py:43 boxes/scripts/pages/hub.py:66
 msgid "Legal"
 msgstr "Mentions légales"
 
@@ -16107,6 +16077,15 @@ msgstr "Fichier JSON invalide."
 #: boxes/scripts/pages/js_strings.py:37
 msgid "You have manually updated the Layout.  Do you wish to regenerate it?"
 msgstr "Vous avez modifié la disposition à la main. Voulez-vous la régénérer ?"
+
+#~ msgid ""
+#~ "\n"
+#~ "    Coffee capsule holder\n"
+#~ "    "
+#~ msgstr ""
+#~ "\n"
+#~ "    Porte-capsules de café\n"
+#~ "    "
 
 #~ msgid "label_file"
 #~ msgstr "fichier d’étiquettes"

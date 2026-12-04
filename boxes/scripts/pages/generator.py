@@ -154,7 +154,7 @@ class GeneratorUIMixin(TouchHeaderMixin):
             body_class="touch-args",
             header=header,
             name=name,
-            doc=box.__doc__ or "",
+            doc=inspect.cleandoc(box.__doc__ or ""),  # same text on every Python version
             description_html=description_html,
             image_url=f"{self.static_url}/samples/{box.__class__.__name__}.jpg",
             no_img_msg=_(
