@@ -129,14 +129,11 @@ class BServer(HomeLegacyMixin, MenuUIMixin, HomeGalleryMixin, HomeTouchMixin, Co
 
     HTML rendering is split across mixins:
 
-    * :mod:`boxes.scripts.pages.home_legacy`        – classic desktop/browser interface
-    * :mod:`boxes.scripts.pages.home_touch`          – tablet-optimised left-sidebar interface
+    * :mod:`boxes.scripts.pages.home_touch`          – touch interface, served at ``/``
+    * :mod:`boxes.scripts.pages.generator`           – generator form and preview
+    * :mod:`boxes.scripts.pages.home_legacy`         – shared helpers and error pages
     * :mod:`boxes.scripts.pages.home_gallery`        – thumbnail gallery page
-    * :mod:`boxes.scripts.pages.categories`   – /categories page
-
-    The active interface is controlled by the ``--ui-mode`` CLI flag
-    (``legacy`` | ``touch`` | ``auto``, default ``legacy``) or the
-    ``BOXES_UI_MODE`` environment variable.
+    * :mod:`boxes.scripts.pages.categories`          – /categories page
     """
 
     lang_re = re.compile(r"([a-z]{2,3}(-[-a-zA-Z0-9]*)?)\s*(;\s*q=(\d\.?\d*))?")
@@ -173,7 +170,6 @@ class BServer(HomeLegacyMixin, MenuUIMixin, HomeGalleryMixin, HomeTouchMixin, Co
         static_path: str = "../static/",
         legal_url: str = "",
         deploy_fingerprint: str = "",
-        ui_mode: str = "legacy",
     ) -> None:
         self.boxes = {
             b.__name__: b
@@ -219,7 +215,6 @@ class BServer(HomeLegacyMixin, MenuUIMixin, HomeGalleryMixin, HomeTouchMixin, Co
         self.static_url = static_url
         self.legal_url = legal_url
         self.deploy_fingerprint = deploy_fingerprint
-        self.ui_mode = ui_mode  # "legacy" | "touch" | "auto"
 
     #  Language helpers
 
@@ -537,13 +532,6 @@ def main() -> None:
     parser.add_argument("--static_url", default="static", help="URL of static content")
     parser.add_argument("--static_path", default="../static/", help="location of static content on disk")
     parser.add_argument("--legal_url", default="", help="URL of legal web page")
-    parser.add_argument(
-        "--ui-mode",
-        dest="ui_mode",
-        default=os.environ.get("BOXES_UI_MODE", "legacy"),
-        choices=["legacy", "touch", "auto"],
-        help="UI mode: legacy (default), touch (tablet), auto",
-    )
     args = parser.parse_args()
 
     boxserver = BServer(
@@ -551,7 +539,6 @@ def main() -> None:
         static_url=args.static_url,
         static_path=args.static_path,
         deploy_fingerprint=os.environ.get("BOXES_DEPLOY_FINGERPRINT", ""),
-        ui_mode=args.ui_mode,
     )
 
     fc = FileChecker()
@@ -574,6 +561,5 @@ else:
     boxserver = BServer(
         static_url=static_url,
         deploy_fingerprint=os.environ.get("BOXES_DEPLOY_FINGERPRINT", ""),
-        ui_mode=os.environ.get("BOXES_UI_MODE", "legacy"),
     )
     application = boxserver.serve
