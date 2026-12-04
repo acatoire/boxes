@@ -78,7 +78,7 @@ function thApplySearch(q) {
             noRes.className = 'th-no-results';
             activePanel.appendChild(noRes);
         }
-        noRes.textContent = 'No results for "' + q + '"';
+        noRes.textContent = bxT('No results for "{query}"', {query: q});
     } else if (noRes) {
         noRes.remove();
     }

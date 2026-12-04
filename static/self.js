@@ -208,7 +208,7 @@ function importColorSettings(input) {
             // Reload to reflect the imported values in all selects.
             window.location.reload();
         } catch (_) {
-            alert('Invalid JSON file.');
+            alert(bxT('Invalid JSON file.'));
         }
     };
     reader.readAsText(file);
@@ -684,7 +684,7 @@ function initMachineConfigPanel() {
     if (!sel || !wInput || !hInput) return;
 
     // Build <optgroup> options sorted by brand
-    sel.innerHTML = '<option value="">\u2014 Custom \u2014</option>';
+    sel.innerHTML = '<option value="">\u2014 ' + bxT('Custom') + ' \u2014</option>';
     const sheetGroup = document.createElement('optgroup');
     sheetGroup.label = 'Sheets';
     for (const s of SHEET_PRESETS) {
@@ -719,7 +719,7 @@ function initMachineConfigPanel() {
     // Material selector
     const matSel = document.getElementById('machine-material');
     if (matSel) {
-        matSel.innerHTML = '<option value="">Turn off material calculation</option>';
+        matSel.innerHTML = '<option value="">' + bxT('Turn off material calculation') + '</option>';
         for (const mat of MATERIALS) {
             const opt = document.createElement('option');
             opt.value = mat.id;
@@ -864,13 +864,13 @@ function _updateFitInfo() {
         fit.textContent = est.text;
     } else if (dw <= mw && dh <= mh) {
         fit.className = 'fit-info-bar fit-ok';
-        fit.textContent = `\u2705 Fits on 1 sheet`;
+        fit.textContent = '\u2705 ' + bxT('Fits on 1 sheet');
     } else {
         const sw = Math.ceil(dw / mw);
         const sh = Math.ceil(dh / mh);
         const total = sw * sh;
         fit.className = 'fit-info-bar fit-warn';
-        fit.textContent = `\u26a0\ufe0f Needs ${total} sheet${total > 1 ? 's' : ''} (${sw}\u00d7${sh} grid)`;
+        fit.textContent = '\u26a0\ufe0f ' + bxT('Needs {count} sheets ({grid} grid)', {count: total, grid: sw + '\u00d7' + sh});
     }
     fit.style.display = 'flex';
     _renderPartsDetails();
@@ -910,7 +910,7 @@ function GridfinityTrayUpdateLayout(event) {
     console.log("update");
     if (window.layoutUpdated == true) {
         // Don't do the update if the layout has been manually touched.
-        if (confirm("You have manually updated the Layout.  Do you wish to regenerate it?")) {
+        if (confirm(bxT('You have manually updated the Layout.  Do you wish to regenerate it?'))) {
             window.layoutUpdated = false;
         } else {
             return;
@@ -1157,7 +1157,7 @@ function TrayLayout_GenerateLayout(sx, sy) {
 function TrayUpdateLayout(event) {
     if (window.layoutUpdated == true) {
         // Don't do the update if the layout has been manually touched.
-        if (confirm("You have manually updated the Layout.  Do you wish to regenerate it?")) {
+        if (confirm(bxT('You have manually updated the Layout.  Do you wish to regenerate it?'))) {
             window.layoutUpdated = false;
         } else {
             return;

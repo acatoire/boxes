@@ -25,7 +25,7 @@ class CustomBuildExtCommand(build_py):
     def updatePOT(self) -> None:
         try:
             subprocess.run([sys.executable, str(self.script_path / "boxes2pot"), "po/boxes.py.pot"], check=True, capture_output=True, text=True)
-            subprocess.run(["xgettext -L Python -j --from-code=utf-8 -o po/boxes.py.pot boxes/*.py boxes/scripts/pages/*.py boxes/scripts/pages/templates/*.html scripts/boxesserver scripts/boxes"], shell=True, check=True, capture_output=True, text=True)
+            subprocess.run(["xgettext -L Python -kN_ -j --from-code=utf-8 -o po/boxes.py.pot boxes/*.py boxes/scripts/pages/*.py scripts/boxesserver scripts/boxes"], shell=True, check=True, capture_output=True, text=True)
         except CalledProcessError as e:
             print("Could not process translation because of error: ", e)
             print("Output: ", e.stdout, e.stderr)

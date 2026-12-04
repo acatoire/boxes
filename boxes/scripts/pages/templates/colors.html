@@ -7,12 +7,12 @@
 {% macro color_row(row) %}
   <div class="cs-row">
     <div class="cs-label-swatch">
-      <label for="color_{{ row.role }}">{{ row.label }}</label>
+      <label for="color_{{ row.role }}">{{ _(row.label) }}</label>
       <span class="color-swatch" style="background: {{ row.hex }}"></span>
     </div>
     <select class="cs-select" id="color_{{ row.role }}" data-role="{{ row.role }}" onchange="onColorChange(this)">
 {% for name, value in named_colors %}
-        <option value="{{ value }}"{% if value == row.hex %} selected{% endif %}>{{ name }} ({{ value }})</option>
+        <option value="{{ value }}"{% if value == row.hex %} selected{% endif %}>{{ _(name) }} ({{ value }})</option>
 {% endfor %}
     </select>
   </div>

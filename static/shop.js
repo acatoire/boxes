@@ -104,7 +104,7 @@ function populateShopSelects() {
     if (!selects.length) return;
     loadShopIndex().then(function (shops) {
         var current = getActiveShopId() || '';
-        var optHtml = '<option value="">\u2014 ' + 'No shop' + ' \u2014</option>';
+        var optHtml = '<option value="">\u2014 ' + bxT('No shop') + ' \u2014</option>';
         (shops || []).forEach(function (s) {
             var sel = s.id === current ? ' selected' : '';
             optHtml += '<option value="' + s.id + '"' + sel + '>' + (s.label || s.id) + '</option>';

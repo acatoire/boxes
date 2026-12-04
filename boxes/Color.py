@@ -5,6 +5,8 @@ from contextlib import contextmanager
 from contextvars import ContextVar
 from typing import Any
 
+from boxes.i18n import N_
+
 # Per-context role overrides ({ROLE_NAME: [r, g, b]}). Each thread (and each
 # asyncio task) has its own context, so overrides applied while rendering one
 # request are never seen by a render running concurrently in another thread.
@@ -72,12 +74,12 @@ class Color(metaclass=_ColorMeta):
 
     # Human-readable labels and descriptions for the settings UI.
     ROLE_LABELS: dict[str, tuple[str, str]] = {
-        "OUTER_CUT":   ("Outer Cut",   "Perimeter cuts – the material contour that falls out."),
-        "INNER_CUT":   ("Inner Cut",   "Interior cuts – holes, pockets and slots."),
-        "ANNOTATIONS": ("Annotations", "Assembly guides and debug marks – never sent to the laser."),
-        "ETCHING":     ("Etching",     "Surface engravings, score numbers and decorative marks."),
-        "ETCHING_DEEP":("Deep Etching","Deep engravings that go further into the material surface."),
-        "SOLID_FILL":  ("Solid Fill",  "Solid-filled areas used by some generators."),
+        "OUTER_CUT":   (N_("Outer Cut"),   N_("Perimeter cuts – the material contour that falls out.")),
+        "INNER_CUT":   (N_("Inner Cut"),   N_("Interior cuts – holes, pockets and slots.")),
+        "ANNOTATIONS": (N_("Annotations"), N_("Assembly guides and debug marks – never sent to the laser.")),
+        "ETCHING":     (N_("Etching"),     N_("Surface engravings, score numbers and decorative marks.")),
+        "ETCHING_DEEP":(N_("Deep Etching"),N_("Deep engravings that go further into the material surface.")),
+        "SOLID_FILL":  (N_("Solid Fill"),  N_("Solid-filled areas used by some generators.")),
     }
 
     @staticmethod

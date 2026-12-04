@@ -31,7 +31,7 @@
       <div class="th-sidenav-lang">🌐 {{ _("Language:") }} {% include "_language_select.html" %}</div>
 {% endif %}
 {% if deploy_fingerprint %}
-      <span class="th-sidenav-fingerprint">Instance: {{ deploy_fingerprint }}</span>
+      <span class="th-sidenav-fingerprint">{{ _("Instance:") }} {{ deploy_fingerprint }}</span>
 {% endif %}
     </div>
   </nav>

@@ -106,34 +106,25 @@ class Boxes2pot:
             if box.description:
                 self.add(box.description, "long description of " + name + " in markdown", location)
             self.addBoxParams(name, box, location)
-        self.readServerStrings()
+        self.readTemplates()
 
-    def readServerStrings(self):
-        """Extract strings from the web server UI that are not part of any generator."""
-        from boxes.Color import Color
-        location = "boxes/scripts/boxesserver.py"
+    def readTemplates(self):
+        """Extract the ``_("...")`` strings of the web UI Jinja2 templates.
 
-        # Settings page heading and intro
-        self.add("Color Settings", "settings page title", location)
-        self.add(
-            "Choose the SVG stroke color for each laser operation. "
-            "Changes are saved instantly in your browser.",
-            "settings page intro", location,
-        )
-        self.add("Role",        "settings table column header", location)
-        self.add("Color",       "settings table column header", location)
-        self.add("Description", "settings table column header", location)
-        self.add("Export JSON",       "settings page button", location)
-        self.add("Import JSON",       "settings page button", location)
-        self.add("Reset to defaults", "settings page button", location)
-        self.add("Saved.",            "settings page flash message", location)
-        self.add("Color Settings",    "nav bar link label", location)
+        Parsed by Jinja itself: ``xgettext -L Python`` misreads HTML and misses
+        strings inside attribute values. Python sources (``_()`` and ``N_()``)
+        are extracted by xgettext, see the update-translations skill.
+        """
+        from jinja2.ext import extract_from_ast
 
-        # One label + description per laser-color role
-        color_location = "boxes/Color.py"
-        for role, (label, desc) in Color.ROLE_LABELS.items():
-            self.add(label, f"color role label for {role}", color_location)
-            self.add(desc,  f"color role description for {role}", color_location)
+        from boxes.scripts.pages.templating import TEMPLATE_DIR, environment
+        env = environment()
+        for path in sorted(TEMPLATE_DIR.glob("*.html")):
+            location = path.relative_to(TEMPLATE_DIR.parents[3]).as_posix()
+            tree = env.parse(path.read_text(encoding="utf-8"))
+            for lineno, _func, message in extract_from_ast(tree, gettext_functions=("_",)):
+                if isinstance(message, str):
+                    self.add(message, None, f"{location}:{lineno}")
 
     def writePOT(self, fn):
         with open(fn, encoding="utf-8", mode="w") as f:

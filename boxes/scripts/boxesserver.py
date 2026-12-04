@@ -17,7 +17,6 @@ from __future__ import annotations
 
 import argparse
 import gettext
-import glob
 import html
 import inspect
 import io
@@ -123,6 +122,16 @@ class ThrowingArgumentParser(boxes.args.BoxesArgumentParser):
 boxes.ArgumentParser = ThrowingArgumentParser  # type: ignore
 
 
+# Compiled translations: the source checkout first (locale/ next to the boxes
+# package), then the share/locale installed by setup.py, then the system one.
+LOCALE_DIRS: tuple[Path, ...] = tuple(dict.fromkeys(
+    Path(d) for d in (
+        Path(boxes.__file__).resolve().parent.parent / "locale",
+        Path(sys.prefix) / "share" / "locale",
+        gettext._default_localedir,  # type: ignore[attr-defined]
+    )
+))
+
 class BServer(
     HubPageMixin,
     GeneratorUIMixin,
@@ -205,15 +214,21 @@ class BServer(
     def getLanguages(self, domain: str | None = None, localedir: str | None = None) -> list[str]:
         if self._languages is not None:
             return self._languages
-        self._languages = []
-        domain = "boxes.py"
-        for localedir in ["locale", gettext._default_localedir]:  # type: ignore[attr-defined]
-            files = glob.glob(
-                os.path.join(localedir, "*", "LC_MESSAGES", f"{domain}.mo")
-            )
-            self._languages.extend([f.split(os.path.sep)[-3] for f in files])
-        self._languages.sort()
+        languages: set[str] = set()
+        for directory in LOCALE_DIRS:
+            languages.update(p.parts[-3] for p in directory.glob("*/LC_MESSAGES/boxes.py.mo"))
+        self._languages = sorted(languages)
         return self._languages
+
+    @staticmethod
+    def _translation(languages: list[str]) -> gettext.NullTranslations:
+        """Translations of the first of *languages* found in LOCALE_DIRS (NullTranslations if none)."""
+        for directory in LOCALE_DIRS:
+            try:
+                return gettext.translation("boxes.py", localedir=str(directory), languages=languages)
+            except OSError:
+                pass
+        return gettext.NullTranslations()
 
     def getLanguage(self, args: list[str], accept_language: str) -> Any:
         lang = None
@@ -228,15 +243,8 @@ class BServer(
         # when lang_name was Python None and got rendered into the hidden input.
         if lang == "None":
             lang = None
-        if lang:
-            for localedir in ["locale", None]:
-                try:
-                    kw: dict[str, Any] = {"languages": [lang]}
-                    if localedir:
-                        kw["localedir"] = localedir
-                    return gettext.translation("boxes.py", **kw)
-                except OSError:
-                    pass
+        if lang and lang in self.getLanguages():
+            return self._translation([lang])
 
         for l in accept_language.split(","):
             m = self.lang_re.match(l.strip())
@@ -244,10 +252,7 @@ class BServer(
                 langs.append((float(m.group(4) or 1.0), m.group(1)))
         langs.sort(reverse=True)
         lang_list = [l[1].replace("-", "_") for l in langs]
-        try:
-            return gettext.translation("boxes.py", localedir="locale", languages=lang_list)
-        except OSError:
-            return gettext.translation("boxes.py", languages=lang_list, fallback=True)
+        return self._translation(lang_list)
 
     #  Static file serving
 
