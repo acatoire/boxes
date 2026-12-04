@@ -1,0 +1,81 @@
+"""Smoke tests: every web UI page renders through the WSGI app."""
+from __future__ import annotations
+
+from typing import Any
+
+import pytest
+
+from boxes.scripts.boxesserver import BServer
+
+
+@pytest.fixture(scope="module")
+def server() -> BServer:
+    return BServer()
+
+
+def _get(server: BServer, path: str, query: str = "") -> tuple[str, dict[str, str], bytes]:
+    captured: dict[str, Any] = {}
+    environ: dict[str, Any] = {
+        "PATH_INFO": path,
+        "QUERY_STRING": query,
+        "wsgi.file_wrapper": lambda f, n: [f.read()],
+        "wsgi.url_scheme": "http",
+        "HTTP_HOST": "localhost",
+        "HTTP_ACCEPT_LANGUAGE": "en",
+    }
+
+    def start_response(status: str, headers: list[tuple[str, str]]) -> None:
+        captured["status"] = status
+        captured["headers"] = dict(headers)
+
+    result = server.serve(environ, start_response)
+    body = b"".join(part if isinstance(part, bytes) else part.encode() for part in result)
+    return captured["status"], captured["headers"], body
+
+
+@pytest.mark.parametrize(
+    "path, query",
+    [
+        ("/", ""),
+        ("/TouchHub", ""),
+        ("/TouchHub", "language=fr"),
+        ("/colors", ""),
+        ("/machine", ""),
+        ("/categories", ""),
+        ("/hideconfig", ""),
+        ("/ABox", ""),
+    ],
+)
+def test_html_page_renders(server: BServer, path: str, query: str) -> None:
+    status, headers, body = _get(server, path, query)
+    assert status == "200 OK"
+    assert headers["Content-type"].startswith("text/html")
+    assert body.startswith(b"<!DOCTYPE html>")
+    # The legacy Menu / Gallery pages are gone: no link may point to them.
+    assert b'href="Menu' not in body
+    assert b'href="Gallery' not in body
+
+
+def test_generator_renders_svg(server: BServer) -> None:
+    status, headers, body = _get(server, "/ABox", "render=1")
+    assert status == "200 OK"
+    assert b"<svg" in body
+
+
+def test_invalid_argument_shows_error_page(server: BServer) -> None:
+    status, _, body = _get(server, "/ABox", "render=1&x=abc")
+    assert status == "200 OK"
+    assert b"An error occurred!" in body
+
+
+@pytest.mark.parametrize("path", ["/Menu", "/Gallery", "/NoSuchGenerator"])
+def test_unknown_page_redirects_to_hub(server: BServer, path: str) -> None:
+    status, headers, _ = _get(server, path, "language=fr")
+    assert status == "302 Found"
+    assert headers["Location"] == "/TouchHub?language=fr"
+
+
+def test_shop_redirect(server: BServer) -> None:
+    status, headers, _ = _get(server, "/shop/bijoux")
+    assert status == "302 Found"
+    assert headers["Location"].startswith("/TouchHub?shop=bijoux")

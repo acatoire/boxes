@@ -42,15 +42,14 @@ except ImportError:
     import boxes.generators
 import boxes
 
-from boxes.scripts.pages.home_legacy import HomeLegacyMixin
-from boxes.scripts.ui_menu import MenuUIMixin
-from boxes.scripts.pages.home_gallery import HomeGalleryMixin
-from boxes.scripts.pages.home_touch import HomeTouchMixin
-from boxes.scripts.pages.colors import ColorsUIMixin
+from boxes.scripts.pages.base import HTML_HEADERS
 from boxes.scripts.pages.categories import CategoriesUIMixin
+from boxes.scripts.pages.colors import ColorsUIMixin
+from boxes.scripts.pages.errors import ErrorPagesMixin
 from boxes.scripts.pages.generator import GeneratorUIMixin
-from boxes.scripts.pages.machine import MachineUIMixin
 from boxes.scripts.pages.hide_config import HideConfigUIMixin
+from boxes.scripts.pages.hub import HubPageMixin
+from boxes.scripts.pages.machine import MachineUIMixin
 
 
 class FileChecker(threading.Thread):
@@ -124,44 +123,29 @@ class ThrowingArgumentParser(boxes.args.BoxesArgumentParser):
 boxes.ArgumentParser = ThrowingArgumentParser  # type: ignore
 
 
-class BServer(HomeLegacyMixin, MenuUIMixin, HomeGalleryMixin, HomeTouchMixin, ColorsUIMixin, CategoriesUIMixin, GeneratorUIMixin, MachineUIMixin, HideConfigUIMixin):
+class BServer(
+    HubPageMixin,
+    GeneratorUIMixin,
+    ColorsUIMixin,
+    MachineUIMixin,
+    CategoriesUIMixin,
+    HideConfigUIMixin,
+    ErrorPagesMixin,
+):
     """WSGI application that serves the Boxes.py web UI.
 
-    HTML rendering is split across mixins:
+    This class handles routing, static files and rendering; the HTML of each
+    page comes from a mixin in :mod:`boxes.scripts.pages`:
 
-    * :mod:`boxes.scripts.pages.home_touch`          – touch interface, served at ``/``
-    * :mod:`boxes.scripts.pages.generator`           – generator form and preview
-    * :mod:`boxes.scripts.pages.home_legacy`         – shared helpers and error pages
-    * :mod:`boxes.scripts.pages.home_gallery`        – thumbnail gallery page
-    * :mod:`boxes.scripts.pages.categories`          – /categories page
+    * ``base``        – shared ``<head>`` assets, language selector, tag badges
+    * ``header``      – header bar shared by every page
+    * ``hub``         – home page (``/``, ``/TouchHub``) with the welcome modal
+    * ``generator``   – generator form and preview (``/<GeneratorName>``)
+    * ``colors``, ``machine``, ``categories``, ``hide_config`` – settings pages
+    * ``errors``      – HTML and SVG error pages
     """
 
     lang_re = re.compile(r"([a-z]{2,3}(-[-a-zA-Z0-9]*)?)\s*(;\s*q=(\d\.?\d*))?")
-
-    # Special tags: tag → (emoji, tooltip)
-    SPECIAL_TAGS: dict[str, tuple[str, str]] = {
-        "unstable": ("⚠", "Unstable – may not work correctly"),
-        "wip": ("🚧", "Work in progress"),
-        "new": ("✨", "New generator"),
-    }
-
-    @staticmethod
-    def tag_badges_html(box: type) -> str:
-        """Return HTML badge span(s) for every tag declared on *box*."""
-        tags: list[str] = getattr(box, "tags", [])
-        if not tags:
-            return ""
-        parts: list[str] = []
-        for tag in tags:
-            if tag in BServer.SPECIAL_TAGS:
-                icon, tip = BServer.SPECIAL_TAGS[tag]
-                parts.append(
-                    f'<span class="tag-badge tag-{html.escape(tag)}" title="{html.escape(tip)}">'
-                    f"{icon}</span>"
-                )
-            else:
-                parts.append(f'<span class="tag-badge">{html.escape(tag)}</span>')
-        return " " + "".join(parts)
 
     def __init__(
         self,
@@ -364,13 +348,7 @@ class BServer(HomeLegacyMixin, MenuUIMixin, HomeGalleryMixin, HomeTouchMixin, Co
             return self.serveFonts(environ, start_response)
 
         status = "200 OK"
-        headers = [
-            ("Content-type", "text/html; charset=utf-8"),
-            ("X-XSS-Protection", "1; mode=block"),
-            ("X-Content-Type-Options", "nosniff"),
-            ("x-frame-options", "SAMEORIGIN"),
-            ("Referrer-Policy", "no-referrer"),
-        ]
+        headers = list(HTML_HEADERS)
 
         name = environ["PATH_INFO"][1:]
         args = [unquote_plus(arg) for arg in environ.get("QUERY_STRING", "").split("&")]
@@ -400,9 +378,6 @@ class BServer(HomeLegacyMixin, MenuUIMixin, HomeGalleryMixin, HomeTouchMixin, Co
         if not name:
             return self.serveTouchHub(environ, start_response, lang)
 
-        if name == "Gallery":
-            return self.serveGallery(environ, start_response, lang)
-
         if name == "TouchHub":
             return self.serveTouchHub(environ, start_response, lang)
 
@@ -418,14 +393,16 @@ class BServer(HomeLegacyMixin, MenuUIMixin, HomeGalleryMixin, HomeTouchMixin, Co
         if name == "categories":
             return self.serveCategorySettings(environ, start_response, lang)
 
-        #  Route: unknown name → legacy menu
+        #  Route: unknown name (including the former /Menu and /Gallery
+        #  pages) → redirect to the hub, keeping the language
         box_cls = self.boxes.get(name, None)
         if not box_cls:
-            start_response(status, headers)
             lang_name = lang.info().get("language", None)
-            if lang_name not in self._cache:
-                self._cache[lang_name] = list(self.genPageMenu(lang))
-            return self._cache[lang_name]
+            location = f"{self.url_prefix}/TouchHub"
+            if lang_name:
+                location += f"?language={quote(lang_name)}"
+            start_response("302 Found", [("Location", location)])
+            return [b""]
 
         #  Route: generator page
         box = box_cls()
@@ -442,9 +419,7 @@ class BServer(HomeLegacyMixin, MenuUIMixin, HomeGalleryMixin, HomeTouchMixin, Co
             lang_name = lang.info().get("language", None)
             langparam = f"?language={lang_name}" if lang_name else ""
             referer = environ.get("HTTP_REFERER", "")
-            if "Gallery" in referer:
-                back_url = f"Gallery{langparam}"
-            elif "/categories" in referer:
+            if "/categories" in referer:
                 back_url = f"categories{langparam}"
             else:
                 back_url = f"TouchHub{langparam}"

@@ -18,7 +18,7 @@ its reference SVG and photos, and many new generators (games, miniatures, labels
 | `boxes/generators/__init__.py`              | Auto-discovery and the list of `ui_groups`                                  |
 | `boxes/generators/_template.py`             | Starting point for a new generator                                          |
 | `boxes/scripts/boxesserver.py`              | WSGI app (`BServer`): routing, static files, rendering                      |
-| `boxes/scripts/pages/*.py`                  | One mixin per web page (touch hub, generator, colors, machine…)             |
+| `boxes/scripts/pages/*.py`                  | One mixin per web page; shared code in `base.py` and `header.py`            |
 | `static/`                                   | CSS/JS per page, `theme/*.json`, `shops/*.json`                             |
 | `tests/test_svg.py`                         | Renders every generator and compares byte-for-byte with its reference SVG   |
 | `examples.yml`                              | Extra test cases with non-default args, skipped/broken generators           |
