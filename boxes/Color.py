@@ -1,5 +1,11 @@
+from __future__ import annotations
+
+from collections.abc import Iterator
+from contextlib import contextmanager
+
+
 class Color:
-    BLACK   = [ 0.0, 0.0, 0.0 ]
+    BLACK  = [ 0.0, 0.0, 0.0 ]
     BLUE    = [ 0.0, 0.0, 1.0 ]
     GREEN   = [ 0.0, 1.0, 0.0 ]
     RED     = [ 1.0, 0.0, 0.0 ]
@@ -44,7 +50,31 @@ class Color:
 
     @classmethod
     def apply_overrides(cls, overrides: dict[str, str]) -> None:
-        """Apply a dict of {ROLE_NAME: '#rrggbb'} overrides to the class attributes."""
-        for role, hex_val in overrides.items():
-            if role in cls.ROLE_LABELS:
-                setattr(cls, role, cls.from_hex(hex_val))
+        """Apply a dict of {ROLE_NAME: '#rrggbb'} overrides to the class attributes.
+
+        All values are parsed before any attribute is changed, so an invalid
+        value raises ``ValueError`` without leaving a partial override behind.
+        """
+        parsed = {
+            role: cls.from_hex(hex_val)
+            for role, hex_val in overrides.items()
+            if role in cls.ROLE_LABELS
+        }
+        for role, rgb in parsed.items():
+            setattr(cls, role, rgb)
+
+    @classmethod
+    @contextmanager
+    def overridden(cls, overrides: dict[str, str]) -> Iterator[None]:
+        """Apply *overrides* for the duration of the ``with`` block.
+
+        The role colors are always restored on exit, including when an
+        override value is invalid or the block raises.
+        """
+        saved = {role: getattr(cls, role) for role in cls.ROLE_LABELS}
+        try:
+            cls.apply_overrides(overrides)
+            yield
+        finally:
+            for role, value in saved.items():
+                setattr(cls, role, value)

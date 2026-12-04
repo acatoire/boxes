@@ -476,17 +476,12 @@ class BServer(HomeLegacyMixin, MenuUIMixin, HomeGalleryMixin, HomeTouchMixin, Co
             )
             from boxes.Color import Color as _Color
 
-            _saved_colors = {role: list(getattr(_Color, role)) for role in _Color.ROLE_LABELS}
-            if color_overrides:
-                _Color.apply_overrides(color_overrides)
-            try:
-                # open() sets the initial pen color from Color.OUTER_CUT, so
-                # overrides must be applied *before* open() runs.
+            # open() sets the initial pen color from Color.OUTER_CUT, so
+            # overrides must be applied *before* open() runs. The context
+            # manager restores the defaults even if a value is invalid.
+            with _Color.overridden(color_overrides):
                 box.open()
                 box.render()
-            finally:
-                for role, val in _saved_colors.items():
-                    setattr(_Color, role, val)
             data = box.close()
         except Exception as e:
             if not isinstance(e, ValueError):
