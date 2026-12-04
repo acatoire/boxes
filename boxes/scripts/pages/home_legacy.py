@@ -38,7 +38,6 @@ class HomeLegacyMixin:
     _languages: list | None
     legal_url: str
     deploy_fingerprint: str
-    ui_mode: str
 
     # Shared helpers expected from BServer
     def getLanguages(self) -> list:

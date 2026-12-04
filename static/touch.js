@@ -2,40 +2,7 @@
    Boxes.py – Touch / Tablet UI  (touch.js)
    ================================================================ */
 
-const UI_MODE_KEY   = 'boxes-ui-mode';
 const TH_GROUP_KEY  = 'th-active-group';
-
-/* Mode preference (localStorage) */
-
-function getUIModePreference() {
-    try { return localStorage.getItem(UI_MODE_KEY); } catch(_) { return null; }
-}
-function setUIModePreference(mode) {
-    try { localStorage.setItem(UI_MODE_KEY, mode); } catch(_) {}
-}
-
-function thBuildModeSwitchUrl(path) {
-    const params = new URLSearchParams(window.location.search);
-    const language = params.get('language');
-
-    if (!language) return path;
-
-    const targetParams = new URLSearchParams();
-    targetParams.set('language', language);
-    return path + '?' + targetParams.toString();
-}
-
-/** Switch to classic (legacy) mode: save pref and go to Menu. */
-function thSwitchToLegacy() {
-    setUIModePreference('legacy');
-    window.location.href = thBuildModeSwitchUrl('Menu');
-}
-
-/** Switch to touch mode from any classic page. */
-function thSwitchToTouch() {
-    setUIModePreference('touch');
-    window.location.href = thBuildModeSwitchUrl('TouchHub');
-}
 
 /* Category sidebar switching */
 
@@ -300,9 +267,7 @@ function initWelcomeModal() {
 
 /* Hub init */
 
-function initTouchHub() {    // Record that we're in touch mode.
-    setUIModePreference('touch');
-
+function initTouchHub() {
     // Restore last active group.
     let lastGroup = null;
     try { lastGroup = localStorage.getItem(TH_GROUP_KEY); } catch(_) {}
