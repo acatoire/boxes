@@ -22,6 +22,11 @@ Page mixins inherit from it instead of re-declaring stubs.
 from __future__ import annotations
 
 import html
+from typing import Any
+
+from markupsafe import Markup
+
+from boxes.scripts.pages.templating import environment
 
 # Special generator tags: tag -> (emoji, tooltip)
 SPECIAL_TAGS: dict[str, tuple[str, str]] = {
@@ -53,6 +58,35 @@ class PageBase:
 
     def getLanguages(self) -> list[str]:
         raise NotImplementedError  # implemented by BServer
+
+    # Templates
+
+    def render_template(self, name: str, lang: object, **context: Any) -> list[bytes]:
+        """Render ``pages/templates/<name>`` and return the WSGI body.
+
+        Every template gets ``_`` (gettext), ``static_url``, ``html_lang``,
+        ``langparam`` (``?language=xx`` or ``""``) and ``assets`` (the shared
+        ``<head>`` snippets, already safe HTML). *context* adds or overrides
+        variables; wrap pre-built HTML in :class:`markupsafe.Markup`.
+        """
+        lang_name = lang.info().get("language", None)  # type: ignore[attr-defined]
+        values: dict[str, Any] = {
+            "_": lang.gettext,  # type: ignore[attr-defined]
+            "static_url": self.static_url,
+            "html_lang": lang_name.replace("_", "-") if lang_name else "",
+            "langparam": f"?language={lang_name}" if lang_name else "",
+            "assets": {
+                "meta": Markup(self.genHTMLMeta()),
+                "theme_init": Markup(self.genHTMLThemeInit()),
+                "css": Markup(self.genHTMLCSS()),
+                "touch_css": Markup(self.genHTMLTouchCSS()),
+                "js": Markup(self.genHTMLJS()),
+                "touch_js": Markup(self.genHTMLTouchJS()),
+                "shop_js": Markup(self.genHTMLShopJS()),
+            },
+        }
+        values.update(context)
+        return [environment().get_template(name).render(values).encode("utf-8")]
 
     # <head> building blocks
 

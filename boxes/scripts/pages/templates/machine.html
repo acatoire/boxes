@@ -1,0 +1,58 @@
+{#
+  /machine – laser engraving zone, wood size, material pricing, margin.
+  Variables: home_url (URL of the hub, for the Save button).
+#}
+{% extends "base.html" %}
+{% block title %}{{ _("Machine") }} – {{ _("Boxes.py") }}{% endblock %}
+{% block body_attrs %} onload="initMachineConfigPanel(); initMachineRadios()"{% endblock %}
+{% block content %}
+<div class="ms-body">
+  <div class="ms-title-row">
+    <h2>⚙ {{ _("Machine") }}</h2>
+    <div class="ms-title-actions">
+      <button class="ms-reset-btn" onclick="resetMachineSettingsPage()">{{ _("Reset to default") }}</button>
+      <button class="ms-save-btn" onclick="saveMachineSettingsPage()">{{ _("Save") }}</button>
+    </div>
+  </div>
+  <p>{{ _("Set your laser engraving zone size. Used on the generator page to check if the design fits.") }}</p>
+  <div class="ms-section">
+    <h3>📐 {{ _("Custom size") }}</h3>
+    <div class="ms-dims">
+      <label>{{ _("Width (mm)") }}<input type="number" id="machine-w" min="1" max="9999" step="1" value="297"></label>
+      <label>{{ _("Height (mm)") }}<input type="number" id="machine-h" min="1" max="9999" step="1" value="210"></label>
+    </div>
+  </div>
+  <div class="ms-section">
+    <h3>🪵 {{ _("Wood size") }}</h3>
+    <select id="machine-preset" class="ms-preset-select" hidden></select>
+    <div id="machine-preset-radios" class="ms-radio-list"></div>
+  </div>
+  <div class="ms-section">
+    <h3>💶 {{ _("Material pricing") }}</h3>
+    <p style="font-size:.88em;color:#666;margin:0 0 10px">{{ _("Select a material to get a cost estimate on the generator page.") }}</p>
+    <select id="machine-material" class="ms-mat-select" hidden></select>
+    <div id="machine-material-radios" class="ms-radio-list"></div>
+  </div>
+  <div class="ms-section">
+    <h3>📊 {{ _("Margin coefficient") }}</h3>
+    <p style="font-size:.88em;color:#666;margin:0 0 10px">{{ _("Multiply the material cost by this factor (e.g. 1.5 for a 50% margin).") }}</p>
+    <div class="ms-coef-row">
+      <label>{{ _("Coefficient") }} : <input type="number" id="machine-margin-coef" min="1" max="100" step="0.1" value="2.0"></label>
+    </div>
+  </div>
+</div>
+
+<script>
+const MS_HOME_URL = {{ home_url|tojson }};
+function saveMachineSettingsPage() {
+    window.location.href = MS_HOME_URL;
+}
+function resetMachineSettingsPage() {
+    localStorage.removeItem('boxes-machine-config');
+    initMachineConfigPanel();
+    initMachineRadios();
+    const btn = document.querySelector('.ms-reset-btn');
+    if (btn) { const t = btn.textContent; btn.textContent = '✓'; setTimeout(() => { btn.textContent = t; }, 1200); }
+}
+</script>
+{% endblock %}
