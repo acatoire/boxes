@@ -24,7 +24,13 @@ from boxes.settings.font_settings import FontSettings
 
 # Common card formats: name -> (width, height) in mm.
 CARD_FORMATS: dict[str, tuple[float, float]] = {
-    "poker": (63.0, 88.0),          # poker, Magic, Pokémon, most TCGs
+    # Magic, Pokémon, Lorcana, One Piece, Flesh and Blood, Star Wars Unlimited, Digimon,
+    # Dragon Ball Super, Altered, KeyForge, Netrunner…
+    "tcg_standard": (63.0, 88.0),
+    # Yu-Gi-Oh!, Cardfight!! Vanguard, Weiss Schwarz, Battle Spirits, Buddyfight…
+    "tcg_japanese": (59.0, 86.0),
+    "tcg_oversized": (89.0, 127.0),  # oversized cards: Planechase, Archenemy, commanders
+    "poker": (63.5, 88.9),          # 2.5 × 3.5 in
     "bridge": (57.0, 89.0),
     "tarot": (70.0, 120.0),
     "euro": (59.0, 92.0),           # standard European board games
@@ -43,8 +49,15 @@ class GameCards(Boxes):
 
     description = """
 Cards cut from thin material (plywood, MDF, acrylic, cardboard) in the usual game
-formats: poker / TCG (63 × 88 mm), bridge, tarot, European, mini, square or business
-card, or any custom size.
+formats, or any custom size:
+
+* **TCG standard** 63 × 88 mm: Magic: The Gathering, Pokémon, Lorcana, One Piece,
+  Flesh and Blood, Star Wars Unlimited, Digimon, Dragon Ball Super, Altered, KeyForge…
+* **TCG japanese** 59 × 86 mm: Yu-Gi-Oh!, Cardfight!! Vanguard, Weiss Schwarz,
+  Battle Spirits…
+* **TCG oversized** 89 × 127 mm: oversized cards (Planechase, Archenemy, commanders).
+* Poker 63.5 × 88.9, bridge 57 × 89, tarot 70 × 120, European 59 × 92, mini European
+  44 × 68, mini American 41 × 63, square 70 × 70 and business card 85 × 55 mm.
 
 Each card can carry engraved text:
 
@@ -56,7 +69,7 @@ Tip: 1.5 to 2 mm plywood gives sturdy cards that still shuffle.
 """
 
     # Values set by argparse at runtime.
-    card_format: str = "poker"
+    card_format: str = "tcg_standard"
     card_width: float = 63.0
     card_height: float = 88.0
     radius: float = 3.0
@@ -79,7 +92,9 @@ Tip: 1.5 to 2 mm plywood gives sturdy cards that still shuffle.
         self.argparser.add_argument(
             "--card_format", action="store", type=str, default=self.card_format,
             choices=[*CARD_FORMATS, "custom"],
-            help="poker 63×88, bridge 57×89, tarot 70×120, euro 59×92, mini_euro 44×68, "
+            help="tcg_standard 63×88 (Magic, Pokémon, Lorcana, One Piece…), "
+                 "tcg_japanese 59×86 (Yu-Gi-Oh!, Vanguard…), tcg_oversized 89×127, "
+                 "poker 63.5×88.9, bridge 57×89, tarot 70×120, euro 59×92, mini_euro 44×68, "
                  "mini_american 41×63, square 70×70, business 85×55 mm; "
                  "custom uses card_width and card_height")
         self.argparser.add_argument(

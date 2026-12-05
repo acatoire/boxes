@@ -6,8 +6,15 @@ GameCards - Cards in the usual game formats, with rounded corners and engraved t
 
 
 Cards cut from thin material (plywood, MDF, acrylic, cardboard) in the usual game
-formats: poker / TCG (63 × 88 mm), bridge, tarot, European, mini, square or business
-card, or any custom size.
+formats, or any custom size:
+
+* **TCG standard** 63 × 88 mm: Magic: The Gathering, Pokémon, Lorcana, One Piece,
+  Flesh and Blood, Star Wars Unlimited, Digimon, Dragon Ball Super, Altered, KeyForge…
+* **TCG japanese** 59 × 86 mm: Yu-Gi-Oh!, Cardfight!! Vanguard, Weiss Schwarz,
+  Battle Spirits…
+* **TCG oversized** 89 × 127 mm: oversized cards (Planechase, Archenemy, commanders).
+* Poker 63.5 × 88.9, bridge 57 × 89, tarot 70 × 120, European 59 × 92, mini European
+  44 × 68, mini American 41 × 63, square 70 × 70 and business card 85 × 55 mm.
 
 Each card can carry engraved text:
 
@@ -31,8 +38,15 @@ Command line (remove spaces between dashes): boxes GameCards
 
 
 Cards cut from thin material (plywood, MDF, acrylic, cardboard) in the usual game
-formats: poker / TCG (63 × 88 mm), bridge, tarot, European, mini, square or business
-card, or any custom size.
+formats, or any custom size:
+
+* **TCG standard** 63 × 88 mm: Magic: The Gathering, Pokémon, Lorcana, One Piece,
+  Flesh and Blood, Star Wars Unlimited, Digimon, Dragon Ball Super, Altered, KeyForge…
+* **TCG japanese** 59 × 86 mm: Yu-Gi-Oh!, Cardfight!! Vanguard, Weiss Schwarz,
+  Battle Spirits…
+* **TCG oversized** 89 × 127 mm: oversized cards (Planechase, Archenemy, commanders).
+* Poker 63.5 × 88.9, bridge 57 × 89, tarot 70 × 120, European 59 × 92, mini European
+  44 × 68, mini American 41 × 63, square 70 × 70 and business card 85 × 55 mm.
 
 Each card can carry engraved text:
 

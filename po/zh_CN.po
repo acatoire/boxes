@@ -3,7 +3,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version:  boxes.py\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-05 22:40+0100\n"
+"POT-Creation-Date: 2026-12-05 22:59+0100\n"
 "PO-Revision-Date: 2019-01-01 00:00+0000\n"
 "Last-Translator: 裘炯涛 <qiujiongtao@163.com>\n"
 "Language-Team: qiujiongtao@163.com\n"
@@ -6749,9 +6749,21 @@ msgid ""
 "\n"
 "Cards cut from thin material (plywood, MDF, acrylic, cardboard) in the usual "
 "game\n"
-"formats: poker / TCG (63 × 88 mm), bridge, tarot, European, mini, square or "
-"business\n"
-"card, or any custom size.\n"
+"formats, or any custom size:\n"
+"\n"
+"* **TCG standard** 63 × 88 mm: Magic: The Gathering, Pokémon, Lorcana, One "
+"Piece,\n"
+"  Flesh and Blood, Star Wars Unlimited, Digimon, Dragon Ball Super, Altered, "
+"KeyForge…\n"
+"* **TCG japanese** 59 × 86 mm: Yu-Gi-Oh!, Cardfight!! Vanguard, Weiss "
+"Schwarz,\n"
+"  Battle Spirits…\n"
+"* **TCG oversized** 89 × 127 mm: oversized cards (Planechase, Archenemy, "
+"commanders).\n"
+"* Poker 63.5 × 88.9, bridge 57 × 89, tarot 70 × 120, European 59 × 92, mini "
+"European\n"
+"  44 × 68, mini American 41 × 63, square 70 × 70 and business card 85 × 55 "
+"mm.\n"
 "\n"
 "Each card can carry engraved text:\n"
 "\n"
@@ -6775,9 +6787,25 @@ msgstr ""
 #. help for parameter card_format
 #: boxes/generators/game/gamecards.py
 msgid ""
-"poker 63×88, bridge 57×89, tarot 70×120, euro 59×92, mini_euro 44×68, "
-"mini_american 41×63, square 70×70, business 85×55 mm; custom uses card_width "
-"and card_height"
+"tcg_standard 63×88 (Magic, Pokémon, Lorcana, One Piece…), tcg_japanese 59×86 "
+"(Yu-Gi-Oh!, Vanguard…), tcg_oversized 89×127, poker 63.5×88.9, bridge 57×89, "
+"tarot 70×120, euro 59×92, mini_euro 44×68, mini_american 41×63, square "
+"70×70, business 85×55 mm; custom uses card_width and card_height"
+msgstr ""
+
+#. possible choice for card_format
+#: boxes/generators/game/gamecards.py
+msgid "tcg_standard"
+msgstr ""
+
+#. possible choice for card_format
+#: boxes/generators/game/gamecards.py
+msgid "tcg_japanese"
+msgstr ""
+
+#. possible choice for card_format
+#: boxes/generators/game/gamecards.py
+msgid "tcg_oversized"
 msgstr ""
 
 #. possible choice for card_format
