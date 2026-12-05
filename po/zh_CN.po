@@ -3,7 +3,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version:  boxes.py\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-05 21:15+0100\n"
+"POT-Creation-Date: 2026-12-05 21:30+0100\n"
 "PO-Revision-Date: 2019-01-01 00:00+0000\n"
 "Last-Translator: 裘炯涛 <qiujiongtao@163.com>\n"
 "Language-Team: qiujiongtao@163.com\n"
@@ -14679,22 +14679,26 @@ msgid "Machine"
 msgstr "机器"
 
 #: boxes/scripts/pages/templates/_header.html:40
+msgid "Laser memo"
+msgstr "激光备忘"
+
+#: boxes/scripts/pages/templates/_header.html:41
 msgid "Selection"
 msgstr "选择"
 
-#: boxes/scripts/pages/templates/_header.html:41
+#: boxes/scripts/pages/templates/_header.html:42
 msgid "Hide Configuration"
 msgstr "隐藏配置"
 
-#: boxes/scripts/pages/templates/_header.html:42
+#: boxes/scripts/pages/templates/_header.html:43
 msgid "Shop:"
 msgstr "店铺："
 
-#: boxes/scripts/pages/templates/_header.html:44
+#: boxes/scripts/pages/templates/_header.html:45
 msgid "Language:"
 msgstr "语言："
 
-#: boxes/scripts/pages/templates/_header.html:47
+#: boxes/scripts/pages/templates/_header.html:48
 msgid "Instance:"
 msgstr "实例："
 
@@ -14928,7 +14932,9 @@ msgid ""
 "This only hides menu entries to keep things simple, it is not a protection: "
 "the pages stay reachable by their address and every setting is kept in this "
 "browser only."
-msgstr "这只是为了简化而隐藏菜单项，并不是保护措施：页面仍可通过其地址访问，所有设置仅保存在此浏览器中。"
+msgstr ""
+"这只是为了简化而隐藏菜单项，并不是保护措施：页面仍可通过其地址访问，所有设置"
+"仅保存在此浏览器中。"
 
 #: boxes/scripts/pages/templates/hideconfig.html:28
 msgid "Re-activate hidden feature"
@@ -15015,6 +15021,10 @@ msgstr "默认"
 #: boxes/scripts/pages/templates/machine.html:75
 msgid "Export"
 msgstr "导出"
+
+#: boxes/scripts/pages/templates/memo.html:9
+msgid "Contents"
+msgstr "目录"
 
 #: boxes/Color.py:77
 msgid "Outer Cut"
