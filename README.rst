@@ -2,7 +2,7 @@ About Boxes.py
 ==============
 
 +----------------------------------------------+----------------------------------------------+----------------------------------------------+----------------------------------------------+----------------------------------------------+
-| .. image:: static/samples/NotesHolder.jpg    | .. image:: static/samples/OttoBody.jpg       | .. image:: static/samples/PaintStorage.jpg   | .. image:: static/samples/ShutterBox.jpg     | .. image:: static/samples/TwoPiece.jpg       |
+| |NotesHolder|                                | |OttoBody|                                   | |PaintStorage|                               | |ShutterBox|                                 | |TwoPiece|                                   |
 +----------------------------------------------+----------------------------------------------+----------------------------------------------+----------------------------------------------+----------------------------------------------+
 
 * Boxes.py is an online box generator
@@ -18,7 +18,7 @@ Boxes.py comes with a growing set of ready-to-use, fully parametrized
 generators. See https://florianfesti.github.io/boxes/html/generators.html for the full list.
 
 +----------------------------------------------+----------------------------------------------+----------------------------------------------+
-| .. image:: static/samples/AngledBox.jpg      | .. image:: static/samples/FlexBox2.jpg       | .. image:: static/samples/HingeBox.jpg       |
+| |AngledBox|                                  | |FlexBox2|                                   | |HingeBox|                                   |
 +----------------------------------------------+----------------------------------------------+----------------------------------------------+
 
 Features
@@ -48,9 +48,9 @@ Flex cuts allows bending and stretching the material in one direction. This
 is used for rounded edges and living hinges.
 
 +----------------------------------------------+----------------------------------------------+----------------------------------------------+
-|   .. image:: static/samples/TypeTray.jpg     |     .. image:: static/samples/BinTray.jpg    | .. image:: static/samples/DisplayShelf.jpg   |
+| |TypeTray|                                   | |BinTray|                                    | |DisplayShelf|                               |
 +----------------------------------------------+----------------------------------------------+----------------------------------------------+
-| .. image:: static/samples/AgricolaInsert.jpg | .. image:: static/samples/HeartBox.jpg       | .. image:: static/samples/Atreus21.jpg       |
+| |AgricolaInsert|                             | |HeartBox|                                   | |Atreus21|                                   |
 +----------------------------------------------+----------------------------------------------+----------------------------------------------+
 
 Touch / Tablet Interface
@@ -87,3 +87,20 @@ Boxes.py comes with Sphinx based documentation for usage, installation
 and development.
 
 The rendered version can be viewed at <https://florianfesti.github.io/boxes/html/index.html>.
+
+.. Images of the tables above, stored next to each generator.
+
+.. |NotesHolder| image:: boxes/generators/boxes/notesholder/notesholder.jpg
+.. |OttoBody| image:: boxes/generators/electronic/ottobody/ottobody.jpg
+.. |PaintStorage| image:: boxes/generators/shelves/paintbox/paintbox.jpg
+.. |ShutterBox| image:: boxes/generators/flex/shutterbox/shutterbox.jpg
+.. |TwoPiece| image:: boxes/generators/boxes/two_piece/two_piece.jpg
+.. |AngledBox| image:: boxes/generators/boxes/angledbox/angledbox.jpg
+.. |FlexBox2| image:: boxes/generators/flex/flexbox2/flexbox2.jpg
+.. |HingeBox| image:: boxes/generators/boxes/hingebox/hingebox.jpg
+.. |TypeTray| image:: boxes/generators/tray/typetray/typetray.jpg
+.. |BinTray| image:: boxes/generators/shelves/bintray/bintray.jpg
+.. |DisplayShelf| image:: boxes/generators/shelves/displayshelf/displayshelf.jpg
+.. |AgricolaInsert| image:: boxes/generators/game/agricolainsert/agricolainsert.jpg
+.. |HeartBox| image:: boxes/generators/flex/heart/heart.jpg
+.. |Atreus21| image:: boxes/generators/electronic/atreus21/atreus21.jpg
