@@ -7,7 +7,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: PACKAGE VERSION\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-05 19:56+0100\n"
+"POT-Creation-Date: 2026-12-05 21:15+0100\n"
 "PO-Revision-Date: 2019-08-23 19:42+0200\n"
 "Last-Translator: Florian Festi <florian@festi.info>\n"
 "Language-Team: English\n"
@@ -14084,7 +14084,14 @@ msgid ""
 "This will return you to the full menu with all configuration options visible."
 msgstr ""
 
-#: boxes/scripts/pages/templates/hideconfig.html:27
+#: boxes/scripts/pages/templates/hideconfig.html:25
+msgid ""
+"This only hides menu entries to keep things simple, it is not a protection: "
+"the pages stay reachable by their address and every setting is kept in this "
+"browser only."
+msgstr ""
+
+#: boxes/scripts/pages/templates/hideconfig.html:28
 msgid "Re-activate hidden feature"
 msgstr ""
 
