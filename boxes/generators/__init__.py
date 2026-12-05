@@ -11,7 +11,7 @@ import boxes
 
 _Boxes = boxes.Boxes  # cache before subpackage imports overwrite the 'boxes' name
 
-ui_groups_by_name = {}
+ui_groups_by_name: dict[str, UIGroup] = {}
 
 
 class UIGroup:
