@@ -21,6 +21,8 @@ jobs:
     - run: pip install .
     - run: pip install .[dev]
     - uses: pre-commit/action@v3.0.1
+      env:
+        BOXES_TEST_OUTPUT: tests/data  # rendered SVGs, uploaded below
     - uses: actions/upload-artifact@v7
       with:
         path: ./tests/data/*.svg
