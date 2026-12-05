@@ -6,6 +6,31 @@ installation (see above). Note that Inkscape may come with its own
 Python. If you run into trouble or have better installation
 instructions please open a ticket on GitHub.
 
+Standalone executable
+---------------------
+
+The simplest way to run the web interface on one Windows computer, without
+installing Python:
+
+1.  Download ``boxes-windows.zip`` from the
+    `releases <https://github.com/acatoire/boxes/releases>`_ or, for the
+    latest version, from the artifacts of the *Windows executable* workflow
+    in the `Actions tab <https://github.com/acatoire/boxes/actions>`_.
+2.  Extract the whole zip and run ``boxes\boxes.exe``. Windows SmartScreen
+    may warn about an unknown publisher: *More info* then *Run anyway*.
+3.  The browser opens on the interface. The console window shows its address;
+    close it to stop Boxes.py.
+
+The server only listens on this computer (``127.0.0.1``). ``boxes.exe
+--port 8000`` uses a fixed port, ``--no-browser`` does not open the browser.
+
+To build the executable yourself (Python 3.10 or later)::
+
+    pip install . pyinstaller
+    pyinstaller scripts/windows/boxes-desktop.spec
+
+The result is the ``dist\boxes`` folder; ship it whole.
+
 Native
 ------
 
