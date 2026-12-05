@@ -648,11 +648,71 @@ const KNOWN_MACHINES = [
     {brand: 'xTool', model: 'M1 Ultra', w: 300, h: 300},
 ];
 
-/** Available materials: { id, label, price_per_m2 } */
+/** Available materials: { id, label, price_per_m2 }. The list can be edited on
+ *  the machine page (materials_editor.js); the edited list is stored in this
+ *  browser and replaces the content of MATERIALS when this file loads, so every
+ *  reader (price estimate, machine page) sees it. */
 const MATERIALS = [
     {id: 'tilleul3', label: '3mm Tilleul', price_per_m2: 25},
     {id: 'noyer', label: '3mm Noyer', price_per_m2: 36},
 ];
+const DEFAULT_MATERIALS = MATERIALS.map(m => Object.assign({}, m));
+const MATERIALS_STORAGE_KEY = 'boxes-materials';
+
+/** Escape text for insertion into HTML (material names are user input). */
+function escapeHtml(text) {
+    return String(text).replace(/[&<>"']/g, c => ({
+        '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;',
+    })[c]);
+}
+
+/** Cleaned copy of one material, or null if it is not usable. */
+function cleanMaterial(m) {
+    if (!m || typeof m !== 'object') return null;
+    const id = String(m.id === undefined ? '' : m.id).trim();
+    const label = String(m.label === undefined ? '' : m.label).trim();
+    const price = Number(m.price_per_m2);
+    if (!id || !label || !isFinite(price) || price < 0) return null;
+    return {id: id, label: label, price_per_m2: price};
+}
+
+/** Clean a list: drop unusable entries and duplicate ids. */
+function cleanMaterialList(raw) {
+    const seen = new Set();
+    const list = [];
+    for (const item of (Array.isArray(raw) ? raw : [])) {
+        const m = cleanMaterial(item);
+        if (m && !seen.has(m.id)) {
+            seen.add(m.id);
+            list.push(m);
+        }
+    }
+    return list;
+}
+
+/** Saved materials, or the defaults when nothing valid is saved. */
+function loadMaterials() {
+    try {
+        const saved = JSON.parse(localStorage.getItem(MATERIALS_STORAGE_KEY) || 'null');
+        if (Array.isArray(saved)) return cleanMaterialList(saved);
+    } catch (_) {
+    }
+    return DEFAULT_MATERIALS.map(m => Object.assign({}, m));
+}
+
+/** Store the list (null restores the defaults) and update MATERIALS in place. */
+function saveMaterials(list) {
+    try {
+        if (list === null) localStorage.removeItem(MATERIALS_STORAGE_KEY);
+        else localStorage.setItem(MATERIALS_STORAGE_KEY, JSON.stringify(list));
+    } catch (_) {
+        return false;
+    }
+    MATERIALS.splice(0, MATERIALS.length, ...loadMaterials());
+    return true;
+}
+
+MATERIALS.splice(0, MATERIALS.length, ...loadMaterials());
 
 const MACHINE_DEFAULTS = {w: 297, h: 210, material: '', margin_coef: 1};
 
@@ -719,14 +779,7 @@ function initMachineConfigPanel() {
     // Material selector
     const matSel = document.getElementById('machine-material');
     if (matSel) {
-        matSel.innerHTML = '<option value="">' + bxT('Turn off material calculation') + '</option>';
-        for (const mat of MATERIALS) {
-            const opt = document.createElement('option');
-            opt.value = mat.id;
-            opt.textContent = `${mat.label} (${mat.price_per_m2}\u20ac/m\u00b2)`;
-            matSel.appendChild(opt);
-        }
-        matSel.value = cfg.material || '';
+        fillMaterialSelect(matSel, cfg.material || '');
         matSel.addEventListener('change', function () {
             const w = parseFloat(wInput.value) || 297;
             const h = parseFloat(hInput.value) || 210;
@@ -773,6 +826,22 @@ function initMachineConfigPanel() {
     };
     wInput.addEventListener('change', onDimChange);
     hInput.addEventListener('change', onDimChange);
+}
+
+/** (Re)build the options of the material select; keep *current* when it still exists. */
+function fillMaterialSelect(matSel, current) {
+    matSel.innerHTML = '';
+    const off = document.createElement('option');
+    off.value = '';
+    off.textContent = bxT('Turn off material calculation');
+    matSel.appendChild(off);
+    for (const mat of MATERIALS) {
+        const opt = document.createElement('option');
+        opt.value = mat.id;
+        opt.textContent = `${mat.label} (${mat.price_per_m2}\u20ac/m\u00b2)`;
+        matSel.appendChild(opt);
+    }
+    matSel.value = MATERIALS.some(m => m.id === current) ? current : '';
 }
 
 function _syncMachinePreset(sel, w, h) {

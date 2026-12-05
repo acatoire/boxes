@@ -122,3 +122,11 @@ def test_sidebar_toggle_only_on_hub(server: BServer) -> None:
         assert b'id="th-search"' not in body
     _, _, body = _get(server, "/")
     assert b"th-sidebar-toggle" in body
+
+
+def test_machine_page_has_materials_editor(server: BServer) -> None:
+    _, _, body = _get(server, "/machine", "language=fr")
+    assert b"/materials_editor.js" in body
+    assert b'id="material-editor"' in body
+    assert b'id="material-editor-row"' in body
+    assert "Modifier les matériaux et les prix".encode() in body

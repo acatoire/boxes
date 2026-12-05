@@ -4,6 +4,9 @@
 #}
 {% extends "base.html" %}
 {% block title %}{{ _("Machine") }} – {{ _("Boxes.py") }}{% endblock %}
+{% block head_scripts %}
+  <script src="{{ static_url }}/materials_editor.js"></script>
+{% endblock %}
 {% block body_attrs %} onload="initMachineConfigPanel(); initMachineRadios()"{% endblock %}
 {% block content %}
 <div class="ms-body">
@@ -32,12 +35,50 @@
     <p style="font-size:.88em;color:#666;margin:0 0 10px">{{ _("Select a material to get a cost estimate on the generator page.") }}</p>
     <select id="machine-material" class="ms-mat-select" hidden></select>
     <div id="machine-material-radios" class="ms-radio-list"></div>
+    <button type="button" class="ms-reset-btn ms-mat-edit-btn" onclick="openMaterialEditor()">✎ {{ _("Edit materials and prices") }}</button>
   </div>
   <div class="ms-section">
     <h3>📊 {{ _("Margin coefficient") }}</h3>
     <p style="font-size:.88em;color:#666;margin:0 0 10px">{{ _("Multiply the material cost by this factor (e.g. 1.5 for a 50% margin).") }}</p>
     <div class="ms-coef-row">
       <label>{{ _("Coefficient") }} : <input type="number" id="machine-margin-coef" min="1" max="100" step="0.1" value="2.0"></label>
+    </div>
+  </div>
+</div>
+
+{# Materials editor: opened by the button above, behaviour in static/materials_editor.js. #}
+<div id="material-editor" class="th-modal-overlay ms-mat-editor" onclick="if (event.target === this) closeMaterialEditor()">
+  <div class="th-modal" role="dialog" aria-modal="true" aria-labelledby="material-editor-title">
+    <div class="th-modal-header">
+      <h3 id="material-editor-title">{{ _("Materials and prices") }}</h3>
+      <button type="button" class="th-modal-close" onclick="closeMaterialEditor()" aria-label="{{ _("Cancel") }}">✕</button>
+    </div>
+    <div class="th-modal-body">
+      <table class="ms-mat-edit-table">
+        <thead><tr><th>{{ _("Name") }}</th><th>{{ _("Price (€/m²)") }}</th><th></th></tr></thead>
+        <tbody id="material-editor-rows"></tbody>
+      </table>
+      <template id="material-editor-row">
+        <tr>
+          <td><input type="text" class="mat-label" aria-label="{{ _("Name") }}"></td>
+          <td><input type="text" class="mat-price" inputmode="decimal" aria-label="{{ _("Price (€/m²)") }}"></td>
+          <td><button type="button" class="ms-reset-btn mat-remove" title="{{ _("Remove") }}" aria-label="{{ _("Remove") }}">✕</button></td>
+        </tr>
+      </template>
+      <button type="button" class="ms-reset-btn" onclick="addMaterialRow()">+ {{ _("Add a material") }}</button>
+      <p id="material-editor-msg" class="ms-mat-msg" role="alert"></p>
+      <input type="file" id="material-editor-file" accept="application/json,.json" hidden onchange="importMaterialsFile(this)">
+    </div>
+    <div class="ms-mat-editor-footer">
+      <span>
+        <button type="button" class="ms-reset-btn" onclick="resetMaterialRows()">{{ _("Default") }}</button>
+        <button type="button" class="ms-reset-btn" onclick="exportMaterials()">{{ _("Export") }}</button>
+        <button type="button" class="ms-reset-btn" onclick="document.getElementById('material-editor-file').click()">{{ _("Import") }}</button>
+      </span>
+      <span>
+        <button type="button" class="ms-reset-btn" onclick="closeMaterialEditor()">{{ _("Cancel") }}</button>
+        <button type="button" class="ms-save-btn" onclick="saveMaterialEditor()">{{ _("Save") }}</button>
+      </span>
     </div>
   </div>
 </div>
