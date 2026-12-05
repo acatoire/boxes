@@ -1,0 +1,84 @@
+/* ================================================================
+   Boxes.py – Laser memo page  (memo.css)
+   Loaded in addition to touch.css on body.touch-memo pages.
+   ================================================================ */
+
+body.touch-memo {
+  margin: 0;
+  min-height: 100dvh;
+  display: flex;
+  flex-direction: column;
+  background: var(--th-page-bg);
+  font-size: 17px;
+}
+
+.memo-body {
+  display: flex;
+  gap: 24px;
+  align-items: flex-start;
+  padding: 20px 24px 40px;
+  max-width: 1000px;
+}
+
+/* Section list: sticky column on wide screens, chips above the text on phones */
+.memo-toc {
+  flex: 0 0 200px;
+  position: sticky;
+  top: 16px;
+  background: var(--th-container-bg);
+  border-radius: 10px;
+  box-shadow: 0 2px 6px rgba(0,0,0,.09);
+  padding: 12px;
+}
+.memo-toc ul { list-style: none; margin: 0; padding: 0; }
+.memo-toc a {
+  display: flex;
+  align-items: center;
+  min-height: 44px;
+  padding: 0 10px;
+  border-radius: 8px;
+  color: var(--th-text);
+  text-decoration: none;
+}
+.memo-toc a:hover { background: rgba(0,0,0,.06); }
+
+.memo-content {
+  flex: 1;
+  min-width: 0;
+  background: var(--th-container-bg);
+  color: var(--th-text);
+  border-radius: 10px;
+  box-shadow: 0 2px 6px rgba(0,0,0,.09);
+  padding: 8px 24px 24px;
+  line-height: 1.55;
+}
+/* Body font for headings: the theme's display font is too large for long titles */
+.memo-content h1,
+.memo-content h2,
+.memo-content h3 { font-family: inherit; line-height: 1.25; }
+.memo-content h1 { font-size: 1.5em; }
+.memo-content h2 {
+  font-size: 1.25em;
+  margin-top: 1.6em;
+  padding-top: .4em;
+  border-top: 1px solid var(--th-border-color);
+  scroll-margin-top: 12px;
+}
+.memo-content li { margin: .3em 0; }
+.memo-content code { background: rgba(0,0,0,.06); padding: 0 4px; border-radius: 4px; }
+
+/* Global self.css indents every table: not here. */
+.memo-content table { margin: 12px 0; border-collapse: collapse; width: 100%; font-size: .93em; }
+.memo-content th,
+.memo-content td { border: 1px solid var(--th-border-color); padding: 8px 10px; text-align: left; vertical-align: top; }
+.memo-content th { background: rgba(0,0,0,.05); }
+
+@media (max-width: 760px) {
+  .memo-body { flex-direction: column; gap: 12px; padding: 12px; }
+  .memo-toc { position: static; width: 100%; box-sizing: border-box; flex: none; padding: 8px; }
+  .memo-toc ul { display: flex; flex-wrap: wrap; gap: 6px; }
+  .memo-toc a { background: rgba(0,0,0,.05); }
+  .memo-content { padding: 4px 14px 16px; }
+  /* Wide table scrolls on its own instead of widening the page */
+  .memo-content table { display: block; overflow-x: auto; }
+}

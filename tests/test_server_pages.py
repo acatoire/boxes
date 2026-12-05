@@ -43,6 +43,7 @@ def _get(server: BServer, path: str, query: str = "") -> tuple[str, dict[str, st
         ("/machine", ""),
         ("/categories", ""),
         ("/hideconfig", ""),
+        ("/memo", ""),
         ("/ABox", ""),
     ],
 )
@@ -130,3 +131,21 @@ def test_machine_page_has_materials_editor(server: BServer) -> None:
     assert b'id="material-editor"' in body
     assert b'id="material-editor-row"' in body
     assert "Modifier les matériaux et les prix".encode() in body
+
+
+@pytest.mark.parametrize(
+    "query, title, section",
+    [
+        ("language=fr", "Mémo laser", 'id="ordre-de-passage"'),
+        ("language=en", "Laser memo", 'id="order-of-operations"'),
+        ("language=de", "Laser-Merkblatt", 'id="order-of-operations"'),  # no German text: English memo
+    ],
+)
+def test_memo_page(server: BServer, query: str, title: str, section: str) -> None:
+    status, _, body = _get(server, "/memo", query)
+    text = body.decode()
+    assert status == "200 OK"
+    assert f"<title>{title}" in text
+    assert section in text
+    assert 'class="memo-toc"' in text and "<table>" in text
+    assert "href=\"memo?" + query + '"' in _get(server, "/", query)[2].decode()

@@ -49,6 +49,7 @@ from boxes.scripts.pages.generator import GeneratorUIMixin
 from boxes.scripts.pages.hide_config import HideConfigUIMixin
 from boxes.scripts.pages.hub import HubPageMixin
 from boxes.scripts.pages.machine import MachineUIMixin
+from boxes.scripts.pages.memo import MemoUIMixin
 
 
 class FileChecker(threading.Thread):
@@ -139,6 +140,7 @@ class BServer(
     MachineUIMixin,
     CategoriesUIMixin,
     HideConfigUIMixin,
+    MemoUIMixin,
     ErrorPagesMixin,
 ):
     """WSGI application that serves the Boxes.py web UI.
@@ -151,6 +153,7 @@ class BServer(
     * ``hub``         – home page (``/``, ``/TouchHub``) with the welcome modal
     * ``generator``   – generator form and preview (``/<GeneratorName>``)
     * ``colors``, ``machine``, ``categories``, ``hide_config`` – settings pages
+    * ``memo``        – laser memo (``/memo``)
     * ``errors``      – HTML and SVG error pages
     """
 
@@ -394,6 +397,9 @@ class BServer(
 
         if name == "hideconfig":
             return self.serveHideConfig(environ, start_response, lang)
+
+        if name == "memo":
+            return self.serveMemo(environ, start_response, lang)
 
         if name == "categories":
             return self.serveCategorySettings(environ, start_response, lang)
