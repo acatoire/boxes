@@ -7,8 +7,8 @@ description: Regenerate and review the reference SVGs that tests/test_svg.py com
 
 `tests/test_svg.py` renders every generator with `metadata["reproducible"] = True` and a seeded `random`, then
 compares the bytes with the reference stored next to the generator (`<category>/<name>/<name>.svg`, plus
-`<name>_<hash8>.svg` for each `examples.yml` entry). The rendered output of the last run is also written to
-`tests/data/<Name>.svg` (git-ignored).
+`<name>_<hash8>.svg` for each `examples.yml` entry). To keep the rendered output for inspection, run with
+`BOXES_TEST_OUTPUT=tests/data` (git-ignored; CI does this and uploads them as an artifact).
 
 ## Steps
 

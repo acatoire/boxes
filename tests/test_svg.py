@@ -1,6 +1,7 @@
 from __future__ import annotations
 
 import inspect
+import os
 import random
 import re
 import sys
@@ -23,6 +24,22 @@ import boxes.generators
 import yaml
 
 REPRODUCIBLE_RANDOM_SEED = 0
+
+# Folder that receives a copy of every rendered SVG, only when the BOXES_TEST_OUTPUT
+# environment variable names it (CI sets it to tests/data and uploads the files as an
+# artifact). These are test outputs, not references: the references live next to
+# each generator.
+TEST_OUTPUT_ENV = "BOXES_TEST_OUTPUT"
+
+
+def save_test_output(filename: str, data: bytes) -> None:
+    """Write *data* to $BOXES_TEST_OUTPUT/*filename* when the variable is set."""
+    folder = os.environ.get(TEST_OUTPUT_ENV)
+    if not folder:
+        return
+    path = Path(folder)
+    path.mkdir(parents=True, exist_ok=True)
+    (path / filename).write_bytes(data)
 
 
 class TestSVG:
@@ -140,8 +157,7 @@ class TestSVG:
         # Use external library lxml as cross-check.
         assert self.is_valid_xml_by_lxml(boxData.getvalue()) is True, "Invalid XML according to library lxml."
 
-        file = Path(__file__).resolve().parent / 'data' / (boxName + '.svg')
-        file.write_bytes(boxData.getvalue())
+        save_test_output(boxName + '.svg', boxData.getvalue())
 
         # Use reference SVG stored next to the generator source file.
         referenceData = self._reference_svg(generator)
@@ -185,8 +201,7 @@ class TestSVG:
             # Use external library lxml as cross-check.
             assert self.is_valid_xml_by_lxml(boxData.getvalue()) is True, "Invalid XML according to library lxml."
 
-            file = Path(__file__).resolve().parent / 'data' / (boxName + '_' + argsHash[0:8] + '.svg')
-            file.write_bytes(boxData.getvalue())
+            save_test_output(boxName + '_' + argsHash[0:8] + '.svg', boxData.getvalue())
 
             # Use reference SVG stored next to the generator source file.
             referenceData = self._reference_svg_hashed(generator, argsHash[0:8])
