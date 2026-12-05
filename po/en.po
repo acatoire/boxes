@@ -7,7 +7,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: PACKAGE VERSION\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-05 19:32+0100\n"
+"POT-Creation-Date: 2026-12-05 19:56+0100\n"
 "PO-Revision-Date: 2019-08-23 19:42+0200\n"
 "Last-Translator: Florian Festi <florian@festi.info>\n"
 "Language-Team: English\n"
@@ -14092,46 +14092,82 @@ msgstr ""
 msgid "Generator categories"
 msgstr ""
 
-#: boxes/scripts/pages/templates/machine.html:17
+#: boxes/scripts/pages/templates/machine.html:20
 msgid ""
 "Set your laser engraving zone size. Used on the generator page to check if "
 "the design fits."
 msgstr ""
 
-#: boxes/scripts/pages/templates/machine.html:19
+#: boxes/scripts/pages/templates/machine.html:22
 msgid "Custom size"
 msgstr ""
 
-#: boxes/scripts/pages/templates/machine.html:21
+#: boxes/scripts/pages/templates/machine.html:24
 msgid "Width (mm)"
 msgstr ""
 
-#: boxes/scripts/pages/templates/machine.html:22
+#: boxes/scripts/pages/templates/machine.html:25
 msgid "Height (mm)"
 msgstr ""
 
-#: boxes/scripts/pages/templates/machine.html:26
+#: boxes/scripts/pages/templates/machine.html:29
 msgid "Wood size"
 msgstr ""
 
-#: boxes/scripts/pages/templates/machine.html:31
+#: boxes/scripts/pages/templates/machine.html:34
 msgid "Material pricing"
 msgstr ""
 
-#: boxes/scripts/pages/templates/machine.html:32
+#: boxes/scripts/pages/templates/machine.html:35
 msgid "Select a material to get a cost estimate on the generator page."
 msgstr ""
 
-#: boxes/scripts/pages/templates/machine.html:37
+#: boxes/scripts/pages/templates/machine.html:38
+msgid "Edit materials and prices"
+msgstr ""
+
+#: boxes/scripts/pages/templates/machine.html:41
 msgid "Margin coefficient"
 msgstr ""
 
-#: boxes/scripts/pages/templates/machine.html:38
+#: boxes/scripts/pages/templates/machine.html:42
 msgid "Multiply the material cost by this factor (e.g. 1.5 for a 50% margin)."
 msgstr ""
 
-#: boxes/scripts/pages/templates/machine.html:40
+#: boxes/scripts/pages/templates/machine.html:44
 msgid "Coefficient"
+msgstr ""
+
+#: boxes/scripts/pages/templates/machine.html:53
+msgid "Materials and prices"
+msgstr ""
+
+#: boxes/scripts/pages/templates/machine.html:54
+msgid "Cancel"
+msgstr ""
+
+#: boxes/scripts/pages/templates/machine.html:58
+msgid "Name"
+msgstr ""
+
+#: boxes/scripts/pages/templates/machine.html:58
+msgid "Price (€/m²)"
+msgstr ""
+
+#: boxes/scripts/pages/templates/machine.html:65
+msgid "Remove"
+msgstr ""
+
+#: boxes/scripts/pages/templates/machine.html:68
+msgid "Add a material"
+msgstr ""
+
+#: boxes/scripts/pages/templates/machine.html:74
+msgid "Default"
+msgstr ""
+
+#: boxes/scripts/pages/templates/machine.html:75
+msgid "Export"
 msgstr ""
 
 #: boxes/Color.py:77
@@ -14340,6 +14376,25 @@ msgstr ""
 
 #: boxes/scripts/pages/js_strings.py:37
 msgid "You have manually updated the Layout.  Do you wish to regenerate it?"
+msgstr ""
+
+#: boxes/scripts/pages/js_strings.py:38
+#, python-brace-format
+msgid "Enter a name and a price (0 or more) in row {rows}."
+msgstr ""
+
+#: boxes/scripts/pages/js_strings.py:39
+msgid ""
+"Put the default materials back in the list? Nothing is saved until you press "
+"Save."
+msgstr ""
+
+#: boxes/scripts/pages/js_strings.py:40
+msgid "The file does not contain a valid list of materials."
+msgstr ""
+
+#: boxes/scripts/pages/js_strings.py:41
+msgid "Could not save in this browser (storage not available)."
 msgstr ""
 
 #~ msgid "SlatWall"

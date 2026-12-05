@@ -151,3 +151,49 @@ body.touch-machine {
 .ms-radio input { width: 20px; height: 20px; flex-shrink: 0; accent-color: #2e7d32; }
 .ms-radio-label { flex: 1 1 auto; }
 .ms-radio-side { color: #555; font-size: 0.9em; white-space: nowrap; margin-left: auto; }
+
+/* Materials editor (dialog in machine.html, behaviour in materials_editor.js) */
+.ms-mat-edit-btn { margin-top: 12px; }
+.ms-mat-editor .th-modal-header h3 {
+  margin: 0; padding: 0; width: auto; color: #fff; font-size: 1.05em; background: none; cursor: default;
+}
+.ms-mat-editor .th-modal-header h3::before { content: none; }
+.ms-mat-editor .th-modal-body { padding: 12px 14px; }
+/* Fixed layout: the name column takes what the price and remove columns leave. */
+.ms-mat-edit-table { width: 100%; margin: 0; border-collapse: collapse; table-layout: fixed; }
+.ms-mat-edit-table th:nth-child(2) { width: 6.5em; }
+.ms-mat-edit-table th:last-child { width: 52px; }
+.ms-mat-edit-table th {
+  text-align: left;
+  font-weight: normal;
+  font-size: .85em;
+  color: var(--th-text-muted);
+  padding: 0 6px 4px;
+}
+.ms-mat-edit-table td { padding: 4px; vertical-align: middle; }
+.ms-mat-edit-table input {
+  height: 44px;
+  width: 100%;
+  box-sizing: border-box;
+  border: 1px solid #bbb;
+  border-radius: 8px;
+  padding: 0 10px;
+  font-size: 1em;
+  font-family: inherit;
+  background: var(--th-page-bg);
+  color: var(--th-text);
+}
+.ms-mat-edit-table .mat-price { text-align: right; }
+.ms-mat-edit-table input.ms-invalid { outline: 2px solid #c62828; }
+.ms-mat-edit-table .mat-remove { width: 44px; min-width: 44px; padding: 0; }
+.ms-mat-editor .th-modal-body > .ms-reset-btn { margin-top: 10px; }
+.ms-mat-msg { color: #c62828; min-height: 1.3em; margin: 10px 0 0; font-size: .9em; }
+.ms-mat-editor-footer {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 10px;
+  padding: 12px 14px;
+  border-top: 1px solid var(--th-border-color);
+}
+.ms-mat-editor-footer > span { display: flex; flex-wrap: wrap; gap: 8px; }
