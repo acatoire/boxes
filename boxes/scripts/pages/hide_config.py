@@ -27,7 +27,7 @@ class HideConfigUIMixin(TouchHeaderMixin):
         """Render the /hideconfig help page (template ``hideconfig.html``)."""
         lang_name = lang.info().get("language", None)  # type: ignore[attr-defined]
         langparam = f"?language={lang_name}" if lang_name else ""
-        start_response("200 OK", HTML_HEADERS)  # type: ignore[operator]
+        start_response("200 OK", list(HTML_HEADERS))  # type: ignore[operator]
         return self.render_template(
             "hideconfig.html",
             lang,

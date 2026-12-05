@@ -449,7 +449,7 @@ class BServer(
             box.parseArgs(args)
         except ArgumentParserError as e:
             if render == "4":
-                start_response(status, box.formats.http_headers["svg"])
+                start_response(status, list(box.formats.http_headers["svg"]))
                 return self.genPageErrorSVG(name, e, lang)
             start_response(status, headers)
             return self.genPageError(name, e, lang)
@@ -473,7 +473,7 @@ class BServer(
                 print("Exception during rendering:")
                 traceback.print_exc()
             if render == "4" and isinstance(e, ValueError):
-                start_response(status, box.formats.http_headers["svg"])
+                start_response(status, list(box.formats.http_headers["svg"]))
                 return self.genPageErrorSVG(name, e, lang)
             start_response("500 Internal Server Error", headers)
             return self.genPageError(name, e, lang)

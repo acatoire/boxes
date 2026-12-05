@@ -3,7 +3,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version:  boxes.py\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-04 23:59+0100\n"
+"POT-Creation-Date: 2026-12-05 19:32+0100\n"
 "PO-Revision-Date: 2019-01-01 00:00+0000\n"
 "Last-Translator: 裘炯涛 <qiujiongtao@163.com>\n"
 "Language-Team: qiujiongtao@163.com\n"
@@ -14650,47 +14650,51 @@ msgstr "说明"
 msgid "Configuration"
 msgstr "配置"
 
-#: boxes/scripts/pages/templates/_header.html:8
+#: boxes/scripts/pages/templates/_header.html:10
 msgid "Menu"
 msgstr "菜单"
 
-#: boxes/scripts/pages/templates/_header.html:11
+#: boxes/scripts/pages/templates/_header.html:14
 msgid "Boxes.py"
 msgstr "Boxes.py"
 
 #: boxes/scripts/pages/templates/_header.html:19
+msgid "Search generators"
+msgstr "搜索生成器"
+
+#: boxes/scripts/pages/templates/_header.html:27
 msgid "Back"
 msgstr "返回"
 
-#: boxes/scripts/pages/templates/_header.html:20
+#: boxes/scripts/pages/templates/_header.html:28
 msgid "Home"
 msgstr "首页"
 
-#: boxes/scripts/pages/templates/_header.html:30
+#: boxes/scripts/pages/templates/_header.html:38
 msgid "Colors"
 msgstr "颜色"
 
-#: boxes/scripts/pages/templates/_header.html:31
+#: boxes/scripts/pages/templates/_header.html:39
 msgid "Machine"
 msgstr "机器"
 
-#: boxes/scripts/pages/templates/_header.html:32
+#: boxes/scripts/pages/templates/_header.html:40
 msgid "Selection"
 msgstr "选择"
 
-#: boxes/scripts/pages/templates/_header.html:33
+#: boxes/scripts/pages/templates/_header.html:41
 msgid "Hide Configuration"
 msgstr "隐藏配置"
 
-#: boxes/scripts/pages/templates/_header.html:34
+#: boxes/scripts/pages/templates/_header.html:42
 msgid "Shop:"
 msgstr "店铺："
 
-#: boxes/scripts/pages/templates/_header.html:36
+#: boxes/scripts/pages/templates/_header.html:44
 msgid "Language:"
 msgstr "语言："
 
-#: boxes/scripts/pages/templates/_header.html:39
+#: boxes/scripts/pages/templates/_header.html:47
 msgid "Instance:"
 msgstr "实例："
 
@@ -15119,11 +15123,11 @@ msgstr ""
 "628&quot; target=&quot;_blank&quot; rel=&quot;noopener&quot;>GitHub</a>捐赠你"
 "的图片!"
 
-#: boxes/scripts/pages/header.py:40 boxes/scripts/pages/hub.py:63
+#: boxes/scripts/pages/header.py:42 boxes/scripts/pages/hub.py:63
 msgid "Documentation"
 msgstr "文档"
 
-#: boxes/scripts/pages/header.py:43 boxes/scripts/pages/hub.py:66
+#: boxes/scripts/pages/header.py:45 boxes/scripts/pages/hub.py:66
 msgid "Legal"
 msgstr "法律信息"
 

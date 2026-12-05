@@ -35,7 +35,7 @@ LOCALE_DIR = REPO_ROOT / "locale"
 def main() -> None:
     for po in sorted((REPO_ROOT / "po").glob("*.po")):
         lang = po.stem
-        subprocess.run(["msgmerge", "--quiet", "--update", "--backup=none", "--width=79", str(po), str(POT_FILE)],
+        subprocess.run(["msgmerge", "--quiet", "--update", "--no-fuzzy-matching", "--backup=none", "--width=79", str(po), str(POT_FILE)],
                        check=True)
         mo = LOCALE_DIR / lang / "LC_MESSAGES" / "boxes.py.mo"
         mo.parent.mkdir(parents=True, exist_ok=True)

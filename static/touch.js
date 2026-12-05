@@ -54,23 +54,32 @@ function thFilterSearch() {
 }
 
 function thApplySearch(q) {
-    const activePanel = document.querySelector('.th-panel.active');
-    if (!activePanel) return;
-
+    // An empty query shows the active category only; a query searches every
+    // category and shows each one that has a match (with its title).
+    const panels = document.querySelectorAll('.th-panel');
     let visible = 0;
-    activePanel.querySelectorAll('.th-card').forEach(card => {
-        // Label-hidden cards are managed by CSS class; skip them in search counting.
-        if (card.classList.contains('th-label-hidden')) {
-            card.style.display = '';
-            return;
-        }
-        const text = (card.textContent || '').toLowerCase();
-        const show = !q || text.includes(q);
-        card.style.display = show ? '' : 'none';
-        if (show) visible++;
+    panels.forEach(panel => {
+        let panelHits = 0;
+        panel.querySelectorAll('.th-card').forEach(card => {
+            // Label-hidden cards are managed by CSS class; skip them in search counting.
+            if (card.classList.contains('th-label-hidden')) {
+                card.style.display = '';
+                return;
+            }
+            const text = (card.textContent || '').toLowerCase();
+            const show = !q || text.includes(q);
+            card.style.display = show ? '' : 'none';
+            if (show && !card.classList.contains('th-shop-hidden')) panelHits++;
+        });
+        const shown = q ? panelHits > 0 : panel.classList.contains('active');
+        panel.style.display = shown ? 'block' : 'none';
+        panel.classList.toggle('th-panel-searching', !!q);
+        if (shown) visible += panelHits;
     });
 
-    // Show / hide no-results placeholder
+    // Show / hide no-results placeholder (in the active panel, shown when nothing matches)
+    const activePanel = document.querySelector('.th-panel.active');
+    if (!activePanel) return;
     let noRes = activePanel.querySelector('.th-no-results');
     if (q && visible === 0) {
         if (!noRes) {
@@ -78,6 +87,7 @@ function thApplySearch(q) {
             noRes.className = 'th-no-results';
             activePanel.appendChild(noRes);
         }
+        activePanel.style.display = 'block';
         noRes.textContent = bxT('No results for "{query}"', {query: q});
     } else if (noRes) {
         noRes.remove();

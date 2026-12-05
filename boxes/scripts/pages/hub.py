@@ -71,7 +71,9 @@ class HubPageMixin(TouchHeaderMixin):
             lang,
             page_css="",
             body_class="touch-hub",
-            header=self._touch_header_html(lang, show_dropdown=False),
+            header=self._touch_header_html(
+                lang, show_dropdown=False, show_sidebar_toggle=True, show_search=True
+            ),
             groups=groups,
             links=links,
             deploy_fingerprint=self.deploy_fingerprint,
@@ -84,7 +86,7 @@ class HubPageMixin(TouchHeaderMixin):
         lang_name = lang.info().get("language", None)  # type: ignore[attr-defined]
         cache_key = ("TouchHub", lang_name)
 
-        start_response("200 OK", HTML_HEADERS)  # type: ignore[operator]
+        start_response("200 OK", list(HTML_HEADERS))  # type: ignore[operator]
 
         if cache_key not in self._cache:
             self._cache[cache_key] = self.genTouchHub(lang)

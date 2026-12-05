@@ -7,7 +7,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: PACKAGE VERSION\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-04 23:59+0100\n"
+"POT-Creation-Date: 2026-12-05 19:32+0100\n"
 "PO-Revision-Date: 2019-08-23 19:42+0200\n"
 "Last-Translator: Florian Festi <florian@festi.info>\n"
 "Language-Team: Deutsch\n"
@@ -13916,47 +13916,51 @@ msgstr "Beschreibung"
 msgid "Configuration"
 msgstr "Konfiguration"
 
-#: boxes/scripts/pages/templates/_header.html:8
+#: boxes/scripts/pages/templates/_header.html:10
 msgid "Menu"
 msgstr "Menü"
 
-#: boxes/scripts/pages/templates/_header.html:11
+#: boxes/scripts/pages/templates/_header.html:14
 msgid "Boxes.py"
 msgstr "Boxes.py"
 
 #: boxes/scripts/pages/templates/_header.html:19
+msgid "Search generators"
+msgstr "Generatoren durchsuchen"
+
+#: boxes/scripts/pages/templates/_header.html:27
 msgid "Back"
 msgstr "Zurück"
 
-#: boxes/scripts/pages/templates/_header.html:20
+#: boxes/scripts/pages/templates/_header.html:28
 msgid "Home"
 msgstr "Startseite"
 
-#: boxes/scripts/pages/templates/_header.html:30
+#: boxes/scripts/pages/templates/_header.html:38
 msgid "Colors"
 msgstr "Farben"
 
-#: boxes/scripts/pages/templates/_header.html:31
+#: boxes/scripts/pages/templates/_header.html:39
 msgid "Machine"
 msgstr "Maschine"
 
-#: boxes/scripts/pages/templates/_header.html:32
+#: boxes/scripts/pages/templates/_header.html:40
 msgid "Selection"
 msgstr "Auswahl"
 
-#: boxes/scripts/pages/templates/_header.html:33
+#: boxes/scripts/pages/templates/_header.html:41
 msgid "Hide Configuration"
 msgstr "Konfiguration ausblenden"
 
-#: boxes/scripts/pages/templates/_header.html:34
+#: boxes/scripts/pages/templates/_header.html:42
 msgid "Shop:"
 msgstr "Shop:"
 
-#: boxes/scripts/pages/templates/_header.html:36
+#: boxes/scripts/pages/templates/_header.html:44
 msgid "Language:"
 msgstr "Sprache:"
 
-#: boxes/scripts/pages/templates/_header.html:39
+#: boxes/scripts/pages/templates/_header.html:47
 msgid "Instance:"
 msgstr "Instanz:"
 
@@ -14414,11 +14418,11 @@ msgstr ""
 "href=&quot;https://github.com/florianfesti/boxes/issues/628&quot; "
 "target=&quot;_blank&quot; rel=&quot;noopener&quot;>GitHub</a>!"
 
-#: boxes/scripts/pages/header.py:40 boxes/scripts/pages/hub.py:63
+#: boxes/scripts/pages/header.py:42 boxes/scripts/pages/hub.py:63
 msgid "Documentation"
 msgstr "Dokumentation"
 
-#: boxes/scripts/pages/header.py:43 boxes/scripts/pages/hub.py:66
+#: boxes/scripts/pages/header.py:45 boxes/scripts/pages/hub.py:66
 msgid "Legal"
 msgstr "Impressum"
 

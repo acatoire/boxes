@@ -391,6 +391,7 @@ body.touch-args form > p:last-of-type { display: none; }
 
 .preview-ctrl-card button {
   height: 26px;
+  min-width: 32px;
   line-height: 1;
   vertical-align: middle;
   padding: 0 8px;
@@ -510,6 +511,13 @@ body.touch-args form > p:last-of-type { display: none; }
 @media (max-width: 600px) {
   .touch-action-bar  { padding: 8px 10px; }
   .touch-action-btn  { padding: 0 18px; font-size: 0.95em; }
+  /* The preview fits the screen; zooming in scrolls inside it, not the page. */
+  .preview-container { width: 100%; min-height: 0; overflow-x: auto; }
+  /* Compact header tabs so the back and menu buttons stay on screen */
+  body.touch-args .th-tab-btn { padding: 0 6px; font-size: 0.75em; min-height: 44px; }
+  /* Touch-sized zoom buttons and breadcrumb link */
+  .preview-ctrl-card button { height: 44px; min-width: 44px; }
+  a.gen-bc-cat { display: inline-flex; align-items: center; min-height: 44px; }
 }
 
 /* Collapsible per-part breakdown */
