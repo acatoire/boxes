@@ -1381,7 +1381,7 @@ class Hinge(BaseEdge):
         alpha = math.degrees(math.asin(0.5 * t / r))
         pinl = (self.settings.axle ** 2 - self.settings.thickness ** 2) ** 0.5 * self.settings.pinwidth
         pos = math.cos(math.radians(alpha)) * r
-        hinge = (
+        hinge: tuple[Any, ...] = (
             0.,
             90. - alpha, 0.,
             (-360., r), 0.,
@@ -1394,7 +1394,7 @@ class Hinge(BaseEdge):
         )
 
         if _reversed:
-            hinge = reversed(hinge)  # type: ignore
+            hinge = tuple(reversed(hinge))
             self.polyline(*hinge)
             self.boxes.rectangularHole(-pos, -0.5 * t, pinl, self.settings.thickness)
         else:
@@ -1412,7 +1412,7 @@ class Hinge(BaseEdge):
     def flush(self, _reversed: bool = False) -> None:
         t = self.settings.thickness
 
-        hinge = (
+        hinge: tuple[Any, ...] = (
             0., -90.,
             0.5 * t,
             (180., 0.5 * self.settings.axle + self.settings.hingestrength), 0.,
@@ -1422,7 +1422,7 @@ class Hinge(BaseEdge):
         pinl = (self.settings.axle ** 2 - self.settings.thickness ** 2) ** 0.5 * self.settings.pinwidth
 
         if _reversed:
-            hinge = reversed(hinge)  # type: ignore
+            hinge = tuple(reversed(hinge))
             self.hole(0.5 * t + pos, -0.5 * t, 0.5 * self.settings.axle)
             self.boxes.rectangularHole(0.5 * t + pos, -0.5 * t, pinl, self.settings.thickness)
         else:
@@ -1485,7 +1485,7 @@ class HingePin(BaseEdge):
         alpha = math.degrees(math.asin(0.5 * t / r))
         pos = math.cos(math.radians(alpha)) * r
         pinl = (self.settings.axle ** 2 - self.settings.thickness ** 2) ** 0.5 * self.settings.pinwidth
-        pin = (pos - 0.5 * pinl, -90.,
+        pin: tuple[Any, ...] = (pos - 0.5 * pinl, -90.,
                t, 90.,
                pinl,
                90.,
@@ -1493,7 +1493,7 @@ class HingePin(BaseEdge):
                -90.)
 
         if self.settings.outset:
-            pin += (  # type: ignore
+            pin += (
                 pos - 0.5 * pinl + 1.5 * t,
                 -90.,
                 t,
@@ -1501,10 +1501,10 @@ class HingePin(BaseEdge):
                 0.,
             )
         else:
-            pin += (pos - 0.5 * pinl,)  # type: ignore
+            pin += (pos - 0.5 * pinl,)
 
         if _reversed:
-            pin = reversed(pin)  # type: ignore
+            pin = tuple(reversed(pin))
 
         self.polyline(*pin)
 
@@ -1525,7 +1525,7 @@ class HingePin(BaseEdge):
         if self.settings.style == "flush_inset":
             d1 -= self.settings.thickness
 
-        pin = (self.settings.hingestrength + d1, -90.,
+        pin: tuple[Any, ...] = (self.settings.hingestrength + d1, -90.,
                t, 90.,
                pinl,
                90.,
@@ -1533,7 +1533,7 @@ class HingePin(BaseEdge):
                -90., d)
 
         if self.settings.outset:
-            pin += (  # type: ignore
+            pin += (
                 0.,
                 self.settings.hingestrength + 0.5 * t,
                 -90.,
@@ -1543,7 +1543,7 @@ class HingePin(BaseEdge):
             )
 
         if _reversed:
-            pin = reversed(pin)  # type: ignore
+            pin = tuple(reversed(pin))
 
         self.polyline(*pin)
 
