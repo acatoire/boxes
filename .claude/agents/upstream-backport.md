@@ -18,7 +18,7 @@ For the change you are given (commits, PR, files or feature name):
 
 1. **Scope** – list the commits and files involved (`git log`, `git diff`) and summarise what the change does.
 2. **Split generic from fork-only** – fork-only: shops (`static/shops`, `shop.js`, `data-hide-on-shop`), themes
-   and branding (`static/theme`, logos, `logoText`), the welcome modal, fork URLs, French-only texts, CLAUDE.md and
+   and branding (`static/theme`, logos, `logoText`), the welcome modal, fork URLs and `pyproject.toml` metadata (version `+acatoire.N`, maintainer, URLs), French-only texts, CLAUDE.md and
    `.claude/`. Generic: bug fixes, new generators, edges/parts, drawing and server fixes.
 3. **Layout differences** – upstream may still use one file per generator and `static/samples/` images, and
    reference SVGs in `examples/`. Map each fork path to its upstream path and say what must move.
