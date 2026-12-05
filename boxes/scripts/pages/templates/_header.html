@@ -1,23 +1,31 @@
 {#
   Sticky header bar of every page: logo, back and home buttons, menu dropdown.
   Variables: back_url ("" for none), back_icon_only, center_html (Markup or ""),
-             show_dropdown, links (list of (url, label)), languages, current_language,
+             show_sidebar_toggle (hub only: the page has an off-canvas sidebar),
+             show_search (hub only: generator search field), show_dropdown, links (list of (url, label)), languages, current_language,
              deploy_fingerprint.
 #}
 <header class="th-header">
+{% if show_sidebar_toggle %}
   <button class="th-mode-btn th-back-icon th-sidebar-toggle" onclick="thOpenSidebar()" aria-label="{{ _("Menu") }}">&#9776;</button>
+{% endif %}
   <a class="th-logo" href="TouchHub{{ langparam }}">
     <img id="th-logo-img" src="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///ywAAAAAAQABAAACAUwAOw==" data-default-logo="{{ static_url }}/theme/logo-boxes.svg" alt="Boxes.py" height="40">
     <span class="th-logo-text">{{ _("Boxes.py") }}</span>
   </a>
   <script>(function(){var img=document.getElementById('th-logo-img');if(!img)return;var dir=(typeof THEME_DIR!=='undefined')?THEME_DIR:((window.BOXES_STATIC_URL||'static')+'/theme');var src=img.getAttribute('data-default-logo');try{var c=(typeof _readThemeCache==='function')?_readThemeCache():null;if(c&&c.theme&&c.theme.logo){src=dir+'/'+c.theme.logo;}}catch(e){}img.setAttribute('src',src);try{if(typeof applyCachedThemeInstantly==='function')applyCachedThemeInstantly();}catch(e){}})();</script>
+{% if show_search %}
+  <div class="th-search-wrap">
+    <input type="search" id="th-search" class="th-search" oninput="thFilterSearch()" placeholder="{{ _("Search generators") }}" aria-label="{{ _("Search generators") }}" autocomplete="off">
+  </div>
+{% endif %}
 {% if center_html %}
   <div class="th-header-center">{{ center_html }}</div>
 {% endif %}
   <div class="th-header-actions">
 {% if back_url %}
     <a class="th-mode-btn{% if back_icon_only %} th-back-icon{% endif %}" href="{{ back_url }}" onclick='thGoBack({{ back_url|tojson }});return false;' aria-label="{{ _("Back") }}">&#8592;{% if not back_icon_only %} {{ _("Back") }}{% endif %}</a>
-    <a class="th-mode-btn th-back-icon" href="TouchHub{{ langparam }}" aria-label="{{ _("Home") }}">&#127968;</a>
+    <a class="th-mode-btn th-back-icon th-home-btn" href="TouchHub{{ langparam }}" aria-label="{{ _("Home") }}">&#127968;</a>
 {% endif %}
 {% if show_dropdown %}
     <div class="dropdown th-dropdown">

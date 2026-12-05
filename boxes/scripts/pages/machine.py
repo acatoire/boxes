@@ -26,7 +26,7 @@ class MachineUIMixin(TouchHeaderMixin):
         lang_name = lang.info().get("language", None)  # type: ignore[attr-defined]
         langparam = f"?language={lang_name}" if lang_name else ""
         home_url = f"TouchHub{langparam}"
-        start_response("200 OK", HTML_HEADERS)  # type: ignore[operator]
+        start_response("200 OK", list(HTML_HEADERS))  # type: ignore[operator]
         return self.render_template(
             "machine.html",
             lang,
