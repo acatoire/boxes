@@ -1,0 +1,107 @@
+<?xml version='1.0' encoding='utf-8'?>
+<svg height="197.40mm" viewBox="0.0 0.0 275.80 197.40" width="275.80mm" xmlns="http://www.w3.org/2000/svg" xmlns:cc="http://creativecommons.org/ns#" xmlns:dc="http://purl.org/dc/elements/1.1/" xmlns:inkscape="http://www.inkscape.org/namespaces/inkscape" xmlns:rdf="http://www.w3.org/1999/02/22-rdf-syntax-ns#" xmlns:svg="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink">
+<!--
+GameCards - Cards in the usual game formats, with rounded corners and engraved text
+
+
+
+Cards cut from thin material (plywood, MDF, acrylic, cardboard) in the usual game
+formats: poker / TCG (63 × 88 mm), bridge, tarot, European, mini, square or business
+card, or any custom size.
+
+Each card can carry engraved text:
+
+* **Corner text** in the top-left corner, repeated upside down in the bottom-right one.
+  A `#` is replaced by the number of the card (1, 2, 3…), so `#` alone numbers the cards.
+* **Center text** in the middle; a literal `\n` starts a new line.
+
+Tip: 1.5 to 2 mm plywood gives sturdy cards that still shuffle.
+
+
+
+Created with Boxes.py (https://boxes.hackerspace-bamberg.de/)
+Command line (remove spaces between dashes): boxes GameCards
+-->
+<title>GameCards</title>
+<metadata>
+<rdf:RDF><cc:Work>
+<dc:title>Game - GameCards</dc:title>
+<dc:source>boxes GameCards</dc:source>
+<dc:description>Cards in the usual game formats, with rounded corners and engraved text
+
+
+Cards cut from thin material (plywood, MDF, acrylic, cardboard) in the usual game
+formats: poker / TCG (63 × 88 mm), bridge, tarot, European, mini, square or business
+card, or any custom size.
+
+Each card can carry engraved text:
+
+* **Corner text** in the top-left corner, repeated upside down in the bottom-right one.
+  A `#` is replaced by the number of the card (1, 2, 3…), so `#` alone numbers the cards.
+* **Center text** in the middle; a literal `\n` starts a new line.
+
+Tip: 1.5 to 2 mm plywood gives sturdy cards that still shuffle.
+
+
+Created with Boxes.py (https://boxes.hackerspace-bamberg.de/)
+Command line: boxes GameCards
+Command line short: boxes GameCards
+</dc:description>
+</cc:Work></rdf:RDF></metadata>
+<g id="p-0" style="fill:none;stroke-linecap:round;stroke-linejoin:round;">
+  <path d="M 13.100 187.400 H 41.600 H 70.100 C 70.644 187.400 71.179 187.257 71.650 186.985 C 72.121 186.713 72.513 186.321 72.785 185.850 C 73.057 185.379 73.200 184.844 73.200 184.300 V 102.300 C 73.200 101.756 73.057 101.221 72.785 100.750 C 72.513 100.279 72.121 99.887 71.650 99.615 C 71.179 99.343 70.644 99.200 70.100 99.200 H 13.100 C 12.556 99.200 12.021 99.343 11.550 99.615 C 11.079 99.887 10.687 100.279 10.415 100.750 C 10.143 101.221 10.000 101.756 10.000 102.300 V 184.300 C 10.000 184.844 10.143 185.379 10.415 185.850 C 10.687 186.321 11.079 186.713 11.550 186.985 C 12.021 187.257 12.556 187.400 13.100 187.400 Z" stroke="rgb(255,0,0)" stroke-width="0.20" />
+</g>
+<g id="p-1" style="fill:none;stroke-linecap:round;stroke-linejoin:round;">
+  <text font-size="6.0px" style="font-family: sans-serif ; font-weight: normal; font-style: normal; fill: rgb(0,0,255)" text-anchor="left" transform="matrix( 1.000 0.000 0.000 1.000 13.500 109.160 )">1</text>
+  <text font-size="6.0px" style="font-family: sans-serif ; font-weight: normal; font-style: normal; fill: rgb(0,0,255)" text-anchor="left" transform="matrix( -1.000 0.000 -0.000 -1.000 68.500 178.840 )">1</text>
+</g>
+<g id="p-2" style="fill:none;stroke-linecap:round;stroke-linejoin:round;">
+  <path d="M 77.300 187.400 H 105.800 H 134.300 C 134.844 187.400 135.379 187.257 135.850 186.985 C 136.321 186.713 136.713 186.321 136.985 185.850 C 137.257 185.379 137.400 184.844 137.400 184.300 V 102.300 C 137.400 101.756 137.257 101.221 136.985 100.750 C 136.713 100.279 136.321 99.887 135.850 99.615 C 135.379 99.343 134.844 99.200 134.300 99.200 H 77.300 C 76.756 99.200 76.221 99.343 75.750 99.615 C 75.279 99.887 74.887 100.279 74.615 100.750 C 74.343 101.221 74.200 101.756 74.200 102.300 V 184.300 C 74.200 184.844 74.343 185.379 74.615 185.850 C 74.887 186.321 75.279 186.713 75.750 186.985 C 76.221 187.257 76.756 187.400 77.300 187.400 Z" stroke="rgb(255,0,0)" stroke-width="0.20" />
+</g>
+<g id="p-3" style="fill:none;stroke-linecap:round;stroke-linejoin:round;">
+  <text font-size="6.0px" style="font-family: sans-serif ; font-weight: normal; font-style: normal; fill: rgb(0,0,255)" text-anchor="left" transform="matrix( 1.000 0.000 0.000 1.000 77.700 109.160 )">2</text>
+  <text font-size="6.0px" style="font-family: sans-serif ; font-weight: normal; font-style: normal; fill: rgb(0,0,255)" text-anchor="left" transform="matrix( -1.000 0.000 -0.000 -1.000 132.700 178.840 )">2</text>
+</g>
+<g id="p-4" style="fill:none;stroke-linecap:round;stroke-linejoin:round;">
+  <path d="M 141.500 187.400 H 170.000 H 198.500 C 199.044 187.400 199.579 187.257 200.050 186.985 C 200.521 186.713 200.913 186.321 201.185 185.850 C 201.457 185.379 201.600 184.844 201.600 184.300 V 102.300 C 201.600 101.756 201.457 101.221 201.185 100.750 C 200.913 100.279 200.521 99.887 200.050 99.615 C 199.579 99.343 199.044 99.200 198.500 99.200 H 141.500 C 140.956 99.200 140.421 99.343 139.950 99.615 C 139.479 99.887 139.087 100.279 138.815 100.750 C 138.543 101.221 138.400 101.756 138.400 102.300 V 184.300 C 138.400 184.844 138.543 185.379 138.815 185.850 C 139.087 186.321 139.479 186.713 139.950 186.985 C 140.421 187.257 140.956 187.400 141.500 187.400 Z" stroke="rgb(255,0,0)" stroke-width="0.20" />
+</g>
+<g id="p-5" style="fill:none;stroke-linecap:round;stroke-linejoin:round;">
+  <text font-size="6.0px" style="font-family: sans-serif ; font-weight: normal; font-style: normal; fill: rgb(0,0,255)" text-anchor="left" transform="matrix( 1.000 0.000 0.000 1.000 141.900 109.160 )">3</text>
+  <text font-size="6.0px" style="font-family: sans-serif ; font-weight: normal; font-style: normal; fill: rgb(0,0,255)" text-anchor="left" transform="matrix( -1.000 0.000 -0.000 -1.000 196.900 178.840 )">3</text>
+</g>
+<g id="p-6" style="fill:none;stroke-linecap:round;stroke-linejoin:round;">
+  <path d="M 205.700 187.400 H 234.200 H 262.700 C 263.244 187.400 263.779 187.257 264.250 186.985 C 264.721 186.713 265.113 186.321 265.385 185.850 C 265.657 185.379 265.800 184.844 265.800 184.300 V 102.300 C 265.800 101.756 265.657 101.221 265.385 100.750 C 265.113 100.279 264.721 99.887 264.250 99.615 C 263.779 99.343 263.244 99.200 262.700 99.200 H 205.700 C 205.156 99.200 204.621 99.343 204.150 99.615 C 203.679 99.887 203.287 100.279 203.015 100.750 C 202.743 101.221 202.600 101.756 202.600 102.300 V 184.300 C 202.600 184.844 202.743 185.379 203.015 185.850 C 203.287 186.321 203.679 186.713 204.150 186.985 C 204.621 187.257 205.156 187.400 205.700 187.400 Z" stroke="rgb(255,0,0)" stroke-width="0.20" />
+</g>
+<g id="p-7" style="fill:none;stroke-linecap:round;stroke-linejoin:round;">
+  <text font-size="6.0px" style="font-family: sans-serif ; font-weight: normal; font-style: normal; fill: rgb(0,0,255)" text-anchor="left" transform="matrix( 1.000 0.000 0.000 1.000 206.100 109.160 )">4</text>
+  <text font-size="6.0px" style="font-family: sans-serif ; font-weight: normal; font-style: normal; fill: rgb(0,0,255)" text-anchor="left" transform="matrix( -1.000 0.000 -0.000 -1.000 261.100 178.840 )">4</text>
+</g>
+<g id="p-8" style="fill:none;stroke-linecap:round;stroke-linejoin:round;">
+  <path d="M 13.100 98.200 H 41.600 H 70.100 C 70.644 98.200 71.179 98.057 71.650 97.785 C 72.121 97.513 72.513 97.121 72.785 96.650 C 73.057 96.179 73.200 95.644 73.200 95.100 V 13.100 C 73.200 12.556 73.057 12.021 72.785 11.550 C 72.513 11.079 72.121 10.687 71.650 10.415 C 71.179 10.143 70.644 10.000 70.100 10.000 H 13.100 C 12.556 10.000 12.021 10.143 11.550 10.415 C 11.079 10.687 10.687 11.079 10.415 11.550 C 10.143 12.021 10.000 12.556 10.000 13.100 V 95.100 C 10.000 95.644 10.143 96.179 10.415 96.650 C 10.687 97.121 11.079 97.513 11.550 97.785 C 12.021 98.057 12.556 98.200 13.100 98.200 Z" stroke="rgb(255,0,0)" stroke-width="0.20" />
+</g>
+<g id="p-9" style="fill:none;stroke-linecap:round;stroke-linejoin:round;">
+  <text font-size="6.0px" style="font-family: sans-serif ; font-weight: normal; font-style: normal; fill: rgb(0,0,255)" text-anchor="left" transform="matrix( 1.000 0.000 0.000 1.000 13.500 19.960 )">5</text>
+  <text font-size="6.0px" style="font-family: sans-serif ; font-weight: normal; font-style: normal; fill: rgb(0,0,255)" text-anchor="left" transform="matrix( -1.000 0.000 -0.000 -1.000 68.500 89.640 )">5</text>
+</g>
+<g id="p-10" style="fill:none;stroke-linecap:round;stroke-linejoin:round;">
+  <path d="M 77.300 98.200 H 105.800 H 134.300 C 134.844 98.200 135.379 98.057 135.850 97.785 C 136.321 97.513 136.713 97.121 136.985 96.650 C 137.257 96.179 137.400 95.644 137.400 95.100 V 13.100 C 137.400 12.556 137.257 12.021 136.985 11.550 C 136.713 11.079 136.321 10.687 135.850 10.415 C 135.379 10.143 134.844 10.000 134.300 10.000 H 77.300 C 76.756 10.000 76.221 10.143 75.750 10.415 C 75.279 10.687 74.887 11.079 74.615 11.550 C 74.343 12.021 74.200 12.556 74.200 13.100 V 95.100 C 74.200 95.644 74.343 96.179 74.615 96.650 C 74.887 97.121 75.279 97.513 75.750 97.785 C 76.221 98.057 76.756 98.200 77.300 98.200 Z" stroke="rgb(255,0,0)" stroke-width="0.20" />
+</g>
+<g id="p-11" style="fill:none;stroke-linecap:round;stroke-linejoin:round;">
+  <text font-size="6.0px" style="font-family: sans-serif ; font-weight: normal; font-style: normal; fill: rgb(0,0,255)" text-anchor="left" transform="matrix( 1.000 0.000 0.000 1.000 77.700 19.960 )">6</text>
+  <text font-size="6.0px" style="font-family: sans-serif ; font-weight: normal; font-style: normal; fill: rgb(0,0,255)" text-anchor="left" transform="matrix( -1.000 0.000 -0.000 -1.000 132.700 89.640 )">6</text>
+</g>
+<g id="p-12" style="fill:none;stroke-linecap:round;stroke-linejoin:round;">
+  <path d="M 141.500 98.200 H 170.000 H 198.500 C 199.044 98.200 199.579 98.057 200.050 97.785 C 200.521 97.513 200.913 97.121 201.185 96.650 C 201.457 96.179 201.600 95.644 201.600 95.100 V 13.100 C 201.600 12.556 201.457 12.021 201.185 11.550 C 200.913 11.079 200.521 10.687 200.050 10.415 C 199.579 10.143 199.044 10.000 198.500 10.000 H 141.500 C 140.956 10.000 140.421 10.143 139.950 10.415 C 139.479 10.687 139.087 11.079 138.815 11.550 C 138.543 12.021 138.400 12.556 138.400 13.100 V 95.100 C 138.400 95.644 138.543 96.179 138.815 96.650 C 139.087 97.121 139.479 97.513 139.950 97.785 C 140.421 98.057 140.956 98.200 141.500 98.200 Z" stroke="rgb(255,0,0)" stroke-width="0.20" />
+</g>
+<g id="p-13" style="fill:none;stroke-linecap:round;stroke-linejoin:round;">
+  <text font-size="6.0px" style="font-family: sans-serif ; font-weight: normal; font-style: normal; fill: rgb(0,0,255)" text-anchor="left" transform="matrix( 1.000 0.000 0.000 1.000 141.900 19.960 )">7</text>
+  <text font-size="6.0px" style="font-family: sans-serif ; font-weight: normal; font-style: normal; fill: rgb(0,0,255)" text-anchor="left" transform="matrix( -1.000 0.000 -0.000 -1.000 196.900 89.640 )">7</text>
+</g>
+<g id="p-14" style="fill:none;stroke-linecap:round;stroke-linejoin:round;">
+  <path d="M 205.700 98.200 H 234.200 H 262.700 C 263.244 98.200 263.779 98.057 264.250 97.785 C 264.721 97.513 265.113 97.121 265.385 96.650 C 265.657 96.179 265.800 95.644 265.800 95.100 V 13.100 C 265.800 12.556 265.657 12.021 265.385 11.550 C 265.113 11.079 264.721 10.687 264.250 10.415 C 263.779 10.143 263.244 10.000 262.700 10.000 H 205.700 C 205.156 10.000 204.621 10.143 204.150 10.415 C 203.679 10.687 203.287 11.079 203.015 11.550 C 202.743 12.021 202.600 12.556 202.600 13.100 V 95.100 C 202.600 95.644 202.743 96.179 203.015 96.650 C 203.287 97.121 203.679 97.513 204.150 97.785 C 204.621 98.057 205.156 98.200 205.700 98.200 Z" stroke="rgb(255,0,0)" stroke-width="0.20" />
+</g>
+<g id="p-15" style="fill:none;stroke-linecap:round;stroke-linejoin:round;">
+  <text font-size="6.0px" style="font-family: sans-serif ; font-weight: normal; font-style: normal; fill: rgb(0,0,255)" text-anchor="left" transform="matrix( 1.000 0.000 0.000 1.000 206.100 19.960 )">8</text>
+  <text font-size="6.0px" style="font-family: sans-serif ; font-weight: normal; font-style: normal; fill: rgb(0,0,255)" text-anchor="left" transform="matrix( -1.000 0.000 -0.000 -1.000 261.100 89.640 )">8</text>
+</g>
+</svg>

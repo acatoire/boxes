@@ -7,7 +7,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: PACKAGE VERSION\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-05 21:30+0100\n"
+"POT-Creation-Date: 2026-12-05 22:40+0100\n"
 "PO-Revision-Date: 2019-08-23 19:42+0200\n"
 "Last-Translator: Florian Festi <florian@festi.info>\n"
 "Language-Team: English\n"
@@ -6366,6 +6366,158 @@ msgid "Crenel"
 msgstr ""
 
 #. name of box generator
+#: boxes/generators/game/gamecards.py
+msgid "GameCards"
+msgstr ""
+
+#. description of GameCards
+#: boxes/generators/game/gamecards.py
+msgid "Cards in the usual game formats, with rounded corners and engraved text"
+msgstr ""
+
+#. long description of GameCards in markdown
+#: boxes/generators/game/gamecards.py
+msgid ""
+"\n"
+"Cards cut from thin material (plywood, MDF, acrylic, cardboard) in the usual "
+"game\n"
+"formats: poker / TCG (63 × 88 mm), bridge, tarot, European, mini, square or "
+"business\n"
+"card, or any custom size.\n"
+"\n"
+"Each card can carry engraved text:\n"
+"\n"
+"* **Corner text** in the top-left corner, repeated upside down in the bottom-"
+"right one.\n"
+"  A `#` is replaced by the number of the card (1, 2, 3…), so `#` alone "
+"numbers the cards.\n"
+"* **Center text** in the middle; a literal `\\n` starts a new line.\n"
+"\n"
+"Tip: 1.5 to 2 mm plywood gives sturdy cards that still shuffle.\n"
+msgstr ""
+
+msgid "GameCards Settings"
+msgstr ""
+
+#. parameter name
+#: boxes/generators/game/gamecards.py
+msgid "card_format"
+msgstr ""
+
+#. help for parameter card_format
+#: boxes/generators/game/gamecards.py
+msgid ""
+"poker 63×88, bridge 57×89, tarot 70×120, euro 59×92, mini_euro 44×68, "
+"mini_american 41×63, square 70×70, business 85×55 mm; custom uses card_width "
+"and card_height"
+msgstr ""
+
+#. possible choice for card_format
+#: boxes/generators/game/gamecards.py
+msgid "poker"
+msgstr ""
+
+#. possible choice for card_format
+#: boxes/generators/game/gamecards.py
+msgid "bridge"
+msgstr ""
+
+#. possible choice for card_format
+#: boxes/generators/game/gamecards.py
+msgid "tarot"
+msgstr ""
+
+#. possible choice for card_format
+#: boxes/generators/game/gamecards.py
+msgid "euro"
+msgstr ""
+
+#. possible choice for card_format
+#: boxes/generators/game/gamecards.py
+msgid "mini_euro"
+msgstr ""
+
+#. possible choice for card_format
+#: boxes/generators/game/gamecards.py
+msgid "mini_american"
+msgstr ""
+
+#. possible choice for card_format
+#: boxes/generators/game/gamecards.py
+msgid "square"
+msgstr ""
+
+#. possible choice for card_format
+#: boxes/generators/game/gamecards.py
+msgid "business"
+msgstr ""
+
+#. parameter name
+#: boxes/generators/game/gamecards.py
+msgid "card_width"
+msgstr ""
+
+#. help for parameter card_width
+#: boxes/generators/game/gamecards.py
+msgid "width of a card when card_format is custom [mm]"
+msgstr ""
+
+#. parameter name
+#: boxes/generators/game/gamecards.py
+msgid "card_height"
+msgstr ""
+
+#. help for parameter card_height
+#: boxes/generators/game/gamecards.py
+msgid "height of a card when card_format is custom [mm]"
+msgstr ""
+
+#. help for parameter radius
+#: boxes/generators/game/gamecards.py
+msgid "radius of the card corners [mm]"
+msgstr ""
+
+#. parameter name
+#: boxes/generators/game/gamecards.py
+msgid "count"
+msgstr ""
+
+#. help for parameter count
+#: boxes/generators/game/gamecards.py
+msgid "number of cards"
+msgstr ""
+
+#. parameter name
+#: boxes/generators/game/gamecards.py
+msgid "columns"
+msgstr ""
+
+#. help for parameter columns
+#: boxes/generators/game/gamecards.py
+msgid "number of cards per row"
+msgstr ""
+
+#. parameter name
+#: boxes/generators/game/gamecards.py
+msgid "corner_text"
+msgstr ""
+
+#. help for parameter corner_text
+#: boxes/generators/game/gamecards.py
+msgid "text engraved in two opposite corners; # is replaced by the card number"
+msgstr ""
+
+#. parameter name
+#: boxes/generators/game/gamecards.py
+msgid "center_text"
+msgstr ""
+
+#. help for parameter center_text
+#: boxes/generators/game/gamecards.py
+msgid "text engraved in the middle of each card (\\n for a new line)"
+msgstr ""
+
+#. name of box generator
 #: boxes/generators/hole/fanhole.py
 msgid "FanHole"
 msgstr ""
@@ -6606,11 +6758,6 @@ msgstr ""
 #. possible choice for fill_pattern
 #: boxes/generators/hole/holepattern.py
 msgid "hex"
-msgstr ""
-
-#. possible choice for fill_pattern
-#: boxes/generators/hole/holepattern.py
-msgid "square"
 msgstr ""
 
 #. possible choice for fill_pattern
@@ -8834,11 +8981,6 @@ msgid ""
 msgstr ""
 
 msgid "SkadisBoard Settings"
-msgstr ""
-
-#. parameter name
-#: boxes/generators/misc/skadis.py
-msgid "columns"
 msgstr ""
 
 #. help for parameter columns
