@@ -137,3 +137,9 @@
 .hc-secret strong {
     color: #5c4400;
 }
+
+.hc-note {
+    color: var(--th-text-muted);
+    font-size: 0.9em;
+    font-style: italic;
+}

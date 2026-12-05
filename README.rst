@@ -71,6 +71,22 @@ of the server::
 - Colors, machine, themes and shop configuration pages
 - Supports ``?language=`` and all existing colour-override parameters
 
+**Shop mode**
+
+A shop is a preset for a kiosk or a reseller: ``/shop/<id>`` (or ``?shop=<id>``)
+selects ``static/shops/<id>.json`` (listed in ``static/shops/index.json``), which
+applies its theme, machine and color settings, shows only its generators and
+hides the configuration entries of the menus (Colors, Machine, Selection, Hide
+Configuration, shop selector). ``?shop=`` with an empty value leaves the shop.
+Ten quick clicks on the *Language:* label show the hidden entries again.
+
+This is an ergonomic simplification, **not access control**: the choice is
+stored in the visitor's browser (``localStorage``), and ``/colors``,
+``/machine``, ``/categories`` and ``/hideconfig`` stay reachable by their
+address. These pages only change settings kept in that browser, never on the
+server. To really block them on a public instance, deny these paths in the
+reverse proxy in front of ``boxesserver``.
+
 **Source layout**
 
 ===========================================  ============================

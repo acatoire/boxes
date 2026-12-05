@@ -7,7 +7,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: PACKAGE VERSION\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-05 19:56+0100\n"
+"POT-Creation-Date: 2026-12-05 21:15+0100\n"
 "PO-Revision-Date: 2019-10-27 22:58+0100\n"
 "Last-Translator: Georges Khaznadar <georgesk@debian.org>\n"
 "Language-Team: French\n"
@@ -15815,7 +15815,14 @@ msgid ""
 msgstr ""
 "Le menu complet réapparaît alors, avec toutes les options de configuration."
 
-#: boxes/scripts/pages/templates/hideconfig.html:27
+#: boxes/scripts/pages/templates/hideconfig.html:25
+msgid ""
+"This only hides menu entries to keep things simple, it is not a protection: "
+"the pages stay reachable by their address and every setting is kept in this "
+"browser only."
+msgstr "Cela masque seulement des entrées de menu pour simplifier, ce n'est pas une protection : les pages restent accessibles par leur adresse et tous les réglages sont gardés dans ce navigateur uniquement."
+
+#: boxes/scripts/pages/templates/hideconfig.html:28
 msgid "Re-activate hidden feature"
 msgstr "Réactiver les fonctions masquées"
 
@@ -16127,7 +16134,9 @@ msgstr "Saisissez un nom et un prix (0 ou plus) à la ligne {rows}."
 msgid ""
 "Put the default materials back in the list? Nothing is saved until you press "
 "Save."
-msgstr "Remettre les matériaux par défaut dans la liste ? Rien n'est enregistré avant d'appuyer sur Enregistrer."
+msgstr ""
+"Remettre les matériaux par défaut dans la liste ? Rien n'est enregistré "
+"avant d'appuyer sur Enregistrer."
 
 #: boxes/scripts/pages/js_strings.py:40
 msgid "The file does not contain a valid list of materials."
