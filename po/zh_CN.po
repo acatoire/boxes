@@ -3,7 +3,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version:  boxes.py\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-05 19:32+0100\n"
+"POT-Creation-Date: 2026-12-05 19:56+0100\n"
 "PO-Revision-Date: 2019-01-01 00:00+0000\n"
 "Last-Translator: 裘炯涛 <qiujiongtao@163.com>\n"
 "Language-Team: qiujiongtao@163.com\n"
@@ -14931,47 +14931,83 @@ msgstr "重新激活隐藏功能"
 msgid "Generator categories"
 msgstr "生成器类别"
 
-#: boxes/scripts/pages/templates/machine.html:17
+#: boxes/scripts/pages/templates/machine.html:20
 msgid ""
 "Set your laser engraving zone size. Used on the generator page to check if "
 "the design fits."
 msgstr "设置激光雕刻区域的尺寸。在生成器页面中用于检查设计是否适合。"
 
-#: boxes/scripts/pages/templates/machine.html:19
+#: boxes/scripts/pages/templates/machine.html:22
 msgid "Custom size"
 msgstr "自定义尺寸"
 
-#: boxes/scripts/pages/templates/machine.html:21
+#: boxes/scripts/pages/templates/machine.html:24
 msgid "Width (mm)"
 msgstr "宽度 (mm)"
 
-#: boxes/scripts/pages/templates/machine.html:22
+#: boxes/scripts/pages/templates/machine.html:25
 msgid "Height (mm)"
 msgstr "高度 (mm)"
 
-#: boxes/scripts/pages/templates/machine.html:26
+#: boxes/scripts/pages/templates/machine.html:29
 msgid "Wood size"
 msgstr "木板尺寸"
 
-#: boxes/scripts/pages/templates/machine.html:31
+#: boxes/scripts/pages/templates/machine.html:34
 msgid "Material pricing"
 msgstr "材料定价"
 
-#: boxes/scripts/pages/templates/machine.html:32
+#: boxes/scripts/pages/templates/machine.html:35
 msgid "Select a material to get a cost estimate on the generator page."
 msgstr "选择材料即可在生成器页面获得成本估算。"
 
-#: boxes/scripts/pages/templates/machine.html:37
+#: boxes/scripts/pages/templates/machine.html:38
+msgid "Edit materials and prices"
+msgstr "编辑材料和价格"
+
+#: boxes/scripts/pages/templates/machine.html:41
 msgid "Margin coefficient"
 msgstr "利润系数"
 
-#: boxes/scripts/pages/templates/machine.html:38
+#: boxes/scripts/pages/templates/machine.html:42
 msgid "Multiply the material cost by this factor (e.g. 1.5 for a 50% margin)."
 msgstr "将材料成本乘以该系数（例如 1.5 表示 50% 的利润）。"
 
-#: boxes/scripts/pages/templates/machine.html:40
+#: boxes/scripts/pages/templates/machine.html:44
 msgid "Coefficient"
 msgstr "系数"
+
+#: boxes/scripts/pages/templates/machine.html:53
+msgid "Materials and prices"
+msgstr "材料和价格"
+
+#: boxes/scripts/pages/templates/machine.html:54
+msgid "Cancel"
+msgstr "取消"
+
+#: boxes/scripts/pages/templates/machine.html:58
+msgid "Name"
+msgstr "名称"
+
+#: boxes/scripts/pages/templates/machine.html:58
+msgid "Price (€/m²)"
+msgstr "价格（€/m²）"
+
+#: boxes/scripts/pages/templates/machine.html:65
+msgid "Remove"
+msgstr "删除"
+
+#: boxes/scripts/pages/templates/machine.html:68
+msgid "Add a material"
+msgstr "添加材料"
+
+#: boxes/scripts/pages/templates/machine.html:74
+msgid "Default"
+msgstr "默认"
+
+#: boxes/scripts/pages/templates/machine.html:75
+msgid "Export"
+msgstr "导出"
 
 #: boxes/Color.py:77
 msgid "Outer Cut"
@@ -15183,6 +15219,25 @@ msgstr "无效的 JSON 文件。"
 #: boxes/scripts/pages/js_strings.py:37
 msgid "You have manually updated the Layout.  Do you wish to regenerate it?"
 msgstr "您已手动更改了布局。是否要重新生成？"
+
+#: boxes/scripts/pages/js_strings.py:38
+#, python-brace-format
+msgid "Enter a name and a price (0 or more) in row {rows}."
+msgstr "请在第 {rows} 行输入名称和价格（0 或以上）。"
+
+#: boxes/scripts/pages/js_strings.py:39
+msgid ""
+"Put the default materials back in the list? Nothing is saved until you press "
+"Save."
+msgstr "将默认材料放回列表？在按下保存之前不会保存任何内容。"
+
+#: boxes/scripts/pages/js_strings.py:40
+msgid "The file does not contain a valid list of materials."
+msgstr "该文件不包含有效的材料列表。"
+
+#: boxes/scripts/pages/js_strings.py:41
+msgid "Could not save in this browser (storage not available)."
+msgstr "无法在此浏览器中保存（存储不可用）。"
 
 #~ msgid ""
 #~ "\n"

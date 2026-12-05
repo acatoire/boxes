@@ -88,11 +88,11 @@ function _renderPriceDetails(price, selectedId, margin) {
     }
     const wasOpen = !!price.querySelector('details[open]');
     const rows = MATERIALS.map(m =>
-        `<tr${m.id === sel.id ? ' class="price-selected"' : ''}><td>${m.label}</td>`
+        `<tr${m.id === sel.id ? ' class="price-selected"' : ''}><td>${escapeHtml(m.label)}</td>`
         + `<td>${fmt(priceOf(m))} \u20ac</td></tr>`).join('');
     price.innerHTML =
         `<details class="price-details"${wasOpen ? ' open' : ''}>`
-        + `<summary>\ud83d\udcb6 ${sel.label} \u2022 ${fmt(priceOf(sel))} \u20ac</summary>`
+        + `<summary>\ud83d\udcb6 ${escapeHtml(sel.label)} \u2022 ${fmt(priceOf(sel))} \u20ac</summary>`
         + `<div class="parts-info-list"><table><tbody>${rows}</tbody></table></div></details>`;
     price.style.display = 'flex';
 }
@@ -146,7 +146,7 @@ function _renderMaterialRadios() {
     const cfg = loadMachineConfig();
     let html = _radioRow('machine-material-r', '', !cfg.material, bxT('Turn off material calculation'), '');
     for (const m of MATERIALS) {
-        html += _radioRow('machine-material-r', m.id, cfg.material === m.id, m.label,
+        html += _radioRow('machine-material-r', escapeHtml(m.id), cfg.material === m.id, escapeHtml(m.label),
             `${m.price_per_m2} \u20ac/m\u00b2`);
     }
     box.innerHTML = html;

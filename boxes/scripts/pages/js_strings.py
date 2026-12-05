@@ -35,4 +35,8 @@ JS_MSGIDS: tuple[str, ...] = (
     N_("No shop"),
     N_("Invalid JSON file."),
     N_("You have manually updated the Layout.  Do you wish to regenerate it?"),
+    N_("Enter a name and a price (0 or more) in row {rows}."),
+    N_("Put the default materials back in the list? Nothing is saved until you press Save."),
+    N_("The file does not contain a valid list of materials."),
+    N_("Could not save in this browser (storage not available)."),
 )

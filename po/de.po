@@ -7,7 +7,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: PACKAGE VERSION\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-05 19:32+0100\n"
+"POT-Creation-Date: 2026-12-05 19:56+0100\n"
 "PO-Revision-Date: 2019-08-23 19:42+0200\n"
 "Last-Translator: Florian Festi <florian@festi.info>\n"
 "Language-Team: Deutsch\n"
@@ -14218,7 +14218,7 @@ msgstr "Ausgeblendete Funktion wieder aktivieren"
 msgid "Generator categories"
 msgstr "Generator-Kategorien"
 
-#: boxes/scripts/pages/templates/machine.html:17
+#: boxes/scripts/pages/templates/machine.html:20
 msgid ""
 "Set your laser engraving zone size. Used on the generator page to check if "
 "the design fits."
@@ -14226,45 +14226,81 @@ msgstr ""
 "Legen Sie die Größe Ihres Laser-Gravurbereichs fest. Wird auf der "
 "Generatorseite verwendet, um zu prüfen, ob der Entwurf passt."
 
-#: boxes/scripts/pages/templates/machine.html:19
+#: boxes/scripts/pages/templates/machine.html:22
 msgid "Custom size"
 msgstr "Eigene Größe"
 
-#: boxes/scripts/pages/templates/machine.html:21
+#: boxes/scripts/pages/templates/machine.html:24
 msgid "Width (mm)"
 msgstr "Breite (mm)"
 
-#: boxes/scripts/pages/templates/machine.html:22
+#: boxes/scripts/pages/templates/machine.html:25
 msgid "Height (mm)"
 msgstr "Höhe (mm)"
 
-#: boxes/scripts/pages/templates/machine.html:26
+#: boxes/scripts/pages/templates/machine.html:29
 msgid "Wood size"
 msgstr "Holzgröße"
 
-#: boxes/scripts/pages/templates/machine.html:31
+#: boxes/scripts/pages/templates/machine.html:34
 msgid "Material pricing"
 msgstr "Materialpreise"
 
-#: boxes/scripts/pages/templates/machine.html:32
+#: boxes/scripts/pages/templates/machine.html:35
 msgid "Select a material to get a cost estimate on the generator page."
 msgstr ""
 "Wählen Sie ein Material, um auf der Generatorseite eine Kostenschätzung zu "
 "erhalten."
 
-#: boxes/scripts/pages/templates/machine.html:37
+#: boxes/scripts/pages/templates/machine.html:38
+msgid "Edit materials and prices"
+msgstr "Materialien und Preise bearbeiten"
+
+#: boxes/scripts/pages/templates/machine.html:41
 msgid "Margin coefficient"
 msgstr "Margenfaktor"
 
-#: boxes/scripts/pages/templates/machine.html:38
+#: boxes/scripts/pages/templates/machine.html:42
 msgid "Multiply the material cost by this factor (e.g. 1.5 for a 50% margin)."
 msgstr ""
 "Multipliziert die Materialkosten mit diesem Faktor (z. B. 1,5 für 50 % "
 "Marge)."
 
-#: boxes/scripts/pages/templates/machine.html:40
+#: boxes/scripts/pages/templates/machine.html:44
 msgid "Coefficient"
 msgstr "Faktor"
+
+#: boxes/scripts/pages/templates/machine.html:53
+msgid "Materials and prices"
+msgstr "Materialien und Preise"
+
+#: boxes/scripts/pages/templates/machine.html:54
+msgid "Cancel"
+msgstr "Abbrechen"
+
+#: boxes/scripts/pages/templates/machine.html:58
+msgid "Name"
+msgstr "Name"
+
+#: boxes/scripts/pages/templates/machine.html:58
+msgid "Price (€/m²)"
+msgstr "Preis (€/m²)"
+
+#: boxes/scripts/pages/templates/machine.html:65
+msgid "Remove"
+msgstr "Entfernen"
+
+#: boxes/scripts/pages/templates/machine.html:68
+msgid "Add a material"
+msgstr "Material hinzufügen"
+
+#: boxes/scripts/pages/templates/machine.html:74
+msgid "Default"
+msgstr "Standard"
+
+#: boxes/scripts/pages/templates/machine.html:75
+msgid "Export"
+msgstr "Exportieren"
 
 #: boxes/Color.py:77
 msgid "Outer Cut"
@@ -14478,6 +14514,25 @@ msgstr "Ungültige JSON-Datei."
 #: boxes/scripts/pages/js_strings.py:37
 msgid "You have manually updated the Layout.  Do you wish to regenerate it?"
 msgstr "Sie haben das Layout manuell geändert.  Möchten Sie es neu generieren?"
+
+#: boxes/scripts/pages/js_strings.py:38
+#, python-brace-format
+msgid "Enter a name and a price (0 or more) in row {rows}."
+msgstr "Bitte Name und Preis (0 oder mehr) in Zeile {rows} eingeben."
+
+#: boxes/scripts/pages/js_strings.py:39
+msgid ""
+"Put the default materials back in the list? Nothing is saved until you press "
+"Save."
+msgstr "Standardmaterialien wieder in die Liste setzen? Gespeichert wird erst mit Speichern."
+
+#: boxes/scripts/pages/js_strings.py:40
+msgid "The file does not contain a valid list of materials."
+msgstr "Die Datei enthält keine gültige Materialliste."
+
+#: boxes/scripts/pages/js_strings.py:41
+msgid "Could not save in this browser (storage not available)."
+msgstr "Speichern in diesem Browser nicht möglich (Speicher nicht verfügbar)."
 
 #~ msgid "SlatWall"
 #~ msgstr "SlatWall\" \""
