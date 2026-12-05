@@ -8,7 +8,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: PACKAGE VERSION\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-05 21:15+0100\n"
+"POT-Creation-Date: 2026-12-05 21:30+0100\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: LANGUAGE <LL@li.org>\n"
@@ -13814,22 +13814,26 @@ msgid "Machine"
 msgstr ""
 
 #: boxes/scripts/pages/templates/_header.html:40
-msgid "Selection"
+msgid "Laser memo"
 msgstr ""
 
 #: boxes/scripts/pages/templates/_header.html:41
-msgid "Hide Configuration"
+msgid "Selection"
 msgstr ""
 
 #: boxes/scripts/pages/templates/_header.html:42
+msgid "Hide Configuration"
+msgstr ""
+
+#: boxes/scripts/pages/templates/_header.html:43
 msgid "Shop:"
 msgstr ""
 
-#: boxes/scripts/pages/templates/_header.html:44
+#: boxes/scripts/pages/templates/_header.html:45
 msgid "Language:"
 msgstr ""
 
-#: boxes/scripts/pages/templates/_header.html:47
+#: boxes/scripts/pages/templates/_header.html:48
 msgid "Instance:"
 msgstr ""
 
@@ -14146,6 +14150,10 @@ msgstr ""
 
 #: boxes/scripts/pages/templates/machine.html:75
 msgid "Export"
+msgstr ""
+
+#: boxes/scripts/pages/templates/memo.html:9
+msgid "Contents"
 msgstr ""
 
 #: boxes/Color.py:77

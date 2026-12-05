@@ -1,0 +1,12 @@
+{#
+  /memo – laser memo rendered from pages/memo/memo_<locale>.md.
+  Variables: memo_body (Markup of the memo), memo_toc (Markup of its section list).
+#}
+{% extends "base.html" %}
+{% block title %}{{ _("Laser memo") }} – {{ _("Boxes.py") }}{% endblock %}
+{% block content %}
+<div class="memo-body">
+  <nav class="memo-toc" aria-label="{{ _("Contents") }}">{{ memo_toc }}</nav>
+  <article class="memo-content">{{ memo_body }}</article>
+</div>
+{% endblock %}

@@ -7,7 +7,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: PACKAGE VERSION\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-05 21:15+0100\n"
+"POT-Creation-Date: 2026-12-05 21:30+0100\n"
 "PO-Revision-Date: 2019-08-23 19:42+0200\n"
 "Last-Translator: Florian Festi <florian@festi.info>\n"
 "Language-Team: Deutsch\n"
@@ -13945,22 +13945,26 @@ msgid "Machine"
 msgstr "Maschine"
 
 #: boxes/scripts/pages/templates/_header.html:40
+msgid "Laser memo"
+msgstr "Laser-Merkblatt"
+
+#: boxes/scripts/pages/templates/_header.html:41
 msgid "Selection"
 msgstr "Auswahl"
 
-#: boxes/scripts/pages/templates/_header.html:41
+#: boxes/scripts/pages/templates/_header.html:42
 msgid "Hide Configuration"
 msgstr "Konfiguration ausblenden"
 
-#: boxes/scripts/pages/templates/_header.html:42
+#: boxes/scripts/pages/templates/_header.html:43
 msgid "Shop:"
 msgstr "Shop:"
 
-#: boxes/scripts/pages/templates/_header.html:44
+#: boxes/scripts/pages/templates/_header.html:45
 msgid "Language:"
 msgstr "Sprache:"
 
-#: boxes/scripts/pages/templates/_header.html:47
+#: boxes/scripts/pages/templates/_header.html:48
 msgid "Instance:"
 msgstr "Instanz:"
 
@@ -14215,7 +14219,10 @@ msgid ""
 "This only hides menu entries to keep things simple, it is not a protection: "
 "the pages stay reachable by their address and every setting is kept in this "
 "browser only."
-msgstr "Dies blendet nur Menüeinträge aus, um die Bedienung zu vereinfachen, und ist kein Schutz: Die Seiten bleiben über ihre Adresse erreichbar und alle Einstellungen werden nur in diesem Browser gespeichert."
+msgstr ""
+"Dies blendet nur Menüeinträge aus, um die Bedienung zu vereinfachen, und ist "
+"kein Schutz: Die Seiten bleiben über ihre Adresse erreichbar und alle "
+"Einstellungen werden nur in diesem Browser gespeichert."
 
 #: boxes/scripts/pages/templates/hideconfig.html:28
 msgid "Re-activate hidden feature"
@@ -14308,6 +14315,10 @@ msgstr "Standard"
 #: boxes/scripts/pages/templates/machine.html:75
 msgid "Export"
 msgstr "Exportieren"
+
+#: boxes/scripts/pages/templates/memo.html:9
+msgid "Contents"
+msgstr "Inhalt"
 
 #: boxes/Color.py:77
 msgid "Outer Cut"
