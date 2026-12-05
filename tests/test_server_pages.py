@@ -79,3 +79,46 @@ def test_shop_redirect(server: BServer) -> None:
     status, headers, _ = _get(server, "/shop/bijoux")
     assert status == "302 Found"
     assert headers["Location"].startswith("/TouchHub?shop=bijoux")
+
+
+@pytest.mark.parametrize(
+    "path, query",
+    [("/", ""), ("/colors", ""), ("/machine", ""), ("/categories", ""), ("/hideconfig", ""),
+     ("/ABox", ""), ("/ABox", "render=1")],
+)
+def test_response_headers_are_not_shared(server: BServer, path: str, query: str) -> None:
+    """WSGI servers append to the header list (wsgiref adds Content-Length): each
+    response needs its own list, or the next page is sent with a stale length."""
+    seen: list[list[tuple[str, str]]] = []
+    environ: dict[str, Any] = {
+        "PATH_INFO": path,
+        "QUERY_STRING": query,
+        "wsgi.file_wrapper": lambda f, n: [f.read()],
+        "wsgi.url_scheme": "http",
+        "HTTP_HOST": "localhost",
+        "HTTP_ACCEPT_LANGUAGE": "en",
+    }
+
+    def start_response(status: str, headers: list[tuple[str, str]]) -> None:
+        seen.append(headers)
+        headers.append(("Content-Length", "1"))  # what wsgiref does to the list
+
+    for _ in range(2):
+        server.serve(environ, start_response)
+    assert seen[0] is not seen[1]
+    assert sum(name == "Content-Length" for name, _ in seen[1]) == 1
+
+
+def test_hub_has_search_and_category_titles(server: BServer) -> None:
+    _, _, body = _get(server, "/", "language=fr")
+    assert b'id="th-search"' in body
+    assert b'<h2 class="th-panel-title">' in body
+
+
+def test_sidebar_toggle_only_on_hub(server: BServer) -> None:
+    for path in ("/colors", "/machine", "/ABox"):
+        _, _, body = _get(server, path)
+        assert b"th-sidebar-toggle" not in body
+        assert b'id="th-search"' not in body
+    _, _, body = _get(server, "/")
+    assert b"th-sidebar-toggle" in body

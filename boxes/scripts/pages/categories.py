@@ -35,7 +35,7 @@ class CategoriesUIMixin(TouchHeaderMixin):
                     label_counts[tag] = label_counts.get(tag, 0) + 1
         labels = [{"tag": tag, "count": label_counts[tag]} for tag in sorted(label_counts)]
 
-        start_response("200 OK", HTML_HEADERS)  # type: ignore[operator]
+        start_response("200 OK", list(HTML_HEADERS))  # type: ignore[operator]
         return self.render_template(
             "categories.html",
             lang,

@@ -30,6 +30,8 @@ class TouchHeaderMixin(PageBase):
         back_icon_only: bool = False,
         center_html: Markup | str = "",
         show_dropdown: bool = True,
+        show_sidebar_toggle: bool = False,
+        show_search: bool = False,
     ) -> Markup:
         """Sticky header bar rendered on every touch page.
 
@@ -48,6 +50,8 @@ class TouchHeaderMixin(PageBase):
             back_icon_only=back_icon_only,
             center_html=Markup(center_html),
             show_dropdown=show_dropdown,
+            show_sidebar_toggle=show_sidebar_toggle,
+            show_search=show_search,
             links=links,
             deploy_fingerprint=self.deploy_fingerprint,
         )

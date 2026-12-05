@@ -48,7 +48,7 @@ class ColorsUIMixin(TouchHeaderMixin):
             return [{"role": role, "label": Color.ROLE_LABELS[role][0], "hex": hexes[role]} for role in roles]
 
         header = self._touch_header_html(lang, back_url=f"TouchHub{langparam}", back_icon_only=True)
-        start_response("200 OK", HTML_HEADERS)  # type: ignore[operator]
+        start_response("200 OK", list(HTML_HEADERS))  # type: ignore[operator]
         return self.render_template(
             "colors.html",
             lang,

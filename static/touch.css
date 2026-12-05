@@ -349,6 +349,7 @@ body.th-sidebar-open .th-sidebar-overlay { display: block; }
 /* Header center section (tab buttons on generator page) */
 .th-header-center {
   flex: 1;
+  min-width: 0;
   display: flex;
   align-items: center;
   justify-content: center;
@@ -440,11 +441,15 @@ body.th-sidebar-open .th-sidebar-overlay { display: block; }
     left: 0;
     bottom: 0;
     transform: translateX(-100%);
-    transition: transform 0.22s ease;
+    /* Hidden, not only off-canvas: native selects would otherwise leak on screen
+       and the closed menu would stay in the keyboard tab order. */
+    visibility: hidden;
+    transition: transform 0.22s ease, visibility 0.22s;
     z-index: 100;
   }
   body.th-sidebar-open .th-sidebar {
     transform: translateX(0);
+    visibility: visible;
   }
   /* Show the hamburger toggle button in the header */
   .th-sidebar-toggle { display: flex !important; }
@@ -466,6 +471,17 @@ body.th-sidebar-open .th-sidebar-overlay { display: block; }
 
 .th-panel        { display: none; }
 .th-panel.active { display: block; }
+
+/* Current category name, shown above the cards when the sidebar is off-canvas */
+.th-panel-title {
+  display: none;
+  margin: 0 0 10px;
+  font-size: 1.15em;
+  color: var(--th-text);
+}
+
+/* While searching, every category with a match is listed under its title */
+.th-panel.th-panel-searching .th-panel-title { display: block; }
 
 /* No-results message */
 .th-no-results {
@@ -546,6 +562,7 @@ body.th-sidebar-open .th-sidebar-overlay { display: block; }
 /* Responsive: narrow tablets / phones (hub-only rules) */
 @media (max-width: 860px) {
   .th-logo-text { display: none; }
+  .th-panel-title { display: block; }
   .th-grid      { grid-template-columns: repeat(auto-fill, minmax(150px, 1fr)); gap: 10px; }
   /* Content takes full width when sidebar is off-canvas */
   .th-content   { width: 100%; }
@@ -553,6 +570,11 @@ body.th-sidebar-open .th-sidebar-overlay { display: block; }
 
 @media (max-width: 600px) {
   .th-header    { padding: 0 10px; gap: 8px; }
+  .th-header-actions { gap: 6px; }
+  /* The logo already links to the hub: drop the duplicate home button. */
+  .th-home-btn  { display: none; }
+  .th-header-center { gap: 4px; }
+  .th-tab-btn   { padding: 0 10px; font-size: 0.85em; min-width: 0; overflow: hidden; text-overflow: ellipsis; }
   body.touch-hub { font-size: 16px; }
   .th-search    { height: 40px; }
   .th-grid      { grid-template-columns: repeat(auto-fill, minmax(130px, 1fr)); gap: 8px; }

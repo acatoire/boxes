@@ -43,6 +43,7 @@
   <main class="th-content" id="th-content">
 {% for group in groups %}
     <div class="th-panel {% if loop.first %}active{% endif %}" data-group="{{ loop.index0 }}" id="th-panel-{{ loop.index0 }}" role="tabpanel" style="display:{{ "block" if loop.first else "none" }}">
+      <h2 class="th-panel-title">{{ _(group.title) }}</h2>
       <div class="th-grid">
 {% for gen in group.generators %}
         <a class="th-card" href="{{ gen.name }}{{ langparam }}" id="tc_{{ gen.name }}" title="{{ _(gen.name) }}" data-tags="{{ gen.tags|join(" ") }}" data-shop="{{ gen.shop|join(" ") }}"><img class="th-card-thumb" src="{{ static_url }}/samples/{{ gen.name }}-thumb.jpg" alt="{{ _(gen.name) }}" loading="lazy" onerror="this.outerHTML='<div class=&quot;th-card-thumb-missing&quot;>&#128230;</div>'"><div class="th-card-info"><span class="th-card-name">{{ _(gen.name) }}{{ tag_badges(gen.tags) }}</span><span class="th-card-doc">{{ _(gen.doc) if gen.doc else "" }}</span></div></a>
