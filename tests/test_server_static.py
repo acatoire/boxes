@@ -71,3 +71,10 @@ def test_missing_thumbnail_falls_back_to_placeholder(server: BServer, static_roo
 def test_thumbnail_traversal_does_not_fall_back_outside(server: BServer) -> None:
     status, body = _get(server, "/static/samples/../../secret-thumb.jpg")
     assert b"SECRET" not in body
+
+
+def test_serves_extra_photo_next_to_generator(server: BServer) -> None:
+    """Extra photos referenced from a description (ClassName-2.jpg) come from the generator folder."""
+    folder = Path(__file__).parent.parent / "boxes/generators/flex/roundedtrapezoidbox"
+    expected = (folder / "roundedtrapezoidbox-2.jpg").read_bytes()
+    assert _get(server, "/static/samples/RoundedTrapezoidBox-2.jpg") == ("200 OK", expected)
