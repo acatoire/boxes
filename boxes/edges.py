@@ -19,9 +19,9 @@ import inspect
 import math
 import re
 from abc import ABC, abstractmethod
-from typing import Any, final
+from typing import Any, final, override
 
-from typing_extensions import deprecated, override
+from typing_extensions import deprecated  # warnings.deprecated needs Python 3.13
 
 from boxes import gears
 

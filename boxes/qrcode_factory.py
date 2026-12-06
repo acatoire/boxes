@@ -5,7 +5,7 @@ from typing import Any, IO
 
 import qrcode.image.base
 import qrcode.image.svg
-from typing_extensions import override
+from typing import override
 
 
 class BoxesQrCodeFactory(qrcode.image.base.BaseImage):
