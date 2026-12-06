@@ -8,7 +8,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: PACKAGE VERSION\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-05 22:59+0100\n"
+"POT-Creation-Date: 2026-12-06 16:34+0100\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: LANGUAGE <LL@li.org>\n"
@@ -1139,6 +1139,14 @@ msgid "Settings for the Lid"
 msgstr ""
 
 #. parameter name for Lid
+msgid "brim_spacing"
+msgstr ""
+
+#. help for parameter brim_spacing
+msgid "space between the brim and the walls in mm (for flat* lids)"
+msgstr ""
+
+#. parameter name for Lid
 msgid "handle"
 msgstr ""
 
@@ -1180,6 +1188,30 @@ msgstr ""
 
 #. possible choice for style
 msgid "ontop"
+msgstr ""
+
+#. possible choice for style
+msgid "flatbrim"
+msgstr ""
+
+#. possible choice for style
+msgid "flatfang"
+msgstr ""
+
+#. parameter name for Lid
+msgid "brim_height"
+msgstr ""
+
+#. help for parameter brim_height
+msgid "height of the brim in multiple of thickness (for flatbrim lids)"
+msgstr ""
+
+#. parameter name for Lid
+msgid "fang_size"
+msgstr ""
+
+#. help for parameter fang_size
+msgid "size of the fangs in multiples of thickness (for flatfang lids)"
 msgstr ""
 
 #. parameter name for Lid
@@ -5855,11 +5887,12 @@ msgstr ""
 #. long description of DiceTower in markdown
 #: boxes/generators/game/dicetower.py
 msgid ""
-"Feel free to add a shallow ABox as a container for catching the dice so they "
-"don't scatter across the table.\n"
 "\n"
 "You can also configure the DiceTower and change the number and angle of the "
 "ramps.\n"
+"\n"
+"The dice catching tray can be put onto the front as a lid when not in use. "
+"Place the tower inside to avoid the dice rolling away.\n"
 msgstr ""
 
 msgid "DiceTower Settings"
@@ -5898,6 +5931,17 @@ msgstr ""
 #. help for parameter angle
 #: boxes/generators/game/dicetower.py
 msgid "angle of the ramps in the tower"
+msgstr ""
+
+#. parameter name
+#: boxes/generators/game/dicetower.py
+msgid "tray_height"
+msgstr ""
+
+#. help for parameter tray_height
+#: boxes/generators/game/dicetower.py
+msgid ""
+"height of the dice catching tray in multiples of thickness (0 to omit tray)"
 msgstr ""
 
 #. name of box generator
@@ -7522,12 +7566,12 @@ msgstr ""
 
 #. possible choice for layer2
 #: boxes/generators/misc/beequeentransportbox.py
-msgid "AirHolesForNicotIncubatorCage"
+msgid "AirHolesForNicotHatchingCage"
 msgstr ""
 
 #. possible choice for layer2
 #: boxes/generators/misc/beequeentransportbox.py
-msgid "AirHolesForNicotHatchingCage"
+msgid "AirHolesForNicotIncubatorCage"
 msgstr ""
 
 #. possible choice for layer2
@@ -9396,6 +9440,11 @@ msgstr ""
 msgid "stack lights upright (or side by side)"
 msgstr ""
 
+#. help for parameter back_edge
+#: boxes/generators/misc/trafficlight.py
+msgid "edge type for back/bottom edge"
+msgstr ""
+
 #. name of box generator
 #: boxes/generators/misc/trianglelamp.py
 msgid "TriangleLamp"
@@ -10265,6 +10314,18 @@ msgstr ""
 msgid "WallTypeTray Settings"
 msgstr ""
 
+#. parameter name
+#: boxes/generators/misc/walltypetray.py
+msgid "all_mounts"
+msgstr ""
+
+#. help for parameter all_mounts
+#: boxes/generators/misc/walltypetray.py
+msgid ""
+"Add wall mounts to all front to back walls and make them full height + "
+"back_height"
+msgstr ""
+
 #. help for parameter back_height
 #: boxes/generators/misc/walltypetray.py
 msgid "additional height of the back wall"
@@ -10813,6 +10874,13 @@ msgstr ""
 msgid "modulus of the theeth in mm"
 msgstr ""
 
+#. help for parameter play
+#: boxes/generators/part/planetary.py
+msgid ""
+"play at the rotation side of the shaft im mm (use outer minus inner diameter "
+"for ball bearings)"
+msgstr ""
+
 #. name of box generator
 #: boxes/generators/part/planetary2.py
 msgid "Planetary2"
@@ -10978,7 +11046,7 @@ msgstr ""
 
 #. possible choice for type
 #: boxes/generators/part/platonic.py
-msgid "cube"
+msgid "hexahedron"
 msgstr ""
 
 #. possible choice for type
@@ -11394,6 +11462,16 @@ msgstr ""
 #. help for parameter fan_diameter
 #: boxes/generators/project/airpurifier.py
 msgid "diameter of the fans (in mm)"
+msgstr ""
+
+#. parameter name
+#: boxes/generators/project/airpurifier.py
+msgid "fan_width"
+msgstr ""
+
+#. help for parameter fan_width
+#: boxes/generators/project/airpurifier.py
+msgid "width of the fans front to back (in mm)"
 msgstr ""
 
 #. parameter name
@@ -12996,6 +13074,54 @@ msgstr ""
 msgid "front-and-back"
 msgstr ""
 
+msgid "Settings for FingerHoleEdge"
+msgstr ""
+
+#. parameter name for FingerHoleEdge
+#: boxes/generators/tray/typetray.py
+msgid "absolute_depth"
+msgstr ""
+
+#. help for parameter absolute_depth
+#: boxes/generators/tray/typetray.py
+msgid "depth of the hole in mm (in addition to the relative)"
+msgstr ""
+
+#. parameter name for FingerHoleEdge
+#: boxes/generators/tray/typetray.py
+msgid "absolute_width"
+msgstr ""
+
+#. help for parameter absolute_width
+#: boxes/generators/tray/typetray.py
+msgid "width of the hole in mm (in addition to the relative)"
+msgstr ""
+
+#. help for parameter radius
+#: boxes/generators/tray/typetray.py
+msgid "maximal radius (in mm)"
+msgstr ""
+
+#. parameter name for FingerHoleEdge
+#: boxes/generators/tray/typetray.py
+msgid "relative_depth"
+msgstr ""
+
+#. help for parameter relative_depth
+#: boxes/generators/tray/typetray.py
+msgid "depth of the hole as fraction of the wall"
+msgstr ""
+
+#. parameter name for FingerHoleEdge
+#: boxes/generators/tray/typetray.py
+msgid "relative_width"
+msgstr ""
+
+#. help for parameter relative_width
+#: boxes/generators/tray/typetray.py
+msgid "width of the hole as fraction of the wall width"
+msgstr ""
+
 msgid "Compartment Labels"
 msgstr ""
 
@@ -13063,54 +13189,6 @@ msgstr ""
 #. help for parameter label_text
 #: boxes/generators/tray/typetray.py
 msgid "Every line is the text for one compartment. Beginning with front left"
-msgstr ""
-
-msgid "Settings for FingerHoleEdge"
-msgstr ""
-
-#. parameter name for FingerHoleEdge
-#: boxes/generators/tray/typetray.py
-msgid "absolute_depth"
-msgstr ""
-
-#. help for parameter absolute_depth
-#: boxes/generators/tray/typetray.py
-msgid "depth of the hole in mm (in addition to the relative)"
-msgstr ""
-
-#. parameter name for FingerHoleEdge
-#: boxes/generators/tray/typetray.py
-msgid "absolute_width"
-msgstr ""
-
-#. help for parameter absolute_width
-#: boxes/generators/tray/typetray.py
-msgid "width of the hole in mm (in addition to the relative)"
-msgstr ""
-
-#. help for parameter radius
-#: boxes/generators/tray/typetray.py
-msgid "maximal radius (in mm)"
-msgstr ""
-
-#. parameter name for FingerHoleEdge
-#: boxes/generators/tray/typetray.py
-msgid "relative_depth"
-msgstr ""
-
-#. help for parameter relative_depth
-#: boxes/generators/tray/typetray.py
-msgid "depth of the hole as fraction of the wall"
-msgstr ""
-
-#. parameter name for FingerHoleEdge
-#: boxes/generators/tray/typetray.py
-msgid "relative_width"
-msgstr ""
-
-#. help for parameter relative_width
-#: boxes/generators/tray/typetray.py
-msgid "width of the hole as fraction of the wall width"
 msgstr ""
 
 #. name of box generator
