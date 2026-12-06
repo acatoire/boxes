@@ -3,6 +3,9 @@ name: Windows executable
 # Builds boxes.exe (PyInstaller, scripts/windows/boxes-desktop.spec), checks
 # that it serves and renders a generator, and uploads the zipped folder as an
 # artifact. On a v*.*.* tag the zip is also attached to the GitHub release.
+# To publish a release without git: Actions > Windows executable > Run workflow,
+# with a version such as 1.2.1; it creates the tag v1.2.1 on the chosen branch
+# and the release with the zip.
 
 on:
   push:
@@ -15,6 +18,11 @@ on:
       - ".github/workflows/windows-exe.yml"
       - "requirements.txt"
   workflow_dispatch:
+    inputs:
+      version:
+        description: "Version to release, e.g. 1.2.1 (creates tag v1.2.1); empty: build only"
+        required: false
+        default: ""
 
 jobs:
   build:
@@ -22,7 +30,19 @@ jobs:
     timeout-minutes: 30
     permissions:
       contents: write  # release upload on tags
+    env:
+      VERSION: ${{ inputs.version }}
     steps:
+      - name: Check the version
+        if: env.VERSION != ''
+        shell: bash
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          [[ "$VERSION" =~ ^[0-9]+\.[0-9]+\.[0-9]+$ ]] || { echo "::error::version must look like 1.2.1"; exit 1; }
+          if gh release view "v$VERSION" --repo "$GITHUB_REPOSITORY" > /dev/null 2>&1; then
+            echo "::error::release v$VERSION already exists"; exit 1
+          fi
       - uses: actions/checkout@v6
       - uses: actions/setup-python@v6
         with:
@@ -59,3 +79,9 @@ jobs:
         env:
           GH_TOKEN: ${{ github.token }}
         run: gh release upload "${{ github.ref_name }}" boxes-windows.zip --clobber || gh release create "${{ github.ref_name }}" boxes-windows.zip --generate-notes
+      - name: Release
+        if: env.VERSION != ''
+        shell: bash
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: gh release create "v$VERSION" boxes-windows.zip --target "$GITHUB_SHA" --title "v$VERSION" --generate-notes
