@@ -163,10 +163,19 @@ to remove the floor for this compartment.
         self.polyline(length, 90, length)
 
     def prepare(self):
-        if self.layout:
-            self.parse(self.layout.split('\n'))
-        elif Path(self.input).exists():
-            with Path(self.input).open() as input_file:
+        # --layout defaults to "\n", so treat a blank layout as not given
+        # and fall back to the --input file (CLI only) or generate_layout().
+        layout_file = getattr(self, "input", None)
+        layout = self.layout
+        if layout and "\n" not in layout and "\\n" in layout:
+            # The "Command line" stored in the SVG writes the layout's newlines
+            # as a literal \n (see cliQuote() in boxes/__init__.py); decode them
+            # so that command can be run again.
+            layout = layout.replace("\\n", "\n")
+        if layout and layout.strip():
+            self.parse(layout.split('\n'))
+        elif layout_file and Path(layout_file).exists():
+            with Path(layout_file).open() as input_file:
                 self.parse(input_file)
         elif callable(getattr(self, "generate_layout", None)):
             self.parse(self.generate_layout().split('\n'))

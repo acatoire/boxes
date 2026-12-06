@@ -8,7 +8,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: PACKAGE VERSION\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-05 22:59+0100\n"
+"POT-Creation-Date: 2026-12-06 16:32+0100\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: LANGUAGE <LL@li.org>\n"
@@ -10679,6 +10679,21 @@ msgstr ""
 #. help for parameter shaftwidth
 #: boxes/generators/part/laserholdfast.py
 msgid "width of the shaft"
+msgstr ""
+
+#. parameter name
+#: boxes/generators/part/laserholdfast.py
+msgid "cutlength"
+msgstr ""
+
+#. help for parameter cutlength
+#: boxes/generators/part/laserholdfast.py
+msgid "length of cut in the shaft"
+msgstr ""
+
+#. help for parameter num
+#: boxes/generators/part/laserholdfast.py
+msgid "number of holdfasts"
 msgstr ""
 
 #. name of box generator
