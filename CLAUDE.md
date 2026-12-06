@@ -75,7 +75,7 @@ f-strings: only tiny fragments, escaped with `html.escape()`. Styling in the pag
 behaviour in its JS file, no inline `<style>`. Details in the `web-ui-page` skill.
 
 **Files** – every new `.py` file carries the GPL-3.0-or-later header (copy it from `_template.py`). No `eval()`.
-New dependencies must be added to `requirements.txt`, `pyproject.toml`, `documentation/src/install.rst`,
+New dependencies must be added to `pyproject.toml` (`dependencies`, or `[dependency-groups]` for dev tools), `documentation/src/install.rst`,
 `documentation/src/install/*` and `scripts/Dockerfile`; avoid them unless necessary.
 
 ## Git workflow

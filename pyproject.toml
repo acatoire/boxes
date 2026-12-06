@@ -3,7 +3,6 @@ requires = ["setuptools >= 77.0.3"]
 build-backend = "setuptools.build_meta"
 
 [project]
-dynamic = ["dependencies"]
 name = "boxes"
 # Fork of florianfesti/boxes 1.2: "+acatoire.N" marks the releases of this fork.
 version = "1.2+acatoire.1"
@@ -29,19 +28,34 @@ classifiers = [ # https://pypi.python.org/pypi?%3Aaction=list_classifiers
   "Topic :: Scientific/Engineering",
 ]
 
-[project.optional-dependencies]
+# Needed to generate plans (library, command line and web server).
+dependencies = [
+  "affine>=3.0.1",
+  "fonttools>=4.0",
+  "jinja2>=3.1",
+  "lxml",  # boxes_proxy (Inkscape extensions)
+  "markdown",
+  "numpy",
+  "Pillow>=9.0",  # images in QR codes
+  "PyYAML",
+  "qrcode>=7.3.1",
+  "rectpack",
+  "shapely>=1.8.2",
+  "svgpathtools",
+  "typing_extensions>=4.5.0",
+]
+
+# Development tools: pip install . --group dev (pip 25.1 or later)
+[dependency-groups]
 dev = [
   "lxml>=6.0.2",
   "mypy>=1.20.0",
-  "ruff>=0.16.10",
   "pre-commit>=4.5.1",
   "pytest>=9.0.3",
-  "types-Markdown"
+  "ruff>=0.16.10",
+  "types-Markdown",
 ]
 doc = ["sphinx>=8.0.2"]
-
-[tool.setuptools.dynamic]
-dependencies = {file=["requirements.txt"]}
 
 [project.scripts]
 boxes = "boxes.scripts.boxes_main:main"

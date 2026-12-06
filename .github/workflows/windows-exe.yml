@@ -16,7 +16,7 @@ on:
       - "scripts/windows/**"
       - "boxes/scripts/boxes_desktop.py"
       - ".github/workflows/windows-exe.yml"
-      - "requirements.txt"
+      - "pyproject.toml"
   workflow_dispatch:
     inputs:
       version:
