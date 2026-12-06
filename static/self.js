@@ -515,7 +515,9 @@ function initArgsPage(num_hide = null) {
     initDescriptionImages();
     const i = document.querySelectorAll("td > input, td > select, td > textarea, td .stepper-input");
     for (let el of i) {
-        el.addEventListener("change", refreshPreview);
+        // Look refreshPreview up at call time: generator.js replaces it with a
+        // wrapper that shows the loading state and can mute bulk updates.
+        el.addEventListener("change", () => refreshPreview());
     }
     // Restore tab from URL hash, defaulting to description.
     const hash = location.hash.slice(1);

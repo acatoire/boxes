@@ -460,7 +460,10 @@ body.touch-args form > p:last-of-type { display: none; }
 
 /* Active loading state */
 .config-preview.is-loading .preview-loading { display: flex; }
-.config-preview.is-loading #preview_img     { opacity: 0.25; transition: opacity 0.15s; }
+/* The outdated drawing disappears while the new one is generated, so a
+   change is visibly taken into account. It keeps its room: no layout jump. */
+.config-preview.is-loading #preview_img,
+.config-preview.is-loading #preview_svg_inline { visibility: hidden; }
 
 /* Unified controls bar: template selector + zoom + surface/price/fit info */
 .controls-bar {
