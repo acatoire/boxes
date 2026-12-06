@@ -117,17 +117,13 @@ def test_drop_down_choices_have_labels(dest: str) -> None:
     assert set(action.choice_labels) == set(action.choices)  # type: ignore[attr-defined]
 
 
-def _board_width(svg: str) -> float:
-    return float(svg.split('width="', 1)[1].split("mm", 1)[0])
-
-
 def test_base_size_sets_the_base_diameter() -> None:
-    common = ("--Character_resource=test-dwarf", "--Base_resource=wood")
-    small = _board_width(render(*common, "--Base_size=25mm")[1])
-    large = _board_width(render(*common, "--Base_size=60mm")[1])
-    custom = _board_width(render(*common, "--Base_size=custom", "--Base_height=33")[1])
-    assert large - small == pytest.approx(35.0, abs=0.01)
-    assert custom - small == pytest.approx(8.0, abs=0.01)
+    preset, _ = render("--Base_resource=wood", "--Base_size=60mm", "--Base_height=33")
+    custom, _ = render("--Base_resource=wood", "--Base_size=custom", "--Base_height=33")
+    assert preset.base_height() == 60.0
+    assert custom.base_height() == 33.0
+    base = preset._load(miniature.BASE_DIR, "wood", preset.base_height())
+    assert base is not None and base.height == pytest.approx(60.0)
 
 
 @pytest.mark.parametrize("folder, stem, real_height", [

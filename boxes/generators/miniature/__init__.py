@@ -298,6 +298,10 @@ class MiniatureWorkshop(Boxes):
                 return action.default
         return None
 
+    def base_height(self) -> float:
+        """Height (diameter of a round base) the base is scaled to [mm]."""
+        return self.Base_height if self.Base_size == CUSTOM_CHOICE else BASE_SIZES[self.Base_size][0]
+
     def mm_per_meter(self) -> float:
         """Millimeters one real-world meter measures at the chosen scale."""
         eye_height = self.Scale_custom if self.Scale == CUSTOM_SCALE else SCALES[self.Scale][0]
@@ -386,8 +390,7 @@ class MiniatureWorkshop(Boxes):
     OUTER_BORDER_MARGIN = 5.0
 
     def render(self) -> None:
-        base_height = self.Base_height if self.Base_size == CUSTOM_CHOICE else BASE_SIZES[self.Base_size][0]
-        base = self._load(BASE_DIR, self.Base_resource, base_height)
+        base = self._load(BASE_DIR, self.Base_resource, self.base_height())
         character = self._load(CHARACTER_DIR, self.Character_resource)
         pets = [p for p in (self._load(PET_DIR, self.Pet_resource),
                              self._load(PET_DIR, self.Pet2_resource)) if p is not None]
