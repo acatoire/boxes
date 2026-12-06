@@ -1,0 +1,61 @@
+name: Windows executable
+
+# Builds boxes.exe (PyInstaller, scripts/windows/boxes-desktop.spec), checks
+# that it serves and renders a generator, and uploads the zipped folder as an
+# artifact. On a v*.*.* tag the zip is also attached to the GitHub release.
+
+on:
+  push:
+    branches: ["master"]
+    tags: ["v*.*.*"]
+  pull_request:
+    paths:
+      - "scripts/windows/**"
+      - "boxes/scripts/boxes_desktop.py"
+      - ".github/workflows/windows-exe.yml"
+      - "requirements.txt"
+  workflow_dispatch:
+
+jobs:
+  build:
+    runs-on: windows-latest
+    timeout-minutes: 30
+    permissions:
+      contents: write  # release upload on tags
+    steps:
+      - uses: actions/checkout@v6
+      - uses: actions/setup-python@v6
+        with:
+          python-version: "3.12"
+          cache: "pip"
+      - run: pip install . pyinstaller
+      - run: pyinstaller --noconfirm scripts/windows/boxes-desktop.spec
+      - name: Smoke test
+        shell: pwsh
+        run: |
+          $server = Start-Process dist/boxes/boxes.exe -ArgumentList "--no-browser", "--port", "8765" -PassThru
+          try {
+            $ok = $false
+            for ($i = 0; $i -lt 60 -and -not $ok; $i++) {
+              try { Invoke-WebRequest http://127.0.0.1:8765/ -UseBasicParsing | Out-Null; $ok = $true } catch { Start-Sleep 1 }
+            }
+            if (-not $ok) { throw "boxes.exe did not start" }
+            $svg = Invoke-WebRequest "http://127.0.0.1:8765/ABox?render=1&format=svg" -UseBasicParsing
+            if ($svg.Content -notmatch "<path") { throw "ABox did not render" }
+            $fr = Invoke-WebRequest "http://127.0.0.1:8765/ABox?language=fr" -UseBasicParsing
+            if ($fr.Content -notmatch "paisseur") { throw "French translation missing" }
+          } finally {
+            Stop-Process -Id $server.Id
+          }
+      - name: Zip
+        shell: pwsh
+        run: Compress-Archive -Path dist/boxes -DestinationPath boxes-windows.zip
+      - uses: actions/upload-artifact@v7
+        with:
+          name: boxes-windows
+          path: boxes-windows.zip
+          retention-days: 30
+      - if: startsWith(github.ref, 'refs/tags/v')
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: gh release upload "${{ github.ref_name }}" boxes-windows.zip --clobber || gh release create "${{ github.ref_name }}" boxes-windows.zip --generate-notes
