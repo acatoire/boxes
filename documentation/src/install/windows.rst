@@ -25,7 +25,7 @@ installing Python:
 The server only listens on this computer (``127.0.0.1``). ``boxes.exe
 --port 8000`` uses a fixed port, ``--no-browser`` does not open the browser.
 
-To build the executable yourself (Python 3.10 or later)::
+To build the executable yourself (Python 3.12 or later)::
 
     pip install . pyinstaller
     pyinstaller scripts/windows/boxes-desktop.spec
