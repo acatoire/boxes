@@ -7,7 +7,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: PACKAGE VERSION\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-05 22:59+0100\n"
+"POT-Creation-Date: 2026-12-06 16:32+0100\n"
 "PO-Revision-Date: 2019-10-27 22:58+0100\n"
 "Last-Translator: Georges Khaznadar <georgesk@debian.org>\n"
 "Language-Team: French\n"
@@ -12071,6 +12071,21 @@ msgstr "largeur tige"
 #: boxes/generators/part/laserholdfast.py
 msgid "width of the shaft"
 msgstr "largeur de la tige"
+
+#. parameter name
+#: boxes/generators/part/laserholdfast.py
+msgid "cutlength"
+msgstr "longueur de fente"
+
+#. help for parameter cutlength
+#: boxes/generators/part/laserholdfast.py
+msgid "length of cut in the shaft"
+msgstr "longueur de la fente dans la tige"
+
+#. help for parameter num
+#: boxes/generators/part/laserholdfast.py
+msgid "number of holdfasts"
+msgstr "nombre de valets"
 
 #. name of box generator
 #: boxes/generators/part/lbeam.py
