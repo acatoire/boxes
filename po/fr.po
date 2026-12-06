@@ -7,7 +7,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: PACKAGE VERSION\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-06 17:33+0100\n"
+"POT-Creation-Date: 2026-12-06 17:37+0100\n"
 "PO-Revision-Date: 2019-10-27 22:58+0100\n"
 "Last-Translator: Georges Khaznadar <georgesk@debian.org>\n"
 "Language-Team: French\n"
@@ -1813,6 +1813,59 @@ msgid "ClosedBox Settings"
 msgstr "Réglages de la boîte fermée"
 
 #. name of box generator
+#: boxes/generators/boxes/coffin.py
+msgid "Coffin"
+msgstr "Cercueil"
+
+msgid "Coffin Settings"
+msgstr "Réglages de Cercueil"
+
+#. help for parameter width
+#: boxes/generators/boxes/coffin.py
+msgid "width at the shoulders as fraction of the total length"
+msgstr "largeur aux épaules, en fraction de la longueur totale"
+
+#. parameter name
+#: boxes/generators/boxes/coffin.py
+msgid "top_width"
+msgstr "largeur en haut"
+
+#. help for parameter top_width
+#: boxes/generators/boxes/coffin.py
+msgid "width at the head as fraction of the total length"
+msgstr "largeur à la tête, en fraction de la longueur totale"
+
+#. parameter name
+#: boxes/generators/boxes/coffin.py
+msgid "bottom_width"
+msgstr "largeur du bas"
+
+#. help for parameter bottom_width
+#: boxes/generators/boxes/coffin.py
+msgid "width at the feet as fraction of the total length"
+msgstr "largeur aux pieds, en fraction de la longueur totale"
+
+#. parameter name
+#: boxes/generators/boxes/coffin.py
+msgid "shoulder_height"
+msgstr "hauteur des épaules"
+
+#. help for parameter shoulder_height
+#: boxes/generators/boxes/coffin.py
+msgid "widest point as fraction of the total length"
+msgstr "point le plus large, en fraction de la longueur totale"
+
+#. parameter name
+#: boxes/generators/boxes/coffin.py
+msgid "cross"
+msgstr "croix"
+
+#. help for parameter cross
+#: boxes/generators/boxes/coffin.py
+msgid "size of cross as fraction of the total length"
+msgstr "taille de la croix, en fraction de la longueur totale"
+
+#. name of box generator
 #: boxes/generators/boxes/console.py
 msgid "Console"
 msgstr "Console"
@@ -3570,6 +3623,82 @@ msgid "radius of the grip hole in mm"
 msgstr "rayon du trou de préhension en mm"
 
 #. name of box generator
+#: boxes/generators/boxes/stevensonscreenbox.py
+msgid "StevensonScreenBox"
+msgstr "Abri météo Stevenson"
+
+#. description of StevensonScreenBox
+#: boxes/generators/boxes/stevensonscreenbox.py
+msgid "A box with Stevenson Screens front and back."
+msgstr "Boîte à persiennes de type abri Stevenson à l’avant et à l’arrière."
+
+#. long description of StevensonScreenBox in markdown
+#: boxes/generators/boxes/stevensonscreenbox.py
+msgid "This box is intended to hold a simple weather station."
+msgstr "Cette boîte est prévue pour abriter une station météo simple."
+
+msgid "StevensonScreenBox Settings"
+msgstr "Réglages de l’abri météo Stevenson"
+
+#. help for parameter bottom_width
+#: boxes/generators/boxes/stevensonscreenbox.py
+msgid "Width of the bottom (x direction) (in mm)"
+msgstr "Largeur du fond (direction x) (en mm)"
+
+#. parameter name
+#: boxes/generators/boxes/stevensonscreenbox.py
+msgid "top_slope"
+msgstr "pente du toit"
+
+#. help for parameter top_slope
+#: boxes/generators/boxes/stevensonscreenbox.py
+msgid "The angle of the roof"
+msgstr "L’angle du toit"
+
+#. parameter name
+#: boxes/generators/boxes/stevensonscreenbox.py
+msgid "roof_top"
+msgstr "fixation du toit"
+
+#. help for parameter roof_top
+#: boxes/generators/boxes/stevensonscreenbox.py
+msgid "The attachment style of the roof"
+msgstr "Le mode de fixation du toit"
+
+#. possible choice for roof_top
+#: boxes/generators/boxes/stevensonscreenbox.py
+msgid "finger joints"
+msgstr "entures crénelées"
+
+#. possible choice for roof_top
+#: boxes/generators/boxes/stevensonscreenbox.py
+msgid "glued"
+msgstr "collé"
+
+msgid "Settings for a Stevenson Screen."
+msgstr "Réglages d’un abri Stevenson."
+
+#. help for parameter angle
+#: boxes/generators/boxes/stevensonscreenbox.py
+msgid "The angle the slats make with horizontal"
+msgstr "L’angle des lames par rapport à l’horizontale"
+
+#. parameter name for slat
+#: boxes/generators/boxes/stevensonscreenbox.py
+msgid "overlap"
+msgstr "recouvrement"
+
+#. help for parameter overlap
+#: boxes/generators/boxes/stevensonscreenbox.py
+msgid "The fraction of each slat that overlaps"
+msgstr "La fraction de chaque lame qui chevauche la suivante"
+
+#. help for parameter depth
+#: boxes/generators/boxes/stevensonscreenbox.py
+msgid "The size of the slats, in multiples of thickness"
+msgstr "La taille des lames, en multiples de l’épaisseur"
+
+#. name of box generator
 #: boxes/generators/boxes/two_piece.py
 msgid "TwoPiece"
 msgstr "Boîte en deux morceaux"
@@ -3709,11 +3838,6 @@ msgstr "vertical_edges"
 #: boxes/generators/boxes/universalbox.py
 msgid "connections used for the vertical edges"
 msgstr "assemblages utilisés pour les arêtes verticales"
-
-#. possible choice for vertical_edges
-#: boxes/generators/boxes/universalbox.py
-msgid "finger joints"
-msgstr "entures crénelées"
 
 #. possible choice for vertical_edges
 #: boxes/generators/boxes/universalbox.py
@@ -6168,6 +6292,101 @@ msgstr "diamètre du cercle intérieur en mm"
 #: boxes/generators/flex/roundedregularbox.py
 msgid "number of pieces for outer wall (0 for one per side)"
 msgstr "nombre de pièces pour la paroi extérieure (0 pour une par côté)"
+
+#. name of box generator
+#: boxes/generators/flex/roundedtrapezoidbox.py
+msgid "RoundedTrapezoidBox"
+msgstr "Boîte trapèze arrondie"
+
+#. description of RoundedTrapezoidBox
+#: boxes/generators/flex/roundedtrapezoidbox.py
+msgid "Trapezoid box with rounded vertical edges."
+msgstr "Boîte trapézoïdale aux arêtes verticales arrondies."
+
+#. long description of RoundedTrapezoidBox in markdown
+#: boxes/generators/flex/roundedtrapezoidbox.py
+msgid ""
+"\n"
+"The x and y measurements are for a trapazoid with sharp corners. The radii "
+"cut the corners so the actual width is smaller for all trapazoids except "
+"rectangles.\n"
+"\n"
+"![Two boxes side by side](static/samples/RoundedTrapezoidBox-2.jpg)\n"
+msgstr ""
+"\n"
+"Les mesures x et y sont celles d’un trapèze à coins vifs. Les rayons coupent "
+"les coins, la largeur réelle est donc plus petite pour tous les trapèzes "
+"sauf les rectangles.\n"
+"\n"
+"![Deux boîtes côte à côte](static/samples/RoundedTrapezoidBox-2.jpg)\n"
+
+msgid "RoundedTrapezoidBox Settings"
+msgstr "Réglages de Boîte trapèze arrondie"
+
+#. parameter name
+#: boxes/generators/flex/roundedtrapezoidbox.py
+msgid "x_front"
+msgstr "x avant"
+
+#. help for parameter x_front
+#: boxes/generators/flex/roundedtrapezoidbox.py
+msgid "front width (assuming radius == zero) in mm"
+msgstr "largeur avant (pour un rayon nul) en mm"
+
+#. parameter name
+#: boxes/generators/flex/roundedtrapezoidbox.py
+msgid "x_back"
+msgstr "x arrière"
+
+#. help for parameter x_back
+#: boxes/generators/flex/roundedtrapezoidbox.py
+msgid "back width (assuming radius == zero) in mm"
+msgstr "largeur arrière (pour un rayon nul) en mm"
+
+#. parameter name
+#: boxes/generators/flex/roundedtrapezoidbox.py
+msgid "radius_front_left"
+msgstr "rayon avant gauche"
+
+#. help for parameter radius_front_left
+#: boxes/generators/flex/roundedtrapezoidbox.py
+msgid "radius of front left corner in mm"
+msgstr "rayon du coin avant gauche en mm"
+
+#. parameter name
+#: boxes/generators/flex/roundedtrapezoidbox.py
+msgid "radius_front_right"
+msgstr "rayon avant droit"
+
+#. help for parameter radius_front_right
+#: boxes/generators/flex/roundedtrapezoidbox.py
+msgid "radius of front right corner in mm"
+msgstr "rayon du coin avant droit en mm"
+
+#. parameter name
+#: boxes/generators/flex/roundedtrapezoidbox.py
+msgid "radius_back_right"
+msgstr "rayon arrière droit"
+
+#. help for parameter radius_back_right
+#: boxes/generators/flex/roundedtrapezoidbox.py
+msgid "radius of back_right corner in mm"
+msgstr "rayon du coin arrière droit en mm"
+
+#. parameter name
+#: boxes/generators/flex/roundedtrapezoidbox.py
+msgid "radius_back_left"
+msgstr "rayon arrière gauche"
+
+#. help for parameter radius_back_left
+#: boxes/generators/flex/roundedtrapezoidbox.py
+msgid "radius of back left corner in mm"
+msgstr "rayon du coin arrière gauche en mm"
+
+#. parameter name
+#: boxes/generators/flex/roundedtrapezoidbox.py
+msgid "wall_pieces"
+msgstr "pièces de paroi"
 
 #. name of box generator
 #: boxes/generators/flex/shoe.py
@@ -9170,6 +9389,195 @@ msgid "The radius of the roof support part as a fraction of the roof radius."
 msgstr "Le rayon de la pièce d’appui du toit en fraction du rayon du toit."
 
 #. name of box generator
+#: boxes/generators/misc/frameloom.py
+msgid "FrameLoom"
+msgstr "Métier à tisser cadre"
+
+#. description of FrameLoom
+#: boxes/generators/misc/frameloom.py
+msgid ""
+"A frame loom with a rotating heddle bar. At default-ish sizes, you can fit "
+"all the parts inside the loom cutout."
+msgstr ""
+"Un métier à tisser cadre avec une barre de lisses rotative. Aux tailles "
+"proches des valeurs par défaut, toutes les pièces tiennent dans la découpe "
+"du métier."
+
+#. long description of FrameLoom in markdown
+#: boxes/generators/misc/frameloom.py
+msgid ""
+"\n"
+"This is a parametrized version of my [frame loom on Thingiverse](https://"
+"www.thingiverse.com/thing:7056512).\n"
+"That in turn was modeled after the [Rocket Loom](https://"
+"www.popoutprojects.com/products/kitset-weaving-loom)\n"
+"with some notable quality-of-life improvements.\n"
+"\n"
+"![Loaded](static/samples/FrameLoom-2.jpg)\n"
+"\n"
+"It's a good idea to gently round off sharp edges on the heddle bar, "
+"shuttles, and needles with some sandpaper,\n"
+"so that they don't catch on the yarn.\n"
+"\n"
+"To assemble, insert one foot (hole towards you) by hooking in the upper tab, "
+"then pushing the foot in so that it\n"
+"snaps into place. Then insert the heddle into the hole, and lock it into "
+"place by inserting the second foot.\n"
+"To switch heddles (e.g. to a pattern one) remove one foot, swap out the "
+"heddle, and replace the foot. If you're\n"
+"assembling the pattern heddles, glue the parts together so that the etched "
+"`>` and `<` symbols face each other.\n"
+"\n"
+"To load the shuttles, wrap thread so that you make two Xes along one side, "
+"then two Xes along the other side,\n"
+"and repeat. You will get much more yarn on a shuttle for a given thickness "
+"than you would just wrapping yarn\n"
+"around the middle.\n"
+"\n"
+"To make bracelets, set the comb to have one fewer pins than warp threads "
+"you'll use, and you can avoid having the\n"
+"piece pull together as you weave.\n"
+"\n"
+"![Bracelet](static/samples/FrameLoom-3.jpg)\n"
+msgstr ""
+"\n"
+"Version paramétrable de mon [métier à tisser cadre sur Thingiverse](https://"
+"www.thingiverse.com/thing:7056512),\n"
+"lui-même inspiré du [Rocket Loom](https://www.popoutprojects.com/products/"
+"kitset-weaving-loom)\n"
+"avec quelques améliorations pratiques notables.\n"
+"\n"
+"![Chargé](static/samples/FrameLoom-2.jpg)\n"
+"\n"
+"Poncez légèrement les arêtes vives de la barre de lisses, des navettes et "
+"des aiguilles\n"
+"pour qu’elles n’accrochent pas le fil.\n"
+"\n"
+"Pour assembler, insérez un pied (trou vers vous) en accrochant la languette "
+"du haut, puis poussez le pied\n"
+"jusqu’à ce qu’il s’enclenche. Insérez ensuite la barre de lisses dans le "
+"trou et bloquez-la en insérant le second pied.\n"
+"Pour changer de barre de lisses (par exemple pour une barre à motif), "
+"retirez un pied, échangez la barre et remettez\n"
+"le pied. Pour les barres à motif, collez les pièces de sorte que les "
+"symboles gravés `>` et `<` se fassent face.\n"
+"\n"
+"Pour charger les navettes, enroulez le fil en formant deux X d’un côté, puis "
+"deux X de l’autre côté,\n"
+"et recommencez. Vous mettrez beaucoup plus de fil sur une navette, à "
+"épaisseur égale, qu’en l’enroulant\n"
+"simplement autour du milieu.\n"
+"\n"
+"Pour faire des bracelets, réglez le peigne sur une dent de moins que le "
+"nombre de fils de chaîne utilisés :\n"
+"l’ouvrage ne se resserrera pas pendant le tissage.\n"
+"\n"
+"![Bracelet](static/samples/FrameLoom-3.jpg)\n"
+
+msgid "FrameLoom Settings"
+msgstr "Réglages de Métier à tisser cadre"
+
+#. parameter name
+#: boxes/generators/misc/frameloom.py
+msgid "warpthreads"
+msgstr "fils de chaîne"
+
+#. help for parameter warpthreads
+#: boxes/generators/misc/frameloom.py
+msgid "Maximum number of threads in the warp (affects frame width)"
+msgstr "Nombre maximal de fils de chaîne (détermine la largeur du cadre)"
+
+#. parameter name
+#: boxes/generators/misc/frameloom.py
+msgid "warpspacing"
+msgstr "espacement de chaîne"
+
+#. help for parameter warpspacing
+#: boxes/generators/misc/frameloom.py
+msgid "Millimeters per warp thread (2 - 5.5)"
+msgstr "Millimètres par fil de chaîne (2 à 5,5)"
+
+#. parameter name
+#: boxes/generators/misc/frameloom.py
+msgid "outerframelength"
+msgstr "longueur du cadre"
+
+#. help for parameter outerframelength
+#: boxes/generators/misc/frameloom.py
+msgid "Full length of the loom"
+msgstr "Longueur totale du métier"
+
+#. parameter name
+#: boxes/generators/misc/frameloom.py
+msgid "includeframe"
+msgstr "inclure le cadre"
+
+#. help for parameter includeframe
+#: boxes/generators/misc/frameloom.py
+msgid "Whether or not to include the frame"
+msgstr "Inclure ou non le cadre"
+
+#. parameter name
+#: boxes/generators/misc/frameloom.py
+msgid "includeheddle"
+msgstr "inclure la barre de lisses"
+
+#. help for parameter includeheddle
+#: boxes/generators/misc/frameloom.py
+msgid "Whether or not to include the standard heddle"
+msgstr "Inclure ou non la barre de lisses standard"
+
+#. parameter name
+#: boxes/generators/misc/frameloom.py
+msgid "include2by2heddle"
+msgstr "inclure la barre 2x2"
+
+#. help for parameter include2by2heddle
+#: boxes/generators/misc/frameloom.py
+msgid "Whether or not to include the 2x2 pattern heddle"
+msgstr "Inclure ou non la barre de lisses à motif 2x2"
+
+#. parameter name
+#: boxes/generators/misc/frameloom.py
+msgid "includediamondheddle"
+msgstr "inclure la barre losange"
+
+#. help for parameter includediamondheddle
+#: boxes/generators/misc/frameloom.py
+msgid "Whether or not to include the diamond pattern heddle"
+msgstr "Inclure ou non la barre de lisses à motif losange"
+
+#. parameter name
+#: boxes/generators/misc/frameloom.py
+msgid "includeneedles"
+msgstr "inclure les aiguilles"
+
+#. help for parameter includeneedles
+#: boxes/generators/misc/frameloom.py
+msgid "Whether or not to include the needles"
+msgstr "Inclure ou non les aiguilles"
+
+#. parameter name
+#: boxes/generators/misc/frameloom.py
+msgid "combpins"
+msgstr "dents du peigne"
+
+#. help for parameter combpins
+#: boxes/generators/misc/frameloom.py
+msgid "Number of pins on the comb;set 0 to skip the comb"
+msgstr "Nombre de dents du peigne ; 0 pour ne pas faire de peigne"
+
+#. parameter name
+#: boxes/generators/misc/frameloom.py
+msgid "numshuttles"
+msgstr "nombre de navettes"
+
+#. help for parameter numshuttles
+#: boxes/generators/misc/frameloom.py
+msgid "how many shuttles to include"
+msgstr "nombre de navettes à inclure"
+
+#. name of box generator
 #: boxes/generators/misc/hooks.py
 msgid "Hook"
 msgstr "Crochet"
@@ -10059,6 +10467,42 @@ msgstr "broche"
 #: boxes/generators/misc/polehook.py
 msgid "diameter of the pin in mm"
 msgstr "diamètre de la broche en mm"
+
+#. name of box generator
+#: boxes/generators/misc/ramp.py
+msgid "Ramp"
+msgstr "Rampe"
+
+#. description of Ramp
+#: boxes/generators/misc/ramp.py
+msgid "Ramp for accessibility purposes"
+msgstr "Rampe d’accessibilité"
+
+msgid "Ramp Settings"
+msgstr "Réglages de Rampe"
+
+#. help for parameter x
+#: boxes/generators/misc/ramp.py
+msgid ""
+"width of the ramp in mm, generally the width of the step the ramp is built "
+"for"
+msgstr ""
+"largeur de la rampe en mm, en général la largeur de la marche à franchir"
+
+#. help for parameter y
+#: boxes/generators/misc/ramp.py
+msgid "height of the ramp in mm"
+msgstr "hauteur de la rampe en mm"
+
+#. help for parameter h
+#: boxes/generators/misc/ramp.py
+msgid "depth of the ramp in mm, will influence the steepness of the ramp"
+msgstr "profondeur de la rampe en mm, détermine la pente"
+
+#. help for parameter n
+#: boxes/generators/misc/ramp.py
+msgid "Number of reinforcement triangle inside"
+msgstr "Nombre de triangles de renfort à l’intérieur"
 
 #. name of box generator
 #: boxes/generators/misc/rollholder.py
@@ -11208,6 +11652,39 @@ msgstr "Montre les différents types de bords pour les systèmes muraux"
 
 msgid "WallEdges Settings"
 msgstr "Réglages de WallEdges"
+
+#. name of box generator
+#: boxes/generators/misc/wallhook.py
+msgid "WallHook"
+msgstr "Crochet mural"
+
+#. description of WallHook
+#: boxes/generators/misc/wallhook.py
+msgid "Hook to install on a wall"
+msgstr "Crochet à fixer au mur"
+
+msgid "WallHook Settings"
+msgstr "Réglages de Crochet mural"
+
+#. help for parameter width
+#: boxes/generators/misc/wallhook.py
+msgid "width of the back panel"
+msgstr "largeur du panneau arrière"
+
+#. parameter name
+#: boxes/generators/misc/wallhook.py
+msgid "hook_inside_diameter"
+msgstr "diamètre intérieur du crochet"
+
+#. help for parameter hook_inside_diameter
+#: boxes/generators/misc/wallhook.py
+msgid "Hook's inside diameter"
+msgstr "Diamètre intérieur du crochet"
+
+#. help for parameter hook_thickness
+#: boxes/generators/misc/wallhook.py
+msgid "Hook's thickness"
+msgstr "Épaisseur du crochet"
 
 #. name of box generator
 #: boxes/generators/misc/wallhopper.py
@@ -15601,6 +16078,75 @@ msgid "Should the inner dividers and shelves be inset from the front edge?"
 msgstr ""
 "Les séparateurs intérieurs et les étagères doivent-ils être en retrait du "
 "bord avant ?"
+
+#. name of box generator
+#: boxes/generators/tray/penholderbox.py
+msgid "PenHolderBox"
+msgstr "Pot à stylos"
+
+#. description of PenHolderBox
+#: boxes/generators/tray/penholderbox.py
+msgid "PenHolderBox: Open pen holder box with two internal grid plates."
+msgstr ""
+"Pot à stylos : boîte ouverte avec deux plaques intérieures percées en grille."
+
+msgid "PenHolderBox Settings"
+msgstr "Réglages de Pot à stylos"
+
+#. parameter name
+#: boxes/generators/tray/penholderbox.py
+msgid "plate_gap"
+msgstr "écart des plaques"
+
+#. help for parameter plate_gap
+#: boxes/generators/tray/penholderbox.py
+msgid "Distance (mm) between Plate 1 and Plate 2."
+msgstr "Distance (mm) entre la plaque 1 et la plaque 2."
+
+#. parameter name
+#: boxes/generators/tray/penholderbox.py
+msgid "plate1_offset"
+msgstr "retrait plaque 1"
+
+#. help for parameter plate1_offset
+#: boxes/generators/tray/penholderbox.py
+msgid "Distance (mm) from the top of the box to Plate 1 (default = thickness)."
+msgstr ""
+"Distance (mm) entre le haut de la boîte et la plaque 1 (par défaut = "
+"épaisseur)."
+
+msgid "PenHolderBox Hole Plate Settings"
+msgstr "Réglages des plaques à trous du pot à stylos"
+
+#. help for parameter nx
+#: boxes/generators/tray/penholderbox.py
+msgid "Number of holes in width (X)."
+msgstr "Nombre de trous en largeur (X)."
+
+#. help for parameter ny
+#: boxes/generators/tray/penholderbox.py
+msgid "Number of holes in depth (Y)."
+msgstr "Nombre de trous en profondeur (Y)."
+
+#. parameter name
+#: boxes/generators/tray/penholderbox.py
+msgid "pen_diam"
+msgstr "diamètre du stylo"
+
+#. help for parameter pen_diam
+#: boxes/generators/tray/penholderbox.py
+msgid "Diameter (mm) of the pen hole."
+msgstr "Diamètre (mm) du trou pour le stylo."
+
+#. parameter name
+#: boxes/generators/tray/penholderbox.py
+msgid "cap_diam"
+msgstr "diamètre du capuchon"
+
+#. help for parameter cap_diam
+#: boxes/generators/tray/penholderbox.py
+msgid "Diameter (mm) of the cap (reserved area, engraved)."
+msgstr "Diamètre (mm) du capuchon (zone réservée, gravée)."
 
 #. name of box generator
 #: boxes/generators/tray/slantedtray.py
