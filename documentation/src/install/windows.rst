@@ -59,7 +59,7 @@ Following steps are known to work under Windows 10/11 (64-bit):
        :alt: Screenshot of Python 3.7 (64-bit) installer with PATH checked
        :align: center
 
-3.  Run the command :code:`pip install Markdown affine shapely qrcode jinja2`
+3.  Check that pip works with the command :code:`pip --version`
     (Note: If the command pip is not found, you probably forgot to add the
     Python installation to the PATH environment variable in step 2)
 
@@ -79,7 +79,8 @@ Following steps are known to work under Windows 10/11 (64-bit):
        :align: center
 
 6. Change into the folder for Boxes.py,
-    e.g. with the command :code:`cd \\Users\\[USERNAME]\\Downloads\\boxes-master`
+    e.g. with the command :code:`cd \\Users\\[USERNAME]\\Downloads\\boxes-master`,
+    then install the dependencies with :code:`python -m pip install .`
 7. Run the development server with the command
     :code:`python scripts\\boxesserver`
     Note: You likely will be notified by your firewall that it blocked network
