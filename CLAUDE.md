@@ -1,6 +1,6 @@
 # CLAUDE.md – boxes (acatoire fork)
 
-Fork of [florianfesti/boxes](https://github.com/florianfesti/boxes): a Python (≥ 3.10) library and web app that
+Fork of [florianfesti/boxes](https://github.com/florianfesti/boxes): a Python (≥ 3.12) library and web app that
 generates parametric SVG cutting plans for laser cutters. Each *generator* is a `boxes.Boxes` subclass whose
 `render()` draws cut paths, engravings and annotations.
 
@@ -32,7 +32,7 @@ its reference SVG and photos, and many new generators (games, miniatures, labels
 python -m pytest -q                         # full suite (fast, ~10 s)
 python -m mypy boxes/                       # type check (config in pyproject.toml)
 python scripts/regen_svg.py MyGenerator     # regenerate one reference SVG (--all, --examples)
-pre-commit run --all-files                  # everything CI runs (precommit.yml, Python 3.10 and 3.14)
+pre-commit run --all-files                  # everything CI runs (precommit.yml, Python 3.12 and 3.15)
 python -m boxes.scripts.boxesserver         # local web server on http://localhost:8000
 docker-compose up                           # gunicorn with reload on http://localhost:4455
 boxes MyGenerator --thickness=3 --output=out.svg   # CLI
