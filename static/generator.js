@@ -18,9 +18,13 @@ function initTouchArgs(numHide) {
     // Wire preview_img load/error to remove the loading spinner.
     const img = document.getElementById('preview_img');
     if (img) {
-        img.addEventListener('load',  _hidePreviewLoading);
+        // With "show fill" on, the visible preview is the inline svg, fetched
+        // after the <img> has loaded: the loading state lasts until it is in place.
+        img.addEventListener('load',  () => {
+            if (previewFillEnabled) _loadInlinePreviewFill(img.src);
+            else _hidePreviewLoading();
+        });
         img.addEventListener('error', _hidePreviewLoading);
-        img.addEventListener('load',  () => { if (previewFillEnabled) _loadInlinePreviewFill(img.src); });
         img.addEventListener('load',  _syncSlideMeIcon);
         img.addEventListener('load',  _updateAutoLabel);
     }
@@ -173,6 +177,7 @@ function _loadInlinePreviewFill(url) {
             const img = document.getElementById('preview_img');
             const inline = document.getElementById('preview_svg_inline');
             if (!img || !inline) return;
+            if (img.src !== url) return; // a newer preview was requested meanwhile
             inline.innerHTML = text;
             const svgEl = inline.querySelector('svg');
             if (!svgEl) return;
@@ -186,7 +191,12 @@ function _loadInlinePreviewFill(url) {
             inline.style.display = '';
             img.style.display = 'none';
         })
-        .catch(() => {}); // e.g. the initial nothing.png placeholder isn't an svg -- ignore
+        .catch(() => {}) // e.g. the initial nothing.png placeholder isn't an svg -- ignore
+        .finally(() => {
+            // Still loading when a newer preview was requested meanwhile.
+            const img = document.getElementById('preview_img');
+            if (!img || img.src === url) _hidePreviewLoading();
+        });
 }
 
 /* ----------------------------------------------------------------
@@ -200,8 +210,12 @@ function _wrapRefreshPreview() {
     if (typeof orig !== 'function') return;
     window.refreshPreview = function () {
         if (window._suppressPreview) return;
+        const img = document.getElementById('preview_img');
+        const before = img ? img.src : null;
         _showPreviewLoading();
         orig.call(this);
+        // Same url as before: the browser fires no load event, nothing to wait for.
+        if (img && img.src === before) _hidePreviewLoading();
     };
     window._refreshPreviewWrapped = true;
 }
