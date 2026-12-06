@@ -41,6 +41,7 @@ dependencies = {file=["requirements.txt"]}
 boxes = "boxes.scripts.boxes_main:main"
 boxesserver = "boxes.scripts.boxesserver:main"
 boxes_proxy = "boxes.scripts.boxes_proxy:main"
+boxes_desktop = "boxes.scripts.boxes_desktop:main"
 
 [project.urls]
 Homepage = "https://github.com/acatoire/boxes"
@@ -55,7 +56,7 @@ pythonpath = ["."]
 testpaths = ["tests"]
 
 [tool.codespell]
-ignore-words-list = "ded,te,pathes,reencode,ontop,alledges,accessoires,jeux,mesure,objets,reste"
+ignore-words-list = "ded,te,pathes,reencode,ontop,alledges,accessoires,jeux,mesure,objets,reste,datas"
 
 [tool.mypy]
 extra_checks = true
