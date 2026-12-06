@@ -16,7 +16,7 @@
 from __future__ import annotations
 
 import pathlib
-from dataclasses import dataclass
+from dataclasses import dataclass, replace
 from types import SimpleNamespace
 from typing import Protocol, cast
 
@@ -27,7 +27,8 @@ from boxes.settings.font_settings import FontSettings
 from boxes.settings.resource_settings import NONE_CHOICE, ResourceSettings, resource_path
 from boxes.settings.text_settings import TextSettings, draw_text_block, measure_text_block
 
-from .svgimport import SvgPiece, draw_piece, load_svg_piece
+from .svgimport import SvgPiece, draw_piece, load_svg_piece, ops_bbox
+from .svgscan import NEAR_MATCH_DISTANCE, nearest_role
 
 THEME_DIR = pathlib.Path(__file__).parent / "fantasy"
 CHARACTER_DIR = THEME_DIR / "character"
@@ -89,6 +90,19 @@ _MINIATURE_TAB_SHARE_WITH_PETS = 0.5
 _PET_TAB_SHARE = 0.35
 _MINIATURE_FOOT_SHARE = 0.9
 _PET_FOOT_SHARE = 0.45
+
+
+def _without_outline(piece: SvgPiece) -> SvgPiece:
+    """Copy of a base *piece* without its own outer cut: the cut-colored
+    shape that runs around the whole artwork (its round outline)."""
+    def is_outline(color: str, ops: list[tuple]) -> bool:
+        role, distance = nearest_role(color)
+        box = ops_bbox(ops)
+        if role != "OUTER_CUT" or distance is None or distance > NEAR_MATCH_DISTANCE or box is None:
+            return False
+        return box[2] - box[0] >= 0.95 * piece.width and box[3] - box[1] >= 0.95 * piece.height
+
+    return replace(piece, shapes=[(color, ops) for color, ops in piece.shapes if not is_outline(color, ops)])
 
 
 @dataclass
@@ -222,6 +236,7 @@ class MiniatureWorkshop(Boxes):
     Base_resource: str
     Base_height: float
     Base_size: str
+    Base_shape: str
     Base_invert_pet_hole_side: bool
     Scale: str
     Scale_custom: float
@@ -252,6 +267,11 @@ class MiniatureWorkshop(Boxes):
                 choices=[*BASE_SIZES, CUSTOM_CHOICE],
                 help="Diameter of the base, by the kind of miniature that stands on it in each game")
             base_action.choice_labels = BASE_SIZE_LABELS  # type: ignore[attr-defined]
+            self.argparser.add_argument(
+                "--Base_shape", action="store", type=str, default="round",
+                choices=["round", "square"],
+                help="Outline of the base. square cuts a square as wide as the base size around "
+                     "the artwork instead of its own round outline")
             scale_action = self.argparser.add_argument(
                 "--Scale", action="store", type=str, default="28mm",
                 choices=[*SCALES, CUSTOM_SCALE],
@@ -391,6 +411,9 @@ class MiniatureWorkshop(Boxes):
 
     def render(self) -> None:
         base = self._load(BASE_DIR, self.Base_resource, self.base_height())
+        square = base is not None and self.Base_shape == "square"
+        if base is not None and square:
+            base.piece = _without_outline(base.piece)
         character = self._load(CHARACTER_DIR, self.Character_resource)
         pets = [p for p in (self._load(PET_DIR, self.Pet_resource),
                              self._load(PET_DIR, self.Pet2_resource)) if p is not None]
@@ -436,6 +459,12 @@ class MiniatureWorkshop(Boxes):
             # A base too small for the feet standing on it is drawn in the
             # error color instead of its own.
             draw_and_track(base, x_cursor, color=None if fits else Color.ERROR)
+            if square:
+                with self.saved_context():
+                    ctx = cast(Context, self.ctx)
+                    self.set_source_color(Color.OUTER_CUT if fits else Color.ERROR)
+                    ctx.rectangle(x_cursor, 0.0, base.width, base.height)
+                    ctx.stroke()
             # Peg holes stay full material thickness wide even when
             # --Base_height scales the artwork, so they are drawn outside
             # the scaled context, at the piece's scaled size. A piece with a

@@ -7,7 +7,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: PACKAGE VERSION\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-06 21:50+0100\n"
+"POT-Creation-Date: 2026-12-06 21:54+0100\n"
 "PO-Revision-Date: 2019-08-23 19:42+0200\n"
 "Last-Translator: Florian Festi <florian@festi.info>\n"
 "Language-Team: English\n"
@@ -7253,6 +7253,18 @@ msgstr ""
 #. possible choice for Base_size
 #: boxes/generators/miniature.py
 msgid "custom – uses the base height of the base settings"
+msgstr ""
+
+#. parameter name
+#: boxes/generators/miniature.py
+msgid "Base_shape"
+msgstr ""
+
+#. help for parameter Base_shape
+#: boxes/generators/miniature.py
+msgid ""
+"Outline of the base. square cuts a square as wide as the base size around "
+"the artwork instead of its own round outline"
 msgstr ""
 
 #. parameter name

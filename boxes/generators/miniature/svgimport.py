@@ -143,7 +143,7 @@ def _path_d(elem: ET.Element) -> str | None:
     return None
 
 
-def _ops_bbox(ops: Ops) -> tuple[float, float, float, float] | None:
+def ops_bbox(ops: Ops) -> tuple[float, float, float, float] | None:
     """Exact (min_x, min_y, max_x, max_y) of one shape's ops."""
     box: list[float] | None = None
     current = 0j
@@ -256,7 +256,7 @@ def load_svg_piece(path: str | Path) -> SvgPiece:
     walk(root, _IDENTITY)
 
     if technical:
-        boxes = [box for _, ops in shapes if (box := _ops_bbox(ops)) is not None]
+        boxes = [box for _, ops in shapes if (box := ops_bbox(ops)) is not None]
         if boxes:
             min_x, min_y = min(b[0] for b in boxes), min(b[1] for b in boxes)
             if ground is not None:

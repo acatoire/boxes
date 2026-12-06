@@ -7,7 +7,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: PACKAGE VERSION\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-06 21:50+0100\n"
+"POT-Creation-Date: 2026-12-06 21:54+0100\n"
 "PO-Revision-Date: 2019-10-27 22:58+0100\n"
 "Last-Translator: Georges Khaznadar <georgesk@debian.org>\n"
 "Language-Team: French\n"
@@ -8233,6 +8233,20 @@ msgstr "130 mm – plus grands monstres et véhicules Warhammer"
 #: boxes/generators/miniature.py
 msgid "custom – uses the base height of the base settings"
 msgstr "personnalisé – utilise la hauteur de socle des réglages du socle"
+
+#. parameter name
+#: boxes/generators/miniature.py
+msgid "Base_shape"
+msgstr "Base_shape"
+
+#. help for parameter Base_shape
+#: boxes/generators/miniature.py
+msgid ""
+"Outline of the base. square cuts a square as wide as the base size around "
+"the artwork instead of its own round outline"
+msgstr ""
+"Contour du socle. square découpe un carré de la taille du socle autour de "
+"l’illustration, à la place de son contour rond"
 
 #. parameter name
 #: boxes/generators/miniature.py
