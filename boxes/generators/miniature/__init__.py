@@ -16,11 +16,13 @@
 from __future__ import annotations
 
 import pathlib
+from dataclasses import dataclass
 from types import SimpleNamespace
 from typing import Protocol, cast
 
 from boxes import Boxes, Color, FloatStepper, boolarg
 from boxes.drawing import Context
+from boxes.i18n import N_
 from boxes.settings.font_settings import FontSettings
 from boxes.settings.resource_settings import NONE_CHOICE, ResourceSettings, resource_path
 from boxes.settings.text_settings import TextSettings, draw_text_block, measure_text_block
@@ -42,6 +44,55 @@ _PET_HOLE_CY_FRACTION = 1 / 3
 
 # Standard tabletop miniature base diameters [mm], covering most games.
 BASE_HEIGHT_PRESETS = [25, 28.5, 30, 32, 40, 50, 60, 80, 100, 130]
+
+# A miniature scale is named after the height of a standing human measured
+# from the sole to the eyes [mm]. Reference human: 1.75 m tall, eyes at 1.63 m.
+EYE_HEIGHT = 1.63
+CUSTOM_SCALE = "custom"
+# name -> (height to the eyes [mm], entry shown in the scale drop-down)
+SCALES: dict[str, tuple[float, str]] = {
+    "15mm": (15.0, N_("15 mm – historical wargames (human 16 mm tall)")),
+    "25mm": (25.0, N_("25 mm – older miniatures (human 27 mm tall)")),
+    "28mm": (28.0, N_("28 mm – D&D, HeroQuest, classic Warhammer (human 30 mm tall)")),
+    "32mm": (32.0, N_("32 mm – recent Warhammer (human 34 mm tall)")),
+    "54mm": (54.0, N_("54 mm – display figures (human 58 mm tall)")),
+    "75mm": (75.0, N_("75 mm – display figures (human 80 mm tall)")),
+}
+SCALE_LABELS: dict[str, str] = {
+    **{name: label for name, (_, label) in SCALES.items()},
+    CUSTOM_SCALE: N_("custom – uses the custom scale below"),
+}
+
+# Share of the base diameter a generated tab may take, and share the feet
+# (ground line) may cover before the base is reported as too small.
+_MINIATURE_TAB_SHARE = 0.6
+_MINIATURE_TAB_SHARE_WITH_PETS = 0.5
+_PET_TAB_SHARE = 0.35
+_MINIATURE_FOOT_SHARE = 0.9
+_PET_FOOT_SHARE = 0.45
+
+
+@dataclass
+class _Placed:
+    """One piece ready for the board: artwork, its scale and its generated tab."""
+    piece: SvgPiece
+    scale: float = 1.0
+    tab: float = 0.0   # width of the generated base tab [mm], 0 = none
+    lift: float = 0.0  # room kept under the artwork for the tab [mm]
+
+    @property
+    def width(self) -> float:
+        return self.piece.width * self.scale
+
+    @property
+    def height(self) -> float:
+        return self.piece.height * self.scale + self.lift
+
+    @property
+    def footprint(self) -> float:
+        """Length of the ground line once scaled [mm], 0 without one."""
+        ground = self.piece.ground
+        return (ground[1] - ground[0]) * self.scale if ground else 0.0
 
 
 class PieceDimensions(Protocol):
@@ -94,9 +145,17 @@ def _draw_hole(
         ctx.stroke()
 
 
-def _draw_base_holes(boxes_obj: MiniatureWorkshop, piece: PieceDimensions, pet_count: int) -> None:
+def _draw_base_holes(
+    boxes_obj: MiniatureWorkshop,
+    piece: PieceDimensions,
+    pet_count: int,
+    miniature_length: float = _MINIATURE_HOLE_LENGTH,
+    pet_lengths: tuple[float, float] = (_PET_HOLE_LENGTH, _PET_HOLE_LENGTH),
+) -> None:
     """Draw the miniature peg hole plus whichever pet peg hole(s) fit
-    *pet_count* -- no user toggle, this is fully automatic:
+    *pet_count* -- no user toggle, this is fully automatic. Each hole is as
+    long as the tab it receives (*miniature_length*, *pet_lengths* for the
+    first and second pet):
 
      * 0 pets : miniature hole only, centered
      * 1 pet  : miniature hole moved up to the upper third (to leave the
@@ -105,14 +164,14 @@ def _draw_base_holes(boxes_obj: MiniatureWorkshop, piece: PieceDimensions, pet_c
      * 2 pets : miniature hole moved up, plus both pet holes
     """
     miniature_cy = 1 / 2 if pet_count == 0 else 2 / 3
-    _draw_hole(boxes_obj, piece, 1 / 2, miniature_cy, _MINIATURE_HOLE_LENGTH)
+    _draw_hole(boxes_obj, piece, 1 / 2, miniature_cy, miniature_length)
 
     if pet_count == 2:
-        _draw_hole(boxes_obj, piece, _LEFT_HOLE_CX_FRACTION, _PET_HOLE_CY_FRACTION, _PET_HOLE_LENGTH)
-        _draw_hole(boxes_obj, piece, _RIGHT_HOLE_CX_FRACTION, _PET_HOLE_CY_FRACTION, _PET_HOLE_LENGTH)
+        _draw_hole(boxes_obj, piece, _LEFT_HOLE_CX_FRACTION, _PET_HOLE_CY_FRACTION, pet_lengths[0])
+        _draw_hole(boxes_obj, piece, _RIGHT_HOLE_CX_FRACTION, _PET_HOLE_CY_FRACTION, pet_lengths[1])
     elif pet_count == 1:
         cx_fraction = _LEFT_HOLE_CX_FRACTION if boxes_obj.Base_invert_pet_hole_side else _RIGHT_HOLE_CX_FRACTION
-        _draw_hole(boxes_obj, piece, cx_fraction, _PET_HOLE_CY_FRACTION, _PET_HOLE_LENGTH)
+        _draw_hole(boxes_obj, piece, cx_fraction, _PET_HOLE_CY_FRACTION, pet_lengths[0])
 
 
 class MiniatureWorkshop(Boxes):
@@ -125,7 +184,13 @@ class MiniatureWorkshop(Boxes):
         "keeps the colors it was authored with; run "
         "boxes.generators.miniature.svgscan over an asset folder to check "
         "those colors against this app's cut/etch palette before trusting "
-        "a new file."
+        "a new file.\n\n"
+        "Artwork that carries technical lines (a ground line and a scale "
+        "line, see the miniature artwork guide in the documentation) is "
+        "resized to the chosen game scale, and its base tab is generated "
+        "to fit the material thickness and the base. Artwork without them "
+        "keeps its own size and tab. A base too small for the miniature's "
+        "feet is drawn in the error color (violet)."
     )
 
     ui_group = "Game"
@@ -138,6 +203,9 @@ class MiniatureWorkshop(Boxes):
     Base_resource: str
     Base_height: float
     Base_invert_pet_hole_side: bool
+    Scale: str
+    Scale_custom: float
+    Show_technical_lines: bool
     Board_corner_radius: float
     Auto_label: bool
     Font_size: float
@@ -160,6 +228,19 @@ class MiniatureWorkshop(Boxes):
                                   folder=BASE_DIR, label="Base", height=40.0,
                                   height_presets=BASE_HEIGHT_PRESETS,
                                   optional=True, default="random")
+            scale_action = self.argparser.add_argument(
+                "--Scale", action="store", type=str, default="28mm",
+                choices=[*SCALES, CUSTOM_SCALE],
+                help="Game scale: the height of a standing human from the sole to the eyes. "
+                     "Only resizes artwork that carries a scale line")
+            scale_action.choice_labels = SCALE_LABELS  # type: ignore[attr-defined]
+            self.argparser.add_argument(
+                "--Scale_custom", action="store", type=FloatStepper(1.0), default=28.0,
+                help="Height of a standing human from the sole to the eyes [mm], "
+                     "used when Scale is custom")
+            self.argparser.add_argument(
+                "--Show_technical_lines", action="store", type=boolarg, default=False,
+                help="Also draw the ground and scale lines of the artwork (orange, never sent to the laser)")
             self.argparser.add_argument(
                 "--gap", action="store", type=FloatStepper(0.5), default=1.0,
                 help="Space between pieces on the board [mm]")
@@ -193,29 +274,72 @@ class MiniatureWorkshop(Boxes):
                 return action.default
         return None
 
+    def mm_per_meter(self) -> float:
+        """Millimeters one real-world meter measures at the chosen scale."""
+        eye_height = self.Scale_custom if self.Scale == CUSTOM_SCALE else SCALES[self.Scale][0]
+        return eye_height / EYE_HEIGHT
+
     def _load(
         self,
         folder: pathlib.Path,
         name: str,
         target_height: float = 0.0,
-    ) -> tuple[SvgPiece, float] | None:
-        """Return (piece, scale) for the resource named *name* in *folder*,
-        or None if unset. *scale* is >1 native size when *target_height*
-        requests a different height."""
+    ) -> _Placed | None:
+        """Return the resource named *name* in *folder* ready to place, or
+        None if unset. *target_height* forces that height [mm] (used for the
+        base); otherwise artwork with a scale line is resized to the chosen
+        game scale and artwork without one keeps its native size."""
         path = resource_path(folder, name)
         if path is None:
             return None
         piece = load_svg_piece(path)
-        scale = target_height / piece.height if target_height and piece.height else 1.0
-        return piece, scale
+        scale = 1.0
+        if target_height:
+            scale = target_height / piece.height if piece.height else 1.0
+        elif piece.drawn_mm_per_m:
+            scale = self.mm_per_meter() / piece.drawn_mm_per_m
+        return _Placed(piece, scale)
 
-    def _draw_at(self, piece: SvgPiece, scale: float, x: float, y: float = 0.0) -> None:
+    def _size_tab(self, item: _Placed, base_width: float | None, tab_share: float, foot_share: float) -> bool:
+        """Size the base tab of *item* from its ground line. Returns False
+        when its feet do not fit on a base *base_width* wide."""
+        ground = item.piece.ground
+        if ground is None:
+            return True
+        item.lift = max(0.0, self.thickness - ground[2] * item.scale)
+        if base_width is None:
+            item.tab = item.footprint
+            return True
+        item.tab = min(item.footprint, tab_share * base_width)
+        return item.footprint <= foot_share * base_width
+
+    def _draw_tab(self, item: _Placed) -> None:
+        """Close the outline left open along the ground line with a tab one
+        material thickness deep. The tab is drawn ``burn`` wider on each side
+        and its hole ``burn`` narrower, so both end up the same real size."""
+        ground = item.piece.ground
+        if ground is None:
+            return
+        left, right, y = (v * item.scale for v in ground)
+        center = (left + right) / 2
+        half = min(item.tab / 2 + self.burn, (right - left) / 2)
+        ctx = cast(Context, self.ctx)
+        self.set_source_color(Color.OUTER_CUT)
+        ctx.move_to(left, y)
+        for x, dy in ((center - half, 0.0), (center - half, -self.thickness),
+                      (center + half, -self.thickness), (center + half, 0.0), (right, 0.0)):
+            ctx.line_to(x, y + dy)
+        ctx.stroke()
+
+    def _draw_at(self, item: _Placed, x: float, y: float = 0.0, color: list[float] | None = None) -> None:
         with self.saved_context():
             ctx = cast(Context, self.ctx)
-            ctx.translate(x, y)
-            if scale != 1.0:
-                ctx.scale(scale, scale)
-            draw_piece(self, piece)
+            ctx.translate(x, y + item.lift)
+            with self.saved_context():
+                if item.scale != 1.0:
+                    ctx.scale(item.scale, item.scale)
+                draw_piece(self, item.piece, color=color, technical=self.Show_technical_lines)
+            self._draw_tab(item)
 
     def _rounded_rect(self, w: float, h: float, r: float) -> None:
         """Draw a rounded rectangle starting from the bottom-left corner,
@@ -246,13 +370,21 @@ class MiniatureWorkshop(Boxes):
         if base is None and character is None and not pets:
             raise ValueError("No character, pet or base resource available -- add svg files under the fantasy folder")
 
+        base_width = base.width if base is not None else None
+        fits = True
+        if character is not None:
+            share = _MINIATURE_TAB_SHARE_WITH_PETS if pets else _MINIATURE_TAB_SHARE
+            fits = self._size_tab(character, base_width, share, _MINIATURE_FOOT_SHARE)
+        for pet in pets:
+            fits = self._size_tab(pet, base_width, _PET_TAB_SHARE, _PET_FOOT_SHARE) and fits
+
         x_cursor = 0.0
         bbox: list[float] | None = None  # [min_x, min_y, max_x, max_y]
 
-        def draw_and_track(piece: SvgPiece, scale: float, x: float, y: float = 0.0) -> None:
+        def draw_and_track(item: _Placed, x: float, y: float = 0.0, color: list[float] | None = None) -> None:
             nonlocal bbox
-            self._draw_at(piece, scale, x, y)
-            x0, y0, x1, y1 = x, y, x + piece.width * scale, y + piece.height * scale
+            self._draw_at(item, x, y, color)
+            x0, y0, x1, y1 = x, y, x + item.width, y + item.height
             if bbox is None:
                 bbox = [x0, y0, x1, y1]
             else:
@@ -262,48 +394,50 @@ class MiniatureWorkshop(Boxes):
                 bbox[3] = max(bbox[3], y1)
 
         if character is not None:
-            piece, scale = character
-            draw_and_track(piece, scale, x_cursor)
-            x_cursor += piece.width * scale + self.gap
+            draw_and_track(character, x_cursor)
+            x_cursor += character.width + self.gap
 
         if len(pets) == 2 and base is None:
             # Both pets get their own column, stacked one above the other.
-            (piece1, scale1), (piece2, scale2) = pets
-            draw_and_track(piece1, scale1, x_cursor, 0.0)
-            draw_and_track(piece2, scale2, x_cursor, piece1.height * scale1 + self.gap)
-            x_cursor += max(piece1.width * scale1, piece2.width * scale2) + self.gap
+            pet1, pet2 = pets
+            draw_and_track(pet1, x_cursor, 0.0)
+            draw_and_track(pet2, x_cursor, pet1.height + self.gap)
+            x_cursor += max(pet1.width, pet2.width) + self.gap
 
         if base is not None:
-            piece, scale = base
-            draw_and_track(piece, scale, x_cursor)
+            # A base too small for the feet standing on it is drawn in the
+            # error color instead of its own.
+            draw_and_track(base, x_cursor, color=None if fits else Color.ERROR)
             # Peg holes stay full material thickness wide even when
             # --Base_height scales the artwork, so they are drawn outside
-            # the scaled context, at the piece's scaled size.
-            scaled_piece = SimpleNamespace(width=piece.width * scale, height=piece.height * scale)
+            # the scaled context, at the piece's scaled size. A piece with a
+            # generated tab gets a hole of that tab's width, any other the
+            # fixed legacy length.
+            scaled_piece = SimpleNamespace(width=base.width, height=base.height)
+            miniature_length = character.tab if character is not None and character.tab else _MINIATURE_HOLE_LENGTH
+            pet_lengths = [pet.tab or _PET_HOLE_LENGTH for pet in pets] + [_PET_HOLE_LENGTH] * 2
             with self.saved_context():
                 ctx = cast(Context, self.ctx)
                 ctx.translate(x_cursor, 0)
-                _draw_base_holes(self, scaled_piece, len(pets))
+                _draw_base_holes(self, scaled_piece, len(pets), miniature_length,
+                                 (pet_lengths[0], pet_lengths[1]))
 
             if len(pets) == 1:
                 # A single pet shares the base's column, stacked above it.
-                pet_piece, pet_scale = pets[0]
-                draw_and_track(pet_piece, pet_scale, x_cursor, piece.height * scale + self.gap)
+                draw_and_track(pets[0], x_cursor, base.height + self.gap)
 
             if len(pets) == 2:
                 # With a base, both pets sit above it side by side instead
                 # of stacked -- otherwise the stack would tower over the base.
-                (pet1_piece, pet1_scale), (pet2_piece, pet2_scale) = pets
-                pet_y = piece.height * scale + self.gap
-                draw_and_track(pet1_piece, pet1_scale, x_cursor, pet_y)
-                pet2_x = x_cursor + pet1_piece.width * pet1_scale + self.gap
-                draw_and_track(pet2_piece, pet2_scale, pet2_x, pet_y)
+                pet1, pet2 = pets
+                pet_y = base.height + self.gap
+                draw_and_track(pet1, x_cursor, pet_y)
+                draw_and_track(pet2, x_cursor + pet1.width + self.gap, pet_y)
 
-            x_cursor += piece.width * scale + self.gap
+            x_cursor += base.width + self.gap
         elif len(pets) == 1:
             # No base to stack on -- the single pet just gets its own column.
-            piece, scale = pets[0]
-            draw_and_track(piece, scale, x_cursor, 0.0)
+            draw_and_track(pets[0], x_cursor, 0.0)
 
         # Caption band reserved above every piece drawn -- the outer cut
         # border below is grown to include it, so the label ends up inside

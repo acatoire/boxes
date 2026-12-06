@@ -7,7 +7,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: PACKAGE VERSION\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-06 17:37+0100\n"
+"POT-Creation-Date: 2026-12-06 21:24+0100\n"
 "PO-Revision-Date: 2019-10-27 22:58+0100\n"
 "Last-Translator: Georges Khaznadar <georgesk@debian.org>\n"
 "Language-Team: French\n"
@@ -8130,17 +8130,108 @@ msgid ""
 "pets, base) into a single laser-ready board. Each piece keeps the colors it "
 "was authored with; run boxes.generators.miniature.svgscan over an asset "
 "folder to check those colors against this app's cut/etch palette before "
-"trusting a new file."
+"trusting a new file.\n"
+"\n"
+"Artwork that carries technical lines (a ground line and a scale line, see "
+"the miniature artwork guide in the documentation) is resized to the chosen "
+"game scale, and its base tab is generated to fit the material thickness and "
+"the base. Artwork without them keeps its own size and tab. A base too small "
+"for the miniature's feet is drawn in the error color (violet)."
 msgstr ""
 "Combine des illustrations de figurines préparées (personnage principal, "
 "jusqu’à deux animaux optionnels, socle) en une seule planche prête pour la "
 "découpe laser. Chaque pièce conserve les couleurs avec lesquelles elle a été "
 "créée ; lancez boxes.generators.miniature.svgscan sur un dossier de "
 "ressources pour vérifier ces couleurs par rapport à la palette de découpe/"
-"gravure de cette application avant de faire confiance à un nouveau fichier."
+"gravure de cette application avant de faire confiance à un nouveau fichier.\n"
+"\n"
+"Les illustrations qui portent des traits techniques (un trait de sol et un "
+"trait d’échelle, voir le guide des illustrations de figurines dans la "
+"documentation) sont redimensionnées à l’échelle de jeu choisie, et leur "
+"tenon de socle est généré selon l’épaisseur du matériau et le socle. Les "
+"illustrations sans traits gardent leur taille et leur tenon. Un socle trop "
+"petit pour les pieds de la figurine est dessiné dans la couleur d’erreur "
+"(violet)."
 
 msgid "MiniatureWorkshop Settings"
 msgstr "Réglages de MiniatureWorkshop"
+
+#. parameter name
+#: boxes/generators/miniature.py
+msgid "Scale"
+msgstr "Scale"
+
+#. help for parameter Scale
+#: boxes/generators/miniature.py
+msgid ""
+"Game scale: the height of a standing human from the sole to the eyes. Only "
+"resizes artwork that carries a scale line"
+msgstr ""
+"Échelle de jeu : la hauteur d’un humain debout, de la semelle aux yeux. Ne "
+"redimensionne que les illustrations qui portent un trait d’échelle"
+
+#. possible choice for Scale
+#: boxes/generators/miniature.py
+msgid "15 mm – historical wargames (human 16 mm tall)"
+msgstr "15 mm – wargames historiques (humain de 16 mm)"
+
+#. possible choice for Scale
+#: boxes/generators/miniature.py
+msgid "25 mm – older miniatures (human 27 mm tall)"
+msgstr "25 mm – anciennes figurines (humain de 27 mm)"
+
+#. possible choice for Scale
+#: boxes/generators/miniature.py
+msgid "28 mm – D&D, HeroQuest, classic Warhammer (human 30 mm tall)"
+msgstr "28 mm – D&D, HeroQuest, Warhammer classique (humain de 30 mm)"
+
+#. possible choice for Scale
+#: boxes/generators/miniature.py
+msgid "32 mm – recent Warhammer (human 34 mm tall)"
+msgstr "32 mm – Warhammer récent (humain de 34 mm)"
+
+#. possible choice for Scale
+#: boxes/generators/miniature.py
+msgid "54 mm – display figures (human 58 mm tall)"
+msgstr "54 mm – figurines de vitrine (humain de 58 mm)"
+
+#. possible choice for Scale
+#: boxes/generators/miniature.py
+msgid "75 mm – display figures (human 80 mm tall)"
+msgstr "75 mm – figurines de vitrine (humain de 80 mm)"
+
+#. possible choice for Scale
+#: boxes/generators/miniature.py
+msgid "custom – uses the custom scale below"
+msgstr "personnalisée – utilise l’échelle personnalisée ci-dessous"
+
+#. parameter name
+#: boxes/generators/miniature.py
+msgid "Scale_custom"
+msgstr "Scale_custom"
+
+#. help for parameter Scale_custom
+#: boxes/generators/miniature.py
+msgid ""
+"Height of a standing human from the sole to the eyes [mm], used when Scale "
+"is custom"
+msgstr ""
+"Hauteur d’un humain debout, de la semelle aux yeux [mm], utilisée quand "
+"Scale vaut custom"
+
+#. parameter name
+#: boxes/generators/miniature.py
+msgid "Show_technical_lines"
+msgstr "Show_technical_lines"
+
+#. help for parameter Show_technical_lines
+#: boxes/generators/miniature.py
+msgid ""
+"Also draw the ground and scale lines of the artwork (orange, never sent to "
+"the laser)"
+msgstr ""
+"Dessine aussi les traits de sol et d’échelle de l’illustration (orange, "
+"jamais envoyés au laser)"
 
 #. help for parameter gap
 #: boxes/generators/miniature.py
@@ -16779,51 +16870,51 @@ msgstr "Exporter"
 msgid "Contents"
 msgstr "Sommaire"
 
-#: boxes/Color.py:77
+#: boxes/Color.py:101
 msgid "Outer Cut"
 msgstr "Découpe extérieure"
 
-#: boxes/Color.py:77
+#: boxes/Color.py:101
 msgid "Perimeter cuts – the material contour that falls out."
 msgstr "Découpes de contour : la pièce qui tombe."
 
-#: boxes/Color.py:78
+#: boxes/Color.py:102
 msgid "Inner Cut"
 msgstr "Découpe intérieure"
 
-#: boxes/Color.py:78
+#: boxes/Color.py:102
 msgid "Interior cuts – holes, pockets and slots."
 msgstr "Découpes intérieures : trous, poches et fentes."
 
-#: boxes/Color.py:79
+#: boxes/Color.py:103
 msgid "Annotations"
 msgstr "Annotations"
 
-#: boxes/Color.py:79
+#: boxes/Color.py:103
 msgid "Assembly guides and debug marks – never sent to the laser."
 msgstr "Repères d’assemblage et de débogage : jamais envoyés au laser."
 
-#: boxes/Color.py:80
+#: boxes/Color.py:104
 msgid "Etching"
 msgstr "Gravure"
 
-#: boxes/Color.py:80
+#: boxes/Color.py:104
 msgid "Surface engravings, score numbers and decorative marks."
 msgstr "Gravures de surface, numéros et marques décoratives."
 
-#: boxes/Color.py:81
+#: boxes/Color.py:105
 msgid "Deep Etching"
 msgstr "Gravure profonde"
 
-#: boxes/Color.py:81
+#: boxes/Color.py:105
 msgid "Deep engravings that go further into the material surface."
 msgstr "Gravures qui pénètrent plus profondément dans le matériau."
 
-#: boxes/Color.py:82
+#: boxes/Color.py:106
 msgid "Solid Fill"
 msgstr "Remplissage plein"
 
-#: boxes/Color.py:82
+#: boxes/Color.py:106
 msgid "Solid-filled areas used by some generators."
 msgstr "Zones pleines utilisées par certains générateurs."
 
@@ -16919,7 +17010,7 @@ msgstr "Bordeaux"
 msgid "Silver"
 msgstr "Argent"
 
-#: boxes/scripts/pages/generator.py:161
+#: boxes/scripts/pages/generator.py:164
 msgid ""
 "There is no image yet. Please donate an image of your project on <a "
 "href=&quot;https://github.com/florianfesti/boxes/issues/628&quot; "
@@ -17010,6 +17101,21 @@ msgstr "Le fichier ne contient pas de liste de matériaux valide."
 #: boxes/scripts/pages/js_strings.py:41
 msgid "Could not save in this browser (storage not available)."
 msgstr "Enregistrement impossible dans ce navigateur (stockage indisponible)."
+
+#~ msgid ""
+#~ "Combines pre-drawn miniature artwork (main character, up to two optional "
+#~ "pets, base) into a single laser-ready board. Each piece keeps the colors "
+#~ "it was authored with; run boxes.generators.miniature.svgscan over an "
+#~ "asset folder to check those colors against this app's cut/etch palette "
+#~ "before trusting a new file."
+#~ msgstr ""
+#~ "Combine des illustrations de figurines préparées (personnage principal, "
+#~ "jusqu’à deux animaux optionnels, socle) en une seule planche prête pour "
+#~ "la découpe laser. Chaque pièce conserve les couleurs avec lesquelles elle "
+#~ "a été créée ; lancez boxes.generators.miniature.svgscan sur un dossier de "
+#~ "ressources pour vérifier ces couleurs par rapport à la palette de découpe/"
+#~ "gravure de cette application avant de faire confiance à un nouveau "
+#~ "fichier."
 
 #~ msgid ""
 #~ "Feel free to add a shallow ABox as a container for catching the dice so "

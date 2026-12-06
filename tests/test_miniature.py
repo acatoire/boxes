@@ -1,0 +1,116 @@
+"""MiniatureWorkshop: technical lines, game scale, generated base tab."""
+from __future__ import annotations
+
+import random
+from pathlib import Path
+
+import pytest
+
+import boxes.generators.miniature as miniature
+from boxes.Color import Color
+from boxes.generators.miniature import svgscan
+from boxes.generators.miniature.svgimport import load_svg_piece
+
+EXAMPLES = Path(__file__).resolve().parent.parent / "documentation" / "src" / "miniature"
+ERROR_STROKE = 'stroke="rgb(128,0,255)"'
+GROUND_STROKE = 'stroke="rgb(255,128,0)"'
+
+# file stem -> (real height [m], real length of its scale line [m])
+SUBJECTS = {
+    "example-giant-rat-10cm": (0.5, 0.1),
+    "example-dwarf-50cm": (1.3, 0.5),
+    "example-human-1m": (1.75, 1.0),
+    "example-ogre-2m": (2.6, 2.0),
+}
+
+
+@pytest.fixture
+def example_characters(monkeypatch: pytest.MonkeyPatch) -> None:
+    """Make the documentation examples the character and pet folders."""
+    monkeypatch.setattr(miniature, "CHARACTER_DIR", EXAMPLES)
+    monkeypatch.setattr(miniature, "PET_DIR", EXAMPLES)
+
+
+def render(*args: str) -> tuple[miniature.MiniatureWorkshop, str]:
+    random.seed(0)
+    box = miniature.MiniatureWorkshop()
+    box.parseArgs(["--Pet_resource=none", "--Pet2_resource=none", *args])
+    box.metadata["reproducible"] = True
+    box.open()
+    box.render()
+    return box, box.close().getvalue().decode()
+
+
+@pytest.mark.parametrize("stem", SUBJECTS)
+def test_examples_carry_valid_technical_lines(stem: str) -> None:
+    path = EXAMPLES / f"{stem}.svg"
+    real_height, line_length = SUBJECTS[stem]
+    piece = load_svg_piece(path)
+
+    assert svgscan.check_technical(path) == []
+    assert piece.ground is not None and piece.scale_line is not None
+    assert piece.scale_line[1] == line_length
+    assert piece.drawn_mm_per_m == pytest.approx(piece.height / real_height, rel=1e-3)
+    # The technical lines are not part of the artwork.
+    assert {color for color, _ in piece.shapes} == {"#ff0000", "#0000ff"}
+
+
+@pytest.mark.parametrize("stem", SUBJECTS)
+@pytest.mark.parametrize("scale", ["28mm", "32mm"])
+def test_artwork_is_resized_to_the_game_scale(example_characters: None, stem: str, scale: str) -> None:
+    box, _ = render(f"--Character_resource={stem}", "--Base_resource=none", f"--Scale={scale}")
+    item = box._load(EXAMPLES, stem)
+    assert item is not None
+    eye_height = miniature.SCALES[scale][0]
+    assert item.height == pytest.approx(SUBJECTS[stem][0] * eye_height / miniature.EYE_HEIGHT, rel=1e-3)
+
+
+def test_custom_scale(example_characters: None) -> None:
+    box, _ = render("--Character_resource=example-human-1m", "--Scale=custom", "--Scale_custom=40")
+    assert box.mm_per_meter() == pytest.approx(40 / 1.63)
+
+
+def test_tab_follows_thickness_and_base(example_characters: None) -> None:
+    box, _ = render("--Character_resource=example-ogre-2m", "--Base_height=40", "--thickness=5")
+    item = box._load(EXAMPLES, "example-ogre-2m")
+    assert item is not None
+    assert box._size_tab(item, 40.0, 0.6, 0.9)
+    assert item.tab == pytest.approx(min(item.footprint, 0.6 * 40.0))
+    assert item.lift == pytest.approx(5.0)  # the ground line is the bottom of the artwork
+
+
+def test_base_too_small_is_drawn_in_error_color(example_characters: None) -> None:
+    _, fits = render("--Character_resource=example-ogre-2m", "--Base_height=40")
+    _, too_small = render("--Character_resource=example-ogre-2m", "--Base_height=20")
+    assert ERROR_STROKE not in fits
+    assert ERROR_STROKE in too_small
+
+
+def test_technical_lines_are_hidden_unless_asked(example_characters: None) -> None:
+    _, hidden = render("--Character_resource=example-human-1m")
+    _, shown = render("--Character_resource=example-human-1m", "--Show_technical_lines=1")
+    assert GROUND_STROKE not in hidden
+    assert GROUND_STROKE in shown
+
+
+def test_artwork_without_lines_keeps_its_size() -> None:
+    box, _ = render("--Character_resource=dragon", "--Scale=75mm")
+    item = box._load(miniature.CHARACTER_DIR, "dragon")
+    assert item is not None
+    assert item.scale == 1.0 and item.tab == 0.0
+
+
+def test_scan_flags_a_near_miss_orange(tmp_path: Path) -> None:
+    text = (EXAMPLES / "example-human-1m.svg").read_text().replace("#ff8000", "#fe8101")
+    (tmp_path / "off.svg").write_text(text)
+    report = svgscan.scan_folder(tmp_path)
+    assert "close to `#ff8000` but not exact" in report
+    assert "no ground line" in report
+    assert svgscan.is_technical("#fe8101")
+    assert not svgscan.is_technical(Color.to_hex(Color.OUTER_CUT))
+
+
+def test_scale_choices_have_labels() -> None:
+    box = miniature.MiniatureWorkshop()
+    action = next(a for a in box.argparser._actions if a.dest == "Scale")
+    assert set(action.choice_labels) == set(action.choices)  # type: ignore[attr-defined]

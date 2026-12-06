@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" width="37.000mm" height="54.000mm" viewBox="0 0 37.000 54.000">
+  <title>Human, 1.75 m tall, 1 m scale line</title>
+  <!-- Outer cut: left open along the ground line -->
+  <path d="M6.500,52.000 L4.400,34.500 L2.000,27.000 L2.000,21.000 L11.600,17.000 L11.000,9.500 L14.000,2.000 L20.000,2.000 L23.000,9.500 L22.400,17.000 L32.000,21.000 L32.000,27.000 L29.600,34.500 L27.500,52.000" fill="none" stroke="#ff0000" stroke-width="0.3"/>
+  <!-- Etching -->
+  <path d="M4.400,34.500 L29.600,34.500" fill="none" stroke="#0000ff" stroke-width="0.3"/>
+  <!-- Ground line: where the miniature stands, the base tab hangs from it -->
+  <path d="M6.500,52.000 L27.500,52.000" fill="none" stroke="#ff8000" stroke-width="0.3"/>
+  <!-- Scale line: 1 m in the world of the drawing -->
+  <path d="M34.500,52.000 L34.500,23.429" fill="none" stroke="#ff9e00" stroke-width="0.3"/>
+</svg>

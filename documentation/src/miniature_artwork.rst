@@ -1,0 +1,186 @@
+Miniature artwork guide
+=======================
+
+This guide is for artists who draw characters and pets for the
+*MiniatureWorkshop* generator. It explains the **technical lines** an svg file
+must carry so the generator can resize the drawing to a game scale and build
+the tab that plugs the miniature into its base.
+
+A file without technical lines still works: it keeps its own size and whatever
+tab is drawn in it. Nothing is resized and the slot in the base has a fixed
+length.
+
+What the generator does with your drawing
+-----------------------------------------
+
+1. It reads the **scale line** to learn how many millimeters one meter measures
+   in your drawing, and resizes the drawing to the game scale the user picked.
+2. It reads the **ground line** to learn where the miniature stands, and closes
+   the outline there with a tab one material thickness deep.
+3. It cuts a slot of the same width in the base.
+4. It removes the technical lines from the result. They are never cut or
+   engraved; the *Show technical lines* option draws them for checking.
+
+The tab is as wide as the ground line, limited to a share of the base
+diameter (60 % for a character alone, 50 % with pets, 35 % for a pet). If the
+ground line is longer than the base can carry (90 % of the diameter for a
+character, 45 % for a pet), the base is drawn in the error color, violet
+``#8000ff``, instead of its own: pick a larger base.
+
+Technical lines
+---------------
+
+A technical line is a straight stroke with one **exact** color. The five
+oranges look alike on purpose; only the value tells them apart.
+
+================  ===========  =====================================================
+Line              Color        Meaning
+================  ===========  =====================================================
+Ground            ``#ff8000``  Where the miniature stands; the tab hangs from it
+Scale, 10 cm      ``#ff8a00``  This line is 10 cm long in the world of the drawing
+Scale, 50 cm      ``#ff9400``  This line is 50 cm long in the world of the drawing
+Scale, 1 m        ``#ff9e00``  This line is 1 m long in the world of the drawing
+Scale, 2 m        ``#ffa800``  This line is 2 m long in the world of the drawing
+================  ===========  =====================================================
+
+Rules:
+
+* **One ground line and one scale line per file.** Use the scale line that
+  suits the subject: 10 cm for a rat, 2 m for an ogre. They all give the same
+  result; a line close to the subject's size is simply easier to draw
+  accurately.
+* **The ground line is horizontal.** Its two ends are the two ends of the cut
+  outline: leave the outline **open** between them. The generator closes it
+  with the tab. Do not draw a tab yourself.
+* **The scale line is vertical.** Put it next to the subject; where it sits and
+  how far it sticks out of the drawing does not matter.
+* **Stroke, not fill.** Set the color as the stroke of the line and type the
+  hex value; do not pick it by eye.
+* A drawing may be any size on the page. Only the ratio between the subject and
+  its scale line counts.
+* Pets follow exactly the same rules as characters.
+* A base carries no technical line. Its slots are placed automatically.
+
+Everything else in the file keeps the usual laser colors: red ``#ff0000`` for
+the outer cut, magenta ``#ff00ff`` for inner cuts, blue ``#0000ff`` for
+etching.
+
+Some tools change colors when they save a file. If a tool turns ``#ff8000``
+into a neighbouring value, the line is no longer read as a technical line.
+Check every file before you deliver it (see `Checking a file`_).
+
+Examples
+--------
+
+One example per scale line. Each is a valid source file you can open and copy
+from.
+
+.. figure:: miniature/example-giant-rat-10cm.svg
+   :width: 30%
+
+   Giant rat, 0.5 m tall, with a **10 cm** line (``#ff8a00``).
+   The line is a fifth of the subject's height.
+
+.. figure:: miniature/example-dwarf-50cm.svg
+   :width: 30%
+
+   Dwarf, 1.3 m tall, with a **50 cm** line (``#ff9400``).
+
+.. figure:: miniature/example-human-1m.svg
+   :width: 30%
+
+   Human, 1.75 m tall, with a **1 m** line (``#ff9e00``).
+   The line reaches a little above the belt.
+
+.. figure:: miniature/example-ogre-2m.svg
+   :width: 30%
+
+   Ogre, 2.6 m tall, with a **2 m** line (``#ffa800``).
+
+At the 28 mm scale these come out 8.6 mm, 22 mm, 30 mm and 45 mm tall: each
+keeps its true size next to the others, whatever size it was drawn at.
+
+Game scales
+-----------
+
+A miniature scale such as "28 mm" is the height of a standing human, measured
+from the sole of the foot **to the eyes**, not to the top of the head. That is
+the most common convention, but publishers do not all measure alike and none
+of the games below publishes an official figure, so treat a scale as a family
+of sizes rather than an exact ratio.
+
+* **Warhammer 40,000 and Age of Sigmar**: "28 mm heroic" for older miniatures
+  (about 1:56), closer to 32 mm for recent ones.
+* **Dungeons & Dragons**: the grid rule "1 inch = 5 feet" gives 1:60;
+  miniatures sold for the game are labelled 28 mm.
+* **HeroQuest**: about 28 mm for the 1989 edition; the 2021 edition is
+  described as compatible with it.
+
+The generator stores a scale as millimeters per meter, computed for a human
+1.75 m tall with eyes at 1.63 m: ``millimeters per meter = scale / 1.63``.
+These values are our own calculation from that convention.
+
+======  =================  ==================  ======================================
+Scale   Millimeters per m  Human 1.75 m tall   Games
+======  =================  ==================  ======================================
+15 mm   9.2                16 mm               Historical wargames
+25 mm   15.3               27 mm               Older miniatures
+28 mm   17.2               30 mm               D&D, HeroQuest, classic Warhammer
+32 mm   19.6               34 mm               Recent Warhammer
+54 mm   33.1               58 mm               Display figures
+75 mm   46.0               80 mm               Display figures
+======  =================  ==================  ======================================
+
+You never draw the eye height. It only converts the name of a scale into
+millimeters per meter, once, in the generator. You draw a real length (10 cm,
+50 cm, 1 m or 2 m) in the world of your drawing, so a dwarf stays shorter than
+a human and a dragon stays larger.
+
+References:
+
+* `Warhammer Scale Guide (Warhammer Guild) <https://warhammerguild.com/guides/warhammer-scale-guide/>`_
+* `What scale are Warhammer 40k miniatures (Spikey Bits) <https://spikeybits.com/what-scale-are-warhammer-40k-miniatures-on-the-tabletop/>`_
+* `Scales terminology (Bolter and Chainsword) <https://bolterandchainsword.com/topic/385516-scales-terminology/>`_
+* `Figure scale (Wikipedia) <https://www.wikipedia.com/wiki/Figure_scale>`_
+* `What size are DND miniatures (SelfCAD) <https://www.selfcad.com/blog/what-size-are-dnd-miniatures>`_
+* `Miniature scales explained (Aus Miniatures) <https://www.ausminiatures.com.au/miniature-scales-explained-28mm-vs-32mm-vs-75mm-and-what-to-buy/>`_
+* `HeroQuest 2021 review (FauxHammer) <https://www.fauxhammer.com/reviews/heroquest-2021-review-for-miniature-painters>`_
+
+Base sizes per game are listed in
+``boxes/generators/miniature/fantasy/base/README.md``.
+
+Adding the lines in Inkscape
+----------------------------
+
+1. Open the drawing. Delete the tab if it has one, and open the outline where
+   the tab was: the outline must end at the two points where the feet meet the
+   ground.
+2. With the pen tool, draw a straight horizontal line between those two points
+   (hold :kbd:`Ctrl` to keep it level). In *Fill and Stroke*, set no fill and
+   a flat stroke color, and type ``ff8000ff`` in the RGBA field.
+3. Decide what real size the subject has and choose a scale line. Draw a
+   vertical line of the matching length next to the subject: for a human
+   1.75 m tall drawn 50 mm high, the 1 m line is 50 / 1.75 = 28.6 mm long.
+   Type its color (``ff9e00ff`` for 1 m).
+4. Save as plain svg in the right folder of
+   ``boxes/generators/miniature/fantasy/`` (``character`` or ``pet``).
+
+Checking a file
+---------------
+
+Run the scanner over the folder::
+
+    python -m boxes.generators.miniature.svgscan boxes/generators/miniature/fantasy
+
+It writes ``scan.md`` in that folder, then offers to correct laser colors that
+are slightly off (answer ``q`` to skip). The report has two tables:
+
+* **Colors**: every color of every file. A technical line reads
+  ``OK technical line``. An orange that is close to a technical color without
+  being exact is flagged ``WARNING close to ... but not exact``.
+* **Technical lines**: per file, ``OK`` or what is wrong: no ground line, no
+  scale line, more than one of either, a ground line that is not horizontal or
+  a scale line that is not vertical (more than 1 degree off).
+
+Then open the generator, pick the file and turn on *Show technical lines* to
+see the lines over the result.

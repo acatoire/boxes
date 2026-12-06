@@ -72,6 +72,30 @@ class Color(metaclass=_ColorMeta):
         "ANNOTATIONS": GREEN,
     }
 
+    # Technical lines: marks an artist draws in a source svg to give the
+    # generator information (where the ground is, how long 1 m is). They are
+    # recognised by their exact color, never cut or engraved, and hidden
+    # from the output unless the generator is asked to show them. The oranges
+    # look alike on purpose; each value has exactly one meaning.
+    TECH_GROUND     = [ 1.0, 128 / 255, 0.0 ]  # #ff8000
+    TECH_SCALE_10CM = [ 1.0, 138 / 255, 0.0 ]  # #ff8a00
+    TECH_SCALE_50CM = [ 1.0, 148 / 255, 0.0 ]  # #ff9400
+    TECH_SCALE_1M   = [ 1.0, 158 / 255, 0.0 ]  # #ff9e00
+    TECH_SCALE_2M   = [ 1.0, 168 / 255, 0.0 ]  # #ffa800
+
+    # Real-world length [m] each scale line stands for.
+    TECH_SCALE_LENGTHS: dict[str, float] = {
+        "#ff8a00": 0.1,
+        "#ff9400": 0.5,
+        "#ff9e00": 1.0,
+        "#ffa800": 2.0,
+    }
+    TECH_GROUND_HEX = "#ff8000"
+
+    # A piece that cannot be built as configured (e.g. a base too small for
+    # its miniature) is drawn in this color instead of its own.
+    ERROR = [ 128 / 255, 0.0, 1.0 ]  # #8000ff
+
     # Human-readable labels and descriptions for the settings UI.
     ROLE_LABELS: dict[str, tuple[str, str]] = {
         "OUTER_CUT":   (N_("Outer Cut"),   N_("Perimeter cuts – the material contour that falls out.")),

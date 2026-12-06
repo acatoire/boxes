@@ -7,7 +7,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: PACKAGE VERSION\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-06 17:37+0100\n"
+"POT-Creation-Date: 2026-12-06 21:24+0100\n"
 "PO-Revision-Date: 2019-08-23 19:42+0200\n"
 "Last-Translator: Florian Festi <florian@festi.info>\n"
 "Language-Team: Deutsch\n"
@@ -7177,11 +7177,88 @@ msgid ""
 "pets, base) into a single laser-ready board. Each piece keeps the colors it "
 "was authored with; run boxes.generators.miniature.svgscan over an asset "
 "folder to check those colors against this app's cut/etch palette before "
-"trusting a new file."
+"trusting a new file.\n"
+"\n"
+"Artwork that carries technical lines (a ground line and a scale line, see "
+"the miniature artwork guide in the documentation) is resized to the chosen "
+"game scale, and its base tab is generated to fit the material thickness and "
+"the base. Artwork without them keeps its own size and tab. A base too small "
+"for the miniature's feet is drawn in the error color (violet)."
 msgstr ""
 
 msgid "MiniatureWorkshop Settings"
 msgstr "Einstellungen MiniatureWorkshop"
+
+#. parameter name
+#: boxes/generators/miniature.py
+msgid "Scale"
+msgstr ""
+
+#. help for parameter Scale
+#: boxes/generators/miniature.py
+msgid ""
+"Game scale: the height of a standing human from the sole to the eyes. Only "
+"resizes artwork that carries a scale line"
+msgstr ""
+
+#. possible choice for Scale
+#: boxes/generators/miniature.py
+msgid "15 mm – historical wargames (human 16 mm tall)"
+msgstr ""
+
+#. possible choice for Scale
+#: boxes/generators/miniature.py
+msgid "25 mm – older miniatures (human 27 mm tall)"
+msgstr ""
+
+#. possible choice for Scale
+#: boxes/generators/miniature.py
+msgid "28 mm – D&D, HeroQuest, classic Warhammer (human 30 mm tall)"
+msgstr ""
+
+#. possible choice for Scale
+#: boxes/generators/miniature.py
+msgid "32 mm – recent Warhammer (human 34 mm tall)"
+msgstr ""
+
+#. possible choice for Scale
+#: boxes/generators/miniature.py
+msgid "54 mm – display figures (human 58 mm tall)"
+msgstr ""
+
+#. possible choice for Scale
+#: boxes/generators/miniature.py
+msgid "75 mm – display figures (human 80 mm tall)"
+msgstr ""
+
+#. possible choice for Scale
+#: boxes/generators/miniature.py
+msgid "custom – uses the custom scale below"
+msgstr ""
+
+#. parameter name
+#: boxes/generators/miniature.py
+msgid "Scale_custom"
+msgstr ""
+
+#. help for parameter Scale_custom
+#: boxes/generators/miniature.py
+msgid ""
+"Height of a standing human from the sole to the eyes [mm], used when Scale "
+"is custom"
+msgstr ""
+
+#. parameter name
+#: boxes/generators/miniature.py
+msgid "Show_technical_lines"
+msgstr ""
+
+#. help for parameter Show_technical_lines
+#: boxes/generators/miniature.py
+msgid ""
+"Also draw the ground and scale lines of the artwork (orange, never sent to "
+"the laser)"
+msgstr ""
 
 #. help for parameter gap
 #: boxes/generators/miniature.py
@@ -15083,52 +15160,52 @@ msgstr "Exportieren"
 msgid "Contents"
 msgstr "Inhalt"
 
-#: boxes/Color.py:77
+#: boxes/Color.py:101
 msgid "Outer Cut"
 msgstr "Außenschnitt"
 
-#: boxes/Color.py:77
+#: boxes/Color.py:101
 msgid "Perimeter cuts – the material contour that falls out."
 msgstr "Konturschnitte – die Materialkontur, die herausfällt."
 
-#: boxes/Color.py:78
+#: boxes/Color.py:102
 msgid "Inner Cut"
 msgstr "Innenschnitt"
 
-#: boxes/Color.py:78
+#: boxes/Color.py:102
 msgid "Interior cuts – holes, pockets and slots."
 msgstr "Innenschnitte – Löcher, Taschen und Schlitze."
 
-#: boxes/Color.py:79
+#: boxes/Color.py:103
 msgid "Annotations"
 msgstr "Anmerkungen"
 
-#: boxes/Color.py:79
+#: boxes/Color.py:103
 msgid "Assembly guides and debug marks – never sent to the laser."
 msgstr ""
 "Montagehilfen und Debug-Markierungen – werden nie an den Laser gesendet."
 
-#: boxes/Color.py:80
+#: boxes/Color.py:104
 msgid "Etching"
 msgstr "Gravur"
 
-#: boxes/Color.py:80
+#: boxes/Color.py:104
 msgid "Surface engravings, score numbers and decorative marks."
 msgstr "Oberflächengravuren, Punktzahlen und Zierelemente."
 
-#: boxes/Color.py:81
+#: boxes/Color.py:105
 msgid "Deep Etching"
 msgstr "Tiefgravur"
 
-#: boxes/Color.py:81
+#: boxes/Color.py:105
 msgid "Deep engravings that go further into the material surface."
 msgstr "Tiefe Gravuren, die weiter in die Materialoberfläche eindringen."
 
-#: boxes/Color.py:82
+#: boxes/Color.py:106
 msgid "Solid Fill"
 msgstr "Vollfüllung"
 
-#: boxes/Color.py:82
+#: boxes/Color.py:106
 msgid "Solid-filled areas used by some generators."
 msgstr ""
 "Vollflächig gefüllte Bereiche, die von einigen Generatoren verwendet werden."
@@ -15225,7 +15302,7 @@ msgstr "Kastanienbraun"
 msgid "Silver"
 msgstr "Silber"
 
-#: boxes/scripts/pages/generator.py:161
+#: boxes/scripts/pages/generator.py:164
 msgid ""
 "There is no image yet. Please donate an image of your project on <a "
 "href=&quot;https://github.com/florianfesti/boxes/issues/628&quot; "

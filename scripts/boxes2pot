@@ -93,7 +93,8 @@ class Boxes2pot:
                 for c in a.choices or []:
                     if isinstance(c, (float, int)):
                         continue
-                    self.add(c, "possible choice for " + name, location)
+                    # A choice shown under a longer label is translated by that label.
+                    self.add(getattr(a, "choice_labels", {}).get(c, c), "possible choice for " + name, location)
 
     def readBoxes(self):
         for group in self.groups:

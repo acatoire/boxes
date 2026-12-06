@@ -15,6 +15,7 @@ Contents:
    faq
    install
    usermanual
+   miniature_artwork
    CONTRIBUTING.rst
    apidoc
    generators

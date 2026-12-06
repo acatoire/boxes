@@ -28,21 +28,33 @@ happens after this, in the normal Boxes.py pipeline, not here.
 Colors are preserved exactly as authored in the source file -- see
 :mod:`boxes.generators.miniature.svgscan` for auditing whether those colors
 actually match this app's laser-role palette before trusting a new asset.
+
+Technical lines are the exception: a path (or ``<line>``) stroked in one of
+the exact oranges of :class:`boxes.Color.Color` is information for the
+generator, not artwork. The ground line says where the miniature stands (the
+base tab is attached there) and a scale line says how long 10 cm, 50 cm, 1 m
+or 2 m is in the drawing. See ``documentation/src/miniature_artwork.rst``.
 """
 
 from __future__ import annotations
 
+import math
 import re
 import xml.etree.ElementTree as ET
 from dataclasses import dataclass, field
+from pathlib import Path
 
 from svgpathtools import Arc, CubicBezier, Line, QuadraticBezier, parse_path
 
 from boxes.Color import Color
 
 SVG_NS = "{http://www.w3.org/2000/svg}"
-_MATRIX_RE = re.compile(r"matrix\(([^)]+)\)")
+_TRANSFORM_RE = re.compile(r"(matrix|translate|scale|rotate)\s*\(([^)]*)\)")
 _ARC_STEPS = 16
+
+Matrix = tuple[float, float, float, float, float, float]
+Ops = list[tuple]
+_IDENTITY: Matrix = (1.0, 0.0, 0.0, 1.0, 0.0, 0.0)
 
 
 @dataclass
@@ -51,25 +63,125 @@ class SvgPiece:
     width: float
     height: float
     # list of (color, ops); ops are ("M", x, y) / ("L", x, y) / ("C", x1, y1, x2, y2, x3, y3)
-    shapes: list = field(default_factory=list)
+    shapes: list[tuple[str, Ops]] = field(default_factory=list)
+    # Ground line (x_left, x_right, y): where the miniature stands. The cut
+    # outline is left open along it; the generator closes it with the base tab.
+    ground: tuple[float, float, float] | None = None
+    # Scale line (drawn length [mm], real-world length [m]).
+    scale_line: tuple[float, float] | None = None
+    # Every technical line as (color, ops), only drawn on request.
+    technical: list[tuple[str, Ops]] = field(default_factory=list)
+
+    @property
+    def drawn_mm_per_m(self) -> float | None:
+        """Millimeters the drawing uses for one real-world meter, if it says so."""
+        if self.scale_line is None or self.scale_line[1] <= 0:
+            return None
+        return self.scale_line[0] / self.scale_line[1]
 
 
-def _parse_matrix(transform: str | None) -> tuple[float, float, float, float, float, float]:
-    if not transform:
-        return (1.0, 0.0, 0.0, 1.0, 0.0, 0.0)
-    m = _MATRIX_RE.search(transform)
-    if not m:
-        return (1.0, 0.0, 0.0, 1.0, 0.0, 0.0)
-    a, b, c, d, e, f = (float(v) for v in re.split(r"[,\s]+", m.group(1).strip()))
-    return (a, b, c, d, e, f)
+def _multiply(m: Matrix, n: Matrix) -> Matrix:
+    """Matrix of "apply *n* first, then *m*" (svg nesting order)."""
+    a, b, c, d, e, f = m
+    a2, b2, c2, d2, e2, f2 = n
+    return (a * a2 + c * b2, b * a2 + d * b2,
+            a * c2 + c * d2, b * c2 + d * d2,
+            a * e2 + c * f2 + e, b * e2 + d * f2 + f)
+
+
+def _parse_transform(transform: str | None) -> Matrix:
+    """Combine an svg ``transform`` attribute into one matrix."""
+    result = _IDENTITY
+    for name, raw in _TRANSFORM_RE.findall(transform or ""):
+        v = [float(x) for x in re.split(r"[,\s]+", raw.strip()) if x]
+        if name == "matrix" and len(v) == 6:
+            m: Matrix = (v[0], v[1], v[2], v[3], v[4], v[5])
+        elif name == "translate" and v:
+            m = (1.0, 0.0, 0.0, 1.0, v[0], v[1] if len(v) > 1 else 0.0)
+        elif name == "scale" and v:
+            m = (v[0], 0.0, 0.0, v[1] if len(v) > 1 else v[0], 0.0, 0.0)
+        elif name == "rotate" and v:
+            cos, sin = math.cos(math.radians(v[0])), math.sin(math.radians(v[0]))
+            m = (cos, sin, -sin, cos, 0.0, 0.0)
+            if len(v) == 3:
+                m = _multiply(_multiply((1.0, 0.0, 0.0, 1.0, v[1], v[2]), m),
+                              (1.0, 0.0, 0.0, 1.0, -v[1], -v[2]))
+        else:
+            continue
+        result = _multiply(result, m)
+    return result
 
 
 def _mm(value: str) -> float:
     return float(value.replace("mm", "").strip())
 
 
-def load_svg_piece(path) -> SvgPiece:
-    """Parse an svg file into millimeter-space shapes, keeping each path's own color."""
+def _paint(elem: ET.Element, name: str) -> str:
+    """Value of the *name* paint (fill/stroke): the ``style`` attribute wins
+    over the presentation attribute, as in CSS."""
+    for declaration in (elem.get("style") or "").split(";"):
+        key, _, value = declaration.partition(":")
+        if key.strip() == name and value.strip():
+            return value.strip()
+    return elem.get(name, "")
+
+
+def element_color(elem: ET.Element) -> str:
+    """Color an element is drawn with: its fill, else its stroke, else ""."""
+    fill = _paint(elem, "fill")
+    color = fill if fill and fill != "none" else _paint(elem, "stroke")
+    return "" if color == "none" else color
+
+
+def _path_d(elem: ET.Element) -> str | None:
+    """Path data of a ``<path>`` or ``<line>`` element."""
+    if elem.tag == f"{SVG_NS}path":
+        return elem.get("d")
+    if elem.tag == f"{SVG_NS}line":
+        return (f"M{elem.get('x1', '0')},{elem.get('y1', '0')} "
+                f"L{elem.get('x2', '0')},{elem.get('y2', '0')}")
+    return None
+
+
+def _ops_bbox(ops: Ops) -> tuple[float, float, float, float] | None:
+    """Exact (min_x, min_y, max_x, max_y) of one shape's ops."""
+    box: list[float] | None = None
+    current = 0j
+
+    def grow(x0: float, y0: float, x1: float, y1: float) -> None:
+        nonlocal box
+        if box is None:
+            box = [x0, y0, x1, y1]
+        else:
+            box[:] = [min(box[0], x0), min(box[1], y0), max(box[2], x1), max(box[3], y1)]
+
+    for op in ops:
+        if op[0] == "C":
+            end = complex(op[5], op[6])
+            x0, x1, y0, y1 = CubicBezier(current, complex(op[1], op[2]), complex(op[3], op[4]), end).bbox()
+            grow(x0, y0, x1, y1)
+        else:
+            end = complex(op[1], op[2])
+            grow(end.real, end.imag, end.real, end.imag)
+        current = end
+    return None if box is None else (box[0], box[1], box[2], box[3])
+
+
+def _shift_ops(ops: Ops, dx: float, dy: float) -> Ops:
+    shifted: Ops = []
+    for op in ops:
+        coords = [v + (dx if i % 2 == 0 else dy) for i, v in enumerate(op[1:])]
+        shifted.append((op[0], *coords))
+    return shifted
+
+
+def load_svg_piece(path: str | Path) -> SvgPiece:
+    """Parse an svg file into millimeter-space shapes, keeping each path's own color.
+
+    Technical lines are taken out of the artwork. When a file has any, the
+    piece is cropped to its real artwork so a long scale line does not
+    inflate its size.
+    """
     root = ET.parse(path).getroot()
 
     width = _mm(root.get("width", "0"))
@@ -79,20 +191,23 @@ def load_svg_piece(path) -> SvgPiece:
     scale_x = width / vb_w if vb_w else 1.0
     scale_y = height / vb_h if vb_h else 1.0
 
-    shapes: list[tuple[str, list[tuple]]] = []
-    for elem in root.iter(f"{SVG_NS}path"):
-        d = elem.get("d")
-        if not d:
-            continue
-        fill = elem.get("fill", "")
-        stroke = elem.get("stroke", "")
-        color = fill if fill and fill != "none" else stroke
-        if not color or color == "none":
-            continue
+    shapes: list[tuple[str, Ops]] = []
+    technical: list[tuple[str, Ops]] = []
+    ground: tuple[float, float, float] | None = None
+    scale_line: tuple[float, float] | None = None
 
-        a, b, c, dd, e, f = _parse_matrix(elem.get("transform"))
+    def walk(elem: ET.Element, parent: Matrix) -> None:
+        nonlocal ground, scale_line
+        matrix = _multiply(parent, _parse_transform(elem.get("transform")))
+        for child in elem:
+            walk(child, matrix)
+        d = _path_d(elem)
+        color = element_color(elem)
+        if not d or not color:
+            return
+        a, b, c, dd, e, f = matrix
 
-        def to_mm(pt: complex, a=a, b=b, c=c, dd=dd, e=e, f=f) -> tuple[float, float]:
+        def to_mm(pt: complex) -> tuple[float, float]:
             x, y = pt.real, pt.imag
             mx = a * x + c * y + e
             my = b * x + dd * y + f
@@ -107,7 +222,7 @@ def load_svg_piece(path) -> SvgPiece:
             # reference rectangle).
             return ((mx - vb_x) * scale_x, height - (my - vb_y) * scale_y)
 
-        ops: list[tuple] = []
+        ops: Ops = []
         last_end = None
         for seg in parse_path(d):
             if last_end is None or abs(seg.start - last_end) > 1e-6:
@@ -124,24 +239,51 @@ def load_svg_piece(path) -> SvgPiece:
                 for i in range(1, _ARC_STEPS + 1):
                     ops.append(("L", *to_mm(seg.point(i / _ARC_STEPS))))
             last_end = seg.end
+        if not ops:
+            return
 
-        if ops:
-            shapes.append((color, ops))
+        key = color.lower()
+        if key == Color.TECH_GROUND_HEX or key in Color.TECH_SCALE_LENGTHS:
+            technical.append((key, ops))
+            (x0, y0), (x1, y1) = ops[0][-2:], ops[-1][-2:]
+            if key == Color.TECH_GROUND_HEX:
+                ground = (min(x0, x1), max(x0, x1), (y0 + y1) / 2)
+            else:
+                scale_line = (math.hypot(x1 - x0, y1 - y0), Color.TECH_SCALE_LENGTHS[key])
+            return
+        shapes.append((color, ops))
 
-    return SvgPiece(width=width, height=height, shapes=shapes)
+    walk(root, _IDENTITY)
+
+    if technical:
+        boxes = [box for _, ops in shapes if (box := _ops_bbox(ops)) is not None]
+        if boxes:
+            min_x, min_y = min(b[0] for b in boxes), min(b[1] for b in boxes)
+            if ground is not None:
+                # The tab hangs from the ground line: keep it inside the piece
+                # even when the line sits a hair below the drawn outline.
+                min_y = min(min_y, ground[2])
+            width = max(b[2] for b in boxes) - min_x
+            height = max(b[3] for b in boxes) - min_y
+            shapes = [(color, _shift_ops(ops, -min_x, -min_y)) for color, ops in shapes]
+            technical = [(color, _shift_ops(ops, -min_x, -min_y)) for color, ops in technical]
+            if ground is not None:
+                ground = (ground[0] - min_x, ground[1] - min_x, ground[2] - min_y)
+
+    return SvgPiece(width=width, height=height, shapes=shapes,
+                    ground=ground, scale_line=scale_line, technical=technical)
 
 
-def draw_piece(boxes, piece: SvgPiece) -> None:
-    """Replay a parsed SvgPiece onto boxes.ctx at the current origin, mm for mm."""
+def _replay(boxes, shapes: list[tuple[str, Ops]], override: list[float] | None = None) -> None:
     ctx = boxes.ctx
-    for color, ops in piece.shapes:
+    for color, ops in shapes:
         try:
             rgb = Color.from_hex(color) if color.startswith("#") else None
         except ValueError:
             rgb = None
         if rgb is None:
             continue
-        ctx.set_source_rgb(*rgb)
+        ctx.set_source_rgb(*(override or rgb))
         for op in ops:
             code = op[0]
             if code == "M":
@@ -151,3 +293,15 @@ def draw_piece(boxes, piece: SvgPiece) -> None:
             elif code == "C":
                 ctx.curve_to(*op[1:])
         ctx.stroke()
+
+
+def draw_piece(boxes, piece: SvgPiece, color: list[float] | None = None,
+               technical: bool = False) -> None:
+    """Replay a parsed SvgPiece onto boxes.ctx at the current origin, mm for mm.
+
+    *color* draws every shape in that one color (e.g. ``Color.ERROR``);
+    *technical* also draws the technical lines, in their own colors.
+    """
+    _replay(boxes, piece.shapes, color)
+    if technical:
+        _replay(boxes, piece.technical)
