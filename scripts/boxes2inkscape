@@ -61,12 +61,18 @@ class Boxes2INX:
                     "".join(f'<option value="{e}">{e}</option>\n' for e in uniqueChoices) + '    </param>\n')
         else:
             default = a.default
-            if isinstance(a.type, boxes.BoolArg):
+            if isinstance(a.type, boxes.args.BoolArg):
                 t = '"bool"'
                 default = str(a.default).lower()
 
             elif a.type is boxes.argparseSections:
                 t = '"string"'
+
+            elif isinstance(a.type, (boxes.args.FloatStepper, boxes.args.DPadMoverArg)):
+                t = '"float" precision="2"'
+
+            elif isinstance(a.type, boxes.args.IntStepper):
+                t = '"int"'
 
             else:
                 t = {int: '"int"',
