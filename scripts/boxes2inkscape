@@ -15,14 +15,14 @@
 #   along with this program.  If not, see <http://www.gnu.org/licenses/>.
 
 import argparse
-import os.path
+from pathlib import Path
 import sys
 from xml.sax.saxutils import quoteattr
 
 try:
     import boxes.generators
 except ImportError:
-    sys.path.append(os.path.join(os.path.dirname(os.path.realpath(__file__)), ".."))
+    sys.path.append(str(Path(__file__).resolve().parent.parent))
     import boxes.generators
 
 
@@ -131,7 +131,7 @@ class Boxes2INX:
         return b''.join(s.encode("utf-8") for s in result)
 
     def writeINX(self, name, box, path):
-        with open(os.path.join(path, "boxes.py." + name + '.inx'), "wb") as f:
+        with (Path(path) / f"boxes.py.{name}.inx").open("wb") as f:
             f.write(self.generator2inx(name, box))
 
     def writeAllINX(self, path):
