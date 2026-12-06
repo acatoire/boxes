@@ -44,6 +44,7 @@ import xml.etree.ElementTree as ET
 from dataclasses import dataclass, field
 from pathlib import Path
 
+import numpy
 from svgpathtools import Arc, CubicBezier, Line, QuadraticBezier, parse_path
 
 from boxes.Color import Color
@@ -51,6 +52,8 @@ from boxes.Color import Color
 SVG_NS = "{http://www.w3.org/2000/svg}"
 _TRANSFORM_RE = re.compile(r"(matrix|translate|scale|rotate)\s*\(([^)]*)\)")
 _ARC_STEPS = 16
+# Geometry this close to the ground line [mm] counts as lying on it.
+_GROUND_TOLERANCE = 0.02
 
 Matrix = tuple[float, float, float, float, float, float]
 Ops = list[tuple]
@@ -167,6 +170,65 @@ def ops_bbox(ops: Ops) -> tuple[float, float, float, float] | None:
     return None if box is None else (box[0], box[1], box[2], box[3])
 
 
+def _clip_below(ops: Ops, level: float) -> tuple[Ops, list[float]]:
+    """Keep only what lies above the horizontal *level* (y-up).
+
+    Returns the clipped ops and the x of every loose end left on the level:
+    where the shape was cut, or where it already stopped there. What lies on
+    the level itself is dropped too -- the generator redraws that edge.
+    """
+    kept: Ops = []
+    ends: list[float] = []
+    current = 0j
+    last_kept: complex | None = None
+
+    def on_level(pt: complex) -> bool:
+        return abs(pt.imag - level) <= _GROUND_TOLERANCE
+
+    def keep(piece: Line | CubicBezier) -> None:
+        nonlocal last_kept
+        if last_kept is None or abs(piece.start - last_kept) > 1e-9:
+            if last_kept is not None and on_level(last_kept):
+                ends.append(last_kept.real)
+            if on_level(piece.start):
+                ends.append(piece.start.real)
+            kept.append(("M", piece.start.real, piece.start.imag))
+        if isinstance(piece, Line):
+            kept.append(("L", piece.end.real, piece.end.imag))
+        else:
+            kept.append(("C", piece.control1.real, piece.control1.imag,
+                         piece.control2.real, piece.control2.imag, piece.end.real, piece.end.imag))
+        last_kept = piece.end
+
+    for op in ops:
+        end = complex(op[-2], op[-1])
+        if op[0] == "M":
+            current = end
+            continue
+        segment: Line | CubicBezier
+        if op[0] == "L":
+            segment = Line(current, end)
+            y0, y1 = current.imag - level, end.imag - level
+            cuts = [y0 / (y0 - y1)] if y0 * y1 < 0 else []
+        else:
+            segment = CubicBezier(current, complex(op[1], op[2]), complex(op[3], op[4]), end)
+            p0, p1, p2, p3 = (pt.imag for pt in (current, segment.control1, segment.control2, end))
+            roots = numpy.roots([-p0 + 3 * p1 - 3 * p2 + p3, 3 * p0 - 6 * p1 + 3 * p2, -3 * p0 + 3 * p1, p0 - level])
+            cuts = sorted(float(r.real) for r in roots if abs(r.imag) < 1e-9 and 1e-9 < r.real < 1 - 1e-9)
+        current = end
+        if abs(segment.start - segment.end) < 1e-12:
+            continue
+        bounds = [0.0, *cuts, 1.0]
+        for t0, t1 in zip(bounds, bounds[1:]):
+            if t1 - t0 < 1e-9:
+                continue
+            if segment.point((t0 + t1) / 2).imag > level + _GROUND_TOLERANCE:
+                keep(segment if (t0, t1) == (0.0, 1.0) else segment.cropped(t0, t1))
+    if last_kept is not None and on_level(last_kept):
+        ends.append(last_kept.real)
+    return kept, ends
+
+
 def _shift_ops(ops: Ops, dx: float, dy: float) -> Ops:
     shifted: Ops = []
     for op in ops:
@@ -180,7 +242,7 @@ def load_svg_piece(path: str | Path) -> SvgPiece:
 
     Technical lines are taken out of the artwork. When a file has any, the
     piece is cropped to its real artwork so a long scale line does not
-    inflate its size.
+    inflate its size. With a ground line, everything under it is cut off.
     """
     root = ET.parse(path).getroot()
 
@@ -254,6 +316,21 @@ def load_svg_piece(path: str | Path) -> SvgPiece:
         shapes.append((color, ops))
 
     walk(root, _IDENTITY)
+
+    if ground is not None:
+        # Whatever the drawing has under the ground line (an old hand-drawn
+        # tab) is cut off, and the tab spans the feet actually standing on it.
+        level = ground[2]
+        clipped: list[tuple[str, Ops]] = []
+        ends: list[float] = []
+        for color, ops in shapes:
+            ops, loose = _clip_below(ops, level)
+            ends += loose
+            if ops:
+                clipped.append((color, ops))
+        shapes = clipped
+        if len(ends) >= 2:
+            ground = (min(ends), max(ends), level)
 
     if technical:
         boxes = [box for _, ops in shapes if (box := ops_bbox(ops)) is not None]

@@ -49,9 +49,12 @@ Rules:
   suits the subject: 10 cm for a rat, 2 m for an ogre. They all give the same
   result; a line close to the subject's size is simply easier to draw
   accurately.
-* **The ground line is horizontal.** Its two ends are the two ends of the cut
-  outline: leave the outline **open** between them. The generator closes it
-  with the tab. Do not draw a tab yourself.
+* **The ground line is horizontal**, at the height where the feet touch the
+  ground. Everything drawn under it is cut off, and the generator closes the
+  outline there with the tab. So either leave the outline open along the line,
+  or draw the line across an existing tab: the old tab goes. The tab is as wide
+  as what stands on the line, from the leftmost to the rightmost point of the
+  drawing that reaches it.
 * **The scale line is vertical.** Put it next to the subject; where it sits and
   how far it sticks out of the drawing does not matter.
 * **Stroke, not fill.** Set the color as the stroke of the line and type the
@@ -149,14 +152,31 @@ References:
 Base sizes per game are listed in
 ``boxes/generators/miniature/fantasy/base/README.md``.
 
+Adding the lines with the web page
+----------------------------------
+
+The *Miniature lines* page of the web interface (menu, or ``/miniaturelines``)
+adds both lines without a drawing tool. The file stays in your browser.
+
+1. Open the svg file.
+2. Drag the solid orange line to where the feet touch the ground. Its round
+   ends only show which feet you mean; the height is what counts.
+3. Drag the dashed line to the top of the head.
+4. Type the real height of the subject in meters. The page draws the scale
+   line that suits it (or the one you choose) with the right length, and tells
+   how tall the miniature will be at the 28 mm scale.
+5. Download the svg and put it in ``boxes/generators/miniature/fantasy/``
+   (``character`` or ``pet``).
+
+A file made this way can be opened again in the page to adjust its lines.
+
 Adding the lines in Inkscape
 ----------------------------
 
-1. Open the drawing. Delete the tab if it has one, and open the outline where
-   the tab was: the outline must end at the two points where the feet meet the
-   ground.
-2. With the pen tool, draw a straight horizontal line between those two points
-   (hold :kbd:`Ctrl` to keep it level). In *Fill and Stroke*, set no fill and
+1. Open the drawing.
+2. With the pen tool, draw a straight horizontal line where the feet meet the
+   ground (hold :kbd:`Ctrl` to keep it level), above the tab if the drawing
+   has one. In *Fill and Stroke*, set no fill and
    a flat stroke color, and type ``ff8000ff`` in the RGBA field.
 3. Decide what real size the subject has and choose a scale line. Draw a
    vertical line of the matching length next to the subject: for a human

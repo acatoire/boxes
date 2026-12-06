@@ -1,0 +1,54 @@
+{#
+  /miniaturelines – add the ground and scale lines to a miniature svg file, in the browser.
+  Variables: technical (colors and lengths of the technical lines, for miniaturelines.js),
+             generator_url (link to the MiniatureWorkshop generator).
+#}
+{% extends "base.html" %}
+{% block title %}{{ _("Miniature lines") }} – {{ _("Boxes.py") }}{% endblock %}
+{% block head_scripts %}
+  <script>window.BOXES_TECHNICAL_LINES={{ technical|tojson }};</script>
+  <script src="{{ static_url }}/miniaturelines.js"></script>
+{% endblock %}
+{% block content %}
+<div class="ml-body">
+  <section class="ml-panel">
+    <h1>{{ _("Miniature lines") }}</h1>
+    <p>{{ _("Add the ground line and the scale line to the svg file of a character or a pet, so the Miniature Workshop can resize it to a game scale and build its base tab. The file stays in your browser.") }}</p>
+
+    <ol class="ml-steps">
+      <li>
+        <label class="ml-button" for="ml-file">{{ _("Open an svg file") }}</label>
+        <input type="file" id="ml-file" accept=".svg,image/svg+xml" hidden>
+        <span id="ml-filename" class="ml-filename"></span>
+      </li>
+      <li>{{ _("Drag the solid orange line to where the feet touch the ground. Whatever is drawn under it, such as an old tab, is cut off by the generator.") }}</li>
+      <li>{{ _("Drag the dashed line to the top of the head.") }}</li>
+      <li>
+        <label for="ml-height">{{ _("Real height of the subject, from the ground to the top of the head [m]") }}</label>
+        <input type="number" id="ml-height" value="1.75" min="0.01" step="0.05" inputmode="decimal">
+      </li>
+      <li>
+        <label for="ml-scale">{{ _("Scale line") }}</label>
+        <select id="ml-scale">
+          <option value="auto">{{ _("automatic") }}</option>
+          <option value="0.1">{{ _("10 cm") }}</option>
+          <option value="0.5">{{ _("50 cm") }}</option>
+          <option value="1">{{ _("1 m") }}</option>
+          <option value="2">{{ _("2 m") }}</option>
+        </select>
+      </li>
+      <li>
+        <button type="button" id="ml-download" class="ml-button" disabled>{{ _("Download the svg") }}</button>
+      </li>
+    </ol>
+
+    <p id="ml-info" class="ml-info" role="status"></p>
+    <p id="ml-error" class="ml-error" role="alert"></p>
+    <p><a href="{{ generator_url }}">{{ _("Open the Miniature Workshop") }}</a></p>
+  </section>
+
+  <section class="ml-stage" id="ml-stage" aria-label="{{ _("Drawing") }}">
+    <p class="ml-empty" id="ml-empty">{{ _("No file opened yet.") }}</p>
+  </section>
+</div>
+{% endblock %}

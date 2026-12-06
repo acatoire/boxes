@@ -159,3 +159,30 @@ def test_random_default_never_picks_a_test_piece() -> None:
         assert not defaults["Character_resource"].startswith("test-")
         assert not defaults["Pet_resource"].startswith("test-")
     assert "test-human" in next(a for a in box.argparser._actions if a.dest == "Character_resource").choices
+
+
+def test_artwork_under_the_ground_line_is_cut_off(tmp_path: Path) -> None:
+    """A file as the /miniaturelines page writes it: an old drawn tab under the ground line goes."""
+    source = miniature.CHARACTER_DIR / "dwarf-cleric.svg"
+    lines = ('<path d="M44.461,109.913 L72.597,109.913" fill="none" stroke="#ff8000" data-boxes-technical="ground"/>'
+             '<path d="M83.446,109.913 L83.446,84.829" fill="none" stroke="#ff9e00" data-boxes-technical="scale"/>')
+    marked = tmp_path / "dwarf-marked.svg"
+    marked.write_text(source.read_text().replace("</svg>", lines + "</svg>"))
+
+    original, piece = load_svg_piece(source), load_svg_piece(marked)
+    assert svgscan.check_technical(marked) == []
+    assert piece.height < original.height - 2.0  # the tab is gone
+    assert piece.ground is not None and piece.ground[2] == pytest.approx(0.0, abs=1e-6)
+    assert piece.ground[1] - piece.ground[0] > 10.0  # spans the feet actually standing on the line
+    for _, ops in piece.shapes:
+        assert min(op[-1] for op in ops) >= -1e-6
+    assert piece.scale_line == (pytest.approx(25.084), 1.0)
+
+
+def test_page_gets_the_colors_of_the_color_module() -> None:
+    from boxes.scripts.pages.miniature_lines import technical_lines
+
+    technical = technical_lines()
+    assert technical["ground"] == Color.TECH_GROUND_HEX
+    assert [(s["length"], s["color"]) for s in technical["scales"]] == [  # type: ignore[union-attr, index]
+        (0.1, "#ff8a00"), (0.5, "#ff9400"), (1.0, "#ff9e00"), (2.0, "#ffa800")]

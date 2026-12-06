@@ -44,6 +44,7 @@ def _get(server: BServer, path: str, query: str = "") -> tuple[str, dict[str, st
         ("/categories", ""),
         ("/hideconfig", ""),
         ("/memo", ""),
+        ("/miniaturelines", ""),
         ("/ABox", ""),
     ],
 )

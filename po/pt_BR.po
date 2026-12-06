@@ -7,7 +7,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: PACKAGE VERSION\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-06 21:54+0100\n"
+"POT-Creation-Date: 2026-12-06 23:02+0100\n"
 "PO-Revision-Date: 2026-07-28 00:00+0000\n"
 "Last-Translator: Richard Strauss <ristraus@hotmail.com>\n"
 "Language-Team: Portugues\n"
@@ -14812,22 +14812,26 @@ msgid "Laser memo"
 msgstr ""
 
 #: boxes/scripts/pages/templates/_header.html:41
-msgid "Selection"
+msgid "Miniature lines"
 msgstr ""
 
 #: boxes/scripts/pages/templates/_header.html:42
-msgid "Hide Configuration"
+msgid "Selection"
 msgstr ""
 
 #: boxes/scripts/pages/templates/_header.html:43
+msgid "Hide Configuration"
+msgstr ""
+
+#: boxes/scripts/pages/templates/_header.html:44
 msgid "Shop:"
 msgstr ""
 
-#: boxes/scripts/pages/templates/_header.html:45
+#: boxes/scripts/pages/templates/_header.html:46
 msgid "Language:"
 msgstr ""
 
-#: boxes/scripts/pages/templates/_header.html:48
+#: boxes/scripts/pages/templates/_header.html:49
 msgid "Instance:"
 msgstr ""
 
@@ -15150,6 +15154,67 @@ msgstr ""
 msgid "Contents"
 msgstr ""
 
+#: boxes/scripts/pages/templates/miniaturelines.html:16
+msgid ""
+"Add the ground line and the scale line to the svg file of a character or a "
+"pet, so the Miniature Workshop can resize it to a game scale and build its "
+"base tab. The file stays in your browser."
+msgstr ""
+
+#: boxes/scripts/pages/templates/miniaturelines.html:20
+msgid "Open an svg file"
+msgstr ""
+
+#: boxes/scripts/pages/templates/miniaturelines.html:24
+msgid ""
+"Drag the solid orange line to where the feet touch the ground. Whatever is "
+"drawn under it, such as an old tab, is cut off by the generator."
+msgstr ""
+
+#: boxes/scripts/pages/templates/miniaturelines.html:25
+msgid "Drag the dashed line to the top of the head."
+msgstr ""
+
+#: boxes/scripts/pages/templates/miniaturelines.html:27
+msgid "Real height of the subject, from the ground to the top of the head [m]"
+msgstr ""
+
+#: boxes/scripts/pages/templates/miniaturelines.html:31
+msgid "Scale line"
+msgstr ""
+
+#: boxes/scripts/pages/templates/miniaturelines.html:34
+msgid "10 cm"
+msgstr ""
+
+#: boxes/scripts/pages/templates/miniaturelines.html:35
+msgid "50 cm"
+msgstr ""
+
+#: boxes/scripts/pages/templates/miniaturelines.html:36
+msgid "1 m"
+msgstr ""
+
+#: boxes/scripts/pages/templates/miniaturelines.html:37
+msgid "2 m"
+msgstr ""
+
+#: boxes/scripts/pages/templates/miniaturelines.html:41
+msgid "Download the svg"
+msgstr ""
+
+#: boxes/scripts/pages/templates/miniaturelines.html:47
+msgid "Open the Miniature Workshop"
+msgstr ""
+
+#: boxes/scripts/pages/templates/miniaturelines.html:50
+msgid "Drawing"
+msgstr ""
+
+#: boxes/scripts/pages/templates/miniaturelines.html:51
+msgid "No file opened yet."
+msgstr ""
+
 #: boxes/Color.py:101
 msgid "Outer Cut"
 msgstr ""
@@ -15375,6 +15440,15 @@ msgstr ""
 
 #: boxes/scripts/pages/js_strings.py:41
 msgid "Could not save in this browser (storage not available)."
+msgstr ""
+
+#: boxes/scripts/pages/js_strings.py:42
+msgid "This file is not a valid svg file."
+msgstr ""
+
+#: boxes/scripts/pages/js_strings.py:43
+#, python-brace-format
+msgid "At the 28 mm scale this miniature will be {height} mm tall."
 msgstr ""
 
 #~ msgid "SlatWall"

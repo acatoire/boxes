@@ -39,4 +39,6 @@ JS_MSGIDS: tuple[str, ...] = (
     N_("Put the default materials back in the list? Nothing is saved until you press Save."),
     N_("The file does not contain a valid list of materials."),
     N_("Could not save in this browser (storage not available)."),
+    N_("This file is not a valid svg file."),
+    N_("At the 28 mm scale this miniature will be {height} mm tall."),
 )

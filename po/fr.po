@@ -7,7 +7,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: PACKAGE VERSION\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-06 21:54+0100\n"
+"POT-Creation-Date: 2026-12-06 23:02+0100\n"
 "PO-Revision-Date: 2019-10-27 22:58+0100\n"
 "Last-Translator: Georges Khaznadar <georgesk@debian.org>\n"
 "Language-Team: French\n"
@@ -16609,22 +16609,26 @@ msgid "Laser memo"
 msgstr "Mémo laser"
 
 #: boxes/scripts/pages/templates/_header.html:41
+msgid "Miniature lines"
+msgstr "Traits de figurine"
+
+#: boxes/scripts/pages/templates/_header.html:42
 msgid "Selection"
 msgstr "Sélection"
 
-#: boxes/scripts/pages/templates/_header.html:42
+#: boxes/scripts/pages/templates/_header.html:43
 msgid "Hide Configuration"
 msgstr "Masquer la configuration"
 
-#: boxes/scripts/pages/templates/_header.html:43
+#: boxes/scripts/pages/templates/_header.html:44
 msgid "Shop:"
 msgstr "Boutique :"
 
-#: boxes/scripts/pages/templates/_header.html:45
+#: boxes/scripts/pages/templates/_header.html:46
 msgid "Language:"
 msgstr "Langue :"
 
-#: boxes/scripts/pages/templates/_header.html:48
+#: boxes/scripts/pages/templates/_header.html:49
 msgid "Instance:"
 msgstr "Instance :"
 
@@ -16977,6 +16981,72 @@ msgstr "Exporter"
 msgid "Contents"
 msgstr "Sommaire"
 
+#: boxes/scripts/pages/templates/miniaturelines.html:16
+msgid ""
+"Add the ground line and the scale line to the svg file of a character or a "
+"pet, so the Miniature Workshop can resize it to a game scale and build its "
+"base tab. The file stays in your browser."
+msgstr ""
+"Ajoute le trait de sol et le trait d’échelle au fichier svg d’un personnage "
+"ou d’un familier, pour que le Miniature Workshop le mette à l’échelle du jeu "
+"et génère son tenon de socle. Le fichier reste dans votre navigateur."
+
+#: boxes/scripts/pages/templates/miniaturelines.html:20
+msgid "Open an svg file"
+msgstr "Ouvrir un fichier svg"
+
+#: boxes/scripts/pages/templates/miniaturelines.html:24
+msgid ""
+"Drag the solid orange line to where the feet touch the ground. Whatever is "
+"drawn under it, such as an old tab, is cut off by the generator."
+msgstr ""
+"Glissez le trait orange plein là où les pieds touchent le sol. Tout ce qui "
+"est dessiné dessous, comme un ancien tenon, est coupé par le générateur."
+
+#: boxes/scripts/pages/templates/miniaturelines.html:25
+msgid "Drag the dashed line to the top of the head."
+msgstr "Glissez le trait pointillé au sommet de la tête."
+
+#: boxes/scripts/pages/templates/miniaturelines.html:27
+msgid "Real height of the subject, from the ground to the top of the head [m]"
+msgstr "Taille réelle du sujet, du sol au sommet de la tête [m]"
+
+#: boxes/scripts/pages/templates/miniaturelines.html:31
+msgid "Scale line"
+msgstr "Trait d’échelle"
+
+#: boxes/scripts/pages/templates/miniaturelines.html:34
+msgid "10 cm"
+msgstr "10 cm"
+
+#: boxes/scripts/pages/templates/miniaturelines.html:35
+msgid "50 cm"
+msgstr "50 cm"
+
+#: boxes/scripts/pages/templates/miniaturelines.html:36
+msgid "1 m"
+msgstr "1 m"
+
+#: boxes/scripts/pages/templates/miniaturelines.html:37
+msgid "2 m"
+msgstr "2 m"
+
+#: boxes/scripts/pages/templates/miniaturelines.html:41
+msgid "Download the svg"
+msgstr "Télécharger le svg"
+
+#: boxes/scripts/pages/templates/miniaturelines.html:47
+msgid "Open the Miniature Workshop"
+msgstr "Ouvrir le Miniature Workshop"
+
+#: boxes/scripts/pages/templates/miniaturelines.html:50
+msgid "Drawing"
+msgstr "Dessin"
+
+#: boxes/scripts/pages/templates/miniaturelines.html:51
+msgid "No file opened yet."
+msgstr "Aucun fichier ouvert."
+
 #: boxes/Color.py:101
 msgid "Outer Cut"
 msgstr "Découpe extérieure"
@@ -17208,6 +17278,15 @@ msgstr "Le fichier ne contient pas de liste de matériaux valide."
 #: boxes/scripts/pages/js_strings.py:41
 msgid "Could not save in this browser (storage not available)."
 msgstr "Enregistrement impossible dans ce navigateur (stockage indisponible)."
+
+#: boxes/scripts/pages/js_strings.py:42
+msgid "This file is not a valid svg file."
+msgstr "Ce fichier n’est pas un fichier svg valide."
+
+#: boxes/scripts/pages/js_strings.py:43
+#, python-brace-format
+msgid "At the 28 mm scale this miniature will be {height} mm tall."
+msgstr "À l’échelle 28 mm, cette figurine mesurera {height} mm de haut."
 
 #~ msgid ""
 #~ "Combines pre-drawn miniature artwork (main character, up to two optional "

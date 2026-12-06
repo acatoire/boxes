@@ -50,6 +50,7 @@ from boxes.scripts.pages.hide_config import HideConfigUIMixin
 from boxes.scripts.pages.hub import HubPageMixin
 from boxes.scripts.pages.machine import MachineUIMixin
 from boxes.scripts.pages.memo import MemoUIMixin
+from boxes.scripts.pages.miniature_lines import MiniatureLinesUIMixin
 
 
 class FileChecker(threading.Thread):
@@ -141,6 +142,7 @@ class BServer(
     CategoriesUIMixin,
     HideConfigUIMixin,
     MemoUIMixin,
+    MiniatureLinesUIMixin,
     ErrorPagesMixin,
 ):
     """WSGI application that serves the Boxes.py web UI.
@@ -154,6 +156,7 @@ class BServer(
     * ``generator``   – generator form and preview (``/<GeneratorName>``)
     * ``colors``, ``machine``, ``categories``, ``hide_config`` – settings pages
     * ``memo``        – laser memo (``/memo``)
+    * ``miniature_lines`` – add technical lines to a miniature svg (``/miniaturelines``)
     * ``errors``      – HTML and SVG error pages
     """
 
@@ -405,6 +408,9 @@ class BServer(
 
         if name == "memo":
             return self.serveMemo(environ, start_response, lang)
+
+        if name == "miniaturelines":
+            return self.serveMiniatureLines(environ, start_response, lang)
 
         if name == "categories":
             return self.serveCategorySettings(environ, start_response, lang)
