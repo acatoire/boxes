@@ -132,7 +132,7 @@ def _serve(path: str, query: str) -> str:
 def test_internal_links_keep_the_language(path: str) -> None:
     body = _serve(path, "language=fr")
     targets = ("TouchHub", "colors", "machine", "categories", "hideconfig")
-    links = re.findall(r'href="((?:%s)[^"]*)"' % "|".join(targets), body)
+    links = re.findall(r'href="((?:{})[^"]*)"'.format("|".join(targets)), body)
     assert links
     assert all("language=fr" in link for link in links), links
 

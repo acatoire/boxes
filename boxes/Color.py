@@ -93,11 +93,7 @@ class Color(metaclass=_ColorMeta):
     @staticmethod
     def to_hex(color: list[float]) -> str:
         """Convert a [r, g, b] float list to a CSS hex string (#rrggbb)."""
-        return "#{:02x}{:02x}{:02x}".format(
-            round(color[0] * 255),
-            round(color[1] * 255),
-            round(color[2] * 255),
-        )
+        return f"#{round(color[0] * 255):02x}{round(color[1] * 255):02x}{round(color[2] * 255):02x}"
 
     @classmethod
     def _parse_overrides(cls, overrides: dict[str, str]) -> dict[str, list[float]]:

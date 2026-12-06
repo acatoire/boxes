@@ -49,7 +49,7 @@ class TestSVG:
     """
 
     configPath = Path(__file__).parent.parent / 'examples.yml'
-    with open(configPath) as ff:
+    with Path(configPath).open() as ff:
         configData = yaml.safe_load(ff)
 
     all_generators = boxes.generators.getAllBoxGenerators()

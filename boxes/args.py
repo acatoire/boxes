@@ -80,16 +80,14 @@ class ArgparseEdgeType:
 
     def html(self, name: str, default: str, translate: Any) -> str:
         options = "\n".join(
-            """<option value="%s"%s>%s</option>""" %
-            (e, ' selected="selected"' if e == default else "",
+            """<option value="{}"{}>{}</option>""".format(e, ' selected="selected"' if e == default else "",
              translate("{} {}".format(e, self.names.get(e, "")))) for e in self.edges)
         return """<select name="{}" id="{}" aria-labeledby="{} {}" size="1">\n{}</select>\n""".format(
             name, name, name + "_id", name + "_description", options)
 
     def inx(self, name: str, viewname: str, arg: Any) -> str:
         return (
-            '        <param name="%s" type="optiongroup" appearance="combo" gui-text="%s" gui-description=%s>\n' %
-            (name, viewname, quoteattr(arg.help or "")) +
+            '        <param name="{}" type="optiongroup" appearance="combo" gui-text="{}" gui-description={}>\n'.format(name, viewname, quoteattr(arg.help or "")) +
             ''.join('            <option value="{}">{} {}</option>\n'.format(
                 e, e, self.names.get(e, ""))
                     for e in self.edges) +
@@ -108,9 +106,8 @@ class BoolArg:
         if isinstance(default, str):
             default = self(default)
         return (
-            """<input name="%s" type="hidden" value="0">\n"""
-            """<input name="%s" id="%s" aria-labeledby="%s %s" type="checkbox" value="1"%s>""" %
-            (name, name, name, name + "_id", name + "_description",
+            """<input name="{}" type="hidden" value="0">\n"""
+            """<input name="{}" id="{}" aria-labeledby="{} {}" type="checkbox" value="1"{}>""".format(name, name, name, name + "_id", name + "_description",
              ' checked="checked"' if default else "")
         )
 
