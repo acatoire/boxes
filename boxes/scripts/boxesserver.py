@@ -195,6 +195,11 @@ class BServer(
                 folder = gen_file.parent
             self._samples_map[f"{cls_name}.jpg"] = folder / f"{stem}.jpg"
             self._samples_map[f"{cls_name}-thumb.jpg"] = folder / f"{stem}-thumb.jpg"
+            # Extra photos referenced from descriptions: <stem>-2.jpg → ClassName-2.jpg
+            if gen_file.name == "__init__.py":
+                for extra in folder.glob(f"{stem}-[0-9]*.jpg"):
+                    suffix = extra.name[len(stem):]
+                    self._samples_map[f"{cls_name}{suffix}"] = extra
 
         if os.path.isabs(static_path):
             self.staticdir = static_path
