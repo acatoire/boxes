@@ -3,7 +3,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: boxes.py\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-06 21:24+0100\n"
+"POT-Creation-Date: 2026-12-06 21:44+0100\n"
 "PO-Revision-Date: 2019-01-01 00:00+0000\n"
 "Last-Translator: 裘炯涛 <qiujiongtao@163.com>\n"
 "Language-Team: qiujiongtao@163.com\n"
@@ -7856,6 +7856,16 @@ msgstr ""
 
 #. possible choice for resource
 #: boxes/generators/miniature.py
+msgid "test-dwarf"
+msgstr ""
+
+#. possible choice for resource
+#: boxes/generators/miniature.py
+msgid "test-human"
+msgstr ""
+
+#. possible choice for resource
+#: boxes/generators/miniature.py
 msgid "tiefling-warlock"
 msgstr ""
 
@@ -7940,6 +7950,11 @@ msgstr ""
 #. possible choice for resource
 #: boxes/generators/miniature.py
 msgid "sword-skull"
+msgstr ""
+
+#. possible choice for resource
+#: boxes/generators/miniature.py
+msgid "test-pet"
 msgstr ""
 
 #. possible choice for resource

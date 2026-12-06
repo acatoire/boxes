@@ -114,3 +114,17 @@ def test_scale_choices_have_labels() -> None:
     box = miniature.MiniatureWorkshop()
     action = next(a for a in box.argparser._actions if a.dest == "Scale")
     assert set(action.choice_labels) == set(action.choices)  # type: ignore[attr-defined]
+
+
+@pytest.mark.parametrize("folder, stem, real_height", [
+    (miniature.CHARACTER_DIR, "test-human", 1.75),
+    (miniature.CHARACTER_DIR, "test-dwarf", 1.3),
+    (miniature.PET_DIR, "test-pet", 0.6),
+])
+def test_wireframe_test_pieces(folder: Path, stem: str, real_height: float) -> None:
+    """The selectable wireframe pieces come out at their real size for the scale."""
+    assert svgscan.check_technical(folder / f"{stem}.svg") == []
+    box, _ = render("--Character_resource=test-human", "--Pet_resource=test-pet")
+    item = box._load(folder, stem)
+    assert item is not None
+    assert item.height == pytest.approx(real_height * 28 / miniature.EYE_HEIGHT, rel=1e-3)

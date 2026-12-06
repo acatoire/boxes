@@ -7,7 +7,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: PACKAGE VERSION\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-06 21:24+0100\n"
+"POT-Creation-Date: 2026-12-06 21:44+0100\n"
 "PO-Revision-Date: 2019-10-27 22:58+0100\n"
 "Last-Translator: Georges Khaznadar <georgesk@debian.org>\n"
 "Language-Team: French\n"
@@ -8399,6 +8399,16 @@ msgstr "soldier-human"
 
 #. possible choice for resource
 #: boxes/generators/miniature.py
+msgid "test-dwarf"
+msgstr "test-dwarf"
+
+#. possible choice for resource
+#: boxes/generators/miniature.py
+msgid "test-human"
+msgstr "test-human"
+
+#. possible choice for resource
+#: boxes/generators/miniature.py
 msgid "tiefling-warlock"
 msgstr "tiefling-warlock"
 
@@ -8484,6 +8494,11 @@ msgstr "skulls"
 #: boxes/generators/miniature.py
 msgid "sword-skull"
 msgstr "sword-skull"
+
+#. possible choice for resource
+#: boxes/generators/miniature.py
+msgid "test-pet"
+msgstr "test-pet"
 
 #. possible choice for resource
 #: boxes/generators/miniature.py
