@@ -12,10 +12,11 @@ Standalone executable
 The simplest way to run the web interface on one Windows computer, without
 installing Python:
 
-1.  Download ``boxes-windows.zip`` from the
-    `releases <https://github.com/acatoire/boxes/releases>`_ or, for the
-    latest version, from the artifacts of the *Windows executable* workflow
-    in the `Actions tab <https://github.com/acatoire/boxes/actions>`_.
+1.  Download ``boxes-windows.zip`` from the latest release:
+    https://github.com/acatoire/boxes/releases/latest/download/boxes-windows.zip
+    (builds of every change on master are in the artifacts of the
+    *Windows executable* workflow, in the
+    `Actions tab <https://github.com/acatoire/boxes/actions>`_).
 2.  Extract the whole zip and run ``boxes\boxes.exe``. Windows SmartScreen
     may warn about an unknown publisher: *More info* then *Run anyway*.
 3.  The browser opens on the interface. The console window shows its address;
@@ -30,6 +31,10 @@ To build the executable yourself (Python 3.10 or later)::
     pyinstaller scripts/windows/boxes-desktop.spec
 
 The result is the ``dist\boxes`` folder; ship it whole.
+
+To publish a release, push a ``v1.2.1`` style tag, or run the *Windows
+executable* workflow from the Actions tab with a version: it creates the tag
+and the GitHub release, with ``boxes-windows.zip`` attached.
 
 Native
 ------
