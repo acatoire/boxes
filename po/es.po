@@ -7,7 +7,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: boxes.py\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-06 21:44+0100\n"
+"POT-Creation-Date: 2026-12-06 21:50+0100\n"
 "PO-Revision-Date: 2026-08-10 12:00+0200\n"
 "Last-Translator: Daniel López López <d.lopez.bioinfo@gmail.com>\n"
 "Language-Team: Spanish\n"
@@ -7912,6 +7912,77 @@ msgid ""
 msgstr ""
 
 msgid "MiniatureWorkshop Settings"
+msgstr ""
+
+#. parameter name
+#: boxes/generators/miniature.py
+msgid "Base_size"
+msgstr ""
+
+#. help for parameter Base_size
+#: boxes/generators/miniature.py
+msgid ""
+"Diameter of the base, by the kind of miniature that stands on it in each game"
+msgstr ""
+
+#. possible choice for Base_size
+#: boxes/generators/miniature.py
+msgid ""
+"25 mm – D&D Medium (humans, elves, orcs), HeroQuest heroes and monsters, "
+"Warhammer small infantry"
+msgstr ""
+
+#. possible choice for Base_size
+#: boxes/generators/miniature.py
+msgid "28.5 mm – Warhammer medium infantry"
+msgstr ""
+
+#. possible choice for Base_size
+#: boxes/generators/miniature.py
+msgid ""
+"32 mm – Warhammer standard infantry (Space Marines), HeroQuest large monsters"
+msgstr ""
+
+#. possible choice for Base_size
+#: boxes/generators/miniature.py
+msgid ""
+"40 mm – Warhammer heavy infantry and elites (Terminators), HeroQuest bosses"
+msgstr ""
+
+#. possible choice for Base_size
+#: boxes/generators/miniature.py
+msgid "50 mm – D&D Large (ogres, trolls), Warhammer monsters"
+msgstr ""
+
+#. possible choice for Base_size
+#: boxes/generators/miniature.py
+msgid "60 mm – Warhammer monsters and large vehicles"
+msgstr ""
+
+#. possible choice for Base_size
+#: boxes/generators/miniature.py
+msgid "75 mm – D&D Huge (young dragons, giants)"
+msgstr ""
+
+#. possible choice for Base_size
+#: boxes/generators/miniature.py
+msgid "80 mm – Warhammer large monsters"
+msgstr ""
+
+#. possible choice for Base_size
+#: boxes/generators/miniature.py
+msgid ""
+"100 mm – D&D Gargantuan (ancient dragons), Warhammer very large monsters"
+msgstr ""
+
+#. possible choice for Base_size
+#: boxes/generators/miniature.py
+msgid "130 mm – Warhammer largest monsters and vehicles"
+msgstr ""
+
+#. possible choice for Base_size
+#: boxes/generators/miniature.py
+msgid "custom – uses the base height of the base settings"
 msgstr ""
 
 #. parameter name

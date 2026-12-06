@@ -42,13 +42,32 @@ _LEFT_HOLE_CX_FRACTION = 1 / 4
 _RIGHT_HOLE_CX_FRACTION = 3 / 4
 _PET_HOLE_CY_FRACTION = 1 / 3
 
-# Standard tabletop miniature base diameters [mm], covering most games.
-BASE_HEIGHT_PRESETS = [25, 28.5, 30, 32, 40, 50, 60, 80, 100, 130]
+CUSTOM_CHOICE = "custom"
+# Standard tabletop miniature base diameters: name -> (diameter [mm], entry
+# shown in the base size drop-down). Who stands on which base comes from
+# fantasy/base/README.md.
+BASE_SIZES: dict[str, tuple[float, str]] = {
+    "25mm": (25.0, N_("25 mm – D&D Medium (humans, elves, orcs), HeroQuest heroes and monsters, "
+                      "Warhammer small infantry")),
+    "28.5mm": (28.5, N_("28.5 mm – Warhammer medium infantry")),
+    "32mm": (32.0, N_("32 mm – Warhammer standard infantry (Space Marines), HeroQuest large monsters")),
+    "40mm": (40.0, N_("40 mm – Warhammer heavy infantry and elites (Terminators), HeroQuest bosses")),
+    "50mm": (50.0, N_("50 mm – D&D Large (ogres, trolls), Warhammer monsters")),
+    "60mm": (60.0, N_("60 mm – Warhammer monsters and large vehicles")),
+    "75mm": (75.0, N_("75 mm – D&D Huge (young dragons, giants)")),
+    "80mm": (80.0, N_("80 mm – Warhammer large monsters")),
+    "100mm": (100.0, N_("100 mm – D&D Gargantuan (ancient dragons), Warhammer very large monsters")),
+    "130mm": (130.0, N_("130 mm – Warhammer largest monsters and vehicles")),
+}
+BASE_SIZE_LABELS: dict[str, str] = {
+    **{name: label for name, (_, label) in BASE_SIZES.items()},
+    CUSTOM_CHOICE: N_("custom – uses the base height of the base settings"),
+}
 
 # A miniature scale is named after the height of a standing human measured
 # from the sole to the eyes [mm]. Reference human: 1.75 m tall, eyes at 1.63 m.
 EYE_HEIGHT = 1.63
-CUSTOM_SCALE = "custom"
+CUSTOM_SCALE = CUSTOM_CHOICE
 # name -> (height to the eyes [mm], entry shown in the scale drop-down)
 SCALES: dict[str, tuple[float, str]] = {
     "15mm": (15.0, N_("15 mm – historical wargames (human 16 mm tall)")),
@@ -202,6 +221,7 @@ class MiniatureWorkshop(Boxes):
     Pet2_resource: str
     Base_resource: str
     Base_height: float
+    Base_size: str
     Base_invert_pet_hole_side: bool
     Scale: str
     Scale_custom: float
@@ -226,8 +246,12 @@ class MiniatureWorkshop(Boxes):
                                   default=None)
             self.addSettingsArgs(ResourceSettings, prefix="Base",
                                   folder=BASE_DIR, label="Base", height=40.0,
-                                  height_presets=BASE_HEIGHT_PRESETS,
                                   optional=True, default="random")
+            base_action = self.argparser.add_argument(
+                "--Base_size", action="store", type=str, default="40mm",
+                choices=[*BASE_SIZES, CUSTOM_CHOICE],
+                help="Diameter of the base, by the kind of miniature that stands on it in each game")
+            base_action.choice_labels = BASE_SIZE_LABELS  # type: ignore[attr-defined]
             scale_action = self.argparser.add_argument(
                 "--Scale", action="store", type=str, default="28mm",
                 choices=[*SCALES, CUSTOM_SCALE],
@@ -362,7 +386,8 @@ class MiniatureWorkshop(Boxes):
     OUTER_BORDER_MARGIN = 5.0
 
     def render(self) -> None:
-        base = self._load(BASE_DIR, self.Base_resource, self.Base_height)
+        base_height = self.Base_height if self.Base_size == CUSTOM_CHOICE else BASE_SIZES[self.Base_size][0]
+        base = self._load(BASE_DIR, self.Base_resource, base_height)
         character = self._load(CHARACTER_DIR, self.Character_resource)
         pets = [p for p in (self._load(PET_DIR, self.Pet_resource),
                              self._load(PET_DIR, self.Pet2_resource)) if p is not None]

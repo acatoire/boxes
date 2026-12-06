@@ -71,7 +71,7 @@ def test_custom_scale(example_characters: None) -> None:
 
 
 def test_tab_follows_thickness_and_base(example_characters: None) -> None:
-    box, _ = render("--Character_resource=example-ogre-2m", "--Base_height=40", "--thickness=5")
+    box, _ = render("--Character_resource=example-ogre-2m", "--Base_size=40mm", "--thickness=5")
     item = box._load(EXAMPLES, "example-ogre-2m")
     assert item is not None
     assert box._size_tab(item, 40.0, 0.6, 0.9)
@@ -80,8 +80,8 @@ def test_tab_follows_thickness_and_base(example_characters: None) -> None:
 
 
 def test_base_too_small_is_drawn_in_error_color(example_characters: None) -> None:
-    _, fits = render("--Character_resource=example-ogre-2m", "--Base_height=40")
-    _, too_small = render("--Character_resource=example-ogre-2m", "--Base_height=20")
+    _, fits = render("--Character_resource=example-ogre-2m", "--Base_size=40mm")
+    _, too_small = render("--Character_resource=example-ogre-2m", "--Base_size=25mm")
     assert ERROR_STROKE not in fits
     assert ERROR_STROKE in too_small
 
@@ -110,10 +110,24 @@ def test_scan_flags_a_near_miss_orange(tmp_path: Path) -> None:
     assert not svgscan.is_technical(Color.to_hex(Color.OUTER_CUT))
 
 
-def test_scale_choices_have_labels() -> None:
+@pytest.mark.parametrize("dest", ["Scale", "Base_size"])
+def test_drop_down_choices_have_labels(dest: str) -> None:
     box = miniature.MiniatureWorkshop()
-    action = next(a for a in box.argparser._actions if a.dest == "Scale")
+    action = next(a for a in box.argparser._actions if a.dest == dest)
     assert set(action.choice_labels) == set(action.choices)  # type: ignore[attr-defined]
+
+
+def _board_width(svg: str) -> float:
+    return float(svg.split('width="', 1)[1].split("mm", 1)[0])
+
+
+def test_base_size_sets_the_base_diameter() -> None:
+    common = ("--Character_resource=test-dwarf", "--Base_resource=wood")
+    small = _board_width(render(*common, "--Base_size=25mm")[1])
+    large = _board_width(render(*common, "--Base_size=60mm")[1])
+    custom = _board_width(render(*common, "--Base_size=custom", "--Base_height=33")[1])
+    assert large - small == pytest.approx(35.0, abs=0.01)
+    assert custom - small == pytest.approx(8.0, abs=0.01)
 
 
 @pytest.mark.parametrize("folder, stem, real_height", [
