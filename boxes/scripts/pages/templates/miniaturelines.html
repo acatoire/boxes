@@ -1,6 +1,7 @@
 {#
   /miniaturelines – add the ground and scale lines to a miniature svg file, in the browser.
   Variables: technical (colors and lengths of the technical lines, for miniaturelines.js),
+             species (typical heights: list of (group, list of (name, height in meters))),
              generator_url (link to the MiniatureWorkshop generator).
 #}
 {% extends "base.html" %}
@@ -50,5 +51,20 @@
   <section class="ml-stage" id="ml-stage" aria-label="{{ _("Drawing") }}">
     <p class="ml-empty" id="ml-empty">{{ _("No file opened yet.") }}</p>
   </section>
+
+  <aside class="ml-guide">
+    <h2>{{ _("Typical heights") }}</h2>
+    <p>{{ _("Press a subject to use its height. Indicative values, from the ground to the top of the head.") }}</p>
+{% for group, entries in species %}
+    <h3>{{ _(group) }}</h3>
+    <ul class="ml-species">
+{% for name, height in entries %}
+      <li><button type="button" class="ml-species-button" data-height="{{ height }}">
+        <span>{{ _(name) }}</span><span class="ml-species-height">{{ "%.2f"|format(height) }} m</span>
+      </button></li>
+{% endfor %}
+    </ul>
+{% endfor %}
+  </aside>
 </div>
 {% endblock %}

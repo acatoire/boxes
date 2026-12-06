@@ -84,8 +84,48 @@ body.touch-miniaturelines {
 .ml-handle { cursor: ns-resize; }
 .ml-handle-end { cursor: move; }
 
+/* Guide of typical heights, on the side of the drawing */
+.ml-guide {
+  flex: 0 0 230px;
+  background: var(--th-container-bg);
+  border-radius: 10px;
+  box-shadow: 0 2px 6px rgba(0,0,0,.09);
+  padding: 16px;
+  color: var(--th-text);
+}
+.ml-guide h2 { font-size: 1.1em; margin: 0 0 6px; }
+.ml-guide p { font-size: .9em; margin: 0 0 10px; }
+.ml-guide h3 { font-size: .95em; margin: 12px 0 4px; opacity: .75; }
+.ml-species { list-style: none; margin: 0; padding: 0; }
+.ml-species-button {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 8px;
+  width: 100%;
+  min-height: 44px;
+  padding: 0 10px;
+  border: none;
+  border-radius: 8px;
+  background: transparent;
+  color: inherit;
+  font-size: 1em;
+  text-align: left;
+  cursor: pointer;
+}
+.ml-species-button:hover { background: var(--th-page-bg); }
+.ml-species-button.is-active { background: var(--th-accent); color: #fff; }
+.ml-species-height { white-space: nowrap; font-variant-numeric: tabular-nums; }
+
+@media (max-width: 1100px) {
+  .ml-body { flex-wrap: wrap; }
+  .ml-guide { flex: 1 1 100%; }
+  .ml-species { display: grid; grid-template-columns: repeat(auto-fill, minmax(200px, 1fr)); gap: 4px; }
+}
+
 @media (max-width: 800px) {
   .ml-body { flex-direction: column; padding: 12px; }
   .ml-panel { flex: none; width: 100%; box-sizing: border-box; }
   .ml-stage { width: 100%; box-sizing: border-box; }
+  .ml-guide { flex: none; width: 100%; box-sizing: border-box; }
 }

@@ -162,7 +162,9 @@ adds both lines without a drawing tool. The file stays in your browser.
 2. Drag the solid orange line to where the feet touch the ground. Its round
    ends only show which feet you mean; the height is what counts.
 3. Drag the dashed line to the top of the head.
-4. Type the real height of the subject in meters. The page draws the scale
+4. Type the real height of the subject in meters, or press a subject in the
+   *Typical heights* guide on the side (fantasy species, monsters, science
+   fiction). The page draws the scale
    line that suits it (or the one you choose) with the right length, and tells
    how tall the miniature will be at the 28 mm scale.
 5. Download the svg and put it in ``boxes/generators/miniature/fantasy/``

@@ -300,9 +300,19 @@
             if (event.target.files[0]) openFile(event.target.files[0]);
             event.target.value = '';
         });
-        el('ml-height').addEventListener('input', frame);
+        el('ml-height').addEventListener('input', () => {
+            document.querySelectorAll('.ml-species-button.is-active').forEach(b => b.classList.remove('is-active'));
+            frame();
+        });
         el('ml-scale').addEventListener('change', frame);
         el('ml-download').addEventListener('click', download);
+        document.querySelectorAll('.ml-species-button').forEach(button => {
+            button.addEventListener('click', () => {
+                el('ml-height').value = button.dataset.height;
+                document.querySelectorAll('.ml-species-button').forEach(b => b.classList.toggle('is-active', b === button));
+                frame();
+            });
+        });
     });
 
     // For tests and for other pages that would hand a file over.

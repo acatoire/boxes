@@ -150,3 +150,11 @@ def test_memo_page(server: BServer, query: str, title: str, section: str) -> Non
     assert section in text
     assert 'class="memo-toc"' in text and "<table>" in text
     assert "href=\"memo?" + query + '"' in _get(server, "/", query)[2].decode()
+
+
+def test_miniature_lines_page_lists_typical_heights(server: BServer) -> None:
+    status, _, body = _get(server, "/miniaturelines", "language=fr")
+    text = body.decode()
+    assert status == "200 OK"
+    assert 'data-height="1.35"' in text and "Nain" in text
+    assert '"ground":"#ff8000"' in text

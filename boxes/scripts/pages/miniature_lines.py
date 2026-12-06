@@ -23,8 +23,51 @@ from __future__ import annotations
 
 from boxes.Color import Color
 from boxes.generators.miniature import EYE_HEIGHT, SCALES
+from boxes.i18n import N_
 from boxes.scripts.pages.base import HTML_HEADERS
 from boxes.scripts.pages.header import TouchHeaderMixin
+
+
+# Typical height [m] of the usual subjects, from the ground to the top of the
+# head (to the shoulder for four-legged creatures), grouped for the guide on
+# the side of the page. Indicative values: fantasy species in the range the
+# Dungeons & Dragons rules give, Star Wars heights as published for the
+# films, Warhammer and dragon sizes as commonly quoted (no official figure).
+SPECIES_HEIGHTS: tuple[tuple[str, tuple[tuple[str, float], ...]], ...] = (
+    (N_("Fantasy species"), (
+        (N_("Kobold"), 0.75),
+        (N_("Halfling"), 0.9),
+        (N_("Goblin"), 1.0),
+        (N_("Gnome"), 1.05),
+        (N_("Dwarf"), 1.35),
+        (N_("Elf"), 1.7),
+        (N_("Human"), 1.75),
+        (N_("Tiefling"), 1.75),
+        (N_("Orc"), 1.9),
+        (N_("Dragonborn"), 2.0),
+    )),
+    (N_("Monsters and animals"), (
+        (N_("Wolf (to the shoulder)"), 0.8),
+        (N_("Horse (to the shoulder)"), 1.6),
+        (N_("Owlbear"), 2.5),
+        (N_("Troll"), 2.7),
+        (N_("Ogre"), 2.9),
+        (N_("Young dragon (to the shoulder)"), 3.0),
+        (N_("Hill giant"), 4.9),
+        (N_("Adult dragon (to the shoulder)"), 5.0),
+    )),
+    (N_("Science fiction"), (
+        (N_("Yoda"), 0.66),
+        (N_("R2-D2"), 1.09),
+        (N_("Stormtrooper"), 1.83),
+        (N_("B1 battle droid"), 1.93),
+        (N_("Darth Vader"), 2.03),
+        (N_("Space Marine"), 2.1),
+        (N_("Chewbacca"), 2.28),
+        (N_("Terminator (Warhammer)"), 2.5),
+        (N_("Dreadnought (Warhammer)"), 4.0),
+    )),
+)
 
 
 def technical_lines() -> dict[str, object]:
@@ -53,5 +96,6 @@ class MiniatureLinesUIMixin(TouchHeaderMixin):
             page_css="miniaturelines",
             header=self._touch_header_html(lang, back_url=f"TouchHub{langparam}", back_icon_only=True),
             technical=technical_lines(),
+            species=SPECIES_HEIGHTS,
             generator_url=f"MiniatureWorkshop{langparam}",
         )
