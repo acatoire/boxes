@@ -7,7 +7,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: PACKAGE VERSION\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-06 16:32+0100\n"
+"POT-Creation-Date: 2026-12-06 17:29+0100\n"
 "PO-Revision-Date: 2019-10-27 22:58+0100\n"
 "Last-Translator: Georges Khaznadar <georgesk@debian.org>\n"
 "Language-Team: French\n"
@@ -1167,6 +1167,14 @@ msgid "Settings for the Lid"
 msgstr "Réglages pour le couvercle"
 
 #. parameter name for Lid
+msgid "brim_spacing"
+msgstr "espace_rebord"
+
+#. help for parameter brim_spacing
+msgid "space between the brim and the walls in mm (for flat* lids)"
+msgstr "espace entre le rebord et les parois en mm (couvercles flat*)"
+
+#. parameter name for Lid
 msgid "handle"
 msgstr "poignée"
 
@@ -1209,6 +1217,31 @@ msgstr "par-dessus"
 #. possible choice for style
 msgid "ontop"
 msgstr "posé_dessus"
+
+#. possible choice for style
+msgid "flatbrim"
+msgstr "plat à rebord"
+
+#. possible choice for style
+msgid "flatfang"
+msgstr "plat à crocs"
+
+#. parameter name for Lid
+msgid "brim_height"
+msgstr "hauteur_rebord"
+
+#. help for parameter brim_height
+msgid "height of the brim in multiple of thickness (for flatbrim lids)"
+msgstr ""
+"hauteur du rebord en multiples de l'épaisseur (couvercles plat à rebord)"
+
+#. parameter name for Lid
+msgid "fang_size"
+msgstr "taille_crocs"
+
+#. help for parameter fang_size
+msgid "size of the fangs in multiples of thickness (for flatfang lids)"
+msgstr "taille des crocs en multiples de l'épaisseur (couvercles plat à crocs)"
 
 #. parameter name for Lid
 msgid "handle_height"
@@ -6578,17 +6611,20 @@ msgstr "Outil pour lancer les dés équitablement"
 #. long description of DiceTower in markdown
 #: boxes/generators/game/dicetower.py
 msgid ""
-"Feel free to add a shallow ABox as a container for catching the dice so they "
-"don't scatter across the table.\n"
 "\n"
 "You can also configure the DiceTower and change the number and angle of the "
 "ramps.\n"
-msgstr ""
-"N’hésitez pas à ajouter une ABox peu profonde comme réceptacle pour "
-"récupérer les dés et éviter qu’ils ne se dispersent sur la table.\n"
 "\n"
-"Vous pouvez aussi configurer la DiceTower et changer le nombre et l’angle "
+"The dice catching tray can be put onto the front as a lid when not in use. "
+"Place the tower inside to avoid the dice rolling away.\n"
+msgstr ""
+"\n"
+"Vous pouvez aussi configurer la tour à dés et changer le nombre et l'angle "
 "des rampes.\n"
+"\n"
+"Le plateau de réception des dés se pose sur l'avant comme un couvercle quand "
+"il ne sert pas. Placez la tour dedans pour éviter que les dés ne roulent au "
+"loin.\n"
 
 msgid "DiceTower Settings"
 msgstr "Réglages de DiceTower"
@@ -6627,6 +6663,19 @@ msgstr "nombre de rampes dans la tour"
 #: boxes/generators/game/dicetower.py
 msgid "angle of the ramps in the tower"
 msgstr "angle des rampes dans la tour"
+
+#. parameter name
+#: boxes/generators/game/dicetower.py
+msgid "tray_height"
+msgstr "hauteur_plateau"
+
+#. help for parameter tray_height
+#: boxes/generators/game/dicetower.py
+msgid ""
+"height of the dice catching tray in multiples of thickness (0 to omit tray)"
+msgstr ""
+"hauteur du plateau de réception des dés en multiples de l'épaisseur (0 pour "
+"ne pas en faire)"
 
 #. name of box generator
 #: boxes/generators/game/game_counter_coins.py
@@ -8581,13 +8630,13 @@ msgstr "AirHolesForNicotTransportCage"
 
 #. possible choice for layer2
 #: boxes/generators/misc/beequeentransportbox.py
-msgid "AirHolesForNicotIncubatorCage"
-msgstr "AirHolesForNicotIncubatorCage"
+msgid "AirHolesForNicotHatchingCage"
+msgstr "AirHolesForNicotHatchingCage"
 
 #. possible choice for layer2
 #: boxes/generators/misc/beequeentransportbox.py
-msgid "AirHolesForNicotHatchingCage"
-msgstr "AirHolesForNicotHatchingCage"
+msgid "AirHolesForNicotIncubatorCage"
+msgstr "AirHolesForNicotIncubatorCage"
 
 #. possible choice for layer2
 #: boxes/generators/misc/beequeentransportbox.py
@@ -10697,6 +10746,11 @@ msgstr "côte à côte"
 msgid "stack lights upright (or side by side)"
 msgstr "placer les feux côte à côte"
 
+#. help for parameter back_edge
+#: boxes/generators/misc/trafficlight.py
+msgid "edge type for back/bottom edge"
+msgstr "type de bord pour le bord arrière/bas"
+
 #. name of box generator
 #: boxes/generators/misc/trianglelamp.py
 msgid "TriangleLamp"
@@ -11635,6 +11689,20 @@ msgstr ""
 msgid "WallTypeTray Settings"
 msgstr "Réglages de WallTypeTray"
 
+#. parameter name
+#: boxes/generators/misc/walltypetray.py
+msgid "all_mounts"
+msgstr "toutes_fixations"
+
+#. help for parameter all_mounts
+#: boxes/generators/misc/walltypetray.py
+msgid ""
+"Add wall mounts to all front to back walls and make them full height + "
+"back_height"
+msgstr ""
+"Ajoute des fixations murales à toutes les parois avant-arrière et leur donne "
+"toute la hauteur + back_height"
+
 #. help for parameter back_height
 #: boxes/generators/misc/walltypetray.py
 msgid "additional height of the back wall"
@@ -12226,6 +12294,15 @@ msgstr ""
 msgid "modulus of the theeth in mm"
 msgstr "module des dents en mm"
 
+#. help for parameter play
+#: boxes/generators/part/planetary.py
+msgid ""
+"play at the rotation side of the shaft im mm (use outer minus inner diameter "
+"for ball bearings)"
+msgstr ""
+"jeu du côté de la rotation de l'axe en mm (diamètre extérieur moins "
+"intérieur pour des roulements à billes)"
+
 #. name of box generator
 #: boxes/generators/part/planetary2.py
 msgid "Planetary2"
@@ -12396,8 +12473,8 @@ msgstr "tétraèdre"
 
 #. possible choice for type
 #: boxes/generators/part/platonic.py
-msgid "cube"
-msgstr "cube"
+msgid "hexahedron"
+msgstr "hexaèdre"
 
 #. possible choice for type
 #: boxes/generators/part/platonic.py
@@ -12823,6 +12900,16 @@ msgstr "diamètre ventilateur"
 #: boxes/generators/project/airpurifier.py
 msgid "diameter of the fans (in mm)"
 msgstr "diamètre des ventilateurs (en mm)"
+
+#. parameter name
+#: boxes/generators/project/airpurifier.py
+msgid "fan_width"
+msgstr "largeur_ventilateur"
+
+#. help for parameter fan_width
+#: boxes/generators/project/airpurifier.py
+msgid "width of the fans front to back (in mm)"
+msgstr "largeur des ventilateurs de l'avant à l'arrière (en mm)"
 
 #. parameter name
 #: boxes/generators/project/airpurifier.py
@@ -14635,6 +14722,54 @@ msgstr "intérieur seulement"
 msgid "front-and-back"
 msgstr "avant et arrière"
 
+msgid "Settings for FingerHoleEdge"
+msgstr "Réglages pour FingerHoleEdge"
+
+#. parameter name for FingerHoleEdge
+#: boxes/generators/tray/typetray.py
+msgid "absolute_depth"
+msgstr "profondeur absolue"
+
+#. help for parameter absolute_depth
+#: boxes/generators/tray/typetray.py
+msgid "depth of the hole in mm (in addition to the relative)"
+msgstr "profondeur du trou en mm (en plus de la profondeur relative)"
+
+#. parameter name for FingerHoleEdge
+#: boxes/generators/tray/typetray.py
+msgid "absolute_width"
+msgstr "largeur absolue"
+
+#. help for parameter absolute_width
+#: boxes/generators/tray/typetray.py
+msgid "width of the hole in mm (in addition to the relative)"
+msgstr "largeur du trou en mm (en plus de la largeur relative)"
+
+#. help for parameter radius
+#: boxes/generators/tray/typetray.py
+msgid "maximal radius (in mm)"
+msgstr "rayon maximal (en mm)"
+
+#. parameter name for FingerHoleEdge
+#: boxes/generators/tray/typetray.py
+msgid "relative_depth"
+msgstr "profondeur relative"
+
+#. help for parameter relative_depth
+#: boxes/generators/tray/typetray.py
+msgid "depth of the hole as fraction of the wall"
+msgstr "profondeur du trou en fraction de la paroi"
+
+#. parameter name for FingerHoleEdge
+#: boxes/generators/tray/typetray.py
+msgid "relative_width"
+msgstr "largeur relative"
+
+#. help for parameter relative_width
+#: boxes/generators/tray/typetray.py
+msgid "width of the hole as fraction of the wall width"
+msgstr "largeur du trou en fraction de la largeur de la paroi"
+
 msgid "Compartment Labels"
 msgstr "Étiquettes de compartiments"
 
@@ -14706,54 +14841,6 @@ msgstr "label_text"
 msgid "Every line is the text for one compartment. Beginning with front left"
 msgstr ""
 "Chaque ligne est le texte d’un compartiment, en commençant à l’avant gauche"
-
-msgid "Settings for FingerHoleEdge"
-msgstr "Réglages pour FingerHoleEdge"
-
-#. parameter name for FingerHoleEdge
-#: boxes/generators/tray/typetray.py
-msgid "absolute_depth"
-msgstr "profondeur absolue"
-
-#. help for parameter absolute_depth
-#: boxes/generators/tray/typetray.py
-msgid "depth of the hole in mm (in addition to the relative)"
-msgstr "profondeur du trou en mm (en plus de la profondeur relative)"
-
-#. parameter name for FingerHoleEdge
-#: boxes/generators/tray/typetray.py
-msgid "absolute_width"
-msgstr "largeur absolue"
-
-#. help for parameter absolute_width
-#: boxes/generators/tray/typetray.py
-msgid "width of the hole in mm (in addition to the relative)"
-msgstr "largeur du trou en mm (en plus de la largeur relative)"
-
-#. help for parameter radius
-#: boxes/generators/tray/typetray.py
-msgid "maximal radius (in mm)"
-msgstr "rayon maximal (en mm)"
-
-#. parameter name for FingerHoleEdge
-#: boxes/generators/tray/typetray.py
-msgid "relative_depth"
-msgstr "profondeur relative"
-
-#. help for parameter relative_depth
-#: boxes/generators/tray/typetray.py
-msgid "depth of the hole as fraction of the wall"
-msgstr "profondeur du trou en fraction de la paroi"
-
-#. parameter name for FingerHoleEdge
-#: boxes/generators/tray/typetray.py
-msgid "relative_width"
-msgstr "largeur relative"
-
-#. help for parameter relative_width
-#: boxes/generators/tray/typetray.py
-msgid "width of the hole as fraction of the wall width"
-msgstr "largeur du trou en fraction de la largeur de la paroi"
 
 #. name of box generator
 #: boxes/generators/tray/compartmentbox.py
@@ -16377,6 +16464,22 @@ msgstr "Le fichier ne contient pas de liste de matériaux valide."
 #: boxes/scripts/pages/js_strings.py:41
 msgid "Could not save in this browser (storage not available)."
 msgstr "Enregistrement impossible dans ce navigateur (stockage indisponible)."
+
+#~ msgid ""
+#~ "Feel free to add a shallow ABox as a container for catching the dice so "
+#~ "they don't scatter across the table.\n"
+#~ "\n"
+#~ "You can also configure the DiceTower and change the number and angle of "
+#~ "the ramps.\n"
+#~ msgstr ""
+#~ "N’hésitez pas à ajouter une ABox peu profonde comme réceptacle pour "
+#~ "récupérer les dés et éviter qu’ils ne se dispersent sur la table.\n"
+#~ "\n"
+#~ "Vous pouvez aussi configurer la DiceTower et changer le nombre et l’angle "
+#~ "des rampes.\n"
+
+#~ msgid "cube"
+#~ msgstr "cube"
 
 #~ msgid ""
 #~ "\n"
