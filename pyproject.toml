@@ -33,6 +33,7 @@ classifiers = [ # https://pypi.python.org/pypi?%3Aaction=list_classifiers
 dev = [
   "lxml>=6.0.2",
   "mypy>=1.20.0",
+  "ruff>=0.16.10",
   "pre-commit>=4.5.1",
   "pytest>=9.0.3",
   "types-Markdown"
@@ -62,6 +63,27 @@ testpaths = ["tests"]
 
 [tool.codespell]
 ignore-words-list = "ded,te,pathes,reencode,ontop,alledges,accessoires,jeux,mesure,objets,reste,datas"
+
+[tool.ruff]
+exclude = [
+  "scripts/*ipynb", # Example
+  "scripts/boxes_proxy.py", # Symlink
+  "scripts/boxes", # Symlink to boxes/scripts/boxes_main.py
+  "scripts/boxesserver", # Symlink to boxes/scripts/boxesserver.py
+  "setup.py", # Needs refactoring so no fixes yet.
+  "inkex", # Vendored
+]
+lint.select = [
+  "UP", # pyupgrade
+  "PTH", # flake8-use-pathlib
+]
+
+[tool.ruff.lint.per-file-ignores]
+# os.path kept where paths are mixed with URLs and argparse strings (as upstream)
+"boxes/formats.py" = ["PTH"]
+"boxes/scripts/boxes_generator.py" = ["PTH"]
+"boxes/scripts/boxes_main.py" = ["PTH"]
+"boxes/scripts/boxesserver.py" = ["PTH"]
 
 [tool.mypy]
 extra_checks = true

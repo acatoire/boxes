@@ -1253,7 +1253,7 @@ class Boxes:
 
         for term in terms:
             if not term in moves:
-                raise ValueError("Unknown direction: '%s'" % term)
+                raise ValueError(f"Unknown direction: '{term}'")
             mx, my, movebeforeprint = moves[term]
             if movebeforeprint and before:
                 self.moveTo(mx, my)
@@ -1521,7 +1521,7 @@ class Boxes:
                 else:
                     self.moveTo(0, moves[a])
             else:
-                raise ValueError("Unknown alignment: %s" % align)
+                raise ValueError(f"Unknown alignment: {align}")
 
         for line in reversed(text):
             self.ctx.show_text(line, fs=fontsize, align=halign, rgb=color, font=font, outline_lw=outline_lw)
@@ -1700,7 +1700,7 @@ class Boxes:
             n = 8
             a = 22.5
         else:
-            raise ValueError("fillHoles - unknown hole style: %s)" % style)
+            raise ValueError(f"fillHoles - unknown hole style: {style})")
 
 # note to myself: ^y  x>
 
@@ -2001,7 +2001,7 @@ class Boxes:
                                 segment_max = 0
                 y += step_y
         else:
-           raise ValueError("fillHoles - unknown hole pattern: %s)" % pattern)
+           raise ValueError(f"fillHoles - unknown hole pattern: {pattern})")
 
     def hexHolesRectangle(self, x, y, settings=None, skip=None):
         """Fills a rectangle with holes in a hex pattern.

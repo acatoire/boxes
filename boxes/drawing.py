@@ -68,10 +68,10 @@ class Surface:
 
         m = Affine.translation(-extents.xmin, -extents.ymin)
         if self.invert_y:
-            m = Affine.scale(self.scale, -self.scale) * m
-            m = Affine.translation(0, self.scale*extents.height) * m
+            m = Affine.scale(self.scale, -self.scale) @ m
+            m = Affine.translation(0, self.scale*extents.height) @ m
         else:
-            m = Affine.scale(self.scale, self.scale) * m
+            m = Affine.scale(self.scale, self.scale) @ m
 
         self.transform(self.scale, m, self.invert_y)
 
@@ -189,7 +189,7 @@ class Path:
                     }[align]
                 for x in (start*l, end*l):
                     for y in (0, h):
-                        x_, y_ = m * (x, y)
+                        x_, y_ = m @ (x, y)
                         e.add(x_, y_)
         return e
 
@@ -197,14 +197,14 @@ class Path:
         self.params["lw"] *= f
         for c in self.path:
             C = c[0]
-            c[1], c[2] = m * (c[1], c[2])
+            c[1], c[2] = m @ (c[1], c[2])
             if C == 'C':
-                c[3], c[4] = m * (c[3], c[4])
-                c[5], c[6] = m * (c[5], c[6])
+                c[3], c[4] = m @ (c[3], c[4])
+                c[5], c[6] = m @ (c[5], c[6])
             if C == "T":
-                c[3] = m * c[3]
+                c[3] = m @ c[3]
                 if invert_y:
-                    c[3] *= Affine.scale(1, -1)
+                    c[3] @= Affine.scale(1, -1)
 
     def faster_edges(self, inner_corners):
         if inner_corners == "backarc":
@@ -241,7 +241,7 @@ class Context:
         self._stack: list[Any] = []
         self._m = Affine.translation(0, 0)
         self._xy = (0, 0)
-        self._mxy = self._m * self._xy
+        self._mxy = self._m @ self._xy
         self._lw = 0
         self._rgb = (0, 0, 0)
         self._ff: tuple[str, bool, bool] = ("sans-serif", False, False)
@@ -273,14 +273,14 @@ class Context:
     ## transformations
 
     def translate(self, x, y):
-        self._m *= Affine.translation(x, y)
+        self._m @= Affine.translation(x, y)
         self._xy = (0, 0)
 
     def scale(self, sx, sy):
-        self._m *= Affine.scale(sx, sy)
+        self._m @= Affine.scale(sx, sy)
 
     def rotate(self, r):
-        self._m *= Affine.rotation(180 * r / math.pi)
+        self._m @= Affine.rotation(180 * r / math.pi)
 
     def set_line_width(self, lw):
         self._lw = lw
@@ -294,7 +294,7 @@ class Context:
         self._add_move()
         x1, y1 = self._mxy
         self._xy = x, y
-        x2, y2 = self._mxy = self._m * self._xy
+        x2, y2 = self._mxy = self._m @ self._xy
         if not points_equal(x1, y1, x2, y2):
             self._dwg.append("L", x2, y2)
 
@@ -303,7 +303,7 @@ class Context:
 
     def move_to(self, x, y):
         self._xy = (x, y)
-        self._mxy = self._m * self._xy
+        self._mxy = self._m @ self._xy
 
     def line_to(self, x, y):
         self._line_to(x, y)
@@ -328,11 +328,11 @@ class Context:
         x3 = xc + bx + k2 * by
         y3 = yc + by - k2 * bx
 
-        mx1, my1 = self._m * (x1, y1)
-        mx2, my2 = self._m * (x2, y2)
-        mx3, my3 = self._m * (x3, y3)
-        mx4, my4 = self._m * (x4, y4)
-        mxc, myc = self._m * (xc, yc)
+        mx1, my1 = self._m @ (x1, y1)
+        mx2, my2 = self._m @ (x2, y2)
+        mx3, my3 = self._m @ (x3, y3)
+        mx4, my4 = self._m @ (x4, y4)
+        mxc, myc = self._m @ (xc, yc)
 
         self._add_move()
         self._dwg.append("C", mx4, my4, mx2, my2, mx3, my3)
@@ -347,9 +347,9 @@ class Context:
 
     def curve_to(self, x1, y1, x2, y2, x3, y3):
         # mx0,my0 = self._m*self._xy
-        mx1, my1 = self._m * (x1, y1)
-        mx2, my2 = self._m * (x2, y2)
-        mx3, my3 = self._m * (x3, y3)
+        mx1, my1 = self._m @ (x1, y1)
+        mx2, my2 = self._m @ (x2, y2)
+        mx3, my3 = self._m @ (x3, y3)
         self._add_move()
         self._dwg.append("C", mx3, my3, mx1, my1, mx2, my2)  # destination first!
         self._xy = (x3, y3)
@@ -379,7 +379,7 @@ class Context:
         params = {"ff": self._ff, "fs": self._fs, "lw": self._lw, "rgb": self._rgb,
                   "font_as_path": self._font_as_path}
         params.update(args)
-        mx0, my0 = self._m * self._xy
+        mx0, my0 = self._m @ self._xy
         m = self._m
         self._dwg.append("T", mx0, my0, m, text, params)
 
@@ -464,13 +464,13 @@ class SVGSurface(Surface):
         if "description" in md and md["description"]:
             desc += "\n\n" + md["description"]
         desc += "\n\nCreated with Boxes.py (https://boxes.hackerspace-bamberg.de/)\n"
-        desc += "Command line: %s\n" % md["cli"]
-        desc += "Command line short: %s\n" % md["cli_short"]
+        desc += "Command line: {}\n".format(md["cli"])
+        desc += "Command line short: {}\n".format(md["cli_short"])
         if md["url"]:
-            desc += "Url: %s\n" % md["url"]
-            desc += "Url short: %s\n" % md["url_short"]
-            desc += "SettingsUrl: %s\n" % md["url"].replace("&render=1", "")
-            desc += "SettingsUrl short: %s\n" % md["url_short"].replace("&render=1", "")
+            desc += "Url: {}\n".format(md["url"])
+            desc += "Url short: {}\n".format(md["url_short"])
+            desc += "SettingsUrl: {}\n".format(md["url"].replace("&render=1", ""))
+            desc += "SettingsUrl short: {}\n".format(md["url_short"].replace("&render=1", ""))
         self._addTag(w, 'dc:description', desc)
 
         # title
@@ -484,13 +484,13 @@ class SVGSurface(Surface):
         if not md["reproducible"]:
             txt += f"""Creation date: {creation_date}\n"""
 
-        txt += "Command line (remove spaces between dashes): %s\n" % md["cli_short"]
+        txt += "Command line (remove spaces between dashes): {}\n".format(md["cli_short"])
 
         if md["url"]:
-            txt += "Url: %s\n" % md["url"]
-            txt += "Url short: %s\n" % md["url_short"]
-            txt += "SettingsUrl: %s\n" % md["url"].replace("&render=1", "")
-            txt += "SettingsUrl short: %s\n" % md["url_short"].replace("&render=1", "")
+            txt += "Url: {}\n".format(md["url"])
+            txt += "Url short: {}\n".format(md["url_short"])
+            txt += "SettingsUrl: {}\n".format(md["url"].replace("&render=1", ""))
+            txt += "SettingsUrl short: {}\n".format(md["url_short"].replace("&render=1", ""))
         m = ET.Comment(txt.replace("--", "- -").replace("--", "- -"))  # type: ignore[assignment]  # ET.Comment typing quirk
         m.tail = '\n'
         root.insert(0, m)
@@ -572,7 +572,7 @@ class SVGSurface(Surface):
                         # from the previous fix this gives a net correction of
                         # −0.5×fs + 0.36×fs = −0.14×fs relative to natural position.
                         fs = params['fs']
-                        m = m * Affine.translation(0, -fs * 0.14)
+                        m = m @ Affine.translation(0, -fs * 0.14)
                         tm = " ".join(f"{m[i]:.3f}" for i in (0, 3, 1, 4, 2, 5))
                         font, bold, italic = params['ff']
                         fontweight = ("normal", "bold")[bool(bold)]
@@ -705,16 +705,16 @@ class PSSurface(Surface):
         desc += f'%%Creator: {md.get("url") or md["cli"]}\n'
         desc += "%%CreatedBy: Boxes.py (https://boxes.hackerspace-bamberg.de/)\n"
         for line in (md["short_description"] or "").split("\n"):
-            desc += "%% %s\n" % line
+            desc += f"% {line}\n"
         desc += "%\n"
         if "description" in md and md["description"]:
             desc += "%\n"
             for line in md["description"].split("\n"):
-                desc += "%% %s\n" % line
+                desc += f"% {line}\n"
             desc += "%\n"
 
-        desc += "%% Command line: %s\n" % md["cli"]
-        desc += "%% Command line short: %s\n" % md["cli_short"]
+        desc += "% Command line: {}\n".format(md["cli"])
+        desc += "% Command line short: {}\n".format(md["cli_short"])
         if md["url"]:
             desc += f'%%Url: {md["url"]}\n'
             desc += f'%%Url short: {md["url_short"]}\n'
@@ -1009,7 +1009,7 @@ class LBRN2Surface(Surface):
                         #C = ""
                         if self.dbg: print ("3", num)
                         m, text, params = c[3:]
-                        m = m * Affine.translation(0, params['fs'])
+                        m = m @ Affine.translation(0, params['fs'])
                         if self.dbg: print ("T: ",x, y, c)
                         num += 1
                         font, bold, italic = params['ff']

@@ -17,14 +17,14 @@ from __future__ import annotations
 
 import argparse
 import inspect
-import os.path
+from pathlib import Path
 import sys
 from typing import Any
 
 try:
     import boxes.generators
 except ImportError:
-    sys.path.append(os.path.join(os.path.dirname(os.path.realpath(__file__)), ".."))
+    sys.path.append(str(Path(__file__).resolve().parent.parent))
     import boxes.generators
 from boxes import edges, lids
 
@@ -132,7 +132,7 @@ class Boxes2pot:
                     self.add(message, None, f"{location}:{lineno}")
 
     def writePOT(self, fn):
-        with open(fn, encoding="utf-8", mode="w") as f:
+        with Path(fn).open(encoding="utf-8", mode="w") as f:
             f.write(r"""msgid ""
 msgstr ""
 "Project-Id-Version: boxes.py VERSION\n"
@@ -149,15 +149,15 @@ msgstr ""
             for msg, comment, reference in self.messages:
                 f.write("\n")
                 if comment:
-                    f.write("#. %s\n" % comment)
+                    f.write(f"#. {comment}\n")
                 if reference:
-                    f.write("#: %s\n" % reference)
+                    f.write(f"#: {reference}\n")
                 lines = [line.replace("\\", "\\\\").replace('"', '\\"') for line in msg.split("\n")]
                 for i in range(len(lines) - 1):
                     lines[i] += "\\n"
                 f.write('msgid ')
                 for line in lines:
-                    f.write(' "%s"\n' % line)
+                    f.write(f' "{line}"\n')
                 f.write('msgstr ""\n')
 
 
