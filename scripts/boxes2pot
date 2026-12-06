@@ -24,7 +24,7 @@ from typing import Any
 try:
     import boxes.generators
 except ImportError:
-    sys.path.append(os.path.dirname(__file__) + "/..")
+    sys.path.append(os.path.join(os.path.dirname(os.path.realpath(__file__)), ".."))
     import boxes.generators
 from boxes import edges, lids
 

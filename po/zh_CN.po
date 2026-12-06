@@ -3,7 +3,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version:  boxes.py\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-05 22:59+0100\n"
+"POT-Creation-Date: 2026-12-06 16:32+0100\n"
 "PO-Revision-Date: 2019-01-01 00:00+0000\n"
 "Last-Translator: 裘炯涛 <qiujiongtao@163.com>\n"
 "Language-Team: qiujiongtao@163.com\n"
@@ -11330,6 +11330,21 @@ msgstr "轴宽"
 #: boxes/generators/part/laserholdfast.py
 msgid "width of the shaft"
 msgstr "轴的宽度"
+
+#. parameter name
+#: boxes/generators/part/laserholdfast.py
+msgid "cutlength"
+msgstr ""
+
+#. help for parameter cutlength
+#: boxes/generators/part/laserholdfast.py
+msgid "length of cut in the shaft"
+msgstr ""
+
+#. help for parameter num
+#: boxes/generators/part/laserholdfast.py
+msgid "number of holdfasts"
+msgstr ""
 
 #. name of box generator
 #: boxes/generators/part/lbeam.py

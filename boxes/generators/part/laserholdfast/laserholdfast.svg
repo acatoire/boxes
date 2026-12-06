@@ -1,5 +1,5 @@
 <?xml version='1.0' encoding='utf-8'?>
-<svg height="52.97mm" viewBox="0.0 0.0 67.60 52.97" width="67.60mm" xmlns="http://www.w3.org/2000/svg" xmlns:cc="http://creativecommons.org/ns#" xmlns:dc="http://purl.org/dc/elements/1.1/" xmlns:inkscape="http://www.inkscape.org/namespaces/inkscape" xmlns:rdf="http://www.w3.org/1999/02/22-rdf-syntax-ns#" xmlns:svg="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink">
+<svg height="53.05mm" viewBox="0.0 0.0 67.62 53.05" width="67.62mm" xmlns="http://www.w3.org/2000/svg" xmlns:cc="http://creativecommons.org/ns#" xmlns:dc="http://purl.org/dc/elements/1.1/" xmlns:inkscape="http://www.inkscape.org/namespaces/inkscape" xmlns:rdf="http://www.w3.org/1999/02/22-rdf-syntax-ns#" xmlns:svg="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink">
 <!--
 LaserHoldfast - A holdfast for honey comb tables of laser cutters
 
@@ -19,6 +19,6 @@ Command line short: boxes LaserHoldfast
 </dc:description>
 </cc:Work></rdf:RDF></metadata>
 <g id="p-0" style="fill:none;stroke-linecap:round;stroke-linejoin:round;">
-  <path d="M 10.000 42.974 H 55.000 C 55.456 42.974 55.905 42.854 56.300 42.626 C 56.695 42.397 57.023 42.069 57.252 41.674 C 57.480 41.279 57.600 40.830 57.600 40.374 C 57.600 39.917 57.480 39.469 57.252 39.074 C 57.023 38.679 56.695 38.350 56.300 38.122 C 55.905 37.894 55.456 37.774 55.000 37.774 H 15.000 C 15.045 37.774 15.085 37.804 15.097 37.848 C 12.932 29.769 12.932 21.263 15.097 13.184 C 15.215 12.743 15.215 12.279 15.097 11.838 C 14.978 11.398 14.746 10.996 14.424 10.673 C 14.101 10.350 13.699 10.118 13.258 10.000 C 12.817 9.882 12.353 9.882 11.912 10.000 C 11.471 10.118 11.069 10.350 10.747 10.673 C 10.424 10.996 10.192 11.398 10.074 11.838 C 7.673 20.799 7.673 30.233 10.074 39.194 C 10.072 39.185 10.070 39.177 10.070 39.168 V 42.874 C 10.070 42.929 10.115 42.974 10.170 42.974" stroke="rgb(255,0,0)" stroke-width="0.20" />
+  <path d="M 10.293 43.048 H 55.023 C 55.479 43.048 55.928 42.928 56.323 42.700 C 56.718 42.471 57.046 42.143 57.274 41.748 C 57.503 41.353 57.623 40.904 57.623 40.448 C 57.623 39.992 57.503 39.543 57.274 39.148 C 57.046 38.753 56.718 38.425 56.323 38.196 C 55.928 37.968 55.479 37.848 55.023 37.848 H 15.023 C 12.858 29.769 12.858 21.263 15.023 13.184 C 15.141 12.743 15.141 12.279 15.023 11.838 C 14.905 11.398 14.673 10.996 14.350 10.673 C 14.027 10.350 13.625 10.118 13.184 10.000 C 12.743 9.882 12.279 9.882 11.838 10.000 C 11.398 10.118 10.996 10.350 10.673 10.673 C 10.350 10.996 10.118 11.398 10.000 11.838 C 7.599 20.799 7.599 30.233 10.000 39.194 V 42.950 C 10.000 43.005 10.045 43.050 10.101 43.050 L 10.294 43.048 C 10.294 43.048 10.293 43.048 10.293 43.048 Z" stroke="rgb(255,0,0)" stroke-width="0.20" />
 </g>
 </svg>
