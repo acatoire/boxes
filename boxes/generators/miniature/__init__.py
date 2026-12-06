@@ -44,6 +44,8 @@ _RIGHT_HOLE_CX_FRACTION = 3 / 4
 _PET_HOLE_CY_FRACTION = 1 / 3
 
 CUSTOM_CHOICE = "custom"
+# Wireframe test pieces stay selectable but are never the random default.
+TEST_PREFIXES = ("test-",)
 # Standard tabletop miniature base diameters: name -> (diameter [mm], entry
 # shown in the base size drop-down). Who stands on which base comes from
 # fantasy/base/README.md.
@@ -252,10 +254,10 @@ class MiniatureWorkshop(Boxes):
         with self.settingsGroup("Miniature configuration"):
             self.addSettingsArgs(ResourceSettings, prefix="Character",
                                   folder=CHARACTER_DIR, label="Main character",
-                                  default="random")
+                                  default="random", random_exclude=TEST_PREFIXES)
             self.addSettingsArgs(ResourceSettings, prefix="Pet",
                                   folder=PET_DIR, label="Pet", optional=True,
-                                  default="random")
+                                  default="random", random_exclude=TEST_PREFIXES)
             self.addSettingsArgs(ResourceSettings, prefix="Pet2",
                                   folder=PET_DIR, label="Second pet", optional=True,
                                   default=None)

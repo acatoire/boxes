@@ -149,3 +149,13 @@ def test_wireframe_test_pieces(folder: Path, stem: str, real_height: float) -> N
     item = box._load(folder, stem)
     assert item is not None
     assert item.height == pytest.approx(real_height * 28 / miniature.EYE_HEIGHT, rel=1e-3)
+
+
+def test_random_default_never_picks_a_test_piece() -> None:
+    for seed in range(200):
+        random.seed(seed)
+        box = miniature.MiniatureWorkshop()
+        defaults = {a.dest: a.default for a in box.argparser._actions}
+        assert not defaults["Character_resource"].startswith("test-")
+        assert not defaults["Pet_resource"].startswith("test-")
+    assert "test-human" in next(a for a in box.argparser._actions if a.dest == "Character_resource").choices

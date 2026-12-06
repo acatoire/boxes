@@ -122,7 +122,9 @@ class ResourceSettings(Settings):
         ``optional=True``), ``"random"`` to pick a random resource each time
         this generator's argument parser is built, or any other string to
         search the discovered resource names for a case-insensitive
-        substring match, falling back to the first resource if none match).
+        substring match, falling back to the first resource if none match)
+        and ``random_exclude`` (name prefixes a ``"random"`` default never
+        picks, e.g. ``("test-",)``; those resources stay selectable).
         """
         folder = defaults.pop("folder", None)
         if folder is None:
@@ -132,6 +134,7 @@ class ResourceSettings(Settings):
         height_default = defaults.pop("height", None)
         height_presets = cast(list[float] | None, defaults.pop("height_presets", None))
         requested_default = defaults.pop("default", _DEFAULT_UNSET)
+        random_exclude = cast(tuple[str, ...], defaults.pop("random_exclude", ()))
         label = str(defaults.pop("label", prefix or "Resource"))
 
         prefix = prefix or "Resource"
@@ -151,7 +154,7 @@ class ResourceSettings(Settings):
         elif requested_default is None:
             default = NONE_CHOICE if NONE_CHOICE in choices else choices[0]
         elif requested_default == "random":
-            pool = [c for c in choices if c != NONE_CHOICE] or choices
+            pool = [c for c in choices if c != NONE_CHOICE and not c.startswith(random_exclude)] or choices
             default = random.choice(pool)
         else:
             search = str(requested_default).lower()
