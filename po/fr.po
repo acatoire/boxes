@@ -7,7 +7,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: PACKAGE VERSION\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-06 17:29+0100\n"
+"POT-Creation-Date: 2026-12-06 17:33+0100\n"
 "PO-Revision-Date: 2019-10-27 22:58+0100\n"
 "Last-Translator: Georges Khaznadar <georgesk@debian.org>\n"
 "Language-Team: French\n"
@@ -466,7 +466,7 @@ msgstr "V Bord avec charnières de meuble, couvercle à 90°"
 #. name of generator group
 #: boxes/generators/__init__.py
 msgid "Box"
-msgstr "Box"
+msgstr "Boîte"
 
 #. title of group Box
 #: boxes/generators/__init__.py
@@ -486,7 +486,7 @@ msgstr "Boîtes flexibles"
 #. name of generator group
 #: boxes/generators/__init__.py
 msgid "Tray"
-msgstr "Tray"
+msgstr "Plateau"
 
 #. title of group Tray
 #: boxes/generators/__init__.py
@@ -496,7 +496,7 @@ msgstr "Plateaux et inserts de tiroir"
 #. name of generator group
 #: boxes/generators/__init__.py
 msgid "Shelf"
-msgstr "Shelf"
+msgstr "Étagère"
 
 #. title of group Shelf
 #: boxes/generators/__init__.py
@@ -521,7 +521,7 @@ msgstr "Motifs de trous"
 #. name of generator group
 #: boxes/generators/__init__.py
 msgid "Part"
-msgstr "Part"
+msgstr "Pièce"
 
 #. title of group Part
 #: boxes/generators/__init__.py
@@ -587,7 +587,7 @@ msgstr "x"
 
 #. help for parameter x
 msgid "inner width in mm (unless outside selected)"
-msgstr "largeur interieure en mm (si on ne choisit pas « extérieur »)"
+msgstr "largeur intérieure en mm (si on ne choisit pas « extérieur »)"
 
 #. parameter name
 msgid "y"
@@ -595,7 +595,7 @@ msgstr "y"
 
 #. help for parameter y
 msgid "inner depth in mm (unless outside selected)"
-msgstr "profondeur interieure en mm (si on ne choisit pas « extérieur »)"
+msgstr "profondeur intérieure en mm (si on ne choisit pas « extérieur »)"
 
 #. parameter name
 msgid "h"
@@ -603,7 +603,7 @@ msgstr "h"
 
 #. help for parameter h
 msgid "inner height in mm (unless outside selected)"
-msgstr "hauteur interieure en mm (si on ne choisit pas « extérieur »)"
+msgstr "hauteur intérieure en mm (si on ne choisit pas « extérieur »)"
 
 #. parameter name
 msgid "hi"
@@ -614,7 +614,7 @@ msgid ""
 "inner height of inner walls in mm (unless outside selected)(leave to zero "
 "for same as outer walls)"
 msgstr ""
-"hauteur des cloisons internes interieure en mm (si on ne choisit pas "
+"hauteur des cloisons internes intérieures en mm (si on ne choisit pas "
 "« extérieur ») (laisser à zéro pour des cloisons aussi hautes que les bords)"
 
 #. parameter name
@@ -743,7 +743,7 @@ msgstr ""
 
 #. parameter name
 msgid "nema_mount"
-msgstr "nema_mount"
+msgstr "support NEMA"
 
 #. help for parameter nema_mount
 msgid "NEMA size of motor"
@@ -820,7 +820,7 @@ msgstr "Imprimer le rectangle de référence"
 
 #. parameter name
 msgid "tabs"
-msgstr "brides"
+msgstr "ponts"
 
 #. help for parameter tabs
 msgid "Width of tabs holding parts in place [mm]"
@@ -856,7 +856,7 @@ msgstr "arc_arrière"
 
 #. parameter name
 msgid "spacing"
-msgstr "spacing"
+msgstr "espacement"
 
 #. help for parameter spacing
 msgid "Spacing around parts (multiples of thickness [: extra space in mm])"
@@ -873,7 +873,7 @@ msgid "Print surrounding boxes for some structures"
 msgstr "Imprimer les rectangles englobants de certaines structures"
 
 msgid "Settings for Finger Joints"
-msgstr "Réglages pour les entures crénelées"
+msgstr "Réglages des assemblages crénelés"
 
 #. parameter name for FingerJoint
 msgid "style"
@@ -972,7 +972,7 @@ msgid "width of finger holes (multiples of thickness)"
 msgstr "largeur des trous de créneaux (multiples de l’épaisseur)"
 
 msgid "Settings for Stackable Edges"
-msgstr "Réglages pour des bords gerbables"
+msgstr "Réglages des bords empilables"
 
 #. parameter name for Stackable
 msgid "angle"
@@ -1017,15 +1017,15 @@ msgid "width of the feet (multiples of thickness)"
 msgstr "largeur des pieds (multiples de l’épaisseur)"
 
 msgid "Settings for Hinges and HingePins"
-msgstr "Réglages pour les gonds et axes de gonds"
+msgstr "Réglages des charnières et axes"
 
 #. parameter name for Hinge
 msgid "grip_percentage"
-msgstr "grip_percentage"
+msgstr "pourcentage de prise"
 
 #. parameter name for Hinge
 msgid "outset"
-msgstr "outset"
+msgstr "décalage extérieur"
 
 #. help for parameter outset
 msgid "have lid overlap at the sides (similar to OutSetEdge)"
@@ -1033,7 +1033,7 @@ msgstr "faire un débord du couvercle sur les côtés (similaire à OutSetEdge)"
 
 #. parameter name for Hinge
 msgid "pinwidth"
-msgstr "pinwidth"
+msgstr "largeur de cheville"
 
 #. help for parameter pinwidth
 msgid "set to lower value to get disks surrounding the pins"
@@ -1050,7 +1050,7 @@ msgstr "diamètre du trou de l’axe (multiples de l’épaisseur)"
 
 #. parameter name for Hinge
 msgid "grip_length"
-msgstr "grip_length"
+msgstr "longueur de prise"
 
 #. help for parameter grip_length
 msgid "fixed length of the grips on he lids (multiples of thickness)"
@@ -1058,14 +1058,14 @@ msgstr "longueur fixe des prises sur les couvercles (multiples de l’épaisseur
 
 #. parameter name for Hinge
 msgid "hingestrength"
-msgstr "hingestrength"
+msgstr "solidité de la charnière"
 
 #. help for parameter hingestrength
 msgid "thickness of the arc holding the pin in place (multiples of thickness)"
 msgstr "épaisseur de l’arc qui retient l’axe (multiples de l’épaisseur)"
 
 msgid "Settings for Slide-on Lids"
-msgstr "Réglages pour couvercles coulissants"
+msgstr "Réglages des couvercles coulissants"
 
 #. parameter name for SlideOnLid
 msgid "hole_width"
@@ -1077,7 +1077,7 @@ msgstr "largeur du « trou pour le doigt » en mm"
 
 #. parameter name for SlideOnLid
 msgid "second_pin"
-msgstr "second_pin"
+msgstr "seconde cheville"
 
 #. help for parameter second_pin
 msgid "additional pin for better positioning"
@@ -1085,7 +1085,7 @@ msgstr "axe supplémentaire pour un meilleur positionnement"
 
 #. parameter name for SlideOnLid
 msgid "spring"
-msgstr "spring"
+msgstr "ressort"
 
 #. help for parameter spring
 msgid "position(s) of the extra locking springs in the lid"
@@ -1109,7 +1109,7 @@ msgid "right"
 msgstr "droite"
 
 msgid "Settings for Click-on Lids"
-msgstr "Réglages pour les couvercles encliquables"
+msgstr "Réglages des couvercles encliquables"
 
 #. help for parameter angle
 msgid "angle of the hooks bending outward"
@@ -1117,7 +1117,7 @@ msgstr "angle des crochets courbés vers l’extérieur"
 
 #. parameter name for Click
 msgid "bottom_radius"
-msgstr "bottom_radius"
+msgstr "rayon du bas"
 
 #. help for parameter bottom_radius
 msgid "radius at the bottom (multiples of thickness)"
@@ -1132,11 +1132,11 @@ msgid "length of the hooks (multiples of thickness)"
 msgstr "longueur des crochets (multiples de l’épaisseur)"
 
 msgid "Settings for Flex"
-msgstr "Réglages pour le Flex"
+msgstr "Réglages de la flexibilité"
 
 #. parameter name for Flex
 msgid "stretch"
-msgstr "stretch"
+msgstr "étirement"
 
 #. help for parameter stretch
 msgid "Hint of how much the flex part should be shortened"
@@ -1144,7 +1144,7 @@ msgstr "Indication de la longueur dont la partie flexible doit être raccourcie"
 
 #. parameter name for Flex
 msgid "connection"
-msgstr "connection"
+msgstr "connexion"
 
 #. help for parameter connection
 msgid "width of the gaps in the cuts (multiples of thickness)"
@@ -1294,7 +1294,7 @@ msgid "Box with both ends cornered"
 msgstr "Boîte avec deux extrémités polygonales"
 
 msgid "AngledBox Settings"
-msgstr "Réglages de la Boîte Polygonale"
+msgstr "Réglages de la boîte inclinée"
 
 #. parameter name
 #: boxes/generators/boxes/angledbox.py
@@ -1713,7 +1713,7 @@ msgstr ""
 "couvercle) :\n"
 
 msgid "CardBox Settings"
-msgstr "CardBox Settings"
+msgstr "Réglages de la boîte à cartes"
 
 #. parameter name
 #: boxes/generators/boxes/cardbox.py
@@ -1810,7 +1810,7 @@ msgstr ""
 "Voir BasedBox pour la variante avec socle."
 
 msgid "ClosedBox Settings"
-msgstr "Réglages de Boîte Fermée"
+msgstr "Réglages de la boîte fermée"
 
 #. name of box generator
 #: boxes/generators/boxes/console.py
@@ -2195,7 +2195,7 @@ msgstr ""
 "pour une exposition."
 
 msgid "DisplayCase Settings"
-msgstr "Réglages de la Boîte d'exposition"
+msgstr "Réglages de la vitrine"
 
 #. parameter name
 #: boxes/generators/boxes/displaycase.py
@@ -2218,7 +2218,7 @@ msgid "Closed box with screw on top and mounting holes"
 msgstr "Boîte fermée avec des vis dessus et des trous de montage"
 
 msgid "ElectronicsBox Settings"
-msgstr "Réglages de la Boîte Électronique"
+msgstr "Réglages de la boîte électronique"
 
 #. parameter name
 #: boxes/generators/boxes/electronicsbox.py
@@ -2268,7 +2268,7 @@ msgstr "montages externes"
 #. help for parameter outsidemounts
 #: boxes/generators/boxes/electronicsbox.py
 msgid "Add external mounting points"
-msgstr "Ajouter des points de montages externes"
+msgstr "Ajouter des points de montage externes"
 
 #. parameter name
 #: boxes/generators/boxes/electronicsbox.py
@@ -2641,7 +2641,7 @@ msgstr ""
 "couvercle.\n"
 
 msgid "HingeBox Settings"
-msgstr "Réglages de la Boîte à charnières"
+msgstr "Réglages de la boîte à charnière"
 
 #. parameter name
 #: boxes/generators/boxes/hingebox.py
@@ -2654,52 +2654,52 @@ msgid "split the lid in y direction (mm)"
 msgstr "séparer le couvercle en direction y (mm)"
 
 msgid "Settings for Cabinet Hinges"
-msgstr "Settings for Cabinet Hinges"
+msgstr "Réglages pour charnières de caisson"
 
 #. parameter name for CabinetHinge
 #: boxes/generators/boxes/hingebox.py
 msgid "bore"
-msgstr "bore"
+msgstr "diamètre de la cheville"
 
 #. help for parameter bore
 #: boxes/generators/boxes/hingebox.py
 msgid "diameter of the pin hole in mm"
-msgstr "diameter of the pin hole in mm"
+msgstr "diamètre du trou de cheville en mm"
 
 #. parameter name for CabinetHinge
 #: boxes/generators/boxes/hingebox.py
 msgid "eyes_per_hinge"
-msgstr "eyes_per_hinge"
+msgstr "trous par charnière"
 
 #. help for parameter eyes_per_hinge
 #: boxes/generators/boxes/hingebox.py
 msgid "pieces per hinge"
-msgstr "pieces per hinge"
+msgstr "pièces par charnière"
 
 #. parameter name for CabinetHinge
 #: boxes/generators/boxes/hingebox.py
 msgid "hinges"
-msgstr "hinges"
+msgstr "nombre de charnières"
 
 #. help for parameter hinges
 #: boxes/generators/boxes/hingebox.py
 msgid "number of hinges per edge"
-msgstr "number of hinges per edge"
+msgstr "nombre de charnières par chant"
 
 #. help for parameter style
 #: boxes/generators/boxes/hingebox.py
 msgid "style of hinge used"
-msgstr "style of hinge used"
+msgstr "type de charnière utilisé"
 
 #. possible choice for style
 #: boxes/generators/boxes/hingebox.py
 msgid "inside"
-msgstr "inside"
+msgstr "intérieur"
 
 #. parameter name for CabinetHinge
 #: boxes/generators/boxes/hingebox.py
 msgid "eye"
-msgstr "eye"
+msgstr "trou de charnière"
 
 #. help for parameter eye
 #: boxes/generators/boxes/hingebox.py
@@ -2727,7 +2727,7 @@ msgid "Box with lid and integrated hinge."
 msgstr "Boîte avec couvercle et gond intégré."
 
 msgid "IntegratedHingeBox Settings"
-msgstr "Réglages de la Boîte à charnières intégrées"
+msgstr "Réglages de la boîte charnière intégrée"
 
 #. name of box generator
 #: boxes/generators/boxes/notesholder.py
@@ -2737,7 +2737,7 @@ msgstr "Boîte à Bloc-note"
 #. description of NotesHolder
 #: boxes/generators/boxes/notesholder.py
 msgid "Box for holding a stack of paper, coasters etc"
-msgstr "Boîte pour une pirle de papiers, de post-its, etc."
+msgstr "Boîte pour une pile de papiers, de post-its, etc."
 
 #. long description of NotesHolder in markdown
 #: boxes/generators/boxes/notesholder.py
@@ -2756,7 +2756,7 @@ msgstr ""
 "aux pieds."
 
 msgid "NotesHolder Settings"
-msgstr "Réglages pour la Boîte à Bloc-note"
+msgstr "Réglages du porte-notes"
 
 #. parameter name
 #: boxes/generators/boxes/notesholder.py
@@ -2789,7 +2789,7 @@ msgid "Box with top and front open"
 msgstr "Boîte ouverte en haut et devant"
 
 msgid "OpenBox Settings"
-msgstr "Réglages de la Boîte ouverte"
+msgstr "Réglages de la boîte ouverte"
 
 #. parameter name
 #: boxes/generators/boxes/openbox.py
@@ -2983,7 +2983,7 @@ msgstr ""
 "Boîte fermée avec des vis dessus pour montage dans un rack de 19 pouces."
 
 msgid "Rack19Box Settings"
-msgstr "Réglages de la Boîte pour un rack de 19 pouces"
+msgstr "Réglages du rack 19 pouces"
 
 #. help for parameter height
 #: boxes/generators/boxes/rack19box.py
@@ -3002,7 +3002,7 @@ msgstr ""
 "Boîte fermée avec des vis dessus pour montage dans un rack de 10 pouces."
 
 msgid "Rack10Box Settings"
-msgstr "Réglages de la Boîte pour un rack de 10 pouces"
+msgstr "Réglages du rack 10 pouces"
 
 #. name of box generator
 #: boxes/generators/boxes/rack19halfwidth.py
@@ -3066,7 +3066,7 @@ msgid "RackBox"
 msgstr "Boîte pour un rack"
 
 msgid "RackBox Settings"
-msgstr "Réglages de la Boîte pour un rack"
+msgstr "Réglages du rack"
 
 #. name of box generator
 #: boxes/generators/boxes/regularbox.py
@@ -3096,7 +3096,7 @@ msgstr ""
 "dessus.\n"
 
 msgid "RegularBox Settings"
-msgstr "Réglages de la Boîte Régulière"
+msgstr "Réglages de la boîte régulière"
 
 #. parameter name
 #: boxes/generators/boxes/regularbox.py
@@ -3602,7 +3602,7 @@ msgstr ""
 "![Bottom view](static/samples/TwoPiece2.jpg)\n"
 
 msgid "TwoPiece Settings"
-msgstr "Réglages de la Boîte en deux morceaux"
+msgstr "Réglages deux pièces"
 
 #. name of box generator
 #: boxes/generators/boxes/unevenheightbox.py
@@ -3615,7 +3615,7 @@ msgid "Box with different height in each corner"
 msgstr "Boîte avec des hauteurs variées à chaque coin"
 
 msgid "UnevenHeightBox Settings"
-msgstr "Réglages de la Boîte de hauteur variée"
+msgstr "Réglages de la boîte à hauteurs variables"
 
 #. parameter name
 #: boxes/generators/boxes/unevenheightbox.py
@@ -3698,7 +3698,7 @@ msgid "Box with various options for different styles and lids"
 msgstr "Boîte avec diverses options pour varier le style et le couvercle"
 
 msgid "UniversalBox Settings"
-msgstr "Réglages de la Boîte universelle"
+msgstr "Réglages de la boîte universelle"
 
 #. parameter name
 #: boxes/generators/boxes/universalbox.py
@@ -3721,27 +3721,27 @@ msgid "finger holes"
 msgstr "trous d’enture"
 
 msgid "Settings for RoundedTriangleEdge"
-msgstr "Settings for RoundedTriangleEdge"
+msgstr "Réglages du bord triangle arrondi"
 
 #. help for parameter height
 #: boxes/generators/boxes/universalbox.py
 msgid "height above the wall"
-msgstr "height above the wall"
+msgstr "hauteur au-dessus de la paroi"
 
 #. parameter name for RoundedTriangleEdge
 #: boxes/generators/boxes/universalbox.py
 msgid "r_hole"
-msgstr "r_hole"
+msgstr "rayon du trou"
 
 #. help for parameter r_hole
 #: boxes/generators/boxes/universalbox.py
 msgid "radius of hole"
-msgstr "radius of hole"
+msgstr "rayon du trou"
 
 #. help for parameter radius
 #: boxes/generators/boxes/universalbox.py
 msgid "radius of top corner"
-msgstr "radius of top corner"
+msgstr "rayon du coin supérieur"
 
 #. help for parameter outset
 #: boxes/generators/boxes/universalbox.py
@@ -3817,7 +3817,7 @@ msgid "Jig for making angled cuts in a laser cutter"
 msgstr "Pour faire des coupes en angle avec une découpeuse laser"
 
 msgid "AngledCutJig Settings"
-msgstr "Réglages de Coupes en angle"
+msgstr "Réglages du gabarit de coupe inclinée"
 
 #. help for parameter angle
 #: boxes/generators/display/angledcutjig.py
@@ -4037,7 +4037,7 @@ msgid "Display for flyers or leaflets"
 msgstr "Présentoir pour flyers ou dépliants"
 
 msgid "Display Settings"
-msgstr "Réglades de Présentoir"
+msgstr "Réglages de l'affichage"
 
 #. help for parameter radius
 #: boxes/generators/display/display.py
@@ -4806,7 +4806,7 @@ msgstr ""
 "matériau"
 
 msgid "Settings for Dove Tail Joints"
-msgstr "Settings for Dove Tail Joints"
+msgstr "Réglages des assemblages en queue d'aronde"
 
 #. help for parameter angle
 #: boxes/generators/display/photoframe.py
@@ -4836,7 +4836,7 @@ msgstr ""
 #. name of box generator
 #: boxes/generators/electronic/arcade.py
 msgid "Arcade"
-msgstr "Arcade"
+msgstr "Borne d'arcade"
 
 #. description of Arcade
 #: boxes/generators/electronic/arcade.py
@@ -4844,7 +4844,7 @@ msgid "Desktop Arcade Machine"
 msgstr "Borne d’arcade de bureau"
 
 msgid "Arcade Settings"
-msgstr "Réglages pour Arcade"
+msgstr "Réglages arcade"
 
 #. help for parameter width
 #: boxes/generators/electronic/arcade.py
@@ -5172,7 +5172,7 @@ msgid ""
 "(or adjust right  hole for different socket)\n"
 msgstr ""
 "\n"
-"Vitamines : alimentation DSP5005 (ou similaire), deux fiches bananes, deux\n"
+"Composants : alimentation DSP5005 (ou similaire), deux fiches bananes, deux\n"
 "bornes plates 4,8 mm avec une zone à souder\n"
 "\n"
 "Pour une alimentation par un adaptateur d'ordinateur portable : un "
@@ -5180,7 +5180,7 @@ msgstr ""
 "une borne coaxiale Lenovo (ou adaptée, pour une prise différente)\n"
 
 msgid "MakitaPowerSupply Settings"
-msgstr "Réglages pour Alimentation Makita"
+msgstr "Réglages alimentation Makita"
 
 #. parameter name
 #: boxes/generators/electronic/makitapowersupply.py
@@ -5480,10 +5480,10 @@ msgstr "Otto le petit robot"
 #. description of OttoBody
 #: boxes/generators/electronic/ottobody.py
 msgid "Otto LC - a laser cut chassis for Otto DIY - body"
-msgstr "Otto LC - un chassis découpé au laser pour OTTO DIY - corps"
+msgstr "Otto LC - un châssis découpé au laser pour OTTO DIY - corps"
 
 msgid "OttoBody Settings"
-msgstr "Réglages pour Otto le petit robot"
+msgstr "Réglages du corps Otto"
 
 #. name of box generator
 #: boxes/generators/electronic/ottolegs.py
@@ -5493,10 +5493,10 @@ msgstr "Jambes pour Otto"
 #. description of OttoLegs
 #: boxes/generators/electronic/ottolegs.py
 msgid "Otto LC - a laser cut chassis for Otto DIY - legs"
-msgstr "Otto LC - un chassis découpé au laser pour OTTO DIY - jambes"
+msgstr "Otto LC - un châssis découpé au laser pour OTTO DIY - jambes"
 
 msgid "OttoLegs Settings"
-msgstr "Réglages de Jambes pour Otto"
+msgstr "Réglages des pattes Otto"
 
 #. parameter name
 #: boxes/generators/electronic/ottolegs.py
@@ -5506,7 +5506,7 @@ msgstr "boulon cheville 1"
 #. help for parameter anklebolt1
 #: boxes/generators/electronic/ottolegs.py
 msgid "diameter for hole for ankle bolts - foot side"
-msgstr "diamètre du trou pour les boulons de la cheville - coté du pied"
+msgstr "diamètre du trou pour les boulons de la cheville - côté du pied"
 
 #. parameter name
 #: boxes/generators/electronic/ottolegs.py
@@ -5516,7 +5516,7 @@ msgstr "boulon cheville 2"
 #. help for parameter anklebolt2
 #: boxes/generators/electronic/ottolegs.py
 msgid "diameter for hole for ankle bolts - leg side"
-msgstr "diamètre du trou pour les boulons de la cheville - coté de la jambe"
+msgstr "diamètre du trou pour les boulons de la cheville - côté de la jambe"
 
 #. parameter name
 #: boxes/generators/electronic/ottolegs.py
@@ -5539,7 +5539,7 @@ msgid "Foam soles for the OttO bot"
 msgstr "Semelles de mousse pour Otto le petit robot"
 
 msgid "OttoSoles Settings"
-msgstr "Réglages des Semelles d'Otto"
+msgstr "Réglages des semelles Otto"
 
 #. help for parameter width
 #: boxes/generators/electronic/ottosoles.py
@@ -5572,7 +5572,7 @@ msgid "Segments of servo powered robot arm"
 msgstr "Segments de bras de robot pour des servo-moteurs"
 
 msgid "RobotArm Settings"
-msgstr "Réglages du Bras de robot"
+msgstr "Réglages du bras robotique"
 
 #. parameter name
 #: boxes/generators/electronic/robotarm.py
@@ -5587,27 +5587,27 @@ msgstr "type du segment pour le bras"
 #. possible choice for type1
 #: boxes/generators/electronic/robotarm.py
 msgid "RobotArmMM"
-msgstr "RobotArmMM"
+msgstr "Bras robotique MM"
 
 #. possible choice for type1
 #: boxes/generators/electronic/robotarm.py
 msgid "RobotArmMm"
-msgstr "RobotArmMm"
+msgstr "Bras robotique Mm"
 
 #. possible choice for type1
 #: boxes/generators/electronic/robotarm.py
 msgid "RobotArmUU"
-msgstr "RobotArmUU"
+msgstr "Bras robotique UU"
 
 #. possible choice for type1
 #: boxes/generators/electronic/robotarm.py
 msgid "RobotArmUu"
-msgstr "RobotArmUu"
+msgstr "Bras robotique Uu"
 
 #. possible choice for type1
 #: boxes/generators/electronic/robotarm.py
 msgid "RobotArmMu"
-msgstr "RobotArmMu"
+msgstr "Bras robotique Mu"
 
 #. parameter name
 #: boxes/generators/electronic/robotarm.py
@@ -5622,7 +5622,7 @@ msgstr "type de servo-moteur à utiliser"
 #. possible choice for servo1a
 #: boxes/generators/electronic/robotarm.py
 msgid "Servo9g"
-msgstr "Servo9g"
+msgstr "Servo 9 g"
 
 #. parameter name
 #: boxes/generators/electronic/robotarm.py
@@ -5861,7 +5861,7 @@ msgstr "taille des découpes du flexible"
 #. help for parameter latchsize
 #: boxes/generators/flex/doubleflexdoorbox.py
 msgid "size of latch in multiples of thickness"
-msgstr "taille des découpes en mutiples de l'épaisseur"
+msgstr "taille des découpes en multiples de l'épaisseur"
 
 #. name of box generator
 #: boxes/generators/flex/flexbook.py
@@ -5909,10 +5909,10 @@ msgstr "FlexBox"
 #. description of FlexBox
 #: boxes/generators/flex/flexbox.py
 msgid "Box with living hinge and round corners"
-msgstr "Box with living hinge and round corners"
+msgstr "Boîte avec charnière flexible et coins arrondis"
 
 msgid "FlexBox Settings"
-msgstr "FlexBox Settings"
+msgstr "Réglages de la boîte flexible"
 
 #. name of box generator
 #: boxes/generators/flex/flexbox2.py
@@ -5925,7 +5925,7 @@ msgid "Box with living hinge and top corners rounded"
 msgstr "Boîte avec une charnière flexible et les coins du haut arrondis"
 
 msgid "FlexBox2 Settings"
-msgstr "Réglages de la Boîte flexible 2"
+msgstr "Réglages FlexBox 2"
 
 #. help for parameter radius
 #: boxes/generators/flex/flexbox2.py
@@ -5943,7 +5943,7 @@ msgid "Box with living hinge"
 msgstr "Boîte avec une charnière flexible"
 
 msgid "FlexBox3 Settings"
-msgstr "Réglages de la Boîte flexible 3"
+msgstr "Réglages FlexBox 3"
 
 #. help for parameter h
 #: boxes/generators/flex/flexbox3.py
@@ -5971,7 +5971,7 @@ msgid "Box with living hinge and left corners rounded"
 msgstr "Boîte avec une charnière flexible et les coins gauches arrondis"
 
 msgid "FlexBox4 Settings"
-msgstr "Réglages de la Boite flexible 4"
+msgstr "Réglages FlexBox 4"
 
 #. name of box generator
 #: boxes/generators/flex/flexbox5.py
@@ -5979,7 +5979,7 @@ msgid "FlexBox5"
 msgstr "Boîte flexible 5"
 
 msgid "FlexBox5 Settings"
-msgstr "Réglages de la Boîte flexible 5"
+msgstr "Réglages FlexBox 5"
 
 #. parameter name
 #: boxes/generators/flex/flexbox5.py
@@ -6012,7 +6012,7 @@ msgid "Piece for testing different flex settings"
 msgstr "Échantillon pour tester différents réglages de flexible"
 
 msgid "FlexTest Settings"
-msgstr "Réglages du Test de flexible"
+msgstr "Réglages du test de flexibilité"
 
 #. name of box generator
 #: boxes/generators/flex/flextest2.py
@@ -6025,7 +6025,7 @@ msgid "Piece for testing 2D flex settings"
 msgstr "Échantillon pour tester les réglages du flexible 2D"
 
 msgid "FlexTest2 Settings"
-msgstr "Réglages pour le Test de flexible 2"
+msgstr "Réglages du test de flexibilité 2"
 
 #. parameter name
 #: boxes/generators/flex/flextest2.py
@@ -6035,7 +6035,7 @@ msgstr "fw"
 #. help for parameter fw
 #: boxes/generators/flex/flextest2.py
 msgid "distance of flex cuts in multiples of thickness"
-msgstr "distance of flex cuts in multiples of thickness"
+msgstr "distance des découpes de zones flexibles en multiples de l'épaisseur"
 
 #. name of box generator
 #: boxes/generators/flex/folder.py
@@ -6045,10 +6045,10 @@ msgstr "Couverture"
 #. description of Folder
 #: boxes/generators/flex/folder.py
 msgid "Book cover with flex for the spine"
-msgstr "Couverure de livre avec un dos flexible"
+msgstr "Couverture de livre avec un dos flexible"
 
 msgid "Folder Settings"
-msgstr "Réglages de Couverture"
+msgstr "Réglages du classeur"
 
 #. parameter name
 #: boxes/generators/flex/folder.py
@@ -6066,7 +6066,7 @@ msgid "Box in the form of a heart"
 msgstr "Boîte en forme de cœur"
 
 msgid "HeartBox Settings"
-msgstr "Réglages de la Boîte Cœur"
+msgstr "Réglages de la boîte cœur"
 
 #. possible choice for top
 #: boxes/generators/flex/heart.py
@@ -6274,7 +6274,7 @@ msgstr ""
 "![Detail](static/samples/ShutterBox-2.jpg)\n"
 
 msgid "ShutterBox Settings"
-msgstr "Réglages de la Boîte à coulisse"
+msgstr "Réglages de la boîte à volet"
 
 #. help for parameter style
 #: boxes/generators/flex/shutterbox.py
@@ -6302,7 +6302,7 @@ msgid "Box various options for different stypes and lids"
 msgstr "Boîte avec plusieurs options de styles et de couvercles"
 
 msgid "UBox Settings"
-msgstr "Réglages de la Boîte « U »"
+msgstr "Réglages de la boîte en U"
 
 #. help for parameter radius
 #: boxes/generators/flex/ubox.py
@@ -8237,7 +8237,7 @@ msgid "Showing all edge types"
 msgstr "Montrer tous les types de bords"
 
 msgid "AllEdges Settings"
-msgstr "Réglages de Tous les bords"
+msgstr "Réglages de tous les bords"
 
 #. name of box generator
 #: boxes/generators/misc/beequeencage.py
@@ -9180,7 +9180,7 @@ msgid "A hook with a rectangular mouth to mount at the wall"
 msgstr "Un crochet à ouverture rectangulaire à fixer au mur"
 
 msgid "Hook Settings"
-msgstr "Réglages de Crochet"
+msgstr "Réglages du crochet"
 
 #. help for parameter width
 #: boxes/generators/misc/hooks.py
@@ -9772,7 +9772,7 @@ msgid "Rectangular organ pipe based on pipecalc"
 msgstr "Tuyau d'orgue rectangulaire basé sur pipecalc"
 
 msgid "OrganPipe Settings"
-msgstr "Réglages de Tuyau d'orgue"
+msgstr "Réglages du tuyau d'orgue"
 
 #. parameter name
 #: boxes/generators/misc/organpipe.py
@@ -9856,7 +9856,7 @@ msgstr ""
 #. parameter name
 #: boxes/generators/misc/organpipe.py
 msgid "cutup"
-msgstr "cutup"
+msgstr "découpe"
 
 #. help for parameter cutup
 #: boxes/generators/misc/organpipe.py
@@ -10013,7 +10013,7 @@ msgstr ""
 "Trucs pour des objets longs comme des perches à fixer à une autre perche"
 
 msgid "PoleHook Settings"
-msgstr "Réglages des Trucs avec des perches"
+msgstr "Réglages du crochet pour montant"
 
 #. help for parameter diameter
 #: boxes/generators/misc/polehook.py
@@ -10244,7 +10244,7 @@ msgstr ""
 "utilisant des coins arrondi en flex"
 
 msgid "Silverware Settings"
-msgstr "Réglages de l'Argenterie"
+msgstr "Réglages des couverts"
 
 #. parameter name
 #: boxes/generators/misc/silverwarebox.py
@@ -10264,7 +10264,7 @@ msgstr "Hauteur de poignée"
 #. help for parameter handleheight
 #: boxes/generators/misc/silverwarebox.py
 msgid "Height of the handle"
-msgstr "Hauteur de la poignée<KHeight of the handle"
+msgstr "Hauteur de la poignée"
 
 #. parameter name
 #: boxes/generators/misc/silverwarebox.py
@@ -10593,15 +10593,15 @@ msgstr "hauteur des nervures de renfort sur les flasques"
 #. name of box generator
 #: boxes/generators/misc/stachel.py
 msgid "Stachel"
-msgstr "Stachel"
+msgstr "Pointe (Stachel)"
 
 #. description of Stachel
 #: boxes/generators/misc/stachel.py
 msgid "Bass Recorder Endpin"
-msgstr "Accessoire pour flute basse"
+msgstr "Accessoire pour flûte basse"
 
 msgid "Stachel Settings"
-msgstr "Réglages de Stachel"
+msgstr "Réglages Stachel"
 
 #. parameter name
 #: boxes/generators/misc/stachel.py
@@ -10621,7 +10621,7 @@ msgstr "Diamètre de la broche"
 #. help for parameter polediameter
 #: boxes/generators/misc/stachel.py
 msgid "diameter if the pin in mm"
-msgstr "diamètre de la brche en mm"
+msgstr "diamètre de la broche en mm"
 
 #. parameter name
 #: boxes/generators/misc/stachel.py
@@ -10700,7 +10700,7 @@ msgstr ""
 "Tourné de 90°, il peut aussi servir à fabriquer un porte-bouteilles.\n"
 
 msgid "TrafficLight Settings"
-msgstr "Réglages des Feux de circulation"
+msgstr "Réglages du feu tricolore"
 
 #. parameter name
 #: boxes/generators/misc/trafficlight.py
@@ -10862,7 +10862,7 @@ msgstr "skadis"
 #. help for parameter width
 #: boxes/generators/misc/wallcaliperholder.py
 msgid "width of the long end"
-msgstr "Largeur dela partie longue"
+msgstr "Largeur de la partie longue"
 
 #. help for parameter height
 #: boxes/generators/misc/wallcaliperholder.py
@@ -10873,7 +10873,7 @@ msgid "Settings for plain WallEdges"
 msgstr "Réglages pour les WallEdges simples"
 
 msgid "Settings for SlatWallEdges"
-msgstr "Réglages généraux des Bords pour présentoir mural"
+msgstr "Réglages des bords présentoir mural"
 
 #. parameter name for SlatWall
 #: boxes/generators/misc/wallcaliperholder.py
@@ -10883,7 +10883,7 @@ msgstr "crochet bas"
 #. help for parameter bottom_hook
 #: boxes/generators/misc/wallcaliperholder.py
 msgid "\"spring\", \"stud\" or \"none\""
-msgstr "\"ressort\", \"clou\" or \"rien\""
+msgstr "\"ressort\", \"ergot\" ou \"aucun\""
 
 #. possible choice for bottom_hook
 #: boxes/generators/misc/wallcaliperholder.py
@@ -10893,7 +10893,7 @@ msgstr "crochet"
 #. possible choice for bottom_hook
 #: boxes/generators/misc/wallcaliperholder.py
 msgid "stud"
-msgstr "clou"
+msgstr "ergot"
 
 #. parameter name for SlatWall
 #: boxes/generators/misc/wallcaliperholder.py
@@ -11014,7 +11014,7 @@ msgstr "Réglages de WallChiselHolder"
 #. parameter name
 #: boxes/generators/misc/wallchiselholder.py
 msgid "tooldiameter"
-msgstr "diamètre_outil"
+msgstr "diamètre outil"
 
 #. help for parameter tooldiameter
 #: boxes/generators/misc/wallchiselholder.py
@@ -11879,7 +11879,7 @@ msgstr "Bouton concave"
 #. description of ConcaveKnob
 #: boxes/generators/part/concaveknob.py
 msgid "Round knob serrated outside for better gripping"
-msgstr "Bouton rond denté pour une meilleur prise en main"
+msgstr "Bouton rond denté pour une meilleure prise en main"
 
 #. long description of ConcaveKnob in markdown
 #: boxes/generators/part/concaveknob.py
@@ -11891,7 +11891,7 @@ msgstr ""
 "![Six fluted variant](static/samples/ConcaveKnob-2.jpg)\n"
 
 msgid "ConcaveKnob Settings"
-msgstr "Réglages du Bouton concave"
+msgstr "Réglages du bouton concave"
 
 #. help for parameter diameter
 #: boxes/generators/part/concaveknob.py
@@ -11911,7 +11911,7 @@ msgstr "Nombre de cannelures"
 #. help for parameter rounded
 #: boxes/generators/part/concaveknob.py
 msgid "Amount of circumference used for non convex parts"
-msgstr "pourcentage de la circonférence utilisé par les parties non convexes"
+msgstr "pourcentage de la circonférence utilisée par les parties non convexes"
 
 #. help for parameter angle
 #: boxes/generators/part/concaveknob.py
@@ -11967,7 +11967,7 @@ msgid "Gears"
 msgstr "Engrenages"
 
 msgid "Gears Settings"
-msgstr "Réglages des Engrenages"
+msgstr "Réglages des engrenages"
 
 #. parameter name
 #: boxes/generators/part/gear.py
@@ -12027,7 +12027,7 @@ msgstr "méplat 2"
 #. help for parameter dpercentage2
 #: boxes/generators/part/gear.py
 msgid "percent of the D section of shaft 1 (0 for same as shaft 1)"
-msgstr "pourcentage du méplat de l'arbre 2 (zéro pur le même que l'arbre 1)"
+msgstr "pourcentage du méplat de l'arbre 2 (zéro pour le même que l'arbre 1)"
 
 #. parameter name
 #: boxes/generators/part/gear.py
@@ -12047,7 +12047,7 @@ msgstr "angle de pression"
 #. help for parameter pressure_angle
 #: boxes/generators/part/gear.py
 msgid "angle of the teeth touching (in degrees)"
-msgstr "angle de contact des dents (en degé)"
+msgstr "angle de contact des dents (en degrés)"
 
 #. parameter name
 #: boxes/generators/part/gear.py
@@ -12067,10 +12067,10 @@ msgstr "Boîte d'engrenages"
 #. description of GearBox
 #: boxes/generators/part/gearbox.py
 msgid "Gearbox with multiple identical stages"
-msgstr "Boîte d'engrenanges avec plusieurs niveaux indentiques"
+msgstr "Boîte d'engrenages avec plusieurs niveaux identiques"
 
 msgid "GearBox Settings"
-msgstr "Réglages pour la Boîte d'engrenages"
+msgstr "Réglages de la boîte d'engrenages"
 
 #. help for parameter teeth1
 #: boxes/generators/part/gearbox.py
@@ -12166,7 +12166,7 @@ msgid "Simple L-Beam: two pieces joined with a right angle"
 msgstr "Dièdre simple : deux pièces jointes à angle droit"
 
 msgid "LBeam Settings"
-msgstr "Réglages du Dièdre en « L »"
+msgstr "Réglages du profil en L"
 
 #. name of box generator
 #: boxes/generators/part/linkage.py
@@ -12232,7 +12232,7 @@ msgid "Mounting bracket for a Nema motor"
 msgstr "Support de fixation pour un moteur Nema"
 
 msgid "NemaMount Settings"
-msgstr "Réglages du Montage Néma"
+msgstr "Réglages du support NEMA"
 
 #. name of box generator
 #: boxes/generators/part/planetary.py
@@ -12245,7 +12245,7 @@ msgid "Planetary Gear with possibly multiple identical stages"
 msgstr "Engrenage planétaire avec éventuellement plusieurs niveaux identiques"
 
 msgid "Planetary Settings"
-msgstr "Réglages du Planétaire"
+msgstr "Réglages du planétaire"
 
 #. parameter name
 #: boxes/generators/part/planetary.py
@@ -12255,7 +12255,7 @@ msgstr "dents soleil"
 #. help for parameter sunteeth
 #: boxes/generators/part/planetary.py
 msgid "number of teeth on sun gear"
-msgstr "nombre de dents sur l'engranage soleil"
+msgstr "nombre de dents sur l'engrenage soleil"
 
 #. parameter name
 #: boxes/generators/part/planetary.py
@@ -12275,7 +12275,7 @@ msgstr "planètes max"
 #. help for parameter maxplanets
 #: boxes/generators/part/planetary.py
 msgid "limit the number of planets (0 for as much as fit)"
-msgstr "Linite du nombre de planètes (0 pour autant que possible)"
+msgstr "Limite du nombre de planètes (0 pour autant que possible)"
 
 #. parameter name
 #: boxes/generators/part/planetary.py
@@ -12326,7 +12326,7 @@ msgstr ""
 "correct."
 
 msgid "Planetary2 Settings"
-msgstr "Réglages du Planétaire 2"
+msgstr "Réglages du planétaire 2"
 
 #. parameter name
 #: boxes/generators/part/planetary2.py
@@ -12502,7 +12502,7 @@ msgid "Timing belt pulleys for different profiles"
 msgstr "Poulies pour courroies dentées avec différents profils"
 
 msgid "Pulley Settings"
-msgstr "Réglages de Poulie"
+msgstr "Réglages de la poulie"
 
 #. parameter name
 #: boxes/generators/part/pulley.py
@@ -12540,7 +12540,7 @@ msgid "Simple wall with options for different edges"
 msgstr "Paroi simple avec options pour différents bords"
 
 msgid "RectangularWall Settings"
-msgstr "Réglages de la Paroi rectangulaire"
+msgstr "Réglages de la paroi rectangulaire"
 
 #. possible choice for bottom_edge
 #: boxes/generators/part/rectangularWall.py
@@ -12653,65 +12653,65 @@ msgid "edge type for left edge"
 msgstr "type de bord à gauche"
 
 msgid "Settings for rack (and pinion) edge"
-msgstr "Settings for rack (and pinion) edge"
+msgstr "Réglages du bord crémaillère (et pignon)"
 
 #. help for parameter angle
 #: boxes/generators/part/rectangularWall.py
 msgid "pressure angle"
-msgstr "pressure angle"
+msgstr "angle de pression"
 
 #. parameter name for Gear
 #: boxes/generators/part/rectangularWall.py
 msgid "clearance"
-msgstr "clearance"
+msgstr "jeu"
 
 #. parameter name for Gear
 #: boxes/generators/part/rectangularWall.py
 msgid "dimension"
-msgstr "dimension"
+msgstr "dimensions"
 
 #. help for parameter dimension
 #: boxes/generators/part/rectangularWall.py
 msgid "modulus of the gear (in mm)"
-msgstr "modulus of the gear (in mm)"
+msgstr "module de l'engrenage (en mm)"
 
 #. help for parameter profile_shift
 #: boxes/generators/part/rectangularWall.py
 msgid "Profile shift"
-msgstr "Profile shift"
+msgstr "Décalage de profil"
 
 msgid "Settings for GrippingEdge"
-msgstr "Settings for GrippingEdge"
+msgstr "Réglages du bord de préhension"
 
 #. help for parameter outset
 #: boxes/generators/part/rectangularWall.py
 msgid "extend outward the straight edge"
-msgstr "extend outward the straight edge"
+msgstr "prolonger le bord droit vers l'extérieur"
 
 #. help for parameter style
 #: boxes/generators/part/rectangularWall.py
 msgid "\"wave\" or \"bumps\""
-msgstr "\"wave\" or \"bumps\""
+msgstr "\"onde\" ou \"renflements\""
 
 #. possible choice for style
 #: boxes/generators/part/rectangularWall.py
 msgid "wave"
-msgstr "wave"
+msgstr "onde"
 
 #. possible choice for style
 #: boxes/generators/part/rectangularWall.py
 msgid "bumps"
-msgstr "bumps"
+msgstr "renflements"
 
 #. help for parameter depth
 #: boxes/generators/part/rectangularWall.py
 msgid "depth of the grooves"
-msgstr "depth of the grooves"
+msgstr "profondeur des rainures"
 
 #. name of box generator
 #: boxes/generators/part/rotary.py
 msgid "Rotary"
-msgstr "Rotary"
+msgstr "Rotatif"
 
 #. description of Rotary
 #: boxes/generators/part/rotary.py
@@ -12721,7 +12721,7 @@ msgstr ""
 "laser"
 
 msgid "Rotary Settings"
-msgstr "Réglages de Rotary"
+msgstr "Réglages du Rotary"
 
 #. help for parameter diameter
 #: boxes/generators/part/rotary.py
@@ -12736,12 +12736,12 @@ msgstr "épaisseur caoutchouc"
 #. help for parameter rubberthickness
 #: boxes/generators/part/rotary.py
 msgid "diameter of the strings of the O rings"
-msgstr "diamètre des « pneux » des joints toriques"
+msgstr "diamètre de section des joints toriques"
 
 #. help for parameter axle
 #: boxes/generators/part/rotary.py
 msgid "diameter of the axles"
-msgstr "diamètre des essieus"
+msgstr "diamètre des essieux"
 
 #. parameter name
 #: boxes/generators/part/rotary.py
@@ -12801,7 +12801,7 @@ msgstr ""
 "![Bottom view](static/samples/WavyKnob-2.jpg)\n"
 
 msgid "WavyKnob Settings"
-msgstr "Réglages du Bouton cannelé"
+msgstr "Réglages du bouton ondulé"
 
 #. parameter name
 #: boxes/generators/part/wavyknob.py
@@ -12811,7 +12811,7 @@ msgstr "angle cannelage"
 #. help for parameter serrationangle
 #: boxes/generators/part/wavyknob.py
 msgid "higher values for deeper serrations (degrees)"
-msgstr "Une valeur plus grande donne une cannelure plus profonde (degré)"
+msgstr "Une valeur plus grande donne une cannelure plus profonde (degrés)"
 
 #. name of box generator
 #: boxes/generators/part/zbeam.py
@@ -13080,7 +13080,7 @@ msgid "A Type tray variant to be used up right with sloped walls in front"
 msgstr "Un type de casier à poser debout avec des parois inclinées devant"
 
 msgid "BinTray Settings"
-msgstr "Réglages du casier à vrac"
+msgstr "Réglages du bac"
 
 #. name of box generator
 #: boxes/generators/shelves/bookholder.py
@@ -13396,7 +13396,7 @@ msgstr ""
 "côte"
 
 msgid "DiscRack Settings"
-msgstr "Réglages du Rangement à disques"
+msgstr "Réglages du rangement disques"
 
 #. parameter name
 #: boxes/generators/shelves/discrack.py
@@ -13529,12 +13529,12 @@ msgid "Shelf with slanted floors"
 msgstr "Étagère à fonds inclinés"
 
 msgid "DisplayShelf Settings"
-msgstr "Réglages de l'Étagère de présentation"
+msgstr "Réglages de l'étagère présentoir"
 
 #. help for parameter num
 #: boxes/generators/shelves/displayshelf.py
 msgid "number of shelves"
-msgstr "Nombre d'atges"
+msgstr "Nombre d'étagères"
 
 #. parameter name
 #: boxes/generators/shelves/displayshelf.py
@@ -13633,7 +13633,7 @@ msgid "Open magazine file"
 msgstr "Support de magazines ouvert"
 
 msgid "MagazineFile Settings"
-msgstr "Réglages de Porte-magazine"
+msgstr "Réglages du porte-revues"
 
 #. name of box generator
 #: boxes/generators/shelves/paintbox.py
@@ -13646,7 +13646,7 @@ msgid "Stackable storage for hobby paint or other things"
 msgstr "Rangement gerbable pour peinture de loisir ou autres objets"
 
 msgid "PaintStorage Settings"
-msgstr "Réglages du Rangement de pots"
+msgstr "Réglages du rangement peinture"
 
 #. parameter name
 #: boxes/generators/shelves/paintbox.py
@@ -13707,7 +13707,7 @@ msgstr "hex"
 #. help for parameter hexpattern
 #: boxes/generators/shelves/paintbox.py
 msgid "Use hexagonal arrangement for the holes instead of orthogonal"
-msgstr "Utiliser un arragement hexagonal pour les pots plutôt qu'à angle droit"
+msgstr "Utiliser un agencement hexagonal pour les pots plutôt qu'à angle droit"
 
 #. parameter name
 #: boxes/generators/shelves/paintbox.py
@@ -13833,7 +13833,7 @@ msgstr ""
 "\n"
 
 msgid "StorageRack Settings"
-msgstr "Réglages de l'Étagère de stockage"
+msgstr "Réglages du rack de rangement"
 
 #. help for parameter depth
 #: boxes/generators/shelves/storagerack.py
@@ -13856,7 +13856,7 @@ msgid "This is a simple shelf box."
 msgstr "C'est une simple boîte à étages."
 
 msgid "StorageShelf Settings"
-msgstr "Réglages de l'Étagère à tiroirs"
+msgstr "Réglages de l'étagère de rangement"
 
 #. parameter name
 #: boxes/generators/shelves/storageshelf.py
@@ -13889,7 +13889,7 @@ msgid "Honey Comb Style Wine Rack"
 msgstr "Étagère à bouteilles en nid d'abeille"
 
 msgid "WineRack Settings"
-msgstr "Réglages de l'Étagère à bouteilles"
+msgstr "Réglages du casier à bouteilles"
 
 #. help for parameter radius
 #: boxes/generators/shelves/winerack.py
@@ -13904,12 +13904,12 @@ msgstr "parois"
 #. help for parameter walls
 #: boxes/generators/shelves/winerack.py
 msgid "which of the honey comb walls to add"
-msgstr "quelle parois du nid d'abeille doit-on ajouter"
+msgstr "quelles parois du nid d'abeille doit-on ajouter"
 
 #. possible choice for walls
 #: boxes/generators/shelves/winerack.py
 msgid "minimal"
-msgstr "minimales"
+msgstr "minimaliste"
 
 #. possible choice for walls
 #: boxes/generators/shelves/winerack.py
@@ -14056,7 +14056,7 @@ msgstr ""
 "parties qui glissent l’une sur l’autre pour réduire les frottements.\n"
 
 msgid "LaserClamp Settings"
-msgstr "Réglages de Serrage pour laser"
+msgstr "Réglages du serre-joint laser"
 
 #. parameter name
 #: boxes/generators/tool/laserclamp.py
@@ -14091,7 +14091,7 @@ msgstr "Château"
 #. description of Castle
 #: boxes/generators/toy/castle.py
 msgid "Castle tower with two walls"
-msgstr "Donjon avec deux murs"
+msgstr "Donjon avec deux parois"
 
 #. long description of Castle in markdown
 #: boxes/generators/toy/castle.py
@@ -14107,7 +14107,7 @@ msgstr ""
 "configurations."
 
 msgid "Castle Settings"
-msgstr "Réglages de Château"
+msgstr "Réglages du château"
 
 #. name of box generator
 #: boxes/generators/toy/kamishibai.py
@@ -14655,7 +14655,7 @@ msgstr ""
 "\n"
 
 msgid "RoyalGame Settings"
-msgstr "Réglages du Jeau Royal"
+msgstr "Réglages du jeu royal"
 
 #. name of box generator
 #: boxes/generators/tray/typetray.py
@@ -14663,7 +14663,7 @@ msgid "TypeTray"
 msgstr "Tiroir cloisonné"
 
 msgid "TypeTray Settings"
-msgstr "Réglages du Tiroir cloisonné"
+msgstr "Réglages du tiroir à compartiments"
 
 #. help for parameter back_height
 #: boxes/generators/tray/typetray.py
@@ -14693,7 +14693,7 @@ msgstr "largeur poignée"
 #. help for parameter gripwidth
 #: boxes/generators/tray/typetray.py
 msgid "width of th grip hole in mm (zero for no hole)"
-msgstr "largeur du trou-pignée en mm (zéro pour aucun trou)"
+msgstr "largeur du trou-poignée en mm (zéro pour aucun trou)"
 
 #. help for parameter handle
 #: boxes/generators/tray/typetray.py
@@ -15065,7 +15065,7 @@ msgid "![Multiple DrillBoxes](static/samples/DrillBoxes.jpg) "
 msgstr "![Multiple DrillBoxes](static/samples/DrillBoxes.jpg) "
 
 msgid "DrillBox Settings"
-msgstr "Réglages de Boîte à forets"
+msgstr "Réglages de la boîte à forets"
 
 #. help for parameter holes
 #: boxes/generators/tray/drillbox.py
@@ -15799,7 +15799,7 @@ msgstr ""
 "    "
 
 msgid "TrayInsert Settings"
-msgstr "Réglages du Séparateur pour tiroir"
+msgstr "Réglages de l'insert de tiroir"
 
 #. help for parameter x
 #: boxes/generators/tray/trayinsert.py
