@@ -96,28 +96,22 @@ function _syncSlideMeIcon() {
    stops touching the field so manual edits are never overwritten.
    No-op on generators that don't have these fields. */
 
-function _displayResourceName(stem) {
-    if (!stem) return '';
-    return stem.replace(/[-_]/g, ' ').replace(/\S+/g, w => w[0].toUpperCase() + w.slice(1).toLowerCase());
-}
-
 function _updateAutoLabel() {
     const textField = document.getElementById('Text_text');
     const autoCheckbox = document.getElementById('Auto_label');
     if (!textField || (autoCheckbox && !autoCheckbox.checked)) return;
-    const selValue = (id) => {
+    // The drop-downs show the translated names of the artwork: use them as they are.
+    const selName = (id) => {
         const el = document.getElementById(id);
-        return (el && el.value && el.value !== 'none') ? el.value : '';
+        if (!el || !el.value || el.value === 'none' || !el.selectedOptions.length) return '';
+        return el.selectedOptions[0].textContent.trim();
     };
-    const characterName = _displayResourceName(selValue('Character_resource'));
-    const petNames = ['Pet_resource', 'Pet2_resource']
-        .map(selValue)
-        .filter(Boolean)
-        .map(_displayResourceName);
-    let label = '';
-    if (characterName && petNames.length) label = `${characterName} with ${petNames.join(' and ')}`;
-    else if (characterName) label = characterName;
-    else if (petNames.length) label = petNames.join(' and ');
+    const characterName = selName('Character_resource');
+    const petNames = ['Pet_resource', 'Pet2_resource'].map(selName).filter(Boolean);
+    let pets = petNames[0] || '';
+    if (petNames.length === 2) pets = bxT('{first} and {second}', {first: petNames[0], second: petNames[1]});
+    let label = characterName || pets;
+    if (characterName && pets) label = bxT('{character} with {pets}', {character: characterName, pets: pets});
     textField.value = label;
 }
 

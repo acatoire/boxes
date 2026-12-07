@@ -1,6 +1,7 @@
 """MiniatureWorkshop: technical lines, game scale, generated base tab."""
 from __future__ import annotations
 
+import json
 import random
 import re
 from pathlib import Path
@@ -11,6 +12,7 @@ import boxes.generators.miniature as miniature
 from boxes.Color import Color
 from boxes.generators.miniature import svgscan
 from boxes.generators.miniature.svgimport import load_svg_piece
+from boxes.settings.resource_settings import NAMES_FILE, discover_resources
 
 EXAMPLES = Path(__file__).resolve().parent.parent / "documentation" / "src" / "miniature"
 ERROR_STROKE = 'stroke="rgb(128,0,255)"'
@@ -188,3 +190,27 @@ def test_page_gets_the_colors_of_the_color_module() -> None:
     assert technical["ground"] == Color.TECH_GROUND_HEX
     assert [(s["length"], s["color"]) for s in technical["scales"]] == [  # type: ignore[union-attr, index]
         (0.1, "#ff8a00"), (0.5, "#ff9400"), (1.0, "#ff9e00"), (2.0, "#ffa800")]
+
+
+@pytest.mark.parametrize("folder", [miniature.CHARACTER_DIR, miniature.PET_DIR, miniature.BASE_DIR])
+def test_every_artwork_has_a_name_in_its_dictionary(folder: Path) -> None:
+    """``python scripts/resource_names.py`` keeps names.json in step with the files."""
+    names = json.loads((Path(folder) / NAMES_FILE).read_text(encoding="utf-8"))
+    assert set(names) == set(discover_resources(folder))
+    assert all(names.values())
+
+
+def test_drop_downs_show_the_names_of_the_dictionary() -> None:
+    box = miniature.MiniatureWorkshop()
+    action = next(a for a in box.argparser._actions if a.dest == "Character_resource")
+    assert action.choice_labels["forset-druid"] == "Forest Druid"  # type: ignore[attr-defined]
+    assert set(action.choice_labels) == set(action.choices or [])  # type: ignore[attr-defined]
+
+
+def test_caption_uses_translated_names() -> None:
+    french = {"Dwarf Cleric": "Clerc nain", "Rat": "Rat", "Crow": "Corbeau",
+              miniature.CAPTION_WITH: "{character} avec {pets}", miniature.CAPTION_AND: "{first} et {second}"}
+    assert miniature._compose_label("dwarf-cleric", "rat", "crow") == "Dwarf Cleric\nwith Rat and Crow"
+    assert miniature._compose_label("dwarf-cleric", "rat", "crow", lambda s: french.get(s, s)) == "Clerc nain\navec Rat et Corbeau"
+    assert miniature._compose_label("dwarf-cleric", "none", None) == "Dwarf Cleric"
+    assert miniature._compose_label(None, "rat", "none") == "Rat"

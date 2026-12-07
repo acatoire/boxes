@@ -7,7 +7,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: PACKAGE VERSION\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-07 14:43+0100\n"
+"POT-Creation-Date: 2026-12-07 14:49+0100\n"
 "PO-Revision-Date: 2019-08-23 19:42+0200\n"
 "Last-Translator: Florian Festi <florian@festi.info>\n"
 "Language-Team: English\n"
@@ -7392,127 +7392,127 @@ msgstr ""
 
 #. possible choice for resource
 #: boxes/generators/miniature.py
-msgid "dragon"
+msgid "Dragon"
 msgstr ""
 
 #. possible choice for resource
 #: boxes/generators/miniature.py
-msgid "dwarf-cleric"
+msgid "Dwarf Cleric"
 msgstr ""
 
 #. possible choice for resource
 #: boxes/generators/miniature.py
-msgid "dwarf-cleric-noclip"
+msgid "Dwarf Cleric (No Tab)"
 msgstr ""
 
 #. possible choice for resource
 #: boxes/generators/miniature.py
-msgid "elf-ranger"
+msgid "Elf Ranger"
 msgstr ""
 
 #. possible choice for resource
 #: boxes/generators/miniature.py
-msgid "forset-druid"
+msgid "Forest Druid"
 msgstr ""
 
 #. possible choice for resource
 #: boxes/generators/miniature.py
-msgid "gallowsman"
+msgid "Gallowsman"
 msgstr ""
 
 #. possible choice for resource
 #: boxes/generators/miniature.py
-msgid "gobelin-chaman"
+msgid "Goblin Shaman"
 msgstr ""
 
 #. possible choice for resource
 #: boxes/generators/miniature.py
-msgid "gobelin-grunt"
+msgid "Goblin Grunt"
 msgstr ""
 
 #. possible choice for resource
 #: boxes/generators/miniature.py
-msgid "gobelin-merchand"
+msgid "Goblin Merchant"
 msgstr ""
 
 #. possible choice for resource
 #: boxes/generators/miniature.py
-msgid "gobelin-queen"
+msgid "Goblin Queen"
+msgstr ""
+
+#. possible choice for resource
+#: boxes/generators/miniature.py boxes/scripts/pages/miniature_lines.py:42
+msgid "Kobold"
 msgstr ""
 
 #. possible choice for resource
 #: boxes/generators/miniature.py
-msgid "kobold"
+msgid "Kobold Porter"
 msgstr ""
 
 #. possible choice for resource
 #: boxes/generators/miniature.py
-msgid "kobold-packed"
+msgid "Kobold Warrior"
 msgstr ""
 
 #. possible choice for resource
 #: boxes/generators/miniature.py
-msgid "kobold-warrior"
+msgid "Mushroom Wizard"
 msgstr ""
 
 #. possible choice for resource
 #: boxes/generators/miniature.py
-msgid "mushroom-wizard"
+msgid "Orc Warrior"
 msgstr ""
 
 #. possible choice for resource
 #: boxes/generators/miniature.py
-msgid "orc-warior"
+msgid "Orc Warlock"
+msgstr ""
+
+#. possible choice for resource
+#: boxes/generators/miniature.py boxes/scripts/pages/miniature_lines.py:56
+msgid "Owlbear"
 msgstr ""
 
 #. possible choice for resource
 #: boxes/generators/miniature.py
-msgid "ork-warlock"
+msgid "Dragonborn Paladin"
 msgstr ""
 
 #. possible choice for resource
 #: boxes/generators/miniature.py
-msgid "owlbear"
+msgid "Road Captain"
 msgstr ""
 
 #. possible choice for resource
 #: boxes/generators/miniature.py
-msgid "paladin-dragonborn"
+msgid "Crystal Slime"
 msgstr ""
 
 #. possible choice for resource
 #: boxes/generators/miniature.py
-msgid "road-captain"
+msgid "Human Soldier"
 msgstr ""
 
 #. possible choice for resource
 #: boxes/generators/miniature.py
-msgid "slime-crystal"
+msgid "Test Dwarf"
 msgstr ""
 
 #. possible choice for resource
 #: boxes/generators/miniature.py
-msgid "soldier-human"
+msgid "Test Human"
 msgstr ""
 
 #. possible choice for resource
 #: boxes/generators/miniature.py
-msgid "test-dwarf"
+msgid "Tiefling Warlock"
 msgstr ""
 
 #. possible choice for resource
 #: boxes/generators/miniature.py
-msgid "test-human"
-msgstr ""
-
-#. possible choice for resource
-#: boxes/generators/miniature.py
-msgid "tiefling-warlock"
-msgstr ""
-
-#. possible choice for resource
-#: boxes/generators/miniature.py
-msgid "treant"
+msgid "Treant"
 msgstr ""
 
 msgid "Pet Settings"
@@ -7525,82 +7525,82 @@ msgstr ""
 
 #. possible choice for resource
 #: boxes/generators/miniature.py
-msgid "badger-mini"
+msgid "Mini Badger"
 msgstr ""
 
 #. possible choice for resource
 #: boxes/generators/miniature.py
-msgid "barrel"
+msgid "Barrel"
 msgstr ""
 
 #. possible choice for resource
 #: boxes/generators/miniature.py
-msgid "bug"
+msgid "Bug"
 msgstr ""
 
 #. possible choice for resource
 #: boxes/generators/miniature.py
-msgid "crow"
+msgid "Crow"
 msgstr ""
 
 #. possible choice for resource
 #: boxes/generators/miniature.py
-msgid "deamon-mini"
+msgid "Mini Demon"
 msgstr ""
 
 #. possible choice for resource
 #: boxes/generators/miniature.py
-msgid "deer"
+msgid "Deer"
 msgstr ""
 
 #. possible choice for resource
 #: boxes/generators/miniature.py
-msgid "dragon-mini"
+msgid "Mini Dragon"
 msgstr ""
 
 #. possible choice for resource
 #: boxes/generators/miniature.py
-msgid "gold-left"
+msgid "Treasure (Left)"
 msgstr ""
 
 #. possible choice for resource
 #: boxes/generators/miniature.py
-msgid "gold-right"
+msgid "Treasure (Right)"
 msgstr ""
 
 #. possible choice for resource
 #: boxes/generators/miniature.py
-msgid "lezard-armor"
+msgid "Armored Lizard"
 msgstr ""
 
 #. possible choice for resource
 #: boxes/generators/miniature.py
-msgid "rabbit"
+msgid "Rabbit"
 msgstr ""
 
 #. possible choice for resource
 #: boxes/generators/miniature.py
-msgid "rat"
+msgid "Rat"
 msgstr ""
 
 #. possible choice for resource
 #: boxes/generators/miniature.py
-msgid "skulls"
+msgid "Skulls"
 msgstr ""
 
 #. possible choice for resource
 #: boxes/generators/miniature.py
-msgid "sword-skull"
+msgid "Sword in Skulls"
 msgstr ""
 
 #. possible choice for resource
 #: boxes/generators/miniature.py
-msgid "test-pet"
+msgid "Test Pet"
 msgstr ""
 
 #. possible choice for resource
 #: boxes/generators/miniature.py
-msgid "wolf-mini"
+msgid "Mini Wolf"
 msgstr ""
 
 msgid "Second pet Settings"
@@ -7621,22 +7621,22 @@ msgstr ""
 
 #. possible choice for resource
 #: boxes/generators/miniature.py
-msgid "dirth-plates"
+msgid "Dirt and Slabs"
 msgstr ""
 
 #. possible choice for resource
 #: boxes/generators/miniature.py
-msgid "dongeon"
+msgid "Dungeon"
 msgstr ""
 
 #. possible choice for resource
 #: boxes/generators/miniature.py
-msgid "skull"
+msgid "Skull"
 msgstr ""
 
 #. possible choice for resource
 #: boxes/generators/miniature.py
-msgid "wood"
+msgid "Wood"
 msgstr ""
 
 #. help for parameter height
@@ -15469,12 +15469,18 @@ msgstr ""
 msgid "At the 28 mm scale this miniature will be {height} mm tall."
 msgstr ""
 
-#: boxes/scripts/pages/miniature_lines.py:41
-msgid "Fantasy species"
+#: boxes/scripts/pages/js_strings.py:45
+#, python-brace-format
+msgid "{character} with {pets}"
 msgstr ""
 
-#: boxes/scripts/pages/miniature_lines.py:42
-msgid "Kobold"
+#: boxes/scripts/pages/js_strings.py:46
+#, python-brace-format
+msgid "{first} and {second}"
+msgstr ""
+
+#: boxes/scripts/pages/miniature_lines.py:41
+msgid "Fantasy species"
 msgstr ""
 
 #: boxes/scripts/pages/miniature_lines.py:43
@@ -15523,10 +15529,6 @@ msgstr ""
 
 #: boxes/scripts/pages/miniature_lines.py:55
 msgid "Horse (to the shoulder)"
-msgstr ""
-
-#: boxes/scripts/pages/miniature_lines.py:56
-msgid "Owlbear"
 msgstr ""
 
 #: boxes/scripts/pages/miniature_lines.py:57

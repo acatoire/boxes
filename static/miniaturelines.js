@@ -370,11 +370,29 @@
         return new XMLSerializer().serializeToString(out);
     }
 
-    function download() {
+    async function download() {
         const text = output();
         if (!text) return;
         const s = state;
         const blob = new Blob([text], {type: 'image/svg+xml'});
+        // Where the browser can (Chrome, Edge), ask where to save: picking the
+        // original file replaces it, instead of a download named "name (1).svg".
+        if (window.showSaveFilePicker) {
+            try {
+                const handle = await window.showSaveFilePicker({
+                    id: 'miniature-artwork',
+                    suggestedName: s.filename,
+                    types: [{description: 'SVG', accept: {'image/svg+xml': ['.svg']}}],
+                });
+                const writable = await handle.createWritable();
+                await writable.write(blob);
+                await writable.close();
+                return;
+            } catch (error) {
+                if (error.name === 'AbortError') return;   // dialog cancelled
+                // anything else: fall back to a plain download
+            }
+        }
         const link = document.createElement('a');
         link.href = URL.createObjectURL(blob);
         link.download = s.filename;

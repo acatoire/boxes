@@ -1,6 +1,7 @@
 """Smoke tests: every web UI page renders through the WSGI app."""
 from __future__ import annotations
 
+import re
 from typing import Any
 
 import pytest
@@ -181,3 +182,13 @@ def test_miniature_lines_page_offers_the_workshop_artwork(server: BServer) -> No
 def test_miniature_lines_artwork_stays_in_its_folders(server: BServer, reference: str) -> None:
     status, _, body = _get(server, "/miniaturelines", "art=" + reference)
     assert status == "404 Not Found" and body == b"Unknown artwork"
+
+
+def test_artwork_names_are_translated(server: BServer) -> None:
+    """Names of the artwork come from the names.json dictionaries and are translated."""
+    page = _get(server, "/miniaturelines", "language=fr")[2].decode()
+    assert '<option value="character/dwarf-cleric">Clerc nain</option>' in page
+    form = _get(server, "/MiniatureWorkshop", "language=fr")[2].decode()
+    assert re.search(r'<option value="forset-druid"[^>]*>Druide de la forêt</option>', form)
+    english = _get(server, "/MiniatureWorkshop", "language=en")[2].decode()
+    assert re.search(r'<option value="forset-druid"[^>]*>Forest Druid</option>', english)

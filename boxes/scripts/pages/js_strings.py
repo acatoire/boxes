@@ -41,4 +41,7 @@ JS_MSGIDS: tuple[str, ...] = (
     N_("Could not save in this browser (storage not available)."),
     N_("This file is not a valid svg file."),
     N_("At the 28 mm scale this miniature will be {height} mm tall."),
+    # Caption of the Miniature Workshop (also used by the generator itself).
+    N_("{character} with {pets}"),
+    N_("{first} and {second}"),
 )

@@ -18,13 +18,14 @@ from __future__ import annotations
 import pathlib
 from dataclasses import dataclass, replace
 from types import SimpleNamespace
+from collections.abc import Callable
 from typing import Protocol, cast
 
 from boxes import Boxes, Color, FloatStepper, boolarg
 from boxes.drawing import Context
 from boxes.i18n import N_
 from boxes.settings.font_settings import FontSettings
-from boxes.settings.resource_settings import NONE_CHOICE, ResourceSettings, resource_path
+from boxes.settings.resource_settings import NONE_CHOICE, ResourceSettings, resource_name, resource_path
 from boxes.settings.text_settings import TextSettings, draw_text_block, measure_text_block
 
 from .svgimport import SvgPiece, draw_piece, load_svg_piece, ops_bbox
@@ -135,22 +136,30 @@ class PieceDimensions(Protocol):
     height: float
 
 
-def _display_name(resource_stem: str) -> str:
-    """Turn a resource file stem (e.g. "gobelin-queen") into a display name
-    (e.g. "Gobelin Queen")."""
-    return resource_stem.replace("-", " ").replace("_", " ").title()
+# Caption patterns, translated like the names (msgids listed in scripts/pages/js_strings.py
+# because the web page builds the same caption).
+CAPTION_WITH = "{character} with {pets}"
+CAPTION_AND = "{first} and {second}"
 
 
-def _compose_label(character: str | None, pet1: str | None, pet2: str | None) -> str:
+def _identity(text: str) -> str:
+    return text
+
+
+def _compose_label(character: str | None, pet1: str | None, pet2: str | None,
+                   translate: Callable[[str], str] = _identity) -> str:
     """Build "Character with Pet1 and Pet2" (or a subset of that) from raw
-    resource names -- "" / "none" entries are skipped."""
-    character_name = _display_name(character) if character and character != NONE_CHOICE else None
-    pet_names = [_display_name(r) for r in (pet1, pet2) if r and r != NONE_CHOICE and r is not None]
-    if character_name and pet_names:
-        return f"{character_name}\nwith {' and '.join(pet_names)}"
-    if character_name:
-        return character_name
-    return " and ".join(pet_names)
+    resource names -- "" / "none" entries are skipped. Names come from the
+    ``names.json`` dictionaries and go through *translate*."""
+    character_name = translate(resource_name(CHARACTER_DIR, character)) if character and character != NONE_CHOICE else None
+    pet_names = [translate(resource_name(PET_DIR, r)) for r in (pet1, pet2) if r and r != NONE_CHOICE]
+    pets = pet_names[0] if pet_names else ""
+    if len(pet_names) == 2:
+        pets = translate(CAPTION_AND).format(first=pet_names[0], second=pet_names[1])
+    if character_name and pets:
+        # The pets go on a second, smaller line.
+        return translate(CAPTION_WITH).format(character=character_name + "\n", pets=pets).replace("\n ", "\n")
+    return character_name or pets
 
 
 def _draw_hole(
@@ -406,7 +415,8 @@ class MiniatureWorkshop(Boxes):
     def _default_label(self) -> str:
         """Auto-generate a caption from the selected character/pet names,
         e.g. "Dragon with Deer" or "Dragon with Deer and Barrel"."""
-        return _compose_label(self.Character_resource, self.Pet_resource, self.Pet2_resource)
+        return _compose_label(self.Character_resource, self.Pet_resource, self.Pet2_resource,
+                              self.translations.gettext)
 
     # Margin between the outer cut border and every other piece [mm].
     OUTER_BORDER_MARGIN = 5.0

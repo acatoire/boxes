@@ -176,7 +176,9 @@ adds both lines without a drawing tool. The file stays in your browser.
    choose) with the right length, writes that length next to it, and tells how
    tall the miniature will be at the 28 mm scale.
 5. Download the svg and put it in ``boxes/generators/miniature/fantasy/``
-   (``character`` or ``pet``).
+   (``character`` or ``pet``). Chrome and Edge ask where to save it: pick the
+   original file to replace it. Other browsers download it under the same
+   name, and add ``(1)`` when a file of that name is already there.
 
 A file made this way can be opened again in the page to adjust its lines.
 
@@ -214,3 +216,17 @@ are slightly off (answer ``q`` to skip). The report has two tables:
 
 Then open the generator, pick the file and turn on *Show technical lines* to
 see the lines over the result.
+
+Names of the artwork
+--------------------
+
+Each artwork folder has a ``names.json`` dictionary giving the English name
+of every file, shown in the drop-downs and in the caption instead of the file
+name::
+
+    {"dwarf-cleric": "Dwarf Cleric", "forset-druid": "Forest Druid"}
+
+After adding a file, run ``python scripts/resource_names.py``: it adds the new
+file with a name guessed from the file name. Correct that name by hand if
+needed. The English names are then translated like every other text of the
+application (``po/*.po``, see the translation workflow).

@@ -32,7 +32,7 @@
 {% for group, entries in artwork %}
           <optgroup label="{{ _(group) }}">
 {% for entry in entries %}
-            <option value="{{ entry.ref }}"{% if entry.done %} data-done="1"{% endif %}>{% if entry.done %}✓ {% endif %}{{ entry.label }}</option>
+            <option value="{{ entry.ref }}"{% if entry.done %} data-done="1"{% endif %}>{% if entry.done %}✓ {% endif %}{{ _(entry.label) }}</option>
 {% endfor %}
           </optgroup>
 {% endfor %}

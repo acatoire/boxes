@@ -25,9 +25,9 @@ from pathlib import Path
 from urllib.parse import parse_qs
 
 from boxes.Color import Color
-from boxes.generators.miniature import CHARACTER_DIR, EYE_HEIGHT, PET_DIR, SCALES, _display_name
+from boxes.generators.miniature import CHARACTER_DIR, EYE_HEIGHT, PET_DIR, SCALES
 from boxes.i18n import N_
-from boxes.settings.resource_settings import discover_resources, resource_path
+from boxes.settings.resource_settings import discover_resources, resource_names, resource_path
 from boxes.scripts.pages.base import HTML_HEADERS
 from boxes.scripts.pages.header import TouchHeaderMixin
 
@@ -99,10 +99,11 @@ def artwork_groups() -> list[tuple[str, list[dict[str, object]]]]:
     groups: list[tuple[str, list[dict[str, object]]]] = []
     for kind, (title, folder) in ARTWORK_FOLDERS.items():
         entries: list[dict[str, object]] = []
+        names = resource_names(folder)
         for name in discover_resources(folder):
             path = resource_path(folder, name)
             text = path.read_text(encoding="utf-8", errors="replace").lower() if path else ""
-            entries.append({"ref": f"{kind}/{name}", "label": _display_name(name),
+            entries.append({"ref": f"{kind}/{name}", "label": names[name],
                             "done": Color.TECH_GROUND_HEX in text})
         groups.append((title, entries))
     return groups

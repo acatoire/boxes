@@ -7,7 +7,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: PACKAGE VERSION\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-07 14:43+0100\n"
+"POT-Creation-Date: 2026-12-07 14:49+0100\n"
 "PO-Revision-Date: 2019-08-23 19:42+0200\n"
 "Last-Translator: Florian Festi <florian@festi.info>\n"
 "Language-Team: Deutsch\n"
@@ -7397,127 +7397,127 @@ msgstr ""
 
 #. possible choice for resource
 #: boxes/generators/miniature.py
-msgid "dragon"
+msgid "Dragon"
 msgstr ""
 
 #. possible choice for resource
 #: boxes/generators/miniature.py
-msgid "dwarf-cleric"
+msgid "Dwarf Cleric"
 msgstr ""
 
 #. possible choice for resource
 #: boxes/generators/miniature.py
-msgid "dwarf-cleric-noclip"
+msgid "Dwarf Cleric (No Tab)"
 msgstr ""
 
 #. possible choice for resource
 #: boxes/generators/miniature.py
-msgid "elf-ranger"
-msgstr "Elfen-Waldläufer"
-
-#. possible choice for resource
-#: boxes/generators/miniature.py
-msgid "forset-druid"
+msgid "Elf Ranger"
 msgstr ""
 
 #. possible choice for resource
 #: boxes/generators/miniature.py
-msgid "gallowsman"
+msgid "Forest Druid"
 msgstr ""
 
 #. possible choice for resource
 #: boxes/generators/miniature.py
-msgid "gobelin-chaman"
+msgid "Gallowsman"
 msgstr ""
 
 #. possible choice for resource
 #: boxes/generators/miniature.py
-msgid "gobelin-grunt"
+msgid "Goblin Shaman"
 msgstr ""
 
 #. possible choice for resource
 #: boxes/generators/miniature.py
-msgid "gobelin-merchand"
+msgid "Goblin Grunt"
 msgstr ""
 
 #. possible choice for resource
 #: boxes/generators/miniature.py
-msgid "gobelin-queen"
+msgid "Goblin Merchant"
 msgstr ""
 
 #. possible choice for resource
 #: boxes/generators/miniature.py
-msgid "kobold"
+msgid "Goblin Queen"
+msgstr ""
+
+#. possible choice for resource
+#: boxes/generators/miniature.py boxes/scripts/pages/miniature_lines.py:42
+msgid "Kobold"
+msgstr "Kobold"
+
+#. possible choice for resource
+#: boxes/generators/miniature.py
+msgid "Kobold Porter"
 msgstr ""
 
 #. possible choice for resource
 #: boxes/generators/miniature.py
-msgid "kobold-packed"
+msgid "Kobold Warrior"
 msgstr ""
 
 #. possible choice for resource
 #: boxes/generators/miniature.py
-msgid "kobold-warrior"
+msgid "Mushroom Wizard"
 msgstr ""
 
 #. possible choice for resource
 #: boxes/generators/miniature.py
-msgid "mushroom-wizard"
+msgid "Orc Warrior"
 msgstr ""
 
 #. possible choice for resource
 #: boxes/generators/miniature.py
-msgid "orc-warior"
+msgid "Orc Warlock"
+msgstr ""
+
+#. possible choice for resource
+#: boxes/generators/miniature.py boxes/scripts/pages/miniature_lines.py:56
+msgid "Owlbear"
+msgstr "Eulenbär"
+
+#. possible choice for resource
+#: boxes/generators/miniature.py
+msgid "Dragonborn Paladin"
 msgstr ""
 
 #. possible choice for resource
 #: boxes/generators/miniature.py
-msgid "ork-warlock"
+msgid "Road Captain"
 msgstr ""
 
 #. possible choice for resource
 #: boxes/generators/miniature.py
-msgid "owlbear"
+msgid "Crystal Slime"
 msgstr ""
 
 #. possible choice for resource
 #: boxes/generators/miniature.py
-msgid "paladin-dragonborn"
+msgid "Human Soldier"
 msgstr ""
 
 #. possible choice for resource
 #: boxes/generators/miniature.py
-msgid "road-captain"
+msgid "Test Dwarf"
 msgstr ""
 
 #. possible choice for resource
 #: boxes/generators/miniature.py
-msgid "slime-crystal"
+msgid "Test Human"
 msgstr ""
 
 #. possible choice for resource
 #: boxes/generators/miniature.py
-msgid "soldier-human"
+msgid "Tiefling Warlock"
 msgstr ""
 
 #. possible choice for resource
 #: boxes/generators/miniature.py
-msgid "test-dwarf"
-msgstr ""
-
-#. possible choice for resource
-#: boxes/generators/miniature.py
-msgid "test-human"
-msgstr ""
-
-#. possible choice for resource
-#: boxes/generators/miniature.py
-msgid "tiefling-warlock"
-msgstr ""
-
-#. possible choice for resource
-#: boxes/generators/miniature.py
-msgid "treant"
+msgid "Treant"
 msgstr ""
 
 msgid "Pet Settings"
@@ -7530,82 +7530,82 @@ msgstr ""
 
 #. possible choice for resource
 #: boxes/generators/miniature.py
-msgid "badger-mini"
+msgid "Mini Badger"
 msgstr ""
 
 #. possible choice for resource
 #: boxes/generators/miniature.py
-msgid "barrel"
+msgid "Barrel"
 msgstr ""
 
 #. possible choice for resource
 #: boxes/generators/miniature.py
-msgid "bug"
-msgstr "Käfer"
-
-#. possible choice for resource
-#: boxes/generators/miniature.py
-msgid "crow"
+msgid "Bug"
 msgstr ""
 
 #. possible choice for resource
 #: boxes/generators/miniature.py
-msgid "deamon-mini"
+msgid "Crow"
 msgstr ""
 
 #. possible choice for resource
 #: boxes/generators/miniature.py
-msgid "deer"
+msgid "Mini Demon"
 msgstr ""
 
 #. possible choice for resource
 #: boxes/generators/miniature.py
-msgid "dragon-mini"
+msgid "Deer"
 msgstr ""
 
 #. possible choice for resource
 #: boxes/generators/miniature.py
-msgid "gold-left"
-msgstr "Gold links"
-
-#. possible choice for resource
-#: boxes/generators/miniature.py
-msgid "gold-right"
-msgstr "Gold rechts"
-
-#. possible choice for resource
-#: boxes/generators/miniature.py
-msgid "lezard-armor"
+msgid "Mini Dragon"
 msgstr ""
 
 #. possible choice for resource
 #: boxes/generators/miniature.py
-msgid "rabbit"
+msgid "Treasure (Left)"
 msgstr ""
 
 #. possible choice for resource
 #: boxes/generators/miniature.py
-msgid "rat"
-msgstr "Ratte"
-
-#. possible choice for resource
-#: boxes/generators/miniature.py
-msgid "skulls"
+msgid "Treasure (Right)"
 msgstr ""
 
 #. possible choice for resource
 #: boxes/generators/miniature.py
-msgid "sword-skull"
+msgid "Armored Lizard"
 msgstr ""
 
 #. possible choice for resource
 #: boxes/generators/miniature.py
-msgid "test-pet"
+msgid "Rabbit"
 msgstr ""
 
 #. possible choice for resource
 #: boxes/generators/miniature.py
-msgid "wolf-mini"
+msgid "Rat"
+msgstr ""
+
+#. possible choice for resource
+#: boxes/generators/miniature.py
+msgid "Skulls"
+msgstr ""
+
+#. possible choice for resource
+#: boxes/generators/miniature.py
+msgid "Sword in Skulls"
+msgstr ""
+
+#. possible choice for resource
+#: boxes/generators/miniature.py
+msgid "Test Pet"
+msgstr ""
+
+#. possible choice for resource
+#: boxes/generators/miniature.py
+msgid "Mini Wolf"
 msgstr ""
 
 msgid "Second pet Settings"
@@ -7626,22 +7626,22 @@ msgstr ""
 
 #. possible choice for resource
 #: boxes/generators/miniature.py
-msgid "dirth-plates"
+msgid "Dirt and Slabs"
 msgstr ""
 
 #. possible choice for resource
 #: boxes/generators/miniature.py
-msgid "dongeon"
+msgid "Dungeon"
 msgstr ""
 
 #. possible choice for resource
 #: boxes/generators/miniature.py
-msgid "skull"
+msgid "Skull"
 msgstr ""
 
 #. possible choice for resource
 #: boxes/generators/miniature.py
-msgid "wood"
+msgid "Wood"
 msgstr ""
 
 #. help for parameter height
@@ -15626,13 +15626,19 @@ msgstr "Diese Datei ist keine gültige svg-Datei."
 msgid "At the 28 mm scale this miniature will be {height} mm tall."
 msgstr "Im 28-mm-Maßstab wird diese Miniatur {height} mm hoch."
 
+#: boxes/scripts/pages/js_strings.py:45
+#, python-brace-format
+msgid "{character} with {pets}"
+msgstr "{character} mit {pets}"
+
+#: boxes/scripts/pages/js_strings.py:46
+#, python-brace-format
+msgid "{first} and {second}"
+msgstr "{first} und {second}"
+
 #: boxes/scripts/pages/miniature_lines.py:41
 msgid "Fantasy species"
 msgstr "Fantasy-Völker"
-
-#: boxes/scripts/pages/miniature_lines.py:42
-msgid "Kobold"
-msgstr "Kobold"
 
 #: boxes/scripts/pages/miniature_lines.py:43
 msgid "Halfling"
@@ -15681,10 +15687,6 @@ msgstr "Wolf (bis zur Schulter)"
 #: boxes/scripts/pages/miniature_lines.py:55
 msgid "Horse (to the shoulder)"
 msgstr "Pferd (bis zur Schulter)"
-
-#: boxes/scripts/pages/miniature_lines.py:56
-msgid "Owlbear"
-msgstr "Eulenbär"
 
 #: boxes/scripts/pages/miniature_lines.py:57
 msgid "Troll"
@@ -15753,6 +15755,21 @@ msgstr "Figuren"
 #: boxes/scripts/pages/miniature_lines.py:80
 msgid "Pets"
 msgstr "Begleiter"
+
+#~ msgid "elf-ranger"
+#~ msgstr "Elfen-Waldläufer"
+
+#~ msgid "bug"
+#~ msgstr "Käfer"
+
+#~ msgid "gold-left"
+#~ msgstr "Gold links"
+
+#~ msgid "gold-right"
+#~ msgstr "Gold rechts"
+
+#~ msgid "rat"
+#~ msgstr "Ratte"
 
 #~ msgid ""
 #~ "Drag the solid orange line to where the feet touch the ground. Whatever "
