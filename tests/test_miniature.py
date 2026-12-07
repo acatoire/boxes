@@ -145,7 +145,7 @@ def test_square_base_replaces_the_round_outline() -> None:
 @pytest.mark.parametrize("folder, stem, real_height", [
     (miniature.CHARACTER_DIR, "test-human", 1.75),
     (miniature.CHARACTER_DIR, "test-dwarf", 1.3),
-    (miniature.PET_DIR, "test-pet", 0.6),
+    (miniature.PET_DIR, "test-pet", 20.0 / 19.337 * 0.5),  # 20 mm drawn, 50 cm line of 19.337 mm
 ])
 def test_wireframe_test_pieces(folder: Path, stem: str, real_height: float) -> None:
     """The selectable wireframe pieces come out at their real size for the scale."""
