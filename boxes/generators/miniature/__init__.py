@@ -15,6 +15,7 @@
 
 from __future__ import annotations
 
+import math
 import pathlib
 from dataclasses import dataclass, replace
 from types import SimpleNamespace
@@ -43,6 +44,8 @@ _PET_HOLE_LENGTH = 12.0
 _LEFT_HOLE_CX_FRACTION = 1 / 4
 _RIGHT_HOLE_CX_FRACTION = 3 / 4
 _PET_HOLE_CY_FRACTION = 1 / 3
+# Smallest distance between a slot and the outline of an automatically sized base [mm].
+_SLOT_MARGIN = 1.0
 
 CUSTOM_CHOICE = "custom"
 # Wireframe test pieces stay selectable but are never the random default.
@@ -258,6 +261,7 @@ class MiniatureWorkshop(Boxes):
     Base_size: str
     Base_size_custom: float
     Base_shape: str
+    Base_auto_size: bool
     Base_invert_pet_hole_side: bool
     Scale: str
     Scale_custom: float
@@ -291,6 +295,10 @@ class MiniatureWorkshop(Boxes):
             self.argparser.add_argument(
                 "--Base_size_custom", action="store", type=FloatStepper(1.0), default=40.0,
                 help="Diameter of the base [mm], used when Base size is custom")
+            self.argparser.add_argument(
+                "--Base_auto_size", action="store", type=boolarg, default=False,
+                help="Choose the base size from the miniature: the standard size closest to its "
+                     "height, never one too small for its feet. Base size is then ignored")
             self.argparser.add_argument(
                 "--Base_shape", action="store", type=str, default="round",
                 choices=["round", "square"],
@@ -343,8 +351,49 @@ class MiniatureWorkshop(Boxes):
         return None
 
     def base_height(self) -> float:
-        """Height (diameter of a round base) the base is scaled to [mm]."""
+        """Height (diameter of a round base) the base is scaled to [mm], as set by Base size."""
         return self.Base_size_custom if self.Base_size == CUSTOM_CHOICE else BASE_SIZES[self.Base_size][0]
+
+    def auto_base_size(self, character: _Placed | None, pets: list[_Placed]) -> float:
+        """Standard base size for these pieces [mm]: the one closest to the
+        height of the miniature (the tallest pet without a character), among
+        those large enough for every pair of feet and for every slot. The
+        largest size when none is."""
+        sizes = sorted(size for size, _ in BASE_SIZES.values())
+        needs = [pet.footprint / _PET_FOOT_SHARE for pet in pets]
+        if character is not None:
+            needs.append(character.footprint / _MINIATURE_FOOT_SHARE)
+        needed = max(needs, default=0.0)
+        subject = [character] if character is not None else pets
+        height = max((item.piece.height * item.scale for item in subject), default=0.0)
+        large_enough = [size for size in sizes if size >= needed and self._slots_fit(size, character, pets)]
+        return min(large_enough or sizes[-1:], key=lambda size: abs(size - height))
+
+    def _slots_fit(self, size: float, character: _Placed | None, pets: list[_Placed]) -> bool:
+        """Whether every slot of a base *size* wide stays _SLOT_MARGIN inside
+        its outline (round, or square with Base shape)."""
+        share = _MINIATURE_TAB_SHARE_WITH_PETS if pets else _MINIATURE_TAB_SHARE
+
+        def slot_length(item: _Placed | None, pet: bool, tab_share: float, default: float) -> float:
+            if item is None or item.piece.ground is None:
+                return default
+            return min(self.standard_tab(size, pet), item.width, tab_share * size)
+
+        slots = [(1 / 2, 1 / 2 if not pets else 2 / 3,
+                  slot_length(character, False, share, _MINIATURE_HOLE_LENGTH))]
+        pet_columns = [_LEFT_HOLE_CX_FRACTION, _RIGHT_HOLE_CX_FRACTION] if len(pets) == 2 else [_RIGHT_HOLE_CX_FRACTION]
+        for pet, cx in zip(pets, pet_columns):
+            slots.append((cx, _PET_HOLE_CY_FRACTION, slot_length(pet, True, _PET_TAB_SHARE, _PET_HOLE_LENGTH)))
+        radius = size / 2 - _SLOT_MARGIN
+        for cx, cy, length in slots:
+            # corners of the slot, from the center of the base
+            for dx in (-length / 2, length / 2):
+                for dy in (-self.thickness / 2, self.thickness / 2):
+                    x, y = (cx - 1 / 2) * size + dx, (cy - 1 / 2) * size + dy
+                    inside = max(abs(x), abs(y)) <= radius if self.Base_shape == "square" else math.hypot(x, y) <= radius
+                    if not inside:
+                        return False
+        return True
 
     def mm_per_meter(self) -> float:
         """Millimeters one real-world meter measures at the chosen scale."""
@@ -450,13 +499,14 @@ class MiniatureWorkshop(Boxes):
     OUTER_BORDER_MARGIN = 5.0
 
     def render(self) -> None:
-        base = self._load(BASE_DIR, self.Base_resource, self.base_height())
-        square = base is not None and self.Base_shape == "square"
-        if base is not None and square:
-            base.piece = _without_outline(base.piece)
         character = self._load(CHARACTER_DIR, self.Character_resource)
         pets = [p for p in (self._load(PET_DIR, self.Pet_resource),
                              self._load(PET_DIR, self.Pet2_resource)) if p is not None]
+        base_size = self.auto_base_size(character, pets) if self.Base_auto_size else self.base_height()
+        base = self._load(BASE_DIR, self.Base_resource, base_size)
+        square = base is not None and self.Base_shape == "square"
+        if base is not None and square:
+            base.piece = _without_outline(base.piece)
 
         if base is None and character is None and not pets:
             raise ValueError("No character, pet or base resource available -- add svg files under the fantasy folder")

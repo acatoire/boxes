@@ -7,7 +7,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: PACKAGE VERSION\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-07 21:07+0100\n"
+"POT-Creation-Date: 2026-12-07 22:41+0100\n"
 "PO-Revision-Date: 2019-10-27 22:58+0100\n"
 "Last-Translator: Georges Khaznadar <georgesk@debian.org>\n"
 "Language-Team: French\n"
@@ -8244,7 +8244,23 @@ msgstr "diamètre personnalisé du socle"
 #. help for parameter Base_size_custom
 #: boxes/generators/miniature.py
 msgid "Diameter of the base [mm], used when Base size is custom"
-msgstr "Diamètre du socle [mm], utilisé quand la taille du socle est personnalisée"
+msgstr ""
+"Diamètre du socle [mm], utilisé quand la taille du socle est personnalisée"
+
+#. parameter name
+#: boxes/generators/miniature.py
+msgid "Base_auto_size"
+msgstr "taille du socle automatique"
+
+#. help for parameter Base_auto_size
+#: boxes/generators/miniature.py
+msgid ""
+"Choose the base size from the miniature: the standard size closest to its "
+"height, never one too small for its feet. Base size is then ignored"
+msgstr ""
+"Choisit la taille du socle d’après la figurine : la taille standard la plus "
+"proche de sa hauteur, jamais trop petite pour ses pieds. La taille de socle "
+"est alors ignorée"
 
 #. parameter name
 #: boxes/generators/miniature.py

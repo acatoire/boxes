@@ -42,6 +42,10 @@ ground line is longer than the base can carry (90 % of the diameter for a
 character, 45 % for a pet), the base is drawn in the error color, violet
 ``#8000ff``, instead of its own: pick a larger base.
 
+With *Base auto size*, the generator picks the base itself: the standard size
+closest to the height of the miniature (a 28 mm human, about 36 mm tall, gets
+a 32 mm base), never one too small for its feet or for the slots of its pets.
+
 Technical lines
 ---------------
 
