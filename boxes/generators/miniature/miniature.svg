@@ -7,7 +7,7 @@ board with all pieces laid out ready to laser in a single job.
 
 Combines pre-drawn miniature artwork (main character, up to two optional pets, base) into a single laser-ready board. Each piece keeps the colors it was authored with; run boxes.generators.miniature.svgscan over an asset folder to check those colors against this app's cut/etch palette before trusting a new file.
 
-Artwork that carries technical lines (a ground line and a scale line, see the miniature artwork guide in the documentation) is resized to the chosen game scale, and its base tab is generated to fit the material thickness and the base. Artwork without them keeps its own size and tab. A base too small for the miniature's feet is drawn in the error color (violet).
+Artwork that carries technical lines (a ground line and a scale line, see the miniature artwork guide in the documentation) is resized to the chosen game scale, and its base tab is generated to fit the material thickness, with a standard width per scale so that miniatures and bases can be swapped. Artwork without them keeps its own size and tab. A base too small for the miniature's feet is drawn in the error color (violet).
 
 
 Created with Boxes.py (https://boxes.hackerspace-bamberg.de/)
@@ -23,7 +23,7 @@ board with all pieces laid out ready to laser in a single job.
 
 Combines pre-drawn miniature artwork (main character, up to two optional pets, base) into a single laser-ready board. Each piece keeps the colors it was authored with; run boxes.generators.miniature.svgscan over an asset folder to check those colors against this app's cut/etch palette before trusting a new file.
 
-Artwork that carries technical lines (a ground line and a scale line, see the miniature artwork guide in the documentation) is resized to the chosen game scale, and its base tab is generated to fit the material thickness and the base. Artwork without them keeps its own size and tab. A base too small for the miniature's feet is drawn in the error color (violet).
+Artwork that carries technical lines (a ground line and a scale line, see the miniature artwork guide in the documentation) is resized to the chosen game scale, and its base tab is generated to fit the material thickness, with a standard width per scale so that miniatures and bases can be swapped. Artwork without them keeps its own size and tab. A base too small for the miniature's feet is drawn in the error color (violet).
 
 Created with Boxes.py (https://boxes.hackerspace-bamberg.de/)
 Command line: boxes MiniatureWorkshop

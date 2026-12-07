@@ -86,8 +86,17 @@ SCALE_LABELS: dict[str, str] = {
     CUSTOM_SCALE: N_("custom – uses the custom scale below"),
 }
 
-# Share of the base diameter a generated tab may take, and share the feet
-# (ground line) may cover before the base is reported as too small.
+# Generated tabs have a standard width per game scale, so that at one scale
+# every miniature fits every base: a share of the scale (28 mm -> 10 mm),
+# rounded to half a millimeter. Bases from _LARGE_BASE on carry large
+# creatures and get a tab twice as wide; a pet gets half the standard width.
+_TAB_SCALE_SHARE = 0.35
+_LARGE_BASE = 50.0
+_LARGE_TAB_FACTOR = 2.0
+_PET_TAB_FACTOR = 0.5
+
+# Share of the base diameter a generated tab may take at most, and share the
+# feet (ground line) may cover before the base is reported as too small.
 _MINIATURE_TAB_SHARE = 0.6
 _MINIATURE_TAB_SHARE_WITH_PETS = 0.5
 _PET_TAB_SHARE = 0.35
@@ -232,7 +241,8 @@ class MiniatureWorkshop(Boxes):
         "Artwork that carries technical lines (a ground line and a scale "
         "line, see the miniature artwork guide in the documentation) is "
         "resized to the chosen game scale, and its base tab is generated "
-        "to fit the material thickness and the base. Artwork without them "
+        "to fit the material thickness, with a standard width per scale so "
+        "that miniatures and bases can be swapped. Artwork without them "
         "keeps its own size and tab. A base too small for the miniature's "
         "feet is drawn in the error color (violet)."
     )
@@ -335,8 +345,7 @@ class MiniatureWorkshop(Boxes):
 
     def mm_per_meter(self) -> float:
         """Millimeters one real-world meter measures at the chosen scale."""
-        eye_height = self.Scale_custom if self.Scale == CUSTOM_SCALE else SCALES[self.Scale][0]
-        return eye_height / EYE_HEIGHT
+        return self.eye_height() / EYE_HEIGHT
 
     def _load(
         self,
@@ -359,29 +368,45 @@ class MiniatureWorkshop(Boxes):
             scale = self.mm_per_meter() / piece.drawn_mm_per_m
         return _Placed(piece, scale)
 
-    def _size_tab(self, item: _Placed, base_width: float | None, tab_share: float, foot_share: float) -> bool:
-        """Size the base tab of *item* from its ground line. Returns False
-        when its feet do not fit on a base *base_width* wide."""
+    def eye_height(self) -> float:
+        """The chosen game scale: height of a human's eyes [mm]."""
+        return self.Scale_custom if self.Scale == CUSTOM_SCALE else SCALES[self.Scale][0]
+
+    def standard_tab(self, base_width: float | None, pet: bool = False) -> float:
+        """Standard width of a generated tab at the chosen scale [mm]."""
+        width = round(_TAB_SCALE_SHARE * self.eye_height() * 2) / 2
+        if pet:
+            return width * _PET_TAB_FACTOR
+        return width * _LARGE_TAB_FACTOR if base_width is not None and base_width >= _LARGE_BASE else width
+
+    def _size_tab(self, item: _Placed, base_width: float | None, tab_share: float, foot_share: float,
+                  pet: bool = False) -> bool:
+        """Give *item* the standard tab of the scale, hanging from the middle
+        of its ground line. The tab only gets narrower where the base or the
+        piece itself cannot carry it. Returns False when its feet do not fit
+        on a base *base_width* wide."""
         ground = item.piece.ground
         if ground is None:
             return True
         item.lift = max(0.0, self.thickness - ground[2] * item.scale)
+        item.tab = min(self.standard_tab(base_width, pet), item.width)
         if base_width is None:
-            item.tab = item.footprint
             return True
-        item.tab = min(item.footprint, tab_share * base_width)
+        item.tab = min(item.tab, tab_share * base_width)
         return item.footprint <= foot_share * base_width
 
     def _draw_tab(self, item: _Placed) -> None:
         """Close the outline left open along the ground line with a tab one
-        material thickness deep. The tab is drawn ``burn`` wider on each side
-        and its hole ``burn`` narrower, so both end up the same real size."""
+        material thickness deep, centered on the line. A tab wider than the
+        feet reaches out sideways at ground level, where the base hides it.
+        The tab is drawn ``burn`` wider on each side and its hole ``burn``
+        narrower, so both end up the same real size."""
         ground = item.piece.ground
         if ground is None:
             return
         left, right, y = (v * item.scale for v in ground)
         center = (left + right) / 2
-        half = min(item.tab / 2 + self.burn, (right - left) / 2)
+        half = item.tab / 2 + self.burn
         ctx = cast(Context, self.ctx)
         self.set_source_color(Color.OUTER_CUT)
         ctx.move_to(left, y)
@@ -439,7 +464,7 @@ class MiniatureWorkshop(Boxes):
             share = _MINIATURE_TAB_SHARE_WITH_PETS if pets else _MINIATURE_TAB_SHARE
             fits = self._size_tab(character, base_width, share, _MINIATURE_FOOT_SHARE)
         for pet in pets:
-            fits = self._size_tab(pet, base_width, _PET_TAB_SHARE, _PET_FOOT_SHARE) and fits
+            fits = self._size_tab(pet, base_width, _PET_TAB_SHARE, _PET_FOOT_SHARE, pet=True) and fits
 
         x_cursor = 0.0
         bbox: list[float] | None = None  # [min_x, min_y, max_x, max_y]

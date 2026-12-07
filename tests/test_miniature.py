@@ -78,7 +78,7 @@ def test_tab_follows_thickness_and_base(example_characters: None) -> None:
     item = box._load(EXAMPLES, "example-ogre-2m")
     assert item is not None
     assert box._size_tab(item, 40.0, 0.6, 0.9)
-    assert item.tab == pytest.approx(min(item.footprint, 0.6 * 40.0))
+    assert item.tab == pytest.approx(10.0)  # the standard of the 28 mm scale
     assert item.lift == pytest.approx(5.0)  # the ground line is the bottom of the artwork
 
 
@@ -221,3 +221,26 @@ def test_caption_uses_translated_names() -> None:
     assert miniature._compose_label("dwarf-cleric", "rat", "crow", lambda s: french.get(s, s)) == "Clerc nain\navec Rat et Corbeau"
     assert miniature._compose_label("dwarf-cleric", "none", None) == "Dwarf Cleric"
     assert miniature._compose_label(None, "rat", "none") == "Rat"
+
+
+@pytest.mark.parametrize("scale, character, large, pet", [
+    ("15mm", 5.0, 10.0, 2.5), ("25mm", 9.0, 18.0, 4.5), ("28mm", 10.0, 20.0, 5.0),
+    ("32mm", 11.0, 22.0, 5.5), ("54mm", 19.0, 38.0, 9.5), ("75mm", 26.0, 52.0, 13.0),
+])
+def test_tab_has_a_standard_width_per_scale(scale: str, character: float, large: float, pet: float) -> None:
+    box, _ = render(f"--Scale={scale}")
+    assert box.standard_tab(40.0) == box.standard_tab(25.0) == box.standard_tab(None) == character
+    assert box.standard_tab(50.0) == large
+    assert box.standard_tab(40.0, pet=True) == box.standard_tab(100.0, pet=True) == pet
+
+
+def test_miniatures_of_one_scale_share_their_tab(example_characters: None) -> None:
+    """Different characters on different bases get the same tab and the same slot."""
+    tabs = set()
+    for stem, base in (("example-human-1m", "25mm"), ("example-dwarf-50cm", "32mm"), ("example-human-1m", "40mm")):
+        box, _ = render(f"--Character_resource={stem}", f"--Base_size={base}")
+        item = box._load(EXAMPLES, stem)
+        assert item is not None
+        assert box._size_tab(item, box.base_height(), 0.6, 0.9)
+        tabs.add(item.tab)
+    assert tabs == {10.0}

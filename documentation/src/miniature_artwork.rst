@@ -21,8 +21,23 @@ What the generator does with your drawing
 4. It removes the technical lines from the result. They are never cut or
    engraved; the *Show technical lines* option draws them for checking.
 
-The tab is as wide as the ground line, limited to a share of the base
-diameter (60 % for a character alone, 50 % with pets, 35 % for a pet). If the
+The tab has a standard width per game scale, so that at one scale every
+miniature fits every base: 35 % of the scale, rounded to half a millimeter.
+It hangs from the middle of the ground line.
+
+==========  =========  ===========================  ======
+Scale       Character  Large creature (base 50 mm+)  Pet
+==========  =========  ===========================  ======
+15 mm       5 mm       10 mm                        2.5 mm
+25 mm       9 mm       18 mm                        4.5 mm
+28 mm       10 mm      20 mm                        5 mm
+32 mm       11 mm      22 mm                        5.5 mm
+54 mm       19 mm      38 mm                        9.5 mm
+75 mm       26 mm      52 mm                        13 mm
+==========  =========  ===========================  ======
+
+The tab only gets narrower when the base cannot carry it (more than 60 % of
+the diameter for a character alone, 50 % with pets, 35 % for a pet). If the
 ground line is longer than the base can carry (90 % of the diameter for a
 character, 45 % for a pet), the base is drawn in the error color, violet
 ``#8000ff``, instead of its own: pick a larger base.
@@ -52,9 +67,9 @@ Rules:
 * **The ground line is horizontal**, at the height where the feet touch the
   ground. Everything drawn under it is cut off, and the generator closes the
   outline there with the tab. So either leave the outline open along the line,
-  or draw the line across an existing tab: the old tab goes. The tab is as wide
-  as what stands on the line, from the leftmost to the rightmost point of the
-  drawing that reaches it.
+  or draw the line across an existing tab: the old tab goes. The tab hangs
+  from the middle of what stands on the line, between the leftmost and the
+  rightmost point of the drawing that reaches it.
 * **The scale line is vertical.** Put it next to the subject; where it sits and
   how far it sticks out of the drawing does not matter.
 * **Stroke, not fill.** Set the color as the stroke of the line and type the
