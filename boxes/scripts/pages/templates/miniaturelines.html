@@ -22,6 +22,11 @@
         <label class="ml-button" for="ml-file">{{ _("Open an svg file") }}</label>
         <input type="file" id="ml-file" accept=".svg,image/svg+xml" hidden>
         <label for="ml-artwork" class="ml-or">{{ _("or pick artwork of the Miniature Workshop (✓ already has its lines)") }}</label>
+        <select id="ml-filter" aria-label="{{ _("Show") }}">
+          <option value="all">{{ _("All artwork") }}</option>
+          <option value="todo">{{ _("Without lines") }}</option>
+          <option value="done">{{ _("With lines") }}</option>
+        </select>
         <select id="ml-artwork">
           <option value="">{{ _("Choose…") }}</option>
 {% for group, entries in artwork %}

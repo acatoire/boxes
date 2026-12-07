@@ -168,6 +168,7 @@ def test_miniature_lines_page_offers_the_workshop_artwork(server: BServer) -> No
     page = _get(server, "/miniaturelines", "language=en")[2].decode()
     assert '<option value="character/dragon">Dragon</option>' in page
     assert '<option value="pet/test-pet" data-done="1">✓ Test Pet</option>' in page
+    assert all(f'<option value="{value}">' in page for value in ("all", "todo", "done"))  # the filter
 
     status, headers, body = _get(server, "/miniaturelines", "art=character/dragon")
     assert status == "200 OK" and headers["Content-type"] == "image/svg+xml"

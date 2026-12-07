@@ -159,8 +159,9 @@ The *Miniature lines* page of the web interface (menu, or ``/miniaturelines``)
 adds both lines without a drawing tool. The file stays in your browser.
 
 1. Open the svg file, or pick artwork of the Miniature Workshop in the list.
-   A check mark shows the files that already have their lines, and *Next
-   without lines* opens the next one that does not.
+   A check mark shows the files that already have their lines, a filter
+   lists only those with or without lines, and *Next without lines* opens the
+   next one that has none.
 2. Drag the solid orange line to where the miniature meets its base: the tab
    hangs from it. The small ticks at its ends show where it stops and can be
    dragged sideways; the height is what counts.

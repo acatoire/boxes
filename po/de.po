@@ -7,7 +7,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: PACKAGE VERSION\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-07 14:34+0100\n"
+"POT-Creation-Date: 2026-12-07 14:43+0100\n"
 "PO-Revision-Date: 2019-08-23 19:42+0200\n"
 "Last-Translator: Florian Festi <florian@festi.info>\n"
 "Language-Team: Deutsch\n"
@@ -15283,15 +15283,31 @@ msgstr ""
 "oder wählen Sie eine Vorlage des Miniature Workshop (✓ hat ihre Linien "
 "bereits)"
 
+#: boxes/scripts/pages/templates/miniaturelines.html:25
+msgid "Show"
+msgstr "Anzeigen"
+
 #: boxes/scripts/pages/templates/miniaturelines.html:26
+msgid "All artwork"
+msgstr "Alle Vorlagen"
+
+#: boxes/scripts/pages/templates/miniaturelines.html:27
+msgid "Without lines"
+msgstr "Ohne Linien"
+
+#: boxes/scripts/pages/templates/miniaturelines.html:28
+msgid "With lines"
+msgstr "Mit Linien"
+
+#: boxes/scripts/pages/templates/miniaturelines.html:31
 msgid "Choose…"
 msgstr "Auswählen…"
 
-#: boxes/scripts/pages/templates/miniaturelines.html:35
+#: boxes/scripts/pages/templates/miniaturelines.html:40
 msgid "Next without lines"
 msgstr "Nächste ohne Linien"
 
-#: boxes/scripts/pages/templates/miniaturelines.html:38
+#: boxes/scripts/pages/templates/miniaturelines.html:43
 msgid ""
 "Drag the solid orange line to where the miniature meets its base: the tab "
 "hangs from it. Whatever is drawn under it, such as an old tab, is cut off by "
@@ -15301,7 +15317,7 @@ msgstr ""
 "Sockel trifft: Dort setzt die Lasche an. Alles darunter, etwa eine alte "
 "Lasche, schneidet der Generator ab."
 
-#: boxes/scripts/pages/templates/miniaturelines.html:39
+#: boxes/scripts/pages/templates/miniaturelines.html:44
 msgid ""
 "Drag the dotted line under the feet and the dashed line to the top of the "
 "head. The height is measured between these two lines."
@@ -15310,56 +15326,56 @@ msgstr ""
 "die Oberkante des Kopfes. Die Größe wird zwischen diesen beiden Linien "
 "gemessen."
 
-#: boxes/scripts/pages/templates/miniaturelines.html:41
+#: boxes/scripts/pages/templates/miniaturelines.html:46
 msgid "Real height of the subject, from the feet to the top of the head [m]"
 msgstr ""
 "Tatsächliche Größe des Motivs, von den Füßen bis zur Oberkante des Kopfes [m]"
 
-#: boxes/scripts/pages/templates/miniaturelines.html:43
+#: boxes/scripts/pages/templates/miniaturelines.html:48
 msgid "Typical heights"
 msgstr "Typische Größen"
 
-#: boxes/scripts/pages/templates/miniaturelines.html:44
+#: boxes/scripts/pages/templates/miniaturelines.html:49
 msgid "typed by hand"
 msgstr "von Hand eingegeben"
 
-#: boxes/scripts/pages/templates/miniaturelines.html:56
+#: boxes/scripts/pages/templates/miniaturelines.html:61
 msgid "Scale line"
 msgstr "Maßstabslinie"
 
-#: boxes/scripts/pages/templates/miniaturelines.html:59
+#: boxes/scripts/pages/templates/miniaturelines.html:64
 msgid "10 cm"
 msgstr "10 cm"
 
-#: boxes/scripts/pages/templates/miniaturelines.html:60
+#: boxes/scripts/pages/templates/miniaturelines.html:65
 msgid "50 cm"
 msgstr "50 cm"
 
-#: boxes/scripts/pages/templates/miniaturelines.html:61
+#: boxes/scripts/pages/templates/miniaturelines.html:66
 msgid "1 m"
 msgstr "1 m"
 
-#: boxes/scripts/pages/templates/miniaturelines.html:62
+#: boxes/scripts/pages/templates/miniaturelines.html:67
 msgid "2 m"
 msgstr "2 m"
 
-#: boxes/scripts/pages/templates/miniaturelines.html:66
+#: boxes/scripts/pages/templates/miniaturelines.html:71
 msgid "Download the svg"
 msgstr "svg herunterladen"
 
-#: boxes/scripts/pages/templates/miniaturelines.html:72
+#: boxes/scripts/pages/templates/miniaturelines.html:77
 msgid "Open the Miniature Workshop"
 msgstr "Miniature Workshop öffnen"
 
-#: boxes/scripts/pages/templates/miniaturelines.html:75
+#: boxes/scripts/pages/templates/miniaturelines.html:80
 msgid "Drawing"
 msgstr "Zeichnung"
 
-#: boxes/scripts/pages/templates/miniaturelines.html:76
+#: boxes/scripts/pages/templates/miniaturelines.html:81
 msgid "No file opened yet."
 msgstr "Noch keine Datei geöffnet."
 
-#: boxes/scripts/pages/templates/miniaturelines.html:81
+#: boxes/scripts/pages/templates/miniaturelines.html:86
 msgid ""
 "Press a subject to use its height. Indicative values, from the feet to the "
 "top of the head."

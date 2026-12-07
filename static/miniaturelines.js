@@ -406,13 +406,40 @@
         el('ml-scale').addEventListener('change', frame);
         el('ml-download').addEventListener('click', download);
         el('ml-artwork').addEventListener('change', event => openArtwork(event.target.value));
+        // The full artwork list as the server gave it; the filter shows a part of it.
+        // (The list is rebuilt: hiding <option>s does not work in every browser.)
+        const allGroups = Array.from(el('ml-artwork').querySelectorAll('optgroup')).map(group => group.cloneNode(true));
+        const allOptions = () => allGroups.flatMap(group => Array.from(group.children));
+        const applyFilter = () => {
+            const select = el('ml-artwork');
+            const current = select.value;
+            const wanted = el('ml-filter').value;   // "all", "todo" or "done"
+            select.querySelectorAll('optgroup').forEach(group => group.remove());
+            for (const group of allGroups) {
+                const copy = group.cloneNode(false);
+                for (const option of group.children) {
+                    const done = !!option.dataset.done;
+                    if (wanted === 'all' || (wanted === 'done') === done || option.value === current) {
+                        copy.append(option.cloneNode(true));
+                    }
+                }
+                if (copy.children.length) select.append(copy);
+            }
+            select.value = current;
+        };
+        el('ml-filter').addEventListener('change', applyFilter);
         el('ml-next').addEventListener('click', () => {
             // First artwork after the current one that has no lines yet.
-            const options = Array.from(el('ml-artwork').options).filter(o => o.value);
-            const from = options.findIndex(o => o.selected) + 1;
+            const options = allOptions();
+            const from = options.findIndex(o => o.value === el('ml-artwork').value) + 1;
             const next = options.slice(from).concat(options.slice(0, from)).find(o => !o.dataset.done);
             if (next) {
                 el('ml-artwork').value = next.value;
+                if (el('ml-artwork').value !== next.value) {   // filtered out: show everything
+                    el('ml-filter').value = 'all';
+                    applyFilter();
+                    el('ml-artwork').value = next.value;
+                }
                 openArtwork(next.value);
             }
         });
