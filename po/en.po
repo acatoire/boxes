@@ -7,7 +7,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: PACKAGE VERSION\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-07 14:51+0100\n"
+"POT-Creation-Date: 2026-12-07 15:30+0100\n"
 "PO-Revision-Date: 2019-08-23 19:42+0200\n"
 "Last-Translator: Florian Festi <florian@festi.info>\n"
 "Language-Team: English\n"
@@ -7466,7 +7466,7 @@ msgid "Orc Warlock"
 msgstr ""
 
 #. possible choice for resource
-#: boxes/generators/miniature.py boxes/scripts/pages/miniature_lines.py:56
+#: boxes/generators/miniature.py boxes/scripts/pages/miniature_lines.py:59
 msgid "Owlbear"
 msgstr ""
 
@@ -7574,7 +7574,7 @@ msgid "Rabbit"
 msgstr ""
 
 #. possible choice for resource
-#: boxes/generators/miniature.py
+#: boxes/generators/miniature.py boxes/scripts/pages/miniature_lines.py:54
 msgid "Rat"
 msgstr ""
 
@@ -15518,79 +15518,87 @@ msgstr ""
 msgid "Monsters and animals"
 msgstr ""
 
-#: boxes/scripts/pages/miniature_lines.py:54
-msgid "Wolf (to the shoulder)"
+#: boxes/scripts/pages/miniature_lines.py:55
+msgid "Cat (to the shoulder)"
 msgstr ""
 
-#: boxes/scripts/pages/miniature_lines.py:55
-msgid "Horse (to the shoulder)"
+#: boxes/scripts/pages/miniature_lines.py:56
+msgid "Large dog (to the shoulder)"
 msgstr ""
 
 #: boxes/scripts/pages/miniature_lines.py:57
-msgid "Troll"
+msgid "Wolf (to the shoulder)"
 msgstr ""
 
 #: boxes/scripts/pages/miniature_lines.py:58
-msgid "Ogre"
-msgstr ""
-
-#: boxes/scripts/pages/miniature_lines.py:59
-msgid "Young dragon (to the shoulder)"
+msgid "Horse (to the shoulder)"
 msgstr ""
 
 #: boxes/scripts/pages/miniature_lines.py:60
-msgid "Hill giant"
+msgid "Troll"
 msgstr ""
 
 #: boxes/scripts/pages/miniature_lines.py:61
-msgid "Adult dragon (to the shoulder)"
+msgid "Ogre"
+msgstr ""
+
+#: boxes/scripts/pages/miniature_lines.py:62
+msgid "Young dragon (to the shoulder)"
 msgstr ""
 
 #: boxes/scripts/pages/miniature_lines.py:63
-msgid "Science fiction"
+msgid "Hill giant"
 msgstr ""
 
 #: boxes/scripts/pages/miniature_lines.py:64
-msgid "Yoda"
-msgstr ""
-
-#: boxes/scripts/pages/miniature_lines.py:65
-msgid "R2-D2"
+msgid "Adult dragon (to the shoulder)"
 msgstr ""
 
 #: boxes/scripts/pages/miniature_lines.py:66
-msgid "Stormtrooper"
+msgid "Science fiction"
 msgstr ""
 
 #: boxes/scripts/pages/miniature_lines.py:67
-msgid "B1 battle droid"
+msgid "Yoda"
 msgstr ""
 
 #: boxes/scripts/pages/miniature_lines.py:68
-msgid "Darth Vader"
+msgid "R2-D2"
 msgstr ""
 
 #: boxes/scripts/pages/miniature_lines.py:69
-msgid "Space Marine"
+msgid "Stormtrooper"
 msgstr ""
 
 #: boxes/scripts/pages/miniature_lines.py:70
-msgid "Chewbacca"
+msgid "B1 battle droid"
 msgstr ""
 
 #: boxes/scripts/pages/miniature_lines.py:71
-msgid "Terminator (Warhammer)"
+msgid "Darth Vader"
 msgstr ""
 
 #: boxes/scripts/pages/miniature_lines.py:72
+msgid "Space Marine"
+msgstr ""
+
+#: boxes/scripts/pages/miniature_lines.py:73
+msgid "Chewbacca"
+msgstr ""
+
+#: boxes/scripts/pages/miniature_lines.py:74
+msgid "Terminator (Warhammer)"
+msgstr ""
+
+#: boxes/scripts/pages/miniature_lines.py:75
 msgid "Dreadnought (Warhammer)"
 msgstr ""
 
-#: boxes/scripts/pages/miniature_lines.py:79
+#: boxes/scripts/pages/miniature_lines.py:82
 msgid "Characters"
 msgstr ""
 
-#: boxes/scripts/pages/miniature_lines.py:80
+#: boxes/scripts/pages/miniature_lines.py:83
 msgid "Pets"
 msgstr ""
 

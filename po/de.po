@@ -7,7 +7,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: PACKAGE VERSION\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-07 14:51+0100\n"
+"POT-Creation-Date: 2026-12-07 15:30+0100\n"
 "PO-Revision-Date: 2019-08-23 19:42+0200\n"
 "Last-Translator: Florian Festi <florian@festi.info>\n"
 "Language-Team: Deutsch\n"
@@ -7471,7 +7471,7 @@ msgid "Orc Warlock"
 msgstr ""
 
 #. possible choice for resource
-#: boxes/generators/miniature.py boxes/scripts/pages/miniature_lines.py:56
+#: boxes/generators/miniature.py boxes/scripts/pages/miniature_lines.py:59
 msgid "Owlbear"
 msgstr "Eulenbär"
 
@@ -7579,9 +7579,9 @@ msgid "Rabbit"
 msgstr ""
 
 #. possible choice for resource
-#: boxes/generators/miniature.py
+#: boxes/generators/miniature.py boxes/scripts/pages/miniature_lines.py:54
 msgid "Rat"
-msgstr ""
+msgstr "Ratte"
 
 #. possible choice for resource
 #: boxes/generators/miniature.py
@@ -15675,79 +15675,87 @@ msgstr "Drachenblütiger"
 msgid "Monsters and animals"
 msgstr "Monster und Tiere"
 
-#: boxes/scripts/pages/miniature_lines.py:54
+#: boxes/scripts/pages/miniature_lines.py:55
+msgid "Cat (to the shoulder)"
+msgstr "Katze (bis zur Schulter)"
+
+#: boxes/scripts/pages/miniature_lines.py:56
+msgid "Large dog (to the shoulder)"
+msgstr "Großer Hund (bis zur Schulter)"
+
+#: boxes/scripts/pages/miniature_lines.py:57
 msgid "Wolf (to the shoulder)"
 msgstr "Wolf (bis zur Schulter)"
 
-#: boxes/scripts/pages/miniature_lines.py:55
+#: boxes/scripts/pages/miniature_lines.py:58
 msgid "Horse (to the shoulder)"
 msgstr "Pferd (bis zur Schulter)"
 
-#: boxes/scripts/pages/miniature_lines.py:57
+#: boxes/scripts/pages/miniature_lines.py:60
 msgid "Troll"
 msgstr "Troll"
 
-#: boxes/scripts/pages/miniature_lines.py:58
+#: boxes/scripts/pages/miniature_lines.py:61
 msgid "Ogre"
 msgstr "Oger"
 
-#: boxes/scripts/pages/miniature_lines.py:59
+#: boxes/scripts/pages/miniature_lines.py:62
 msgid "Young dragon (to the shoulder)"
 msgstr "Junger Drache (bis zur Schulter)"
 
-#: boxes/scripts/pages/miniature_lines.py:60
+#: boxes/scripts/pages/miniature_lines.py:63
 msgid "Hill giant"
 msgstr "Hügelriese"
 
-#: boxes/scripts/pages/miniature_lines.py:61
+#: boxes/scripts/pages/miniature_lines.py:64
 msgid "Adult dragon (to the shoulder)"
 msgstr "Ausgewachsener Drache (bis zur Schulter)"
 
-#: boxes/scripts/pages/miniature_lines.py:63
+#: boxes/scripts/pages/miniature_lines.py:66
 msgid "Science fiction"
 msgstr "Science-Fiction"
 
-#: boxes/scripts/pages/miniature_lines.py:64
+#: boxes/scripts/pages/miniature_lines.py:67
 msgid "Yoda"
 msgstr "Yoda"
 
-#: boxes/scripts/pages/miniature_lines.py:65
+#: boxes/scripts/pages/miniature_lines.py:68
 msgid "R2-D2"
 msgstr "R2-D2"
 
-#: boxes/scripts/pages/miniature_lines.py:66
+#: boxes/scripts/pages/miniature_lines.py:69
 msgid "Stormtrooper"
 msgstr "Sturmtruppler"
 
-#: boxes/scripts/pages/miniature_lines.py:67
+#: boxes/scripts/pages/miniature_lines.py:70
 msgid "B1 battle droid"
 msgstr "B1-Kampfdroide"
 
-#: boxes/scripts/pages/miniature_lines.py:68
+#: boxes/scripts/pages/miniature_lines.py:71
 msgid "Darth Vader"
 msgstr "Darth Vader"
 
-#: boxes/scripts/pages/miniature_lines.py:69
+#: boxes/scripts/pages/miniature_lines.py:72
 msgid "Space Marine"
 msgstr "Space Marine"
 
-#: boxes/scripts/pages/miniature_lines.py:70
+#: boxes/scripts/pages/miniature_lines.py:73
 msgid "Chewbacca"
 msgstr "Chewbacca"
 
-#: boxes/scripts/pages/miniature_lines.py:71
+#: boxes/scripts/pages/miniature_lines.py:74
 msgid "Terminator (Warhammer)"
 msgstr "Terminator (Warhammer)"
 
-#: boxes/scripts/pages/miniature_lines.py:72
+#: boxes/scripts/pages/miniature_lines.py:75
 msgid "Dreadnought (Warhammer)"
 msgstr "Dreadnought (Warhammer)"
 
-#: boxes/scripts/pages/miniature_lines.py:79
+#: boxes/scripts/pages/miniature_lines.py:82
 msgid "Characters"
 msgstr "Figuren"
 
-#: boxes/scripts/pages/miniature_lines.py:80
+#: boxes/scripts/pages/miniature_lines.py:83
 msgid "Pets"
 msgstr "Begleiter"
 

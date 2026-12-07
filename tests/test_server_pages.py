@@ -161,6 +161,7 @@ def test_miniature_lines_page_lists_typical_heights(server: BServer) -> None:
     # The same catalogue under the height field and in the guide on the side.
     assert '<option value="0-4" data-height="1.35">Nain – 1.35 m</option>' in text
     assert 'data-height="1.35" data-index="0-4"' in text
+    assert "Chat (au garrot) – 0.25 m" in text and "Gros chien (au garrot) – 0.75 m" in text
     assert 'id="ml-feet"' not in text  # the feet line is always there, no switch
     assert '"ground":"#ff8000"' in text
 

@@ -51,6 +51,9 @@ SPECIES_HEIGHTS: tuple[tuple[str, tuple[tuple[str, float], ...]], ...] = (
         (N_("Dragonborn"), 2.0),
     )),
     (N_("Monsters and animals"), (
+        (N_("Rat"), 0.1),
+        (N_("Cat (to the shoulder)"), 0.25),
+        (N_("Large dog (to the shoulder)"), 0.75),
         (N_("Wolf (to the shoulder)"), 0.8),
         (N_("Horse (to the shoulder)"), 1.6),
         (N_("Owlbear"), 2.5),

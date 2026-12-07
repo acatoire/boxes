@@ -3,7 +3,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: boxes.py\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-07 14:51+0100\n"
+"POT-Creation-Date: 2026-12-07 15:30+0100\n"
 "PO-Revision-Date: 2019-01-01 00:00+0000\n"
 "Last-Translator: 裘炯涛 <qiujiongtao@163.com>\n"
 "Language-Team: qiujiongtao@163.com\n"
@@ -7908,7 +7908,7 @@ msgid "Orc Warlock"
 msgstr ""
 
 #. possible choice for resource
-#: boxes/generators/miniature.py boxes/scripts/pages/miniature_lines.py:56
+#: boxes/generators/miniature.py boxes/scripts/pages/miniature_lines.py:59
 msgid "Owlbear"
 msgstr "枭熊"
 
@@ -8016,9 +8016,9 @@ msgid "Rabbit"
 msgstr ""
 
 #. possible choice for resource
-#: boxes/generators/miniature.py
+#: boxes/generators/miniature.py boxes/scripts/pages/miniature_lines.py:54
 msgid "Rat"
-msgstr ""
+msgstr "老鼠"
 
 #. possible choice for resource
 #: boxes/generators/miniature.py
@@ -16363,79 +16363,87 @@ msgstr "龙裔"
 msgid "Monsters and animals"
 msgstr "怪物与动物"
 
-#: boxes/scripts/pages/miniature_lines.py:54
+#: boxes/scripts/pages/miniature_lines.py:55
+msgid "Cat (to the shoulder)"
+msgstr "猫（肩高）"
+
+#: boxes/scripts/pages/miniature_lines.py:56
+msgid "Large dog (to the shoulder)"
+msgstr "大型犬（肩高）"
+
+#: boxes/scripts/pages/miniature_lines.py:57
 msgid "Wolf (to the shoulder)"
 msgstr "狼（肩高）"
 
-#: boxes/scripts/pages/miniature_lines.py:55
+#: boxes/scripts/pages/miniature_lines.py:58
 msgid "Horse (to the shoulder)"
 msgstr "马（肩高）"
 
-#: boxes/scripts/pages/miniature_lines.py:57
+#: boxes/scripts/pages/miniature_lines.py:60
 msgid "Troll"
 msgstr "巨魔"
 
-#: boxes/scripts/pages/miniature_lines.py:58
+#: boxes/scripts/pages/miniature_lines.py:61
 msgid "Ogre"
 msgstr "食人魔"
 
-#: boxes/scripts/pages/miniature_lines.py:59
+#: boxes/scripts/pages/miniature_lines.py:62
 msgid "Young dragon (to the shoulder)"
 msgstr "幼龙（肩高）"
 
-#: boxes/scripts/pages/miniature_lines.py:60
+#: boxes/scripts/pages/miniature_lines.py:63
 msgid "Hill giant"
 msgstr "山丘巨人"
 
-#: boxes/scripts/pages/miniature_lines.py:61
+#: boxes/scripts/pages/miniature_lines.py:64
 msgid "Adult dragon (to the shoulder)"
 msgstr "成年龙（肩高）"
 
-#: boxes/scripts/pages/miniature_lines.py:63
+#: boxes/scripts/pages/miniature_lines.py:66
 msgid "Science fiction"
 msgstr "科幻"
 
-#: boxes/scripts/pages/miniature_lines.py:64
+#: boxes/scripts/pages/miniature_lines.py:67
 msgid "Yoda"
 msgstr "尤达"
 
-#: boxes/scripts/pages/miniature_lines.py:65
+#: boxes/scripts/pages/miniature_lines.py:68
 msgid "R2-D2"
 msgstr "R2-D2"
 
-#: boxes/scripts/pages/miniature_lines.py:66
+#: boxes/scripts/pages/miniature_lines.py:69
 msgid "Stormtrooper"
 msgstr "冲锋队员"
 
-#: boxes/scripts/pages/miniature_lines.py:67
+#: boxes/scripts/pages/miniature_lines.py:70
 msgid "B1 battle droid"
 msgstr "B1 战斗机器人"
 
-#: boxes/scripts/pages/miniature_lines.py:68
+#: boxes/scripts/pages/miniature_lines.py:71
 msgid "Darth Vader"
 msgstr "达斯·维达"
 
-#: boxes/scripts/pages/miniature_lines.py:69
+#: boxes/scripts/pages/miniature_lines.py:72
 msgid "Space Marine"
 msgstr "星际战士"
 
-#: boxes/scripts/pages/miniature_lines.py:70
+#: boxes/scripts/pages/miniature_lines.py:73
 msgid "Chewbacca"
 msgstr "楚巴卡"
 
-#: boxes/scripts/pages/miniature_lines.py:71
+#: boxes/scripts/pages/miniature_lines.py:74
 msgid "Terminator (Warhammer)"
 msgstr "终结者（战锤）"
 
-#: boxes/scripts/pages/miniature_lines.py:72
+#: boxes/scripts/pages/miniature_lines.py:75
 msgid "Dreadnought (Warhammer)"
 msgstr "无畏机甲（战锤）"
 
-#: boxes/scripts/pages/miniature_lines.py:79
+#: boxes/scripts/pages/miniature_lines.py:82
 msgid "Characters"
 msgstr "角色"
 
-#: boxes/scripts/pages/miniature_lines.py:80
+#: boxes/scripts/pages/miniature_lines.py:83
 msgid "Pets"
 msgstr "宠物"
 
