@@ -238,14 +238,17 @@
         overlay.append(
             line('ml-top', {stroke: TECH.ground, 'stroke-dasharray': 2 * u + ' ' + 2 * u}),
             line('ml-feetline', {stroke: TECH.ground, 'stroke-dasharray': 0.6 * u + ' ' + 1.6 * u}),
-            line('ml-ground', {stroke: TECH.ground}),
+            line('ml-ground', {stroke: TECH.ground, 'stroke-linecap': 'butt'}),
             line('ml-scaleline', {}),
             svgEl('text', {id: 'ml-scalelabel', 'font-family': 'sans-serif', 'font-size': 3 * u}),
             grip('ml-top-grip', 'ml-handle'),
             grip('ml-feet-grip', 'ml-handle'),
             grip('ml-ground-grip', 'ml-handle'),
-            svgEl('circle', {id: 'ml-end0', class: 'ml-handle-end', r: 2.2 * u, fill: TECH.ground, stroke: '#fff', 'stroke-width': 0.4 * u}),
-            svgEl('circle', {id: 'ml-end1', class: 'ml-handle-end', r: 2.2 * u, fill: TECH.ground, stroke: '#fff', 'stroke-width': 0.4 * u}),
+            // The ends of the ground line: a small tick shows exactly where it stops.
+            line('ml-tick0', {stroke: TECH.ground, 'stroke-linecap': 'butt'}),
+            line('ml-tick1', {stroke: TECH.ground, 'stroke-linecap': 'butt'}),
+            grip('ml-end0', 'ml-handle-end'),
+            grip('ml-end1', 'ml-handle-end'),
         );
         state.view.append(overlay);
 
@@ -302,10 +305,11 @@
         const feet = feetY();
         setLine('ml-feetline', s.left, feet, s.scaleX + 2 * s.unit, feet);
         setLine('ml-feet-grip', s.left, feet, s.scaleX + 2 * s.unit, feet);
-        s.view.querySelector('#ml-end0').setAttribute('cx', s.groundX0);
-        s.view.querySelector('#ml-end0').setAttribute('cy', s.groundY);
-        s.view.querySelector('#ml-end1').setAttribute('cx', s.groundX1);
-        s.view.querySelector('#ml-end1').setAttribute('cy', s.groundY);
+        const tick = 2 * s.unit;
+        setLine('ml-tick0', s.groundX0, s.groundY - tick, s.groundX0, s.groundY + tick);
+        setLine('ml-tick1', s.groundX1, s.groundY - tick, s.groundX1, s.groundY + tick);
+        setLine('ml-end0', s.groundX0, s.groundY - tick, s.groundX0, s.groundY + tick);
+        setLine('ml-end1', s.groundX1, s.groundY - tick, s.groundX1, s.groundY + tick);
 
         const scale = scaleLine();
         const node = s.view.querySelector('#ml-scaleline');

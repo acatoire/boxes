@@ -162,8 +162,8 @@ adds both lines without a drawing tool. The file stays in your browser.
    A check mark shows the files that already have their lines, and *Next
    without lines* opens the next one that does not.
 2. Drag the solid orange line to where the miniature meets its base: the tab
-   hangs from it. Its round ends only show which part you mean; the height is
-   what counts.
+   hangs from it. The small ticks at its ends show where it stops and can be
+   dragged sideways; the height is what counts.
 3. Drag the dotted line under the feet and the dashed line to the top of the
    head. They start on the drawing itself, inside the margin of the cut
    outline. The real height is measured between these two lines, so a subject
