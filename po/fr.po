@@ -8472,7 +8472,7 @@ msgstr "Paladin drakéide"
 #. possible choice for resource
 #: boxes/generators/miniature.py
 msgid "Road Captain"
-msgstr "Capitaine de route"
+msgstr "Capitaine"
 
 #. possible choice for resource
 #: boxes/generators/miniature.py
@@ -8580,7 +8580,7 @@ msgstr "Crânes"
 #. possible choice for resource
 #: boxes/generators/miniature.py
 msgid "Sword in Skulls"
-msgstr "Épée dans les crânes"
+msgstr "Épée dans des crânes"
 
 #. possible choice for resource
 #: boxes/generators/miniature.py
