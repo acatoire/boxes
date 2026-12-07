@@ -96,9 +96,12 @@ def test_technical_lines_are_hidden_unless_asked(example_characters: None) -> No
     assert GROUND_STROKE in shown
 
 
-def test_artwork_without_lines_keeps_its_size() -> None:
-    box, _ = render("--Character_resource=dragon", "--Scale=75mm")
-    item = box._load(miniature.CHARACTER_DIR, "dragon")
+def test_artwork_without_lines_keeps_its_size(tmp_path: Path) -> None:
+    (tmp_path / "plain.svg").write_text(
+        '<svg xmlns="http://www.w3.org/2000/svg" width="20mm" height="30mm" viewBox="0 0 20 30">'
+        '<path d="M2,2 L18,2 L18,28 L2,28 Z" fill="none" stroke="#ff0000"/></svg>')
+    box, _ = render("--Scale=75mm")
+    item = box._load(tmp_path, "plain")
     assert item is not None
     assert item.scale == 1.0 and item.tab == 0.0
 
@@ -170,10 +173,14 @@ def test_artwork_under_the_ground_line_is_cut_off(tmp_path: Path) -> None:
              '<path d="M83.446,109.913 L83.446,84.829" fill="none" stroke="#ff9e00" data-boxes-technical="scale"'
              ' data-real-height="1.75" data-real-length="1" data-feet="105"/>'
              '<text x="84.4" y="97" fill="#ff9e00" font-size="1.5" data-boxes-technical="label">1 m</text>')
-    marked = tmp_path / "dwarf-marked.svg"
-    marked.write_text(source.read_text().replace("</svg>", lines + "</svg>"))
+    # The artwork as it was drawn, before it got its own lines.
+    drawing = re.sub(r'<(path|text)\b[^>]*data-boxes-technical[^>]*(/>|>[^<]*</\1>)', "", source.read_text())
+    assert "data-boxes-technical" not in drawing
+    unmarked, marked = tmp_path / "dwarf.svg", tmp_path / "dwarf-marked.svg"
+    unmarked.write_text(drawing)
+    marked.write_text(drawing.replace("</svg>", lines + "</svg>"))
 
-    original, piece = load_svg_piece(source), load_svg_piece(marked)
+    original, piece = load_svg_piece(unmarked), load_svg_piece(marked)
     assert svgscan.check_technical(marked) == []
     assert piece.height < original.height - 2.0  # the tab is gone
     assert piece.ground is not None and piece.ground[2] == pytest.approx(0.0, abs=1e-6)

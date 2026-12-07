@@ -7,7 +7,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: PACKAGE VERSION\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-07 14:49+0100\n"
+"POT-Creation-Date: 2026-12-07 14:51+0100\n"
 "PO-Revision-Date: 2019-08-23 19:42+0200\n"
 "Last-Translator: Florian Festi <florian@festi.info>\n"
 "Language-Team: Deutsch\n"
@@ -7403,11 +7403,6 @@ msgstr ""
 #. possible choice for resource
 #: boxes/generators/miniature.py
 msgid "Dwarf Cleric"
-msgstr ""
-
-#. possible choice for resource
-#: boxes/generators/miniature.py
-msgid "Dwarf Cleric (No Tab)"
 msgstr ""
 
 #. possible choice for resource

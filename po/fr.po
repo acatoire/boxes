@@ -7,7 +7,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: PACKAGE VERSION\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-07 14:49+0100\n"
+"POT-Creation-Date: 2026-12-07 14:51+0100\n"
 "PO-Revision-Date: 2019-10-27 22:58+0100\n"
 "Last-Translator: Georges Khaznadar <georgesk@debian.org>\n"
 "Language-Team: French\n"
@@ -8393,11 +8393,6 @@ msgstr "Dragon"
 #: boxes/generators/miniature.py
 msgid "Dwarf Cleric"
 msgstr "Clerc nain"
-
-#. possible choice for resource
-#: boxes/generators/miniature.py
-msgid "Dwarf Cleric (No Tab)"
-msgstr "Clerc nain (sans patte)"
 
 #. possible choice for resource
 #: boxes/generators/miniature.py
@@ -17468,6 +17463,9 @@ msgstr "Personnages"
 #: boxes/scripts/pages/miniature_lines.py:80
 msgid "Pets"
 msgstr "Familiers"
+
+#~ msgid "Dwarf Cleric (No Tab)"
+#~ msgstr "Clerc nain (sans patte)"
 
 #~ msgid "dragon"
 #~ msgstr "dragon"

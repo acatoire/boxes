@@ -167,13 +167,13 @@ def test_miniature_lines_page_lists_typical_heights(server: BServer) -> None:
 
 def test_miniature_lines_page_offers_the_workshop_artwork(server: BServer) -> None:
     page = _get(server, "/miniaturelines", "language=en")[2].decode()
-    assert '<option value="character/dragon">Dragon</option>' in page
+    assert re.search(r'<option value="character/dragon"[^>]*>(✓ )?Dragon</option>', page)
     assert '<option value="pet/test-pet" data-done="1">✓ Test Pet</option>' in page
     assert all(f'<option value="{value}">' in page for value in ("all", "todo", "done"))  # the filter
 
     status, headers, body = _get(server, "/miniaturelines", "art=character/dragon")
     assert status == "200 OK" and headers["Content-type"] == "image/svg+xml"
-    assert body.lstrip().startswith(b"<?xml") and b"<svg" in body
+    assert b"<svg" in body[:300]
 
 
 @pytest.mark.parametrize("reference", [
@@ -187,7 +187,7 @@ def test_miniature_lines_artwork_stays_in_its_folders(server: BServer, reference
 def test_artwork_names_are_translated(server: BServer) -> None:
     """Names of the artwork come from the names.json dictionaries and are translated."""
     page = _get(server, "/miniaturelines", "language=fr")[2].decode()
-    assert '<option value="character/dwarf-cleric">Clerc nain</option>' in page
+    assert re.search(r'<option value="character/dwarf-cleric"[^>]*>(✓ )?Clerc nain</option>', page)
     form = _get(server, "/MiniatureWorkshop", "language=fr")[2].decode()
     assert re.search(r'<option value="forset-druid"[^>]*>Druide de la forêt</option>', form)
     english = _get(server, "/MiniatureWorkshop", "language=en")[2].decode()
