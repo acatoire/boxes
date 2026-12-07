@@ -98,3 +98,8 @@ Boxes:
     args:
       y: 60
       Lid_style: flatfang
+  - box_type: ScrabbleFrame
+    name: ScrabbleFrame_en_unplaced
+    args:
+      words: "Papa, Maman, Théo, Noah, Lily"
+      points: en

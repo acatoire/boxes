@@ -7,7 +7,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: PACKAGE VERSION\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-07 22:41+0100\n"
+"POT-Creation-Date: 2026-12-07 23:40+0100\n"
 "PO-Revision-Date: 2019-08-23 19:42+0200\n"
 "Last-Translator: Florian Festi <florian@festi.info>\n"
 "Language-Team: English\n"
@@ -6800,6 +6800,122 @@ msgstr ""
 #. help for parameter center_text
 #: boxes/generators/game/gamecards.py
 msgid "text engraved in the middle of each card (\\n for a new line)"
+msgstr ""
+
+#. name of box generator
+#: boxes/generators/game/scrabble_frame.py
+msgid "ScrabbleFrame"
+msgstr ""
+
+#. description of ScrabbleFrame
+#: boxes/generators/game/scrabble_frame.py
+msgid ""
+"Letter tiles of a word list laid out as a crossword, for a picture frame"
+msgstr ""
+
+#. long description of ScrabbleFrame in markdown
+#: boxes/generators/game/scrabble_frame.py
+msgid ""
+"\n"
+"Enter a list of words (first names of a family, for example), one per line "
+"or\n"
+"separated by commas. The generator finds the most compact crossword grid "
+"where\n"
+"the words cross on a shared letter, then cuts one square tile per letter of "
+"the\n"
+"grid, with the letter engraved and, if wanted, its value in points.\n"
+"\n"
+"Accents are removed and words are upper-cased. A word that shares no letter "
+"with\n"
+"the others can't be placed: it is listed in green on the plan, without "
+"tiles.\n"
+"\n"
+"The assembly plan (in green, never sent to the laser) shows where each tile "
+"goes.\n"
+"Glue the tiles on a background of your choice and put it in a frame.\n"
+msgstr ""
+
+msgid "ScrabbleFrame Settings"
+msgstr ""
+
+#. parameter name
+#: boxes/generators/game/scrabble_frame.py
+msgid "words"
+msgstr ""
+
+#. help for parameter words
+#: boxes/generators/game/scrabble_frame.py
+msgid "Words to lay out, one per line or separated by commas"
+msgstr ""
+
+#. parameter name
+#: boxes/generators/game/scrabble_frame.py
+msgid "tile_size"
+msgstr ""
+
+#. help for parameter tile_size
+#: boxes/generators/game/scrabble_frame.py
+msgid "Side of a square tile [mm] (19 mm like the board game)"
+msgstr ""
+
+#. parameter name
+#: boxes/generators/game/scrabble_frame.py
+msgid "corner_radius"
+msgstr ""
+
+#. help for parameter corner_radius
+#: boxes/generators/game/scrabble_frame.py
+msgid "Radius of the tile corners [mm]"
+msgstr ""
+
+#. parameter name
+#: boxes/generators/game/scrabble_frame.py
+msgid "points"
+msgstr ""
+
+#. help for parameter points
+#: boxes/generators/game/scrabble_frame.py
+msgid "Engrave the value of each letter: none, French or English edition"
+msgstr ""
+
+#. possible choice for points
+#: boxes/generators/game/scrabble_frame.py
+msgid "fr"
+msgstr ""
+
+#. possible choice for points
+#: boxes/generators/game/scrabble_frame.py
+msgid "en"
+msgstr ""
+
+#. parameter name
+#: boxes/generators/game/scrabble_frame.py
+msgid "points_size"
+msgstr ""
+
+#. help for parameter points_size
+#: boxes/generators/game/scrabble_frame.py
+msgid "Font size of the letter values [mm]"
+msgstr ""
+
+#. parameter name
+#: boxes/generators/game/scrabble_frame.py
+msgid "plan"
+msgstr ""
+
+#. help for parameter plan
+#: boxes/generators/game/scrabble_frame.py
+msgid "Draw the assembly plan (annotation only, not cut)"
+msgstr ""
+
+#. parameter name
+#: boxes/generators/game/scrabble_frame.py
+msgid "plan_gap"
+msgstr ""
+
+#. help for parameter plan_gap
+#: boxes/generators/game/scrabble_frame.py
+msgid "Distance between the tiles and the assembly plan [mm]"
 msgstr ""
 
 #. name of box generator
