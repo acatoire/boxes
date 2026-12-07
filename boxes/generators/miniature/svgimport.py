@@ -54,6 +54,10 @@ _TRANSFORM_RE = re.compile(r"(matrix|translate|scale|rotate)\s*\(([^)]*)\)")
 _ARC_STEPS = 16
 # Geometry this close to the ground line [mm] counts as lying on it.
 _GROUND_TOLERANCE = 0.02
+# Height above the ground line under which a clipped leftover is dropped [artwork units].
+_SLIVER_HEIGHT = 0.5
+# Height above the ground line under which the end of an open outline counts as standing on it.
+_LOOSE_END_HEIGHT = 0.1
 
 Matrix = tuple[float, float, float, float, float, float]
 Ops = list[tuple]
@@ -229,6 +233,30 @@ def _clip_below(ops: Ops, level: float) -> tuple[Ops, list[float]]:
     return kept, ends
 
 
+def _drop_slivers(ops: Ops, level: float) -> tuple[Ops, list[float]]:
+    """Drop what clipping left as slivers just above *level* (y-up).
+
+    A ground line drawn a hair under the top of an old tab leaves stubs of
+    that tab a fraction of a millimeter tall: they would be cut as stray
+    marks. Returns the remaining ops and the x of their loose ends on the
+    level.
+    """
+    paths: list[Ops] = []
+    for op in ops:
+        if op[0] == "M" or not paths:
+            paths.append([])
+        paths[-1].append(op)
+    kept: Ops = []
+    ends: list[float] = []
+    for path in paths:
+        if max(y for op in path for y in op[2::2]) - level <= _SLIVER_HEIGHT:
+            continue
+        kept += path
+        # An end a hair above the level is a loose end too: the outline stopped there.
+        ends += [op[-2] for op in (path[0], path[-1]) if abs(op[-1] - level) <= _LOOSE_END_HEIGHT]
+    return kept, ends
+
+
 def _shift_ops(ops: Ops, dx: float, dy: float) -> Ops:
     shifted: Ops = []
     for op in ops:
@@ -324,7 +352,8 @@ def load_svg_piece(path: str | Path) -> SvgPiece:
         clipped: list[tuple[str, Ops]] = []
         ends: list[float] = []
         for color, ops in shapes:
-            ops, loose = _clip_below(ops, level)
+            ops, _ = _clip_below(ops, level)
+            ops, loose = _drop_slivers(ops, level)
             ends += loose
             if ops:
                 clipped.append((color, ops))

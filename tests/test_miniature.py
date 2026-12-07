@@ -244,3 +244,16 @@ def test_miniatures_of_one_scale_share_their_tab(example_characters: None) -> No
         assert box._size_tab(item, box.base_height(), 0.6, 0.9)
         tabs.add(item.tab)
     assert tabs == {10.0}
+
+
+def test_stubs_of_an_old_tab_are_dropped(tmp_path: Path) -> None:
+    """A ground line a hair under the top of a drawn tab leaves no stray marks."""
+    (tmp_path / "stub.svg").write_text(
+        '<svg xmlns="http://www.w3.org/2000/svg" width="30mm" height="40mm" viewBox="0 0 30 40">'
+        '<path d="M10,30 L2,30 L2,2 L28,2 L28,30 L20,30" fill="none" stroke="#ff0000"/>'    # outline, open at the tab
+        '<path d="M10,30 L10,35 L20,35 L20,30" fill="none" stroke="#ff0000"/>'             # old drawn tab
+        '<path d="M10,30.1 L20,30.1" fill="none" stroke="#ff8000"/>'
+        '<path d="M29,30.1 L29,10.1" fill="none" stroke="#ff9e00"/></svg>')
+    piece = load_svg_piece(tmp_path / "stub.svg")
+    assert len(piece.shapes) == 1  # only the outline: the 0.1 mm stubs of the tab are gone
+    assert piece.ground is not None and piece.ground[:2] == pytest.approx((8.0, 18.0))
