@@ -16,16 +16,20 @@
 from __future__ import annotations
 
 import pathlib
+from dataclasses import dataclass, replace
 from types import SimpleNamespace
+from collections.abc import Callable
 from typing import Protocol, cast
 
 from boxes import Boxes, Color, FloatStepper, boolarg
 from boxes.drawing import Context
+from boxes.i18n import N_
 from boxes.settings.font_settings import FontSettings
-from boxes.settings.resource_settings import NONE_CHOICE, ResourceSettings, resource_path
+from boxes.settings.resource_settings import NONE_CHOICE, ResourceSettings, resource_name, resource_path
 from boxes.settings.text_settings import TextSettings, draw_text_block, measure_text_block
 
-from .svgimport import SvgPiece, draw_piece, load_svg_piece
+from .svgimport import SvgPiece, draw_piece, load_svg_piece, ops_bbox
+from .svgscan import NEAR_MATCH_DISTANCE, nearest_role
 
 THEME_DIR = pathlib.Path(__file__).parent / "fantasy"
 CHARACTER_DIR = THEME_DIR / "character"
@@ -40,8 +44,100 @@ _LEFT_HOLE_CX_FRACTION = 1 / 4
 _RIGHT_HOLE_CX_FRACTION = 3 / 4
 _PET_HOLE_CY_FRACTION = 1 / 3
 
-# Standard tabletop miniature base diameters [mm], covering most games.
-BASE_HEIGHT_PRESETS = [25, 28.5, 30, 32, 40, 50, 60, 80, 100, 130]
+CUSTOM_CHOICE = "custom"
+# Wireframe test pieces stay selectable but are never the random default.
+TEST_PREFIXES = ("test-",)
+# Standard tabletop miniature base diameters: name -> (diameter [mm], entry
+# shown in the base size drop-down). Who stands on which base comes from
+# fantasy/base/README.md.
+BASE_SIZES: dict[str, tuple[float, str]] = {
+    "25mm": (25.0, N_("25 mm – D&D Medium (humans, elves, orcs), HeroQuest heroes and monsters, "
+                      "Warhammer small infantry")),
+    "28.5mm": (28.5, N_("28.5 mm – Warhammer medium infantry")),
+    "32mm": (32.0, N_("32 mm – Warhammer standard infantry (Space Marines), HeroQuest large monsters")),
+    "40mm": (40.0, N_("40 mm – Warhammer heavy infantry and elites (Terminators), HeroQuest bosses")),
+    "50mm": (50.0, N_("50 mm – D&D Large (ogres, trolls), Warhammer monsters")),
+    "60mm": (60.0, N_("60 mm – Warhammer monsters and large vehicles")),
+    "75mm": (75.0, N_("75 mm – D&D Huge (young dragons, giants)")),
+    "80mm": (80.0, N_("80 mm – Warhammer large monsters")),
+    "100mm": (100.0, N_("100 mm – D&D Gargantuan (ancient dragons), Warhammer very large monsters")),
+    "130mm": (130.0, N_("130 mm – Warhammer largest monsters and vehicles")),
+}
+BASE_SIZE_LABELS: dict[str, str] = {
+    **{name: label for name, (_, label) in BASE_SIZES.items()},
+    CUSTOM_CHOICE: N_("custom – uses the base height of the base settings"),
+}
+
+# A miniature scale is named after the height of a standing human measured
+# from the sole to the eyes [mm]. Reference human: 1.75 m tall, eyes at 1.63 m.
+EYE_HEIGHT = 1.63
+CUSTOM_SCALE = CUSTOM_CHOICE
+# name -> (height to the eyes [mm], entry shown in the scale drop-down)
+SCALES: dict[str, tuple[float, str]] = {
+    "15mm": (15.0, N_("15 mm – historical wargames (human 16 mm tall)")),
+    "25mm": (25.0, N_("25 mm – older miniatures (human 27 mm tall)")),
+    "28mm": (28.0, N_("28 mm – D&D, HeroQuest, classic Warhammer (human 30 mm tall)")),
+    "32mm": (32.0, N_("32 mm – recent Warhammer (human 34 mm tall)")),
+    "54mm": (54.0, N_("54 mm – display figures (human 58 mm tall)")),
+    "75mm": (75.0, N_("75 mm – display figures (human 80 mm tall)")),
+}
+SCALE_LABELS: dict[str, str] = {
+    **{name: label for name, (_, label) in SCALES.items()},
+    CUSTOM_SCALE: N_("custom – uses the custom scale below"),
+}
+
+# Generated tabs have a standard width per game scale, so that at one scale
+# every miniature fits every base: a share of the scale (28 mm -> 10 mm),
+# rounded to half a millimeter. Bases from _LARGE_BASE on carry large
+# creatures and get a tab twice as wide; a pet gets half the standard width.
+_TAB_SCALE_SHARE = 0.35
+_LARGE_BASE = 50.0
+_LARGE_TAB_FACTOR = 2.0
+_PET_TAB_FACTOR = 0.5
+
+# Share of the base diameter a generated tab may take at most, and share the
+# feet (ground line) may cover before the base is reported as too small.
+_MINIATURE_TAB_SHARE = 0.6
+_MINIATURE_TAB_SHARE_WITH_PETS = 0.5
+_PET_TAB_SHARE = 0.35
+_MINIATURE_FOOT_SHARE = 0.9
+_PET_FOOT_SHARE = 0.45
+
+
+def _without_outline(piece: SvgPiece) -> SvgPiece:
+    """Copy of a base *piece* without its own outer cut: the cut-colored
+    shape that runs around the whole artwork (its round outline)."""
+    def is_outline(color: str, ops: list[tuple]) -> bool:
+        role, distance = nearest_role(color)
+        box = ops_bbox(ops)
+        if role != "OUTER_CUT" or distance is None or distance > NEAR_MATCH_DISTANCE or box is None:
+            return False
+        return box[2] - box[0] >= 0.95 * piece.width and box[3] - box[1] >= 0.95 * piece.height
+
+    return replace(piece, shapes=[(color, ops) for color, ops in piece.shapes if not is_outline(color, ops)])
+
+
+@dataclass
+class _Placed:
+    """One piece ready for the board: artwork, its scale and its generated tab."""
+    piece: SvgPiece
+    scale: float = 1.0
+    tab: float = 0.0   # width of the generated base tab [mm], 0 = none
+    lift: float = 0.0  # room kept under the artwork for the tab [mm]
+
+    @property
+    def width(self) -> float:
+        return self.piece.width * self.scale
+
+    @property
+    def height(self) -> float:
+        return self.piece.height * self.scale + self.lift
+
+    @property
+    def footprint(self) -> float:
+        """Length of the ground line once scaled [mm], 0 without one."""
+        ground = self.piece.ground
+        return (ground[1] - ground[0]) * self.scale if ground else 0.0
 
 
 class PieceDimensions(Protocol):
@@ -49,22 +145,30 @@ class PieceDimensions(Protocol):
     height: float
 
 
-def _display_name(resource_stem: str) -> str:
-    """Turn a resource file stem (e.g. "gobelin-queen") into a display name
-    (e.g. "Gobelin Queen")."""
-    return resource_stem.replace("-", " ").replace("_", " ").title()
+# Caption patterns, translated like the names (msgids listed in scripts/pages/js_strings.py
+# because the web page builds the same caption).
+CAPTION_WITH = "{character} with {pets}"
+CAPTION_AND = "{first} and {second}"
 
 
-def _compose_label(character: str | None, pet1: str | None, pet2: str | None) -> str:
+def _identity(text: str) -> str:
+    return text
+
+
+def _compose_label(character: str | None, pet1: str | None, pet2: str | None,
+                   translate: Callable[[str], str] = _identity) -> str:
     """Build "Character with Pet1 and Pet2" (or a subset of that) from raw
-    resource names -- "" / "none" entries are skipped."""
-    character_name = _display_name(character) if character and character != NONE_CHOICE else None
-    pet_names = [_display_name(r) for r in (pet1, pet2) if r and r != NONE_CHOICE and r is not None]
-    if character_name and pet_names:
-        return f"{character_name}\nwith {' and '.join(pet_names)}"
-    if character_name:
-        return character_name
-    return " and ".join(pet_names)
+    resource names -- "" / "none" entries are skipped. Names come from the
+    ``names.json`` dictionaries and go through *translate*."""
+    character_name = translate(resource_name(CHARACTER_DIR, character)) if character and character != NONE_CHOICE else None
+    pet_names = [translate(resource_name(PET_DIR, r)) for r in (pet1, pet2) if r and r != NONE_CHOICE]
+    pets = pet_names[0] if pet_names else ""
+    if len(pet_names) == 2:
+        pets = translate(CAPTION_AND).format(first=pet_names[0], second=pet_names[1])
+    if character_name and pets:
+        # The pets go on a second, smaller line.
+        return translate(CAPTION_WITH).format(character=character_name + "\n", pets=pets).replace("\n ", "\n")
+    return character_name or pets
 
 
 def _draw_hole(
@@ -94,9 +198,17 @@ def _draw_hole(
         ctx.stroke()
 
 
-def _draw_base_holes(boxes_obj: MiniatureWorkshop, piece: PieceDimensions, pet_count: int) -> None:
+def _draw_base_holes(
+    boxes_obj: MiniatureWorkshop,
+    piece: PieceDimensions,
+    pet_count: int,
+    miniature_length: float = _MINIATURE_HOLE_LENGTH,
+    pet_lengths: tuple[float, float] = (_PET_HOLE_LENGTH, _PET_HOLE_LENGTH),
+) -> None:
     """Draw the miniature peg hole plus whichever pet peg hole(s) fit
-    *pet_count* -- no user toggle, this is fully automatic:
+    *pet_count* -- no user toggle, this is fully automatic. Each hole is as
+    long as the tab it receives (*miniature_length*, *pet_lengths* for the
+    first and second pet):
 
      * 0 pets : miniature hole only, centered
      * 1 pet  : miniature hole moved up to the upper third (to leave the
@@ -105,14 +217,14 @@ def _draw_base_holes(boxes_obj: MiniatureWorkshop, piece: PieceDimensions, pet_c
      * 2 pets : miniature hole moved up, plus both pet holes
     """
     miniature_cy = 1 / 2 if pet_count == 0 else 2 / 3
-    _draw_hole(boxes_obj, piece, 1 / 2, miniature_cy, _MINIATURE_HOLE_LENGTH)
+    _draw_hole(boxes_obj, piece, 1 / 2, miniature_cy, miniature_length)
 
     if pet_count == 2:
-        _draw_hole(boxes_obj, piece, _LEFT_HOLE_CX_FRACTION, _PET_HOLE_CY_FRACTION, _PET_HOLE_LENGTH)
-        _draw_hole(boxes_obj, piece, _RIGHT_HOLE_CX_FRACTION, _PET_HOLE_CY_FRACTION, _PET_HOLE_LENGTH)
+        _draw_hole(boxes_obj, piece, _LEFT_HOLE_CX_FRACTION, _PET_HOLE_CY_FRACTION, pet_lengths[0])
+        _draw_hole(boxes_obj, piece, _RIGHT_HOLE_CX_FRACTION, _PET_HOLE_CY_FRACTION, pet_lengths[1])
     elif pet_count == 1:
         cx_fraction = _LEFT_HOLE_CX_FRACTION if boxes_obj.Base_invert_pet_hole_side else _RIGHT_HOLE_CX_FRACTION
-        _draw_hole(boxes_obj, piece, cx_fraction, _PET_HOLE_CY_FRACTION, _PET_HOLE_LENGTH)
+        _draw_hole(boxes_obj, piece, cx_fraction, _PET_HOLE_CY_FRACTION, pet_lengths[0])
 
 
 class MiniatureWorkshop(Boxes):
@@ -125,7 +237,14 @@ class MiniatureWorkshop(Boxes):
         "keeps the colors it was authored with; run "
         "boxes.generators.miniature.svgscan over an asset folder to check "
         "those colors against this app's cut/etch palette before trusting "
-        "a new file."
+        "a new file.\n\n"
+        "Artwork that carries technical lines (a ground line and a scale "
+        "line, see the miniature artwork guide in the documentation) is "
+        "resized to the chosen game scale, and its base tab is generated "
+        "to fit the material thickness, with a standard width per scale so "
+        "that miniatures and bases can be swapped. Artwork without them "
+        "keeps its own size and tab. A base too small for the miniature's "
+        "feet is drawn in the error color (violet)."
     )
 
     ui_group = "Game"
@@ -137,7 +256,12 @@ class MiniatureWorkshop(Boxes):
     Pet2_resource: str
     Base_resource: str
     Base_height: float
+    Base_size: str
+    Base_shape: str
     Base_invert_pet_hole_side: bool
+    Scale: str
+    Scale_custom: float
+    Show_technical_lines: bool
     Board_corner_radius: float
     Auto_label: bool
     Font_size: float
@@ -149,17 +273,39 @@ class MiniatureWorkshop(Boxes):
         with self.settingsGroup("Miniature configuration"):
             self.addSettingsArgs(ResourceSettings, prefix="Character",
                                   folder=CHARACTER_DIR, label="Main character",
-                                  default="random")
+                                  default="random", random_exclude=TEST_PREFIXES)
             self.addSettingsArgs(ResourceSettings, prefix="Pet",
                                   folder=PET_DIR, label="Pet", optional=True,
-                                  default="random")
+                                  default="random", random_exclude=TEST_PREFIXES)
             self.addSettingsArgs(ResourceSettings, prefix="Pet2",
                                   folder=PET_DIR, label="Second pet", optional=True,
                                   default=None)
             self.addSettingsArgs(ResourceSettings, prefix="Base",
                                   folder=BASE_DIR, label="Base", height=40.0,
-                                  height_presets=BASE_HEIGHT_PRESETS,
                                   optional=True, default="random")
+            base_action = self.argparser.add_argument(
+                "--Base_size", action="store", type=str, default="40mm",
+                choices=[*BASE_SIZES, CUSTOM_CHOICE],
+                help="Diameter of the base, by the kind of miniature that stands on it in each game")
+            base_action.choice_labels = BASE_SIZE_LABELS  # type: ignore[attr-defined]
+            self.argparser.add_argument(
+                "--Base_shape", action="store", type=str, default="round",
+                choices=["round", "square"],
+                help="Outline of the base. square cuts a square as wide as the base size around "
+                     "the artwork instead of its own round outline")
+            scale_action = self.argparser.add_argument(
+                "--Scale", action="store", type=str, default="28mm",
+                choices=[*SCALES, CUSTOM_SCALE],
+                help="Game scale: the height of a standing human from the sole to the eyes. "
+                     "Only resizes artwork that carries a scale line")
+            scale_action.choice_labels = SCALE_LABELS  # type: ignore[attr-defined]
+            self.argparser.add_argument(
+                "--Scale_custom", action="store", type=FloatStepper(1.0), default=28.0,
+                help="Height of a standing human from the sole to the eyes [mm], "
+                     "used when Scale is custom")
+            self.argparser.add_argument(
+                "--Show_technical_lines", action="store", type=boolarg, default=False,
+                help="Also draw the ground and scale lines of the artwork (orange, never sent to the laser)")
             self.argparser.add_argument(
                 "--gap", action="store", type=FloatStepper(0.5), default=1.0,
                 help="Space between pieces on the board [mm]")
@@ -193,29 +339,91 @@ class MiniatureWorkshop(Boxes):
                 return action.default
         return None
 
+    def base_height(self) -> float:
+        """Height (diameter of a round base) the base is scaled to [mm]."""
+        return self.Base_height if self.Base_size == CUSTOM_CHOICE else BASE_SIZES[self.Base_size][0]
+
+    def mm_per_meter(self) -> float:
+        """Millimeters one real-world meter measures at the chosen scale."""
+        return self.eye_height() / EYE_HEIGHT
+
     def _load(
         self,
         folder: pathlib.Path,
         name: str,
         target_height: float = 0.0,
-    ) -> tuple[SvgPiece, float] | None:
-        """Return (piece, scale) for the resource named *name* in *folder*,
-        or None if unset. *scale* is >1 native size when *target_height*
-        requests a different height."""
+    ) -> _Placed | None:
+        """Return the resource named *name* in *folder* ready to place, or
+        None if unset. *target_height* forces that height [mm] (used for the
+        base); otherwise artwork with a scale line is resized to the chosen
+        game scale and artwork without one keeps its native size."""
         path = resource_path(folder, name)
         if path is None:
             return None
         piece = load_svg_piece(path)
-        scale = target_height / piece.height if target_height and piece.height else 1.0
-        return piece, scale
+        scale = 1.0
+        if target_height:
+            scale = target_height / piece.height if piece.height else 1.0
+        elif piece.drawn_mm_per_m:
+            scale = self.mm_per_meter() / piece.drawn_mm_per_m
+        return _Placed(piece, scale)
 
-    def _draw_at(self, piece: SvgPiece, scale: float, x: float, y: float = 0.0) -> None:
+    def eye_height(self) -> float:
+        """The chosen game scale: height of a human's eyes [mm]."""
+        return self.Scale_custom if self.Scale == CUSTOM_SCALE else SCALES[self.Scale][0]
+
+    def standard_tab(self, base_width: float | None, pet: bool = False) -> float:
+        """Standard width of a generated tab at the chosen scale [mm]."""
+        width = round(_TAB_SCALE_SHARE * self.eye_height() * 2) / 2
+        if pet:
+            return width * _PET_TAB_FACTOR
+        return width * _LARGE_TAB_FACTOR if base_width is not None and base_width >= _LARGE_BASE else width
+
+    def _size_tab(self, item: _Placed, base_width: float | None, tab_share: float, foot_share: float,
+                  pet: bool = False) -> bool:
+        """Give *item* the standard tab of the scale, hanging from the middle
+        of its ground line. The tab only gets narrower where the base or the
+        piece itself cannot carry it. Returns False when its feet do not fit
+        on a base *base_width* wide."""
+        ground = item.piece.ground
+        if ground is None:
+            return True
+        item.lift = max(0.0, self.thickness - ground[2] * item.scale)
+        item.tab = min(self.standard_tab(base_width, pet), item.width)
+        if base_width is None:
+            return True
+        item.tab = min(item.tab, tab_share * base_width)
+        return item.footprint <= foot_share * base_width
+
+    def _draw_tab(self, item: _Placed) -> None:
+        """Close the outline left open along the ground line with a tab one
+        material thickness deep, centered on the line. A tab wider than the
+        feet reaches out sideways at ground level, where the base hides it.
+        The tab is drawn ``burn`` wider on each side and its hole ``burn``
+        narrower, so both end up the same real size."""
+        ground = item.piece.ground
+        if ground is None:
+            return
+        left, right, y = (v * item.scale for v in ground)
+        center = (left + right) / 2
+        half = item.tab / 2 + self.burn
+        ctx = cast(Context, self.ctx)
+        self.set_source_color(Color.OUTER_CUT)
+        ctx.move_to(left, y)
+        for x, dy in ((center - half, 0.0), (center - half, -self.thickness),
+                      (center + half, -self.thickness), (center + half, 0.0), (right, 0.0)):
+            ctx.line_to(x, y + dy)
+        ctx.stroke()
+
+    def _draw_at(self, item: _Placed, x: float, y: float = 0.0, color: list[float] | None = None) -> None:
         with self.saved_context():
             ctx = cast(Context, self.ctx)
-            ctx.translate(x, y)
-            if scale != 1.0:
-                ctx.scale(scale, scale)
-            draw_piece(self, piece)
+            ctx.translate(x, y + item.lift)
+            with self.saved_context():
+                if item.scale != 1.0:
+                    ctx.scale(item.scale, item.scale)
+                draw_piece(self, item.piece, color=color, technical=self.Show_technical_lines)
+            self._draw_tab(item)
 
     def _rounded_rect(self, w: float, h: float, r: float) -> None:
         """Draw a rounded rectangle starting from the bottom-left corner,
@@ -232,13 +440,17 @@ class MiniatureWorkshop(Boxes):
     def _default_label(self) -> str:
         """Auto-generate a caption from the selected character/pet names,
         e.g. "Dragon with Deer" or "Dragon with Deer and Barrel"."""
-        return _compose_label(self.Character_resource, self.Pet_resource, self.Pet2_resource)
+        return _compose_label(self.Character_resource, self.Pet_resource, self.Pet2_resource,
+                              self.translations.gettext)
 
     # Margin between the outer cut border and every other piece [mm].
     OUTER_BORDER_MARGIN = 5.0
 
     def render(self) -> None:
-        base = self._load(BASE_DIR, self.Base_resource, self.Base_height)
+        base = self._load(BASE_DIR, self.Base_resource, self.base_height())
+        square = base is not None and self.Base_shape == "square"
+        if base is not None and square:
+            base.piece = _without_outline(base.piece)
         character = self._load(CHARACTER_DIR, self.Character_resource)
         pets = [p for p in (self._load(PET_DIR, self.Pet_resource),
                              self._load(PET_DIR, self.Pet2_resource)) if p is not None]
@@ -246,13 +458,21 @@ class MiniatureWorkshop(Boxes):
         if base is None and character is None and not pets:
             raise ValueError("No character, pet or base resource available -- add svg files under the fantasy folder")
 
+        base_width = base.width if base is not None else None
+        fits = True
+        if character is not None:
+            share = _MINIATURE_TAB_SHARE_WITH_PETS if pets else _MINIATURE_TAB_SHARE
+            fits = self._size_tab(character, base_width, share, _MINIATURE_FOOT_SHARE)
+        for pet in pets:
+            fits = self._size_tab(pet, base_width, _PET_TAB_SHARE, _PET_FOOT_SHARE, pet=True) and fits
+
         x_cursor = 0.0
         bbox: list[float] | None = None  # [min_x, min_y, max_x, max_y]
 
-        def draw_and_track(piece: SvgPiece, scale: float, x: float, y: float = 0.0) -> None:
+        def draw_and_track(item: _Placed, x: float, y: float = 0.0, color: list[float] | None = None) -> None:
             nonlocal bbox
-            self._draw_at(piece, scale, x, y)
-            x0, y0, x1, y1 = x, y, x + piece.width * scale, y + piece.height * scale
+            self._draw_at(item, x, y, color)
+            x0, y0, x1, y1 = x, y, x + item.width, y + item.height
             if bbox is None:
                 bbox = [x0, y0, x1, y1]
             else:
@@ -262,48 +482,56 @@ class MiniatureWorkshop(Boxes):
                 bbox[3] = max(bbox[3], y1)
 
         if character is not None:
-            piece, scale = character
-            draw_and_track(piece, scale, x_cursor)
-            x_cursor += piece.width * scale + self.gap
+            draw_and_track(character, x_cursor)
+            x_cursor += character.width + self.gap
 
         if len(pets) == 2 and base is None:
             # Both pets get their own column, stacked one above the other.
-            (piece1, scale1), (piece2, scale2) = pets
-            draw_and_track(piece1, scale1, x_cursor, 0.0)
-            draw_and_track(piece2, scale2, x_cursor, piece1.height * scale1 + self.gap)
-            x_cursor += max(piece1.width * scale1, piece2.width * scale2) + self.gap
+            pet1, pet2 = pets
+            draw_and_track(pet1, x_cursor, 0.0)
+            draw_and_track(pet2, x_cursor, pet1.height + self.gap)
+            x_cursor += max(pet1.width, pet2.width) + self.gap
 
         if base is not None:
-            piece, scale = base
-            draw_and_track(piece, scale, x_cursor)
+            # A base too small for the feet standing on it is drawn in the
+            # error color instead of its own.
+            draw_and_track(base, x_cursor, color=None if fits else Color.ERROR)
+            if square:
+                with self.saved_context():
+                    ctx = cast(Context, self.ctx)
+                    self.set_source_color(Color.OUTER_CUT if fits else Color.ERROR)
+                    ctx.rectangle(x_cursor, 0.0, base.width, base.height)
+                    ctx.stroke()
             # Peg holes stay full material thickness wide even when
             # --Base_height scales the artwork, so they are drawn outside
-            # the scaled context, at the piece's scaled size.
-            scaled_piece = SimpleNamespace(width=piece.width * scale, height=piece.height * scale)
+            # the scaled context, at the piece's scaled size. A piece with a
+            # generated tab gets a hole of that tab's width, any other the
+            # fixed legacy length.
+            scaled_piece = SimpleNamespace(width=base.width, height=base.height)
+            miniature_length = character.tab if character is not None and character.tab else _MINIATURE_HOLE_LENGTH
+            pet_lengths = [pet.tab or _PET_HOLE_LENGTH for pet in pets] + [_PET_HOLE_LENGTH] * 2
             with self.saved_context():
                 ctx = cast(Context, self.ctx)
                 ctx.translate(x_cursor, 0)
-                _draw_base_holes(self, scaled_piece, len(pets))
+                _draw_base_holes(self, scaled_piece, len(pets), miniature_length,
+                                 (pet_lengths[0], pet_lengths[1]))
 
             if len(pets) == 1:
                 # A single pet shares the base's column, stacked above it.
-                pet_piece, pet_scale = pets[0]
-                draw_and_track(pet_piece, pet_scale, x_cursor, piece.height * scale + self.gap)
+                draw_and_track(pets[0], x_cursor, base.height + self.gap)
 
             if len(pets) == 2:
                 # With a base, both pets sit above it side by side instead
                 # of stacked -- otherwise the stack would tower over the base.
-                (pet1_piece, pet1_scale), (pet2_piece, pet2_scale) = pets
-                pet_y = piece.height * scale + self.gap
-                draw_and_track(pet1_piece, pet1_scale, x_cursor, pet_y)
-                pet2_x = x_cursor + pet1_piece.width * pet1_scale + self.gap
-                draw_and_track(pet2_piece, pet2_scale, pet2_x, pet_y)
+                pet1, pet2 = pets
+                pet_y = base.height + self.gap
+                draw_and_track(pet1, x_cursor, pet_y)
+                draw_and_track(pet2, x_cursor + pet1.width + self.gap, pet_y)
 
-            x_cursor += piece.width * scale + self.gap
+            x_cursor += base.width + self.gap
         elif len(pets) == 1:
             # No base to stack on -- the single pet just gets its own column.
-            piece, scale = pets[0]
-            draw_and_track(piece, scale, x_cursor, 0.0)
+            draw_and_track(pets[0], x_cursor, 0.0)
 
         # Caption band reserved above every piece drawn -- the outer cut
         # border below is grown to include it, so the label ends up inside

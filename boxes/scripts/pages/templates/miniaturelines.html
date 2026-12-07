@@ -1,0 +1,100 @@
+{#
+  /miniaturelines – add the ground and scale lines to a miniature svg file, in the browser.
+  Variables: technical (colors and lengths of the technical lines, for miniaturelines.js),
+             species (typical heights: list of (group, list of (name, height in meters))),
+             artwork (existing artwork: list of (group, list of {ref, label, done})),
+             generator_url (link to the MiniatureWorkshop generator).
+#}
+{% extends "base.html" %}
+{% block title %}{{ _("Miniature lines") }} – {{ _("Boxes.py") }}{% endblock %}
+{% block head_scripts %}
+  <script>window.BOXES_TECHNICAL_LINES={{ technical|tojson }};</script>
+  <script src="{{ static_url }}/miniaturelines.js"></script>
+{% endblock %}
+{% block content %}
+<div class="ml-body">
+  <section class="ml-panel">
+    <h1>{{ _("Miniature lines") }}</h1>
+    <p>{{ _("Add the ground line and the scale line to the svg file of a character or a pet, so the Miniature Workshop can resize it to a game scale and build its base tab. The file stays in your browser.") }}</p>
+
+    <ol class="ml-steps">
+      <li>
+        <label class="ml-button" for="ml-file">{{ _("Open an svg file") }}</label>
+        <input type="file" id="ml-file" accept=".svg,image/svg+xml" hidden>
+        <label for="ml-artwork" class="ml-or">{{ _("or pick artwork of the Miniature Workshop (✓ already has its lines)") }}</label>
+        <select id="ml-filter" aria-label="{{ _("Show") }}">
+          <option value="all">{{ _("All artwork") }}</option>
+          <option value="todo">{{ _("Without lines") }}</option>
+          <option value="done">{{ _("With lines") }}</option>
+        </select>
+        <select id="ml-artwork">
+          <option value="">{{ _("Choose…") }}</option>
+{% for group, entries in artwork %}
+          <optgroup label="{{ _(group) }}">
+{% for entry in entries %}
+            <option value="{{ entry.ref }}"{% if entry.done %} data-done="1"{% endif %}>{% if entry.done %}✓ {% endif %}{{ _(entry.label) }}</option>
+{% endfor %}
+          </optgroup>
+{% endfor %}
+        </select>
+        <button type="button" id="ml-next" class="ml-button ml-button-light">{{ _("Next without lines") }}</button>
+        <span id="ml-filename" class="ml-filename"></span>
+      </li>
+      <li>{{ _("Drag the solid orange line to where the miniature meets its base: the tab hangs from it. Whatever is drawn under it, such as an old tab, is cut off by the generator.") }}</li>
+      <li>{{ _("Drag the dotted line under the feet and the dashed line to the top of the head. The height is measured between these two lines.") }}</li>
+      <li>
+        <label for="ml-height">{{ _("Real height of the subject, from the feet to the top of the head [m]") }}</label>
+        <input type="number" id="ml-height" value="1.75" min="0.01" step="0.05" inputmode="decimal">
+        <select id="ml-catalogue" aria-label="{{ _("Typical heights") }}">
+          <option value="">{{ _("typed by hand") }}</option>
+{% for group, entries in species %}
+{% set group_index = loop.index0 %}
+          <optgroup label="{{ _(group) }}">
+{% for name, height in entries %}
+            <option value="{{ group_index }}-{{ loop.index0 }}" data-height="{{ height }}">{{ _(name) }} – {{ "%.2f"|format(height) }} m</option>
+{% endfor %}
+          </optgroup>
+{% endfor %}
+        </select>
+      </li>
+      <li>
+        <label for="ml-scale">{{ _("Scale line") }}</label>
+        <select id="ml-scale">
+          <option value="auto">{{ _("automatic") }}</option>
+          <option value="0.1">{{ _("10 cm") }}</option>
+          <option value="0.5">{{ _("50 cm") }}</option>
+          <option value="1">{{ _("1 m") }}</option>
+          <option value="2">{{ _("2 m") }}</option>
+        </select>
+      </li>
+      <li>
+        <button type="button" id="ml-download" class="ml-button" disabled>{{ _("Download the svg") }}</button>
+      </li>
+    </ol>
+
+    <p id="ml-info" class="ml-info" role="status"></p>
+    <p id="ml-error" class="ml-error" role="alert"></p>
+    <p><a href="{{ generator_url }}">{{ _("Open the Miniature Workshop") }}</a></p>
+  </section>
+
+  <section class="ml-stage" id="ml-stage" aria-label="{{ _("Drawing") }}">
+    <p class="ml-empty" id="ml-empty">{{ _("No file opened yet.") }}</p>
+  </section>
+
+  <aside class="ml-guide">
+    <h2>{{ _("Typical heights") }}</h2>
+    <p>{{ _("Press a subject to use its height. Indicative values, from the feet to the top of the head.") }}</p>
+{% for group, entries in species %}
+{% set group_index = loop.index0 %}
+    <h3>{{ _(group) }}</h3>
+    <ul class="ml-species">
+{% for name, height in entries %}
+      <li><button type="button" class="ml-species-button" data-height="{{ height }}" data-index="{{ group_index }}-{{ loop.index0 }}">
+        <span>{{ _(name) }}</span><span class="ml-species-height">{{ "%.2f"|format(height) }} m</span>
+      </button></li>
+{% endfor %}
+    </ul>
+{% endfor %}
+  </aside>
+</div>
+{% endblock %}

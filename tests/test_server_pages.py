@@ -1,6 +1,7 @@
 """Smoke tests: every web UI page renders through the WSGI app."""
 from __future__ import annotations
 
+import re
 from typing import Any
 
 import pytest
@@ -44,6 +45,7 @@ def _get(server: BServer, path: str, query: str = "") -> tuple[str, dict[str, st
         ("/categories", ""),
         ("/hideconfig", ""),
         ("/memo", ""),
+        ("/miniaturelines", ""),
         ("/ABox", ""),
     ],
 )
@@ -149,3 +151,53 @@ def test_memo_page(server: BServer, query: str, title: str, section: str) -> Non
     assert section in text
     assert 'class="memo-toc"' in text and "<table>" in text
     assert "href=\"memo?" + query + '"' in _get(server, "/", query)[2].decode()
+
+
+def test_miniature_lines_page_lists_typical_heights(server: BServer) -> None:
+    status, _, body = _get(server, "/miniaturelines", "language=fr")
+    text = body.decode()
+    assert status == "200 OK"
+    assert 'data-height="1.35"' in text and "Nain" in text
+    # The same catalogue under the height field and in the guide on the side.
+    assert '<option value="0-4" data-height="1.35">Nain – 1.35 m</option>' in text
+    assert 'data-height="1.35" data-index="0-4"' in text
+    assert "Chat (au garrot) – 0.25 m" in text and "Gros chien (au garrot) – 0.75 m" in text
+    assert 'id="ml-feet"' not in text  # the feet line is always there, no switch
+    assert '"ground":"#ff8000"' in text
+
+
+def test_miniature_lines_page_offers_the_workshop_artwork(server: BServer) -> None:
+    page = _get(server, "/miniaturelines", "language=en")[2].decode()
+    assert re.search(r'<option value="character/dragon"[^>]*>(✓ )?Dragon</option>', page)
+    assert '<option value="pet/test-pet" data-done="1">✓ Test Pet</option>' in page
+    assert all(f'<option value="{value}">' in page for value in ("all", "todo", "done"))  # the filter
+
+    status, headers, body = _get(server, "/miniaturelines", "art=character/dragon")
+    assert status == "200 OK" and headers["Content-type"] == "image/svg+xml"
+    assert b"<svg" in body[:300]
+
+
+@pytest.mark.parametrize("reference", [
+    "character/nope", "base/wood", "character/../../../../pyproject", "character/", "/dragon", "dragon",
+])
+def test_miniature_lines_artwork_stays_in_its_folders(server: BServer, reference: str) -> None:
+    status, _, body = _get(server, "/miniaturelines", "art=" + reference)
+    assert status == "404 Not Found" and body == b"Unknown artwork"
+
+
+def test_artwork_names_are_translated(server: BServer) -> None:
+    """Names of the artwork come from the names.json dictionaries and are translated."""
+    page = _get(server, "/miniaturelines", "language=fr")[2].decode()
+    assert re.search(r'<option value="character/dwarf-cleric"[^>]*>(✓ )?Clerc nain</option>', page)
+    form = _get(server, "/MiniatureWorkshop", "language=fr")[2].decode()
+    assert re.search(r'<option value="forset-druid"[^>]*>Druide de la forêt</option>', form)
+    english = _get(server, "/MiniatureWorkshop", "language=en")[2].decode()
+    assert re.search(r'<option value="forset-druid"[^>]*>Forest Druid</option>', english)
+
+
+def test_preview_render_can_be_reused_by_the_browser(server: BServer) -> None:
+    """The page asks for the same preview several times: only the first one reaches the server."""
+    _, preview, _ = _get(server, "/ABox", "render=4")
+    _, download, _ = _get(server, "/ABox", "render=2")
+    assert preview.get("Cache-Control") == "private, max-age=60"
+    assert "Cache-Control" not in download

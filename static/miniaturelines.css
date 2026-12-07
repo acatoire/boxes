@@ -1,0 +1,140 @@
+/* ================================================================
+   Boxes.py – Miniature lines page  (miniaturelines.css)
+   Loaded in addition to touch.css on body.touch-miniaturelines pages.
+   ================================================================ */
+
+body.touch-miniaturelines {
+  margin: 0;
+  min-height: 100dvh;
+  display: flex;
+  flex-direction: column;
+  background: var(--th-page-bg);
+  font-size: 17px;
+}
+
+.ml-body {
+  display: flex;
+  gap: 24px;
+  align-items: flex-start;
+  padding: 20px 24px 40px;
+}
+
+.ml-panel {
+  flex: 0 0 340px;
+  background: var(--th-container-bg);
+  border-radius: 10px;
+  box-shadow: 0 2px 6px rgba(0,0,0,.09);
+  padding: 16px 20px;
+  color: var(--th-text);
+}
+.ml-panel h1 { font-size: 1.3em; margin: 0 0 8px; }
+
+.ml-steps { padding-left: 22px; margin: 12px 0; }
+.ml-steps li { margin-bottom: 14px; }
+.ml-steps label { display: block; margin-bottom: 4px; }
+.ml-steps input[type="number"],
+.ml-steps select {
+  min-height: 44px;
+  font-size: 1em;
+  padding: 0 10px;
+  border: 1px solid var(--th-border-color);
+  border-radius: 8px;
+  width: 100%;
+  box-sizing: border-box;
+}
+
+.ml-steps label.ml-button,
+.ml-button {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  padding: 0 16px;
+  border: none;
+  border-radius: 8px;
+  background: var(--th-accent);
+  color: #fff;
+  font-size: 1em;
+  cursor: pointer;
+}
+.ml-button:disabled { opacity: .45; cursor: default; }
+.ml-steps label.ml-or { margin-top: 12px; font-size: .9em; }
+.ml-steps #ml-catalogue { margin-top: 8px; }
+.ml-steps #ml-filter { margin-bottom: 8px; }
+.ml-button-light {
+  margin-top: 8px;
+  background: transparent;
+  color: var(--th-accent);
+  border: 2px solid var(--th-accent);
+}
+.ml-filename { display: block; margin-top: 6px; word-break: break-all; }
+
+.ml-info { font-weight: bold; }
+.ml-error { color: #b00020; font-weight: bold; }
+.ml-info:empty, .ml-error:empty { display: none; }
+
+/* The drawing: white like a sheet whatever the theme, so laser colors read true. */
+.ml-stage {
+  flex: 1 1 auto;
+  min-width: 0;
+  background: #fff;
+  border-radius: 10px;
+  box-shadow: 0 2px 6px rgba(0,0,0,.09);
+  padding: 12px;
+}
+.ml-stage svg {
+  display: block;
+  width: 100%;
+  height: auto;
+  max-height: 80dvh;
+  touch-action: none;   /* dragging a line must not scroll the page */
+}
+.ml-empty { color: #666; text-align: center; padding: 60px 0; }
+
+.ml-handle { cursor: ns-resize; }
+.ml-handle-end { cursor: move; }
+
+/* Guide of typical heights, on the side of the drawing */
+.ml-guide {
+  flex: 0 0 230px;
+  background: var(--th-container-bg);
+  border-radius: 10px;
+  box-shadow: 0 2px 6px rgba(0,0,0,.09);
+  padding: 16px;
+  color: var(--th-text);
+}
+.ml-guide h2 { font-size: 1.1em; margin: 0 0 6px; }
+.ml-guide p { font-size: .9em; margin: 0 0 10px; }
+.ml-guide h3 { font-size: .95em; margin: 12px 0 4px; opacity: .75; }
+.ml-species { list-style: none; margin: 0; padding: 0; }
+.ml-species-button {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 8px;
+  width: 100%;
+  min-height: 44px;
+  padding: 0 10px;
+  border: none;
+  border-radius: 8px;
+  background: transparent;
+  color: inherit;
+  font-size: 1em;
+  text-align: left;
+  cursor: pointer;
+}
+.ml-species-button:hover { background: var(--th-page-bg); }
+.ml-species-button.is-active { background: var(--th-accent); color: #fff; }
+.ml-species-height { white-space: nowrap; font-variant-numeric: tabular-nums; }
+
+@media (max-width: 1100px) {
+  .ml-body { flex-wrap: wrap; }
+  .ml-guide { flex: 1 1 100%; }
+  .ml-species { display: grid; grid-template-columns: repeat(auto-fill, minmax(200px, 1fr)); gap: 4px; }
+}
+
+@media (max-width: 800px) {
+  .ml-body { flex-direction: column; padding: 12px; }
+  .ml-panel { flex: none; width: 100%; box-sizing: border-box; }
+  .ml-stage { width: 100%; box-sizing: border-box; }
+  .ml-guide { flex: none; width: 100%; box-sizing: border-box; }
+}

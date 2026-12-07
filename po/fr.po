@@ -7,7 +7,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: PACKAGE VERSION\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-06 17:37+0100\n"
+"POT-Creation-Date: 2026-12-07 16:49+0100\n"
 "PO-Revision-Date: 2019-10-27 22:58+0100\n"
 "Last-Translator: Georges Khaznadar <georgesk@debian.org>\n"
 "Language-Team: French\n"
@@ -8130,17 +8130,202 @@ msgid ""
 "pets, base) into a single laser-ready board. Each piece keeps the colors it "
 "was authored with; run boxes.generators.miniature.svgscan over an asset "
 "folder to check those colors against this app's cut/etch palette before "
-"trusting a new file."
+"trusting a new file.\n"
+"\n"
+"Artwork that carries technical lines (a ground line and a scale line, see "
+"the miniature artwork guide in the documentation) is resized to the chosen "
+"game scale, and its base tab is generated to fit the material thickness, "
+"with a standard width per scale so that miniatures and bases can be swapped. "
+"Artwork without them keeps its own size and tab. A base too small for the "
+"miniature's feet is drawn in the error color (violet)."
 msgstr ""
 "Combine des illustrations de figurines préparées (personnage principal, "
 "jusqu’à deux animaux optionnels, socle) en une seule planche prête pour la "
 "découpe laser. Chaque pièce conserve les couleurs avec lesquelles elle a été "
 "créée ; lancez boxes.generators.miniature.svgscan sur un dossier de "
 "ressources pour vérifier ces couleurs par rapport à la palette de découpe/"
-"gravure de cette application avant de faire confiance à un nouveau fichier."
+"gravure de cette application avant de faire confiance à un nouveau fichier.\n"
+"\n"
+"Les illustrations qui portent des traits techniques (un trait de sol et un "
+"trait d’échelle, voir le guide des illustrations de figurines dans la "
+"documentation) sont redimensionnées à l’échelle de jeu choisie, et leur "
+"tenon de socle est généré selon l’épaisseur du matériau, avec une largeur "
+"standard par échelle pour pouvoir échanger figurines et socles. Les "
+"illustrations sans traits gardent leur taille et leur tenon. Un socle trop "
+"petit pour les pieds de la figurine est dessiné dans la couleur d’erreur "
+"(violet)."
 
 msgid "MiniatureWorkshop Settings"
 msgstr "Réglages de MiniatureWorkshop"
+
+#. parameter name
+#: boxes/generators/miniature.py
+msgid "Base_size"
+msgstr "Base_size"
+
+#. help for parameter Base_size
+#: boxes/generators/miniature.py
+msgid ""
+"Diameter of the base, by the kind of miniature that stands on it in each game"
+msgstr ""
+"Diamètre du socle, selon le type de figurine qui l’utilise dans chaque jeu"
+
+#. possible choice for Base_size
+#: boxes/generators/miniature.py
+msgid ""
+"25 mm – D&D Medium (humans, elves, orcs), HeroQuest heroes and monsters, "
+"Warhammer small infantry"
+msgstr ""
+"25 mm – D&D taille M (humains, elfes, orcs), héros et monstres HeroQuest, "
+"petite infanterie Warhammer"
+
+#. possible choice for Base_size
+#: boxes/generators/miniature.py
+msgid "28.5 mm – Warhammer medium infantry"
+msgstr "28,5 mm – infanterie moyenne Warhammer"
+
+#. possible choice for Base_size
+#: boxes/generators/miniature.py
+msgid ""
+"32 mm – Warhammer standard infantry (Space Marines), HeroQuest large monsters"
+msgstr ""
+"32 mm – infanterie standard Warhammer (Space Marines), grands monstres "
+"HeroQuest"
+
+#. possible choice for Base_size
+#: boxes/generators/miniature.py
+msgid ""
+"40 mm – Warhammer heavy infantry and elites (Terminators), HeroQuest bosses"
+msgstr ""
+"40 mm – infanterie lourde et élites Warhammer (Terminators), boss HeroQuest"
+
+#. possible choice for Base_size
+#: boxes/generators/miniature.py
+msgid "50 mm – D&D Large (ogres, trolls), Warhammer monsters"
+msgstr "50 mm – D&D taille G (ogres, trolls), monstres Warhammer"
+
+#. possible choice for Base_size
+#: boxes/generators/miniature.py
+msgid "60 mm – Warhammer monsters and large vehicles"
+msgstr "60 mm – monstres et grands véhicules Warhammer"
+
+#. possible choice for Base_size
+#: boxes/generators/miniature.py
+msgid "75 mm – D&D Huge (young dragons, giants)"
+msgstr "75 mm – D&D taille TG (jeunes dragons, géants)"
+
+#. possible choice for Base_size
+#: boxes/generators/miniature.py
+msgid "80 mm – Warhammer large monsters"
+msgstr "80 mm – grands monstres Warhammer"
+
+#. possible choice for Base_size
+#: boxes/generators/miniature.py
+msgid ""
+"100 mm – D&D Gargantuan (ancient dragons), Warhammer very large monsters"
+msgstr ""
+"100 mm – D&D taille Gig (dragons vénérables), très grands monstres Warhammer"
+
+#. possible choice for Base_size
+#: boxes/generators/miniature.py
+msgid "130 mm – Warhammer largest monsters and vehicles"
+msgstr "130 mm – plus grands monstres et véhicules Warhammer"
+
+#. possible choice for Base_size
+#: boxes/generators/miniature.py
+msgid "custom – uses the base height of the base settings"
+msgstr "personnalisé – utilise la hauteur de socle des réglages du socle"
+
+#. parameter name
+#: boxes/generators/miniature.py
+msgid "Base_shape"
+msgstr "Base_shape"
+
+#. help for parameter Base_shape
+#: boxes/generators/miniature.py
+msgid ""
+"Outline of the base. square cuts a square as wide as the base size around "
+"the artwork instead of its own round outline"
+msgstr ""
+"Contour du socle. square découpe un carré de la taille du socle autour de "
+"l’illustration, à la place de son contour rond"
+
+#. parameter name
+#: boxes/generators/miniature.py
+msgid "Scale"
+msgstr "Scale"
+
+#. help for parameter Scale
+#: boxes/generators/miniature.py
+msgid ""
+"Game scale: the height of a standing human from the sole to the eyes. Only "
+"resizes artwork that carries a scale line"
+msgstr ""
+"Échelle de jeu : la hauteur d’un humain debout, de la semelle aux yeux. Ne "
+"redimensionne que les illustrations qui portent un trait d’échelle"
+
+#. possible choice for Scale
+#: boxes/generators/miniature.py
+msgid "15 mm – historical wargames (human 16 mm tall)"
+msgstr "15 mm – wargames historiques (humain de 16 mm)"
+
+#. possible choice for Scale
+#: boxes/generators/miniature.py
+msgid "25 mm – older miniatures (human 27 mm tall)"
+msgstr "25 mm – anciennes figurines (humain de 27 mm)"
+
+#. possible choice for Scale
+#: boxes/generators/miniature.py
+msgid "28 mm – D&D, HeroQuest, classic Warhammer (human 30 mm tall)"
+msgstr "28 mm – D&D, HeroQuest, Warhammer classique (humain de 30 mm)"
+
+#. possible choice for Scale
+#: boxes/generators/miniature.py
+msgid "32 mm – recent Warhammer (human 34 mm tall)"
+msgstr "32 mm – Warhammer récent (humain de 34 mm)"
+
+#. possible choice for Scale
+#: boxes/generators/miniature.py
+msgid "54 mm – display figures (human 58 mm tall)"
+msgstr "54 mm – figurines de vitrine (humain de 58 mm)"
+
+#. possible choice for Scale
+#: boxes/generators/miniature.py
+msgid "75 mm – display figures (human 80 mm tall)"
+msgstr "75 mm – figurines de vitrine (humain de 80 mm)"
+
+#. possible choice for Scale
+#: boxes/generators/miniature.py
+msgid "custom – uses the custom scale below"
+msgstr "personnalisée – utilise l’échelle personnalisée ci-dessous"
+
+#. parameter name
+#: boxes/generators/miniature.py
+msgid "Scale_custom"
+msgstr "Scale_custom"
+
+#. help for parameter Scale_custom
+#: boxes/generators/miniature.py
+msgid ""
+"Height of a standing human from the sole to the eyes [mm], used when Scale "
+"is custom"
+msgstr ""
+"Hauteur d’un humain debout, de la semelle aux yeux [mm], utilisée quand "
+"Scale vaut custom"
+
+#. parameter name
+#: boxes/generators/miniature.py
+msgid "Show_technical_lines"
+msgstr "Show_technical_lines"
+
+#. help for parameter Show_technical_lines
+#: boxes/generators/miniature.py
+msgid ""
+"Also draw the ground and scale lines of the artwork (orange, never sent to "
+"the laser)"
+msgstr ""
+"Dessine aussi les traits de sol et d’échelle de l’illustration (orange, "
+"jamais envoyés au laser)"
 
 #. help for parameter gap
 #: boxes/generators/miniature.py
@@ -8203,118 +8388,123 @@ msgstr "Personnage principal à utiliser"
 
 #. possible choice for resource
 #: boxes/generators/miniature.py
-msgid "dragon"
-msgstr "dragon"
+msgid "Dragon"
+msgstr "Dragon"
 
 #. possible choice for resource
 #: boxes/generators/miniature.py
-msgid "dwarf-cleric"
-msgstr "dwarf-cleric"
+msgid "Dwarf Cleric"
+msgstr "Clerc nain"
 
 #. possible choice for resource
 #: boxes/generators/miniature.py
-msgid "dwarf-cleric-noclip"
-msgstr "dwarf-cleric-noclip"
+msgid "Elf Ranger"
+msgstr "Rôdeur elfe"
 
 #. possible choice for resource
 #: boxes/generators/miniature.py
-msgid "elf-ranger"
-msgstr "elf-ranger"
+msgid "Forest Druid"
+msgstr "Druide de la forêt"
 
 #. possible choice for resource
 #: boxes/generators/miniature.py
-msgid "forset-druid"
-msgstr "forset-druid"
+msgid "Gallowsman"
+msgstr "Bourreau"
 
 #. possible choice for resource
 #: boxes/generators/miniature.py
-msgid "gallowsman"
-msgstr "gallowsman"
+msgid "Goblin Shaman"
+msgstr "Chaman gobelin"
 
 #. possible choice for resource
 #: boxes/generators/miniature.py
-msgid "gobelin-chaman"
-msgstr "gobelin-chaman"
+msgid "Goblin Grunt"
+msgstr "Troufion gobelin"
 
 #. possible choice for resource
 #: boxes/generators/miniature.py
-msgid "gobelin-grunt"
-msgstr "gobelin-grunt"
+msgid "Goblin Merchant"
+msgstr "Marchand gobelin"
 
 #. possible choice for resource
 #: boxes/generators/miniature.py
-msgid "gobelin-merchand"
-msgstr "gobelin-merchand"
+msgid "Goblin Queen"
+msgstr "Reine gobeline"
+
+#. possible choice for resource
+#: boxes/generators/miniature.py boxes/scripts/pages/miniature_lines.py:42
+msgid "Kobold"
+msgstr "Kobold"
 
 #. possible choice for resource
 #: boxes/generators/miniature.py
-msgid "gobelin-queen"
-msgstr "gobelin-queen"
+msgid "Kobold Porter"
+msgstr "Porteur kobold"
 
 #. possible choice for resource
 #: boxes/generators/miniature.py
-msgid "kobold"
-msgstr "kobold"
+msgid "Kobold Warrior"
+msgstr "Guerrier kobold"
 
 #. possible choice for resource
 #: boxes/generators/miniature.py
-msgid "kobold-packed"
-msgstr "kobold-packed"
+msgid "Mushroom Wizard"
+msgstr "Magicien champignon"
 
 #. possible choice for resource
 #: boxes/generators/miniature.py
-msgid "kobold-warrior"
-msgstr "kobold-warrior"
+msgid "Orc Warrior"
+msgstr "Guerrier orc"
 
 #. possible choice for resource
 #: boxes/generators/miniature.py
-msgid "mushroom-wizard"
-msgstr "mushroom-wizard"
+msgid "Orc Warlock"
+msgstr "Occultiste orc"
+
+#. possible choice for resource
+#: boxes/generators/miniature.py boxes/scripts/pages/miniature_lines.py:59
+msgid "Owlbear"
+msgstr "Ours-hibou"
 
 #. possible choice for resource
 #: boxes/generators/miniature.py
-msgid "orc-warior"
-msgstr "orc-warior"
+msgid "Dragonborn Paladin"
+msgstr "Paladin drakéide"
 
 #. possible choice for resource
 #: boxes/generators/miniature.py
-msgid "ork-warlock"
-msgstr "ork-warlock"
+msgid "Road Captain"
+msgstr "Capitaine"
 
 #. possible choice for resource
 #: boxes/generators/miniature.py
-msgid "owlbear"
-msgstr "owlbear"
+msgid "Crystal Slime"
+msgstr "Slime de cristal"
 
 #. possible choice for resource
 #: boxes/generators/miniature.py
-msgid "paladin-dragonborn"
-msgstr "paladin-dragonborn"
+msgid "Human Soldier"
+msgstr "Soldat humain"
 
 #. possible choice for resource
 #: boxes/generators/miniature.py
-msgid "road-captain"
-msgstr "road-captain"
+msgid "Test Dwarf"
+msgstr "Nain de test"
 
 #. possible choice for resource
 #: boxes/generators/miniature.py
-msgid "slime-crystal"
-msgstr "slime-crystal"
+msgid "Test Human"
+msgstr "Humain de test"
 
 #. possible choice for resource
 #: boxes/generators/miniature.py
-msgid "soldier-human"
-msgstr "soldier-human"
+msgid "Tiefling Warlock"
+msgstr "Occultiste tieffelin"
 
 #. possible choice for resource
 #: boxes/generators/miniature.py
-msgid "tiefling-warlock"
-msgstr "tiefling-warlock"
-
-#. possible choice for resource
-#: boxes/generators/miniature.py
-msgid "treant"
-msgstr "treant"
+msgid "Treant"
+msgstr "Sylvanien"
 
 msgid "Pet Settings"
 msgstr "Réglages de l’animal"
@@ -8326,78 +8516,83 @@ msgstr "Animal à utiliser"
 
 #. possible choice for resource
 #: boxes/generators/miniature.py
-msgid "badger-mini"
-msgstr "badger-mini"
+msgid "Mini Badger"
+msgstr "Mini blaireau"
 
 #. possible choice for resource
 #: boxes/generators/miniature.py
-msgid "barrel"
-msgstr "barrel"
+msgid "Barrel"
+msgstr "Tonneau"
 
 #. possible choice for resource
 #: boxes/generators/miniature.py
-msgid "bug"
-msgstr "bug"
+msgid "Bug"
+msgstr "Cloporte"
 
 #. possible choice for resource
 #: boxes/generators/miniature.py
-msgid "crow"
-msgstr "crow"
+msgid "Crow"
+msgstr "Corbeau"
 
 #. possible choice for resource
 #: boxes/generators/miniature.py
-msgid "deamon-mini"
-msgstr "deamon-mini"
+msgid "Mini Demon"
+msgstr "Mini démon"
 
 #. possible choice for resource
 #: boxes/generators/miniature.py
-msgid "deer"
-msgstr "deer"
+msgid "Deer"
+msgstr "Cerf"
 
 #. possible choice for resource
 #: boxes/generators/miniature.py
-msgid "dragon-mini"
-msgstr "dragon-mini"
+msgid "Mini Dragon"
+msgstr "Mini dragon"
 
 #. possible choice for resource
 #: boxes/generators/miniature.py
-msgid "gold-left"
-msgstr "gold-left"
+msgid "Treasure (Left)"
+msgstr "Trésor (gauche)"
 
 #. possible choice for resource
 #: boxes/generators/miniature.py
-msgid "gold-right"
-msgstr "gold-right"
+msgid "Treasure (Right)"
+msgstr "Trésor (droite)"
 
 #. possible choice for resource
 #: boxes/generators/miniature.py
-msgid "lezard-armor"
-msgstr "lezard-armor"
+msgid "Armored Lizard"
+msgstr "Lézard en armure"
 
 #. possible choice for resource
 #: boxes/generators/miniature.py
-msgid "rabbit"
-msgstr "rabbit"
+msgid "Rabbit"
+msgstr "Lapin"
+
+#. possible choice for resource
+#: boxes/generators/miniature.py boxes/scripts/pages/miniature_lines.py:54
+msgid "Rat"
+msgstr "Rat"
 
 #. possible choice for resource
 #: boxes/generators/miniature.py
-msgid "rat"
-msgstr "rat"
+msgid "Skulls"
+msgstr "Crânes"
 
 #. possible choice for resource
 #: boxes/generators/miniature.py
-msgid "skulls"
-msgstr "skulls"
+msgid "Sword in Skulls"
+msgstr "Épée dans des crânes"
 
 #. possible choice for resource
 #: boxes/generators/miniature.py
-msgid "sword-skull"
-msgstr "sword-skull"
+msgid "Test Pet"
+msgstr "Familier de test"
 
 #. possible choice for resource
 #: boxes/generators/miniature.py
-msgid "wolf-mini"
-msgstr "wolf-mini"
+msgid "Mini Wolf"
+msgstr "Mini loup"
 
 msgid "Second pet Settings"
 msgstr "Réglages du second animal"
@@ -8417,23 +8612,23 @@ msgstr "Socle à utiliser"
 
 #. possible choice for resource
 #: boxes/generators/miniature.py
-msgid "dirth-plates"
-msgstr "dirth-plates"
+msgid "Dirt and Slabs"
+msgstr "Terre et dalles"
 
 #. possible choice for resource
 #: boxes/generators/miniature.py
-msgid "dongeon"
-msgstr "dongeon"
+msgid "Dungeon"
+msgstr "Donjon"
 
 #. possible choice for resource
 #: boxes/generators/miniature.py
-msgid "skull"
-msgstr "skull"
+msgid "Skull"
+msgstr "Crâne"
 
 #. possible choice for resource
 #: boxes/generators/miniature.py
-msgid "wood"
-msgstr "wood"
+msgid "Wood"
+msgstr "Bois"
 
 #. help for parameter height
 #: boxes/generators/miniature.py
@@ -16411,22 +16606,26 @@ msgid "Laser memo"
 msgstr "Mémo laser"
 
 #: boxes/scripts/pages/templates/_header.html:41
+msgid "Miniature lines"
+msgstr "Traits de figurine"
+
+#: boxes/scripts/pages/templates/_header.html:42
 msgid "Selection"
 msgstr "Sélection"
 
-#: boxes/scripts/pages/templates/_header.html:42
+#: boxes/scripts/pages/templates/_header.html:43
 msgid "Hide Configuration"
 msgstr "Masquer la configuration"
 
-#: boxes/scripts/pages/templates/_header.html:43
+#: boxes/scripts/pages/templates/_header.html:44
 msgid "Shop:"
 msgstr "Boutique :"
 
-#: boxes/scripts/pages/templates/_header.html:45
+#: boxes/scripts/pages/templates/_header.html:46
 msgid "Language:"
 msgstr "Langue :"
 
-#: boxes/scripts/pages/templates/_header.html:48
+#: boxes/scripts/pages/templates/_header.html:49
 msgid "Instance:"
 msgstr "Instance :"
 
@@ -16779,51 +16978,168 @@ msgstr "Exporter"
 msgid "Contents"
 msgstr "Sommaire"
 
-#: boxes/Color.py:77
+#: boxes/scripts/pages/templates/miniaturelines.html:18
+msgid ""
+"Add the ground line and the scale line to the svg file of a character or a "
+"pet, so the Miniature Workshop can resize it to a game scale and build its "
+"base tab. The file stays in your browser."
+msgstr ""
+"Ajoute le trait de sol et le trait d’échelle au fichier svg d’un personnage "
+"ou d’un familier, pour que le Miniature Workshop le mette à l’échelle du jeu "
+"et génère son tenon de socle. Le fichier reste dans votre navigateur."
+
+#: boxes/scripts/pages/templates/miniaturelines.html:22
+msgid "Open an svg file"
+msgstr "Ouvrir un fichier svg"
+
+#: boxes/scripts/pages/templates/miniaturelines.html:24
+msgid "or pick artwork of the Miniature Workshop (✓ already has its lines)"
+msgstr ""
+"ou choisissez une illustration du Miniature Workshop (✓ a déjà ses traits)"
+
+#: boxes/scripts/pages/templates/miniaturelines.html:25
+msgid "Show"
+msgstr "Afficher"
+
+#: boxes/scripts/pages/templates/miniaturelines.html:26
+msgid "All artwork"
+msgstr "Toutes les illustrations"
+
+#: boxes/scripts/pages/templates/miniaturelines.html:27
+msgid "Without lines"
+msgstr "Sans traits"
+
+#: boxes/scripts/pages/templates/miniaturelines.html:28
+msgid "With lines"
+msgstr "Avec traits"
+
+#: boxes/scripts/pages/templates/miniaturelines.html:31
+msgid "Choose…"
+msgstr "Choisir…"
+
+#: boxes/scripts/pages/templates/miniaturelines.html:40
+msgid "Next without lines"
+msgstr "Suivante sans traits"
+
+#: boxes/scripts/pages/templates/miniaturelines.html:43
+msgid ""
+"Drag the solid orange line to where the miniature meets its base: the tab "
+"hangs from it. Whatever is drawn under it, such as an old tab, is cut off by "
+"the generator."
+msgstr ""
+"Glissez le trait orange plein là où la figurine rejoint son socle : le tenon "
+"part de ce trait. Tout ce qui est dessiné dessous, comme un ancien tenon, "
+"est coupé par le générateur."
+
+#: boxes/scripts/pages/templates/miniaturelines.html:44
+msgid ""
+"Drag the dotted line under the feet and the dashed line to the top of the "
+"head. The height is measured between these two lines."
+msgstr ""
+"Glissez le trait en pointillé fin sous les pieds et le trait en tirets au "
+"sommet de la tête. La taille est mesurée entre ces deux traits."
+
+#: boxes/scripts/pages/templates/miniaturelines.html:46
+msgid "Real height of the subject, from the feet to the top of the head [m]"
+msgstr "Taille réelle du sujet, des pieds au sommet de la tête [m]"
+
+#: boxes/scripts/pages/templates/miniaturelines.html:48
+msgid "Typical heights"
+msgstr "Tailles typiques"
+
+#: boxes/scripts/pages/templates/miniaturelines.html:49
+msgid "typed by hand"
+msgstr "saisie à la main"
+
+#: boxes/scripts/pages/templates/miniaturelines.html:61
+msgid "Scale line"
+msgstr "Trait d’échelle"
+
+#: boxes/scripts/pages/templates/miniaturelines.html:64
+msgid "10 cm"
+msgstr "10 cm"
+
+#: boxes/scripts/pages/templates/miniaturelines.html:65
+msgid "50 cm"
+msgstr "50 cm"
+
+#: boxes/scripts/pages/templates/miniaturelines.html:66
+msgid "1 m"
+msgstr "1 m"
+
+#: boxes/scripts/pages/templates/miniaturelines.html:67
+msgid "2 m"
+msgstr "2 m"
+
+#: boxes/scripts/pages/templates/miniaturelines.html:71
+msgid "Download the svg"
+msgstr "Télécharger le svg"
+
+#: boxes/scripts/pages/templates/miniaturelines.html:77
+msgid "Open the Miniature Workshop"
+msgstr "Ouvrir le Miniature Workshop"
+
+#: boxes/scripts/pages/templates/miniaturelines.html:80
+msgid "Drawing"
+msgstr "Dessin"
+
+#: boxes/scripts/pages/templates/miniaturelines.html:81
+msgid "No file opened yet."
+msgstr "Aucun fichier ouvert."
+
+#: boxes/scripts/pages/templates/miniaturelines.html:86
+msgid ""
+"Press a subject to use its height. Indicative values, from the feet to the "
+"top of the head."
+msgstr ""
+"Appuyez sur un sujet pour utiliser sa taille. Valeurs indicatives, des pieds "
+"au sommet de la tête."
+
+#: boxes/Color.py:101
 msgid "Outer Cut"
 msgstr "Découpe extérieure"
 
-#: boxes/Color.py:77
+#: boxes/Color.py:101
 msgid "Perimeter cuts – the material contour that falls out."
 msgstr "Découpes de contour : la pièce qui tombe."
 
-#: boxes/Color.py:78
+#: boxes/Color.py:102
 msgid "Inner Cut"
 msgstr "Découpe intérieure"
 
-#: boxes/Color.py:78
+#: boxes/Color.py:102
 msgid "Interior cuts – holes, pockets and slots."
 msgstr "Découpes intérieures : trous, poches et fentes."
 
-#: boxes/Color.py:79
+#: boxes/Color.py:103
 msgid "Annotations"
 msgstr "Annotations"
 
-#: boxes/Color.py:79
+#: boxes/Color.py:103
 msgid "Assembly guides and debug marks – never sent to the laser."
 msgstr "Repères d’assemblage et de débogage : jamais envoyés au laser."
 
-#: boxes/Color.py:80
+#: boxes/Color.py:104
 msgid "Etching"
 msgstr "Gravure"
 
-#: boxes/Color.py:80
+#: boxes/Color.py:104
 msgid "Surface engravings, score numbers and decorative marks."
 msgstr "Gravures de surface, numéros et marques décoratives."
 
-#: boxes/Color.py:81
+#: boxes/Color.py:105
 msgid "Deep Etching"
 msgstr "Gravure profonde"
 
-#: boxes/Color.py:81
+#: boxes/Color.py:105
 msgid "Deep engravings that go further into the material surface."
 msgstr "Gravures qui pénètrent plus profondément dans le matériau."
 
-#: boxes/Color.py:82
+#: boxes/Color.py:106
 msgid "Solid Fill"
 msgstr "Remplissage plein"
 
-#: boxes/Color.py:82
+#: boxes/Color.py:106
 msgid "Solid-filled areas used by some generators."
 msgstr "Zones pleines utilisées par certains générateurs."
 
@@ -16919,7 +17235,7 @@ msgstr "Bordeaux"
 msgid "Silver"
 msgstr "Argent"
 
-#: boxes/scripts/pages/generator.py:161
+#: boxes/scripts/pages/generator.py:164
 msgid ""
 "There is no image yet. Please donate an image of your project on <a "
 "href=&quot;https://github.com/florianfesti/boxes/issues/628&quot; "
@@ -17010,6 +17326,373 @@ msgstr "Le fichier ne contient pas de liste de matériaux valide."
 #: boxes/scripts/pages/js_strings.py:41
 msgid "Could not save in this browser (storage not available)."
 msgstr "Enregistrement impossible dans ce navigateur (stockage indisponible)."
+
+#: boxes/scripts/pages/js_strings.py:42
+msgid "This file is not a valid svg file."
+msgstr "Ce fichier n’est pas un fichier svg valide."
+
+#: boxes/scripts/pages/js_strings.py:43
+#, python-brace-format
+msgid "At the 28 mm scale this miniature will be {height} mm tall."
+msgstr "À l’échelle 28 mm, cette figurine mesurera {height} mm de haut."
+
+#: boxes/scripts/pages/js_strings.py:45
+#, python-brace-format
+msgid "{character} with {pets}"
+msgstr "{character} avec {pets}"
+
+#: boxes/scripts/pages/js_strings.py:46
+#, python-brace-format
+msgid "{first} and {second}"
+msgstr "{first} et {second}"
+
+#: boxes/scripts/pages/miniature_lines.py:41
+msgid "Fantasy species"
+msgstr "Espèces fantastiques"
+
+#: boxes/scripts/pages/miniature_lines.py:43
+msgid "Halfling"
+msgstr "Halfelin"
+
+#: boxes/scripts/pages/miniature_lines.py:44
+msgid "Goblin"
+msgstr "Gobelin"
+
+#: boxes/scripts/pages/miniature_lines.py:45
+msgid "Gnome"
+msgstr "Gnome"
+
+#: boxes/scripts/pages/miniature_lines.py:46
+msgid "Dwarf"
+msgstr "Nain"
+
+#: boxes/scripts/pages/miniature_lines.py:47
+msgid "Elf"
+msgstr "Elfe"
+
+#: boxes/scripts/pages/miniature_lines.py:48
+msgid "Human"
+msgstr "Humain"
+
+#: boxes/scripts/pages/miniature_lines.py:49
+msgid "Tiefling"
+msgstr "Tieffelin"
+
+#: boxes/scripts/pages/miniature_lines.py:50
+msgid "Orc"
+msgstr "Orc"
+
+#: boxes/scripts/pages/miniature_lines.py:51
+msgid "Dragonborn"
+msgstr "Drakéide"
+
+#: boxes/scripts/pages/miniature_lines.py:53
+msgid "Monsters and animals"
+msgstr "Monstres et animaux"
+
+#: boxes/scripts/pages/miniature_lines.py:55
+msgid "Cat (to the shoulder)"
+msgstr "Chat (au garrot)"
+
+#: boxes/scripts/pages/miniature_lines.py:56
+msgid "Large dog (to the shoulder)"
+msgstr "Gros chien (au garrot)"
+
+#: boxes/scripts/pages/miniature_lines.py:57
+msgid "Wolf (to the shoulder)"
+msgstr "Loup (au garrot)"
+
+#: boxes/scripts/pages/miniature_lines.py:58
+msgid "Horse (to the shoulder)"
+msgstr "Cheval (au garrot)"
+
+#: boxes/scripts/pages/miniature_lines.py:60
+msgid "Troll"
+msgstr "Troll"
+
+#: boxes/scripts/pages/miniature_lines.py:61
+msgid "Ogre"
+msgstr "Ogre"
+
+#: boxes/scripts/pages/miniature_lines.py:62
+msgid "Young dragon (to the shoulder)"
+msgstr "Jeune dragon (au garrot)"
+
+#: boxes/scripts/pages/miniature_lines.py:63
+msgid "Hill giant"
+msgstr "Géant des collines"
+
+#: boxes/scripts/pages/miniature_lines.py:64
+msgid "Adult dragon (to the shoulder)"
+msgstr "Dragon adulte (au garrot)"
+
+#: boxes/scripts/pages/miniature_lines.py:66
+msgid "Science fiction"
+msgstr "Science-fiction"
+
+#: boxes/scripts/pages/miniature_lines.py:67
+msgid "Yoda"
+msgstr "Yoda"
+
+#: boxes/scripts/pages/miniature_lines.py:68
+msgid "R2-D2"
+msgstr "R2-D2"
+
+#: boxes/scripts/pages/miniature_lines.py:69
+msgid "Stormtrooper"
+msgstr "Stormtrooper"
+
+#: boxes/scripts/pages/miniature_lines.py:70
+msgid "B1 battle droid"
+msgstr "Droïde de combat B1"
+
+#: boxes/scripts/pages/miniature_lines.py:71
+msgid "Darth Vader"
+msgstr "Dark Vador"
+
+#: boxes/scripts/pages/miniature_lines.py:72
+msgid "Space Marine"
+msgstr "Space Marine"
+
+#: boxes/scripts/pages/miniature_lines.py:73
+msgid "Chewbacca"
+msgstr "Chewbacca"
+
+#: boxes/scripts/pages/miniature_lines.py:74
+msgid "Terminator (Warhammer)"
+msgstr "Terminator (Warhammer)"
+
+#: boxes/scripts/pages/miniature_lines.py:75
+msgid "Dreadnought (Warhammer)"
+msgstr "Dreadnought (Warhammer)"
+
+#: boxes/scripts/pages/miniature_lines.py:82
+msgid "Characters"
+msgstr "Personnages"
+
+#: boxes/scripts/pages/miniature_lines.py:83
+msgid "Pets"
+msgstr "Familiers"
+
+#~ msgid ""
+#~ "Combines pre-drawn miniature artwork (main character, up to two optional "
+#~ "pets, base) into a single laser-ready board. Each piece keeps the colors "
+#~ "it was authored with; run boxes.generators.miniature.svgscan over an "
+#~ "asset folder to check those colors against this app's cut/etch palette "
+#~ "before trusting a new file.\n"
+#~ "\n"
+#~ "Artwork that carries technical lines (a ground line and a scale line, see "
+#~ "the miniature artwork guide in the documentation) is resized to the "
+#~ "chosen game scale, and its base tab is generated to fit the material "
+#~ "thickness and the base. Artwork without them keeps its own size and tab. "
+#~ "A base too small for the miniature's feet is drawn in the error color "
+#~ "(violet)."
+#~ msgstr ""
+#~ "Combine des illustrations de figurines préparées (personnage principal, "
+#~ "jusqu’à deux animaux optionnels, socle) en une seule planche prête pour "
+#~ "la découpe laser. Chaque pièce conserve les couleurs avec lesquelles elle "
+#~ "a été créée ; lancez boxes.generators.miniature.svgscan sur un dossier de "
+#~ "ressources pour vérifier ces couleurs par rapport à la palette de découpe/"
+#~ "gravure de cette application avant de faire confiance à un nouveau "
+#~ "fichier.\n"
+#~ "\n"
+#~ "Les illustrations qui portent des traits techniques (un trait de sol et "
+#~ "un trait d’échelle, voir le guide des illustrations de figurines dans la "
+#~ "documentation) sont redimensionnées à l’échelle de jeu choisie, et leur "
+#~ "tenon de socle est généré selon l’épaisseur du matériau et le socle. Les "
+#~ "illustrations sans traits gardent leur taille et leur tenon. Un socle "
+#~ "trop petit pour les pieds de la figurine est dessiné dans la couleur "
+#~ "d’erreur (violet)."
+
+#~ msgid "Dwarf Cleric (No Tab)"
+#~ msgstr "Clerc nain (sans patte)"
+
+#~ msgid "dragon"
+#~ msgstr "dragon"
+
+#~ msgid "dwarf-cleric"
+#~ msgstr "dwarf-cleric"
+
+#~ msgid "dwarf-cleric-noclip"
+#~ msgstr "dwarf-cleric-noclip"
+
+#~ msgid "elf-ranger"
+#~ msgstr "elf-ranger"
+
+#~ msgid "forset-druid"
+#~ msgstr "forset-druid"
+
+#~ msgid "gallowsman"
+#~ msgstr "gallowsman"
+
+#~ msgid "gobelin-chaman"
+#~ msgstr "gobelin-chaman"
+
+#~ msgid "gobelin-grunt"
+#~ msgstr "gobelin-grunt"
+
+#~ msgid "gobelin-merchand"
+#~ msgstr "gobelin-merchand"
+
+#~ msgid "gobelin-queen"
+#~ msgstr "gobelin-queen"
+
+#~ msgid "kobold"
+#~ msgstr "kobold"
+
+#~ msgid "kobold-packed"
+#~ msgstr "kobold-packed"
+
+#~ msgid "kobold-warrior"
+#~ msgstr "kobold-warrior"
+
+#~ msgid "mushroom-wizard"
+#~ msgstr "mushroom-wizard"
+
+#~ msgid "orc-warior"
+#~ msgstr "orc-warior"
+
+#~ msgid "ork-warlock"
+#~ msgstr "ork-warlock"
+
+#~ msgid "owlbear"
+#~ msgstr "owlbear"
+
+#~ msgid "paladin-dragonborn"
+#~ msgstr "paladin-dragonborn"
+
+#~ msgid "road-captain"
+#~ msgstr "road-captain"
+
+#~ msgid "slime-crystal"
+#~ msgstr "slime-crystal"
+
+#~ msgid "soldier-human"
+#~ msgstr "soldier-human"
+
+#~ msgid "test-dwarf"
+#~ msgstr "test-dwarf"
+
+#~ msgid "test-human"
+#~ msgstr "test-human"
+
+#~ msgid "tiefling-warlock"
+#~ msgstr "tiefling-warlock"
+
+#~ msgid "treant"
+#~ msgstr "treant"
+
+#~ msgid "badger-mini"
+#~ msgstr "badger-mini"
+
+#~ msgid "barrel"
+#~ msgstr "barrel"
+
+#~ msgid "bug"
+#~ msgstr "bug"
+
+#~ msgid "crow"
+#~ msgstr "crow"
+
+#~ msgid "deamon-mini"
+#~ msgstr "deamon-mini"
+
+#~ msgid "deer"
+#~ msgstr "deer"
+
+#~ msgid "dragon-mini"
+#~ msgstr "dragon-mini"
+
+#~ msgid "gold-left"
+#~ msgstr "gold-left"
+
+#~ msgid "gold-right"
+#~ msgstr "gold-right"
+
+#~ msgid "lezard-armor"
+#~ msgstr "lezard-armor"
+
+#~ msgid "rabbit"
+#~ msgstr "rabbit"
+
+#~ msgid "rat"
+#~ msgstr "rat"
+
+#~ msgid "skulls"
+#~ msgstr "skulls"
+
+#~ msgid "sword-skull"
+#~ msgstr "sword-skull"
+
+#~ msgid "test-pet"
+#~ msgstr "test-pet"
+
+#~ msgid "wolf-mini"
+#~ msgstr "wolf-mini"
+
+#~ msgid "dirth-plates"
+#~ msgstr "dirth-plates"
+
+#~ msgid "dongeon"
+#~ msgstr "dongeon"
+
+#~ msgid "skull"
+#~ msgstr "skull"
+
+#~ msgid "wood"
+#~ msgstr "wood"
+
+#~ msgid ""
+#~ "Drag the solid orange line to where the feet touch the ground. Whatever "
+#~ "is drawn under it, such as an old tab, is cut off by the generator."
+#~ msgstr ""
+#~ "Glissez le trait orange plein là où les pieds touchent le sol. Tout ce "
+#~ "qui est dessiné dessous, comme un ancien tenon, est coupé par le "
+#~ "générateur."
+
+#~ msgid "Drag the dashed line to the top of the head."
+#~ msgstr "Glissez le trait pointillé au sommet de la tête."
+
+#~ msgid ""
+#~ "The subject flies or stands on something: add a dotted line to drag under "
+#~ "its feet. The height is then measured from that line, not from the ground."
+#~ msgstr ""
+#~ "Le sujet vole ou se tient sur quelque chose : ajoute un trait en "
+#~ "pointillé fin à glisser sous ses pieds. La taille est alors mesurée "
+#~ "depuis ce trait, pas depuis le sol."
+
+#~ msgid ""
+#~ "Real height of the subject, from the ground to the top of the head [m]"
+#~ msgstr "Taille réelle du sujet, du sol au sommet de la tête [m]"
+
+#~ msgid ""
+#~ "Press a subject to use its height. Indicative values, from the ground to "
+#~ "the top of the head."
+#~ msgstr ""
+#~ "Appuyez sur un sujet pour utiliser sa taille. Valeurs indicatives, du sol "
+#~ "au sommet de la tête."
+
+#~ msgid ""
+#~ "Press a species to use its height. Indicative values, from the ground to "
+#~ "the top of the head."
+#~ msgstr ""
+#~ "Appuyez sur une espèce pour utiliser sa taille. Valeurs indicatives, du "
+#~ "sol au sommet de la tête."
+
+#~ msgid ""
+#~ "Combines pre-drawn miniature artwork (main character, up to two optional "
+#~ "pets, base) into a single laser-ready board. Each piece keeps the colors "
+#~ "it was authored with; run boxes.generators.miniature.svgscan over an "
+#~ "asset folder to check those colors against this app's cut/etch palette "
+#~ "before trusting a new file."
+#~ msgstr ""
+#~ "Combine des illustrations de figurines préparées (personnage principal, "
+#~ "jusqu’à deux animaux optionnels, socle) en une seule planche prête pour "
+#~ "la découpe laser. Chaque pièce conserve les couleurs avec lesquelles elle "
+#~ "a été créée ; lancez boxes.generators.miniature.svgscan sur un dossier de "
+#~ "ressources pour vérifier ces couleurs par rapport à la palette de découpe/"
+#~ "gravure de cette application avant de faire confiance à un nouveau "
+#~ "fichier."
 
 #~ msgid ""
 #~ "Feel free to add a shallow ABox as a container for catching the dice so "

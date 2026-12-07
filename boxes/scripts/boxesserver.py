@@ -27,6 +27,7 @@ import sys
 import threading
 import time
 import traceback
+from email.utils import formatdate, parsedate_to_datetime
 from pathlib import Path
 from typing import Any, NoReturn
 from urllib.parse import quote, unquote_plus
@@ -50,6 +51,7 @@ from boxes.scripts.pages.hide_config import HideConfigUIMixin
 from boxes.scripts.pages.hub import HubPageMixin
 from boxes.scripts.pages.machine import MachineUIMixin
 from boxes.scripts.pages.memo import MemoUIMixin
+from boxes.scripts.pages.miniature_lines import MiniatureLinesUIMixin
 
 
 class FileChecker(threading.Thread):
@@ -133,6 +135,11 @@ LOCALE_DIRS: tuple[Path, ...] = tuple(dict.fromkeys(
     )
 ))
 
+# Browser caching of static files: pictures for a day, the rest revalidated on each use.
+STATIC_CACHE_IMAGES = "public, max-age=86400"
+STATIC_CACHE_OTHER = "no-cache"
+
+
 class BServer(
     HubPageMixin,
     GeneratorUIMixin,
@@ -141,6 +148,7 @@ class BServer(
     CategoriesUIMixin,
     HideConfigUIMixin,
     MemoUIMixin,
+    MiniatureLinesUIMixin,
     ErrorPagesMixin,
 ):
     """WSGI application that serves the Boxes.py web UI.
@@ -154,6 +162,7 @@ class BServer(
     * ``generator``   – generator form and preview (``/<GeneratorName>``)
     * ``colors``, ``machine``, ``categories``, ``hide_config`` – settings pages
     * ``memo``        – laser memo (``/memo``)
+    * ``miniature_lines`` – add technical lines to a miniature svg (``/miniaturelines``)
     * ``errors``      – HTML and SVG error pages
     """
 
@@ -304,11 +313,31 @@ class BServer(
         type_, encoding = mimetypes.guess_type(filename)
         if encoding is None:
             encoding = "utf-8"
-        if type_ is not None and "image" in type_ and type_ != "image/svg+xml":
-            start_response("200 OK", [("Content-type", type_)])
-        else:
-            start_response("200 OK", [("Content-type", f"{type_}; charset={encoding}")])
+        is_image = type_ is not None and "image" in type_ and type_ != "image/svg+xml"
+        # Let the browser keep what it has. Pictures (thumbnails, photos)
+        # are reused for a day; scripts and styles are checked on every use,
+        # so a new version shows at once, but only sent again when changed.
+        modified = int(os.path.getmtime(path))
+        headers = [
+            ("Content-type", type_ if is_image else f"{type_}; charset={encoding}"),
+            ("Last-Modified", formatdate(modified, usegmt=True)),
+            ("Cache-Control", STATIC_CACHE_IMAGES if is_image else STATIC_CACHE_OTHER),
+        ]
+        if self._not_modified(environ.get("HTTP_IF_MODIFIED_SINCE"), modified):
+            start_response("304 Not Modified", headers[1:])
+            return [b""]
+        start_response("200 OK", headers)
         return environ["wsgi.file_wrapper"](open(path, "rb"), 512 * 1024)
+
+    @staticmethod
+    def _not_modified(if_modified_since: str | None, modified: int) -> bool:
+        """True when the copy the browser has (``If-Modified-Since``) is still current."""
+        if not if_modified_since:
+            return False
+        try:
+            return modified <= parsedate_to_datetime(if_modified_since).timestamp()
+        except (TypeError, ValueError):
+            return False
 
     def getURL(self, environ: dict) -> str:
         url = environ["wsgi.url_scheme"] + "://"
@@ -405,6 +434,9 @@ class BServer(
 
         if name == "memo":
             return self.serveMemo(environ, start_response, lang)
+
+        if name == "miniaturelines":
+            return self.serveMiniatureLines(environ, start_response, lang)
 
         if name == "categories":
             return self.serveCategorySettings(environ, start_response, lang)
@@ -504,6 +536,10 @@ class BServer(
             http_headers.append(
                 ("Content-Disposition", f'attachment; filename="{box.__class__.__name__}.{ext}"')
             )
+        if render == "4":
+            # The page asks for its preview more than once (image, parts list):
+            # let the browser answer the repeats itself for a short while.
+            http_headers.append(("Cache-Control", "private, max-age=60"))
         start_response(status, http_headers)
         return environ["wsgi.file_wrapper"](data, 512 * 1024)
 

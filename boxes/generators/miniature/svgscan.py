@@ -23,18 +23,28 @@ each svg file next to its closest matching role and how far off it is --
 letting a human decide whether the source file needs fixing before it is
 trusted for laser output.
 
+The oranges of the technical lines (ground and scale, see
+``documentation/src/miniature_artwork.rst``) are not laser roles: they are
+reported as such, an orange that is close to one but not exact is flagged,
+and a second table checks that each file has a level ground line and one
+upright scale line.
+
 Scanning never rewrites anything. :func:`fix_folder` can rewrite svg files,
 but only a color at a time and only after the user confirms each swap.
 """
 
 from __future__ import annotations
 
+import math
 import pathlib
 import re
 
 from boxes.Color import Color
 
-_COLOR_ATTR_RE = re.compile(r'(?:fill|stroke)="(#[0-9a-fA-F]{3,8}|[a-zA-Z]+)"')
+from .svgimport import Ops, load_svg_piece
+
+# fill="..."/stroke="..." attributes and fill:/stroke: declarations of style="...".
+_COLOR_ATTR_RE = re.compile(r'(?:fill|stroke)(?:="|:\s*)(#[0-9a-fA-F]{3,8}|[a-zA-Z]+)')
 
 # Roles a piece of artwork could plausibly be mapped to (excludes ANNOTATIONS'
 # aliases that just duplicate another named color in boxes.Color).
@@ -43,6 +53,14 @@ _ROLES = ("OUTER_CUT", "INNER_CUT", "ANNOTATIONS", "ETCHING", "ETCHING_DEEP", "S
 # Roles that are stripped before the laser ever sees them -- landing here by
 # accident silently drops geometry, so it is always worth flagging.
 _DISCARDED_ROLES = {"ANNOTATIONS"}
+
+# Technical line colors: exact hex -> what the line means.
+TECHNICAL_COLORS: dict[str, str] = {
+    Color.TECH_GROUND_HEX: "ground line",
+    **{hex_value: f"scale line ({length:g} m)" for hex_value, length in Color.TECH_SCALE_LENGTHS.items()},
+}
+# A ground line may lean this much off horizontal, a scale line off vertical [degrees].
+MAX_TILT = 1.0
 
 EXACT_MATCH_TOLERANCE = 1e-6
 # Distance is euclidean over 0..255 per channel (max possible ~441.7).
@@ -82,6 +100,26 @@ def nearest_role(hex_color: str) -> tuple[str | None, float | None]:
     return best_role, best_dist
 
 
+def nearest_technical(hex_color: str) -> tuple[str | None, float | None]:
+    """Return (hex, distance_0_255) of the closest technical line color."""
+    rgb = _hex_to_rgb255(hex_color)
+    if rgb is None:
+        return None, None
+    best: tuple[str | None, float | None] = (None, None)
+    for candidate in TECHNICAL_COLORS:
+        r, g, b = (v * 255 for v in Color.from_hex(candidate))
+        dist = ((rgb[0] - r) ** 2 + (rgb[1] - g) ** 2 + (rgb[2] - b) ** 2) ** 0.5
+        if best[1] is None or dist < best[1]:
+            best = (candidate, dist)
+    return best
+
+
+def is_technical(hex_color: str) -> bool:
+    """True for a technical line color, exact or a near miss of one."""
+    _, dist = nearest_technical(hex_color)
+    return dist is not None and dist <= NEAR_MATCH_DISTANCE
+
+
 def colors_in_svg(path: pathlib.Path) -> list[str]:
     """Return the sorted distinct fill/stroke color values found in an svg file."""
     text = path.read_text(encoding="utf-8", errors="replace")
@@ -92,6 +130,12 @@ def colors_in_svg(path: pathlib.Path) -> list[str]:
 
 def _describe_color(color: str) -> tuple[str, str]:
     """Return (status, role) markdown cell contents for *color*."""
+    technical, technical_dist = nearest_technical(color)
+    if technical is not None and technical_dist is not None and technical_dist <= NEAR_MATCH_DISTANCE:
+        meaning = TECHNICAL_COLORS[technical]
+        if color.lower() == technical:
+            return "OK technical line, never sent to the laser", meaning
+        return f"WARNING close to `{technical}` but not exact: not read as a technical line", meaning
     role, dist = nearest_role(color)
     if role is None or dist is None:
         return "unresolved (named CSS color, not checked)", "--"
@@ -104,6 +148,36 @@ def _describe_color(color: str) -> tuple[str, str]:
     if role in _DISCARDED_ROLES:
         status += " -- discarded before laser, check intended"
     return status, role
+
+
+def _tilt(ops: Ops, vertical: bool) -> float:
+    """Angle [degrees] between a line and the horizontal (or the vertical)."""
+    (x0, y0), (x1, y1) = ops[0][-2:], ops[-1][-2:]
+    angle = math.degrees(math.atan2(abs(y1 - y0), abs(x1 - x0)))
+    return 90.0 - angle if vertical else angle
+
+
+def check_technical(path: pathlib.Path) -> list[str]:
+    """Return the problems with the technical lines of one svg file ([] = fine)."""
+    piece = load_svg_piece(path)
+    grounds = [ops for color, ops in piece.technical if color == Color.TECH_GROUND_HEX]
+    scales = [ops for color, ops in piece.technical if color in Color.TECH_SCALE_LENGTHS]
+    problems: list[str] = []
+    if not grounds:
+        problems.append("no ground line")
+    elif len(grounds) > 1:
+        problems.append(f"{len(grounds)} ground lines, expected one")
+    if not scales:
+        problems.append("no scale line")
+    elif len(scales) > 1:
+        problems.append(f"{len(scales)} scale lines, expected one")
+    for ops in grounds:
+        if _tilt(ops, vertical=False) > MAX_TILT:
+            problems.append(f"ground line not horizontal ({_tilt(ops, vertical=False):.1f} degrees off)")
+    for ops in scales:
+        if _tilt(ops, vertical=True) > MAX_TILT:
+            problems.append(f"scale line not vertical ({_tilt(ops, vertical=True):.1f} degrees off)")
+    return problems
 
 
 def scan_folder(folder: pathlib.Path) -> str:
@@ -125,6 +199,12 @@ def scan_folder(folder: pathlib.Path) -> str:
         for i, color in enumerate(colors):
             status, role = _describe_color(color)
             lines.append(f"| {rel if i == 0 else ''} | `{color}` | {role} | {status} |")
+
+    lines += ["", "## Technical lines", "", "| File | Status |", "| --- | --- |"]
+    for svg_file in svg_files:
+        problems = check_technical(svg_file)
+        status = "WARNING " + "; ".join(problems) if problems else "OK"
+        lines.append(f"| {svg_file.relative_to(folder)} | {status} |")
     return "\n".join(lines)
 
 
@@ -159,6 +239,8 @@ def fix_folder(folder: pathlib.Path, ask=input, tell=print) -> list[pathlib.Path
         text = svg_file.read_text(encoding="utf-8", errors="replace")
         file_changed = False
         for color in colors_in_svg(svg_file):
+            if is_technical(color):
+                continue  # a technical line is not a laser role, never swap it
             role, dist = nearest_role(color)
             if role is None or dist is None or dist <= EXACT_MATCH_TOLERANCE:
                 continue  # unresolved name or already an exact match, nothing to fix

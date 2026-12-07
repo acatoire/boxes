@@ -45,8 +45,11 @@ class GeneratorUIMixin(TouchHeaderMixin):
             input_ = {"kind": "textarea", "value": value,
                       "cols": max(len(line) for line in lines) + 10, "rows": len(lines) + 1}
         elif a.choices:
+            # ``choice_labels`` ({choice: text}) lets a generator show more
+            # than the bare value in the drop-down.
+            labels: dict[str, str] = getattr(a, "choice_labels", {})
             input_ = {"kind": "select", "options": [
-                (e, _(e), e == value or str(e) == str(value)) for e in a.choices
+                (e, _(labels.get(e, e)), e == value or str(e) == str(value)) for e in a.choices
             ]}
         else:
             input_ = {"kind": "text", "value": value}

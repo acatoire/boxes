@@ -860,16 +860,30 @@ function _syncMachinePreset(sel, w, h) {
 
 let _svgDims = null;
 
+/* The preview svg is needed as text by several parts of the page (parts
+   list, "show fill" preview): fetch it once per url and share the answer.
+   A render can take seconds on a small server. */
+let _previewSvg = {url: null, text: null};
+
+function fetchPreviewSvg(url) {
+    if (_previewSvg.url !== url) {
+        const entry = {url: url, text: null};
+        entry.text = fetch(url).then(resp => {
+            if (!resp.ok) throw new Error('preview failed');
+            return resp.text();
+        });
+        // A failed fetch is not kept: the next call tries again.
+        entry.text.catch(() => { if (_previewSvg === entry) _previewSvg = {url: null, text: null}; });
+        _previewSvg = entry;
+    }
+    return _previewSvg.text;
+}
+
 async function updateSurfaceInfo(svgUrl) {
     const bar = document.getElementById('surface-info-bar');
     if (!bar) return;
     try {
-        const resp = await fetch(svgUrl);
-        if (!resp.ok) {
-            _clearSurfaceInfo();
-            return;
-        }
-        const text = await resp.text();
+        const text = await fetchPreviewSvg(svgUrl);
         const dims = _parseSvgMmDims(text);
         if (!dims) {
             _clearSurfaceInfo();

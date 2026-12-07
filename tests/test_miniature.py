@@ -1,0 +1,284 @@
+"""MiniatureWorkshop: technical lines, game scale, generated base tab."""
+from __future__ import annotations
+
+import json
+import random
+import re
+from pathlib import Path
+
+import pytest
+
+import boxes.generators.miniature as miniature
+from boxes.Color import Color
+from boxes.generators.miniature import svgscan
+from boxes.generators.miniature.svgimport import load_svg_piece
+from boxes.settings.resource_settings import NAMES_FILE, discover_resources
+
+EXAMPLES = Path(__file__).resolve().parent.parent / "documentation" / "src" / "miniature"
+ERROR_STROKE = 'stroke="rgb(128,0,255)"'
+GROUND_STROKE = 'stroke="rgb(255,128,0)"'
+
+# file stem -> (real height [m], real length of its scale line [m])
+SUBJECTS = {
+    "example-giant-rat-10cm": (0.5, 0.1),
+    "example-dwarf-50cm": (1.3, 0.5),
+    "example-human-1m": (1.75, 1.0),
+    "example-ogre-2m": (2.6, 2.0),
+}
+
+
+@pytest.fixture
+def example_characters(monkeypatch: pytest.MonkeyPatch) -> None:
+    """Make the documentation examples the character and pet folders."""
+    monkeypatch.setattr(miniature, "CHARACTER_DIR", EXAMPLES)
+    monkeypatch.setattr(miniature, "PET_DIR", EXAMPLES)
+
+
+def render(*args: str) -> tuple[miniature.MiniatureWorkshop, str]:
+    random.seed(0)
+    box = miniature.MiniatureWorkshop()
+    box.parseArgs(["--Pet_resource=none", "--Pet2_resource=none", *args])
+    box.metadata["reproducible"] = True
+    box.open()
+    box.render()
+    return box, box.close().getvalue().decode()
+
+
+@pytest.mark.parametrize("stem", SUBJECTS)
+def test_examples_carry_valid_technical_lines(stem: str) -> None:
+    path = EXAMPLES / f"{stem}.svg"
+    real_height, line_length = SUBJECTS[stem]
+    piece = load_svg_piece(path)
+
+    assert svgscan.check_technical(path) == []
+    assert piece.ground is not None and piece.scale_line is not None
+    assert piece.scale_line[1] == line_length
+    assert piece.drawn_mm_per_m == pytest.approx(piece.height / real_height, rel=1e-3)
+    # The technical lines are not part of the artwork.
+    assert {color for color, _ in piece.shapes} == {"#ff0000", "#0000ff"}
+
+
+@pytest.mark.parametrize("stem", SUBJECTS)
+@pytest.mark.parametrize("scale", ["28mm", "32mm"])
+def test_artwork_is_resized_to_the_game_scale(example_characters: None, stem: str, scale: str) -> None:
+    box, _ = render(f"--Character_resource={stem}", "--Base_resource=none", f"--Scale={scale}")
+    item = box._load(EXAMPLES, stem)
+    assert item is not None
+    eye_height = miniature.SCALES[scale][0]
+    assert item.height == pytest.approx(SUBJECTS[stem][0] * eye_height / miniature.EYE_HEIGHT, rel=1e-3)
+
+
+def test_custom_scale(example_characters: None) -> None:
+    box, _ = render("--Character_resource=example-human-1m", "--Scale=custom", "--Scale_custom=40")
+    assert box.mm_per_meter() == pytest.approx(40 / 1.63)
+
+
+def test_tab_follows_thickness_and_base(example_characters: None) -> None:
+    box, _ = render("--Character_resource=example-ogre-2m", "--Base_size=40mm", "--thickness=5")
+    item = box._load(EXAMPLES, "example-ogre-2m")
+    assert item is not None
+    assert box._size_tab(item, 40.0, 0.6, 0.9)
+    assert item.tab == pytest.approx(10.0)  # the standard of the 28 mm scale
+    assert item.lift == pytest.approx(5.0)  # the ground line is the bottom of the artwork
+
+
+def test_base_too_small_is_drawn_in_error_color(example_characters: None) -> None:
+    _, fits = render("--Character_resource=example-ogre-2m", "--Base_size=40mm")
+    _, too_small = render("--Character_resource=example-ogre-2m", "--Base_size=25mm")
+    assert ERROR_STROKE not in fits
+    assert ERROR_STROKE in too_small
+
+
+def test_technical_lines_are_hidden_unless_asked(example_characters: None) -> None:
+    _, hidden = render("--Character_resource=example-human-1m")
+    _, shown = render("--Character_resource=example-human-1m", "--Show_technical_lines=1")
+    assert GROUND_STROKE not in hidden
+    assert GROUND_STROKE in shown
+
+
+def test_artwork_without_lines_keeps_its_size(tmp_path: Path) -> None:
+    (tmp_path / "plain.svg").write_text(
+        '<svg xmlns="http://www.w3.org/2000/svg" width="20mm" height="30mm" viewBox="0 0 20 30">'
+        '<path d="M2,2 L18,2 L18,28 L2,28 Z" fill="none" stroke="#ff0000"/></svg>')
+    box, _ = render("--Scale=75mm")
+    item = box._load(tmp_path, "plain")
+    assert item is not None
+    assert item.scale == 1.0 and item.tab == 0.0
+
+
+def test_scan_flags_a_near_miss_orange(tmp_path: Path) -> None:
+    text = (EXAMPLES / "example-human-1m.svg").read_text().replace("#ff8000", "#fe8101")
+    (tmp_path / "off.svg").write_text(text)
+    report = svgscan.scan_folder(tmp_path)
+    assert "close to `#ff8000` but not exact" in report
+    assert "no ground line" in report
+    assert svgscan.is_technical("#fe8101")
+    assert not svgscan.is_technical(Color.to_hex(Color.OUTER_CUT))
+
+
+@pytest.mark.parametrize("dest", ["Scale", "Base_size"])
+def test_drop_down_choices_have_labels(dest: str) -> None:
+    box = miniature.MiniatureWorkshop()
+    action = next(a for a in box.argparser._actions if a.dest == dest)
+    assert set(action.choice_labels) == set(action.choices)  # type: ignore[attr-defined]
+
+
+def test_base_size_sets_the_base_diameter() -> None:
+    preset, _ = render("--Base_resource=wood", "--Base_size=60mm", "--Base_height=33")
+    custom, _ = render("--Base_resource=wood", "--Base_size=custom", "--Base_height=33")
+    assert preset.base_height() == 60.0
+    assert custom.base_height() == 33.0
+    base = preset._load(miniature.BASE_DIR, "wood", preset.base_height())
+    assert base is not None and base.height == pytest.approx(60.0)
+
+
+def test_square_base_replaces_the_round_outline() -> None:
+    args = ("--Character_resource=test-dwarf", "--Base_resource=wood", "--Base_size=40mm")
+    _, round_svg = render(*args)
+    _, square_svg = render(*args, "--Base_shape=square")
+    rectangle = re.compile(r'd="M [\d.]+ [\d.]+ H [\d.]+ V [\d.]+ H [\d.]+ V [\d.]+ Z"')
+    # One more rectangle (the square outline), the same number of paths (the round outline is gone).
+    assert len(rectangle.findall(square_svg)) == len(rectangle.findall(round_svg)) + 1
+    assert square_svg.count("<path") == round_svg.count("<path")
+
+
+@pytest.mark.parametrize("folder, stem, real_height", [
+    (miniature.CHARACTER_DIR, "test-human", 1.75),
+    (miniature.CHARACTER_DIR, "test-dwarf", 1.3),
+    (miniature.PET_DIR, "test-pet", 20.0 / 19.337 * 0.5),  # 20 mm drawn, 50 cm line of 19.337 mm
+])
+def test_wireframe_test_pieces(folder: Path, stem: str, real_height: float) -> None:
+    """The selectable wireframe pieces come out at their real size for the scale."""
+    assert svgscan.check_technical(folder / f"{stem}.svg") == []
+    box, _ = render("--Character_resource=test-human", "--Pet_resource=test-pet")
+    item = box._load(folder, stem)
+    assert item is not None
+    assert item.height == pytest.approx(real_height * 28 / miniature.EYE_HEIGHT, rel=1e-3)
+
+
+def test_random_default_never_picks_a_test_piece() -> None:
+    for seed in range(200):
+        random.seed(seed)
+        box = miniature.MiniatureWorkshop()
+        defaults = {a.dest: a.default for a in box.argparser._actions}
+        assert not defaults["Character_resource"].startswith("test-")
+        assert not defaults["Pet_resource"].startswith("test-")
+    assert "test-human" in next(a for a in box.argparser._actions if a.dest == "Character_resource").choices
+
+
+def test_artwork_under_the_ground_line_is_cut_off(tmp_path: Path) -> None:
+    """A file as the /miniaturelines page writes it: an old drawn tab under the ground line goes."""
+    source = miniature.CHARACTER_DIR / "dwarf-cleric.svg"
+    lines = ('<path d="M44.461,109.913 L72.597,109.913" fill="none" stroke="#ff8000" data-boxes-technical="ground"/>'
+             '<path d="M83.446,109.913 L83.446,84.829" fill="none" stroke="#ff9e00" data-boxes-technical="scale"'
+             ' data-real-height="1.75" data-real-length="1" data-feet="105"/>'
+             '<text x="84.4" y="97" fill="#ff9e00" font-size="1.5" data-boxes-technical="label">1 m</text>')
+    # The artwork as it was drawn, before it got its own lines.
+    drawing = re.sub(r'<(path|text)\b[^>]*data-boxes-technical[^>]*(/>|>[^<]*</\1>)', "", source.read_text())
+    assert "data-boxes-technical" not in drawing
+    unmarked, marked = tmp_path / "dwarf.svg", tmp_path / "dwarf-marked.svg"
+    unmarked.write_text(drawing)
+    marked.write_text(drawing.replace("</svg>", lines + "</svg>"))
+
+    original, piece = load_svg_piece(unmarked), load_svg_piece(marked)
+    assert svgscan.check_technical(marked) == []
+    assert piece.height < original.height - 2.0  # the tab is gone
+    assert piece.ground is not None and piece.ground[2] == pytest.approx(0.0, abs=1e-6)
+    assert piece.ground[1] - piece.ground[0] > 10.0  # spans the feet actually standing on the line
+    for _, ops in piece.shapes:
+        assert min(op[-1] for op in ops) >= -1e-6
+    assert piece.scale_line == (pytest.approx(25.084), 1.0)
+
+
+def test_page_gets_the_colors_of_the_color_module() -> None:
+    from boxes.scripts.pages.miniature_lines import technical_lines
+
+    technical = technical_lines()
+    assert technical["ground"] == Color.TECH_GROUND_HEX
+    assert [(s["length"], s["color"]) for s in technical["scales"]] == [  # type: ignore[union-attr, index]
+        (0.1, "#ff8a00"), (0.5, "#ff9400"), (1.0, "#ff9e00"), (2.0, "#ffa800")]
+
+
+@pytest.mark.parametrize("folder", [miniature.CHARACTER_DIR, miniature.PET_DIR, miniature.BASE_DIR])
+def test_every_artwork_has_a_name_in_its_dictionary(folder: Path) -> None:
+    """``python scripts/resource_names.py`` keeps names.json in step with the files."""
+    names = json.loads((Path(folder) / NAMES_FILE).read_text(encoding="utf-8"))
+    assert set(names) == set(discover_resources(folder))
+    assert all(names.values())
+
+
+def test_drop_downs_show_the_names_of_the_dictionary() -> None:
+    box = miniature.MiniatureWorkshop()
+    action = next(a for a in box.argparser._actions if a.dest == "Character_resource")
+    assert action.choice_labels["forset-druid"] == "Forest Druid"  # type: ignore[attr-defined]
+    assert set(action.choice_labels) == set(action.choices or [])  # type: ignore[attr-defined]
+
+
+def test_caption_uses_translated_names() -> None:
+    french = {"Dwarf Cleric": "Clerc nain", "Rat": "Rat", "Crow": "Corbeau",
+              miniature.CAPTION_WITH: "{character} avec {pets}", miniature.CAPTION_AND: "{first} et {second}"}
+    assert miniature._compose_label("dwarf-cleric", "rat", "crow") == "Dwarf Cleric\nwith Rat and Crow"
+    assert miniature._compose_label("dwarf-cleric", "rat", "crow", lambda s: french.get(s, s)) == "Clerc nain\navec Rat et Corbeau"
+    assert miniature._compose_label("dwarf-cleric", "none", None) == "Dwarf Cleric"
+    assert miniature._compose_label(None, "rat", "none") == "Rat"
+
+
+@pytest.mark.parametrize("scale, character, large, pet", [
+    ("15mm", 5.0, 10.0, 2.5), ("25mm", 9.0, 18.0, 4.5), ("28mm", 10.0, 20.0, 5.0),
+    ("32mm", 11.0, 22.0, 5.5), ("54mm", 19.0, 38.0, 9.5), ("75mm", 26.0, 52.0, 13.0),
+])
+def test_tab_has_a_standard_width_per_scale(scale: str, character: float, large: float, pet: float) -> None:
+    box, _ = render(f"--Scale={scale}")
+    assert box.standard_tab(40.0) == box.standard_tab(25.0) == box.standard_tab(None) == character
+    assert box.standard_tab(50.0) == large
+    assert box.standard_tab(40.0, pet=True) == box.standard_tab(100.0, pet=True) == pet
+
+
+def test_miniatures_of_one_scale_share_their_tab(example_characters: None) -> None:
+    """Different characters on different bases get the same tab and the same slot."""
+    tabs = set()
+    for stem, base in (("example-human-1m", "25mm"), ("example-dwarf-50cm", "32mm"), ("example-human-1m", "40mm")):
+        box, _ = render(f"--Character_resource={stem}", f"--Base_size={base}")
+        item = box._load(EXAMPLES, stem)
+        assert item is not None
+        assert box._size_tab(item, box.base_height(), 0.6, 0.9)
+        tabs.add(item.tab)
+    assert tabs == {10.0}
+
+
+def test_stubs_of_an_old_tab_are_dropped(tmp_path: Path) -> None:
+    """A ground line a hair under the top of a drawn tab leaves no stray marks."""
+    (tmp_path / "stub.svg").write_text(
+        '<svg xmlns="http://www.w3.org/2000/svg" width="30mm" height="40mm" viewBox="0 0 30 40">'
+        '<path d="M10,30 L2,30 L2,2 L28,2 L28,30 L20,30" fill="none" stroke="#ff0000"/>'    # outline, open at the tab
+        '<path d="M10,30 L10,35 L20,35 L20,30" fill="none" stroke="#ff0000"/>'             # old drawn tab
+        '<path d="M10,30.1 L20,30.1" fill="none" stroke="#ff8000"/>'
+        '<path d="M29,30.1 L29,10.1" fill="none" stroke="#ff9e00"/></svg>')
+    piece = load_svg_piece(tmp_path / "stub.svg")
+    assert len(piece.shapes) == 1  # only the outline: the 0.1 mm stubs of the tab are gone
+    assert piece.ground is not None and piece.ground[:2] == pytest.approx((8.0, 18.0))
+
+
+def test_outline_ending_a_hair_above_the_ground_line_is_joined(tmp_path: Path) -> None:
+    """The outline stops 0.15 mm above the ground line: its ends still carry the tab."""
+    (tmp_path / "hair.svg").write_text(
+        '<svg xmlns="http://www.w3.org/2000/svg" width="30mm" height="40mm" viewBox="0 0 30 40">'
+        '<path d="M8,30 L2,28 L2,2 L28,2 L28,28 L22,30" fill="none" stroke="#ff0000"/>'
+        '<path d="M12,30.15 L18,30.15" fill="none" stroke="#ff8000"/>'      # drawn shorter than the opening
+        '<path d="M29,30.15 L29,10.15" fill="none" stroke="#ff9e00"/></svg>')
+    piece = load_svg_piece(tmp_path / "hair.svg")
+    assert piece.ground is not None
+    assert piece.ground[1] - piece.ground[0] == pytest.approx(14.0)  # the opening, not the drawn line
+    (_, ops), = piece.shapes
+    assert ops[0][2] == pytest.approx(piece.ground[2]) and ops[-1][2] == pytest.approx(piece.ground[2])
+
+
+def test_parsed_artwork_is_cached_until_the_file_changes(tmp_path: Path) -> None:
+    svg = ('<svg xmlns="http://www.w3.org/2000/svg" width="20mm" height="{h}mm" viewBox="0 0 20 {h}">'
+           '<path d="M2,2 L18,2 L18,{y} L2,{y} Z" fill="none" stroke="#ff0000"/></svg>')
+    path = tmp_path / "cached.svg"
+    path.write_text(svg.format(h=30, y=28))
+    first = load_svg_piece(path)
+    assert load_svg_piece(path) is first
+    path.write_text(svg.format(h=40, y=38))
+    assert load_svg_piece(path).height == pytest.approx(first.height + 10.0)

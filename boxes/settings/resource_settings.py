@@ -41,6 +41,7 @@ this settings group multiple times with a different prefix/folder each time::
 from __future__ import annotations
 
 import argparse
+import json
 import pathlib
 import random
 from typing import cast
@@ -76,6 +77,38 @@ def resource_path(folder, name: str, extensions: tuple[str, ...] = (".svg",)) ->
         if p.is_file() and p.stem == name and p.suffix.lower() in exts:
             return p
     return None
+
+
+# Dictionary of display names, next to the resources: {"<file stem>": "<English name>"}.
+# The English name is also the msgid of its translations (see scripts/boxes2pot).
+# ``python scripts/resource_names.py`` writes the entries of new files.
+NAMES_FILE = "names.json"
+
+
+def default_resource_name(stem: str) -> str:
+    """Name guessed from a file stem: "gobelin-queen" -> "Gobelin Queen"."""
+    return stem.replace("-", " ").replace("_", " ").title()
+
+
+def resource_names(folder, extensions: tuple[str, ...] = (".svg",)) -> dict[str, str]:
+    """English display name of every resource of *folder*, by file stem.
+
+    Names come from the ``names.json`` dictionary of the folder; a resource
+    missing from it gets a name guessed from its file name.
+    """
+    names: dict[str, str] = {}
+    try:
+        loaded = json.loads((pathlib.Path(folder) / NAMES_FILE).read_text(encoding="utf-8"))
+        if isinstance(loaded, dict):
+            names = {str(k): str(v) for k, v in loaded.items() if v}
+    except (OSError, ValueError):
+        pass
+    return {stem: names.get(stem) or default_resource_name(stem) for stem in discover_resources(folder, extensions)}
+
+
+def resource_name(folder, stem: str) -> str:
+    """English display name of the resource *stem* of *folder*."""
+    return resource_names(folder).get(stem) or default_resource_name(stem)
 
 
 class ResourceSettings(Settings):
@@ -122,7 +155,9 @@ class ResourceSettings(Settings):
         ``optional=True``), ``"random"`` to pick a random resource each time
         this generator's argument parser is built, or any other string to
         search the discovered resource names for a case-insensitive
-        substring match, falling back to the first resource if none match).
+        substring match, falling back to the first resource if none match)
+        and ``random_exclude`` (name prefixes a ``"random"`` default never
+        picks, e.g. ``("test-",)``; those resources stay selectable).
         """
         folder = defaults.pop("folder", None)
         if folder is None:
@@ -132,6 +167,7 @@ class ResourceSettings(Settings):
         height_default = defaults.pop("height", None)
         height_presets = cast(list[float] | None, defaults.pop("height_presets", None))
         requested_default = defaults.pop("default", _DEFAULT_UNSET)
+        random_exclude = cast(tuple[str, ...], defaults.pop("random_exclude", ()))
         label = str(defaults.pop("label", prefix or "Resource"))
 
         prefix = prefix or "Resource"
@@ -151,7 +187,7 @@ class ResourceSettings(Settings):
         elif requested_default is None:
             default = NONE_CHOICE if NONE_CHOICE in choices else choices[0]
         elif requested_default == "random":
-            pool = [c for c in choices if c != NONE_CHOICE] or choices
+            pool = [c for c in choices if c != NONE_CHOICE and not c.startswith(random_exclude)] or choices
             default = random.choice(pool)
         else:
             search = str(requested_default).lower()
@@ -167,6 +203,8 @@ class ResourceSettings(Settings):
         # The group heading ("{label} Settings") already names this control,
         # so its own row label would just repeat "resource" -- blank it out.
         resource_action.display_name = ""  # type: ignore[attr-defined]
+        # Drop-downs show the name of the dictionary instead of the file name.
+        resource_action.choice_labels = resource_names(folder, extensions)  # type: ignore[attr-defined]
 
         if height_default is not None:
             group.add_argument(
