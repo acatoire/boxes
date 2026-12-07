@@ -54,10 +54,10 @@ _TRANSFORM_RE = re.compile(r"(matrix|translate|scale|rotate)\s*\(([^)]*)\)")
 _ARC_STEPS = 16
 # Geometry this close to the ground line [mm] counts as lying on it.
 _GROUND_TOLERANCE = 0.02
-# Height above the ground line under which a clipped leftover is dropped [artwork units].
+# Height above the ground line [artwork units] under which a clipped leftover
+# is dropped, and under which the end of an open outline is taken to stand on
+# the line.
 _SLIVER_HEIGHT = 0.5
-# Height above the ground line under which the end of an open outline counts as standing on it.
-_LOOSE_END_HEIGHT = 0.1
 
 Matrix = tuple[float, float, float, float, float, float]
 Ops = list[tuple]
@@ -234,12 +234,14 @@ def _clip_below(ops: Ops, level: float) -> tuple[Ops, list[float]]:
 
 
 def _drop_slivers(ops: Ops, level: float) -> tuple[Ops, list[float]]:
-    """Drop what clipping left as slivers just above *level* (y-up).
+    """Tidy what clipping left just above *level* (y-up).
 
-    A ground line drawn a hair under the top of an old tab leaves stubs of
-    that tab a fraction of a millimeter tall: they would be cut as stray
-    marks. Returns the remaining ops and the x of their loose ends on the
-    level.
+    A ground line is rarely drawn exactly where the outline stops. Drawn a
+    hair under the top of an old tab, it leaves stubs of that tab a fraction
+    of a millimeter tall, which would be cut as stray marks: they are
+    dropped. Drawn a hair under the open ends of the outline, it leaves them
+    hanging: they are brought down to the level. Returns the ops and the x of
+    their loose ends on the level.
     """
     paths: list[Ops] = []
     for op in ops:
@@ -248,12 +250,24 @@ def _drop_slivers(ops: Ops, level: float) -> tuple[Ops, list[float]]:
         paths[-1].append(op)
     kept: Ops = []
     ends: list[float] = []
+
+    def near(op: tuple) -> bool:
+        return op[-1] - level <= _SLIVER_HEIGHT
+
     for path in paths:
         if max(y for op in path for y in op[2::2]) - level <= _SLIVER_HEIGHT:
             continue
+        first, last = path[0], path[-1]
+        is_open = abs(first[-2] - last[-2]) > 1e-9 or abs(first[-1] - last[-1]) > 1e-9
+        if is_open and near(first):
+            ends.append(first[-2])
+            if first[-1] - level > _GROUND_TOLERANCE:
+                path = [("M", first[-2], level), ("L", first[-2], first[-1]), *path[1:]]
+        if is_open and near(last):
+            ends.append(last[-2])
+            if last[-1] - level > _GROUND_TOLERANCE:
+                path = [*path, ("L", last[-2], level)]
         kept += path
-        # An end a hair above the level is a loose end too: the outline stopped there.
-        ends += [op[-2] for op in (path[0], path[-1]) if abs(op[-1] - level) <= _LOOSE_END_HEIGHT]
     return kept, ends
 
 

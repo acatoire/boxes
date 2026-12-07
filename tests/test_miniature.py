@@ -257,3 +257,17 @@ def test_stubs_of_an_old_tab_are_dropped(tmp_path: Path) -> None:
     piece = load_svg_piece(tmp_path / "stub.svg")
     assert len(piece.shapes) == 1  # only the outline: the 0.1 mm stubs of the tab are gone
     assert piece.ground is not None and piece.ground[:2] == pytest.approx((8.0, 18.0))
+
+
+def test_outline_ending_a_hair_above_the_ground_line_is_joined(tmp_path: Path) -> None:
+    """The outline stops 0.15 mm above the ground line: its ends still carry the tab."""
+    (tmp_path / "hair.svg").write_text(
+        '<svg xmlns="http://www.w3.org/2000/svg" width="30mm" height="40mm" viewBox="0 0 30 40">'
+        '<path d="M8,30 L2,28 L2,2 L28,2 L28,28 L22,30" fill="none" stroke="#ff0000"/>'
+        '<path d="M12,30.15 L18,30.15" fill="none" stroke="#ff8000"/>'      # drawn shorter than the opening
+        '<path d="M29,30.15 L29,10.15" fill="none" stroke="#ff9e00"/></svg>')
+    piece = load_svg_piece(tmp_path / "hair.svg")
+    assert piece.ground is not None
+    assert piece.ground[1] - piece.ground[0] == pytest.approx(14.0)  # the opening, not the drawn line
+    (_, ops), = piece.shapes
+    assert ops[0][2] == pytest.approx(piece.ground[2]) and ops[-1][2] == pytest.approx(piece.ground[2])
