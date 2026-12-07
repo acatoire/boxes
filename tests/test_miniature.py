@@ -282,3 +282,36 @@ def test_parsed_artwork_is_cached_until_the_file_changes(tmp_path: Path) -> None
     assert load_svg_piece(path) is first
     path.write_text(svg.format(h=40, y=38))
     assert load_svg_piece(path).height == pytest.approx(first.height + 10.0)
+
+
+@pytest.mark.parametrize("stem, scale, size", [
+    ("dwarf-cleric", "28mm", 25.0),     # 25 mm tall
+    ("soldier-human", "28mm", 32.0),    # 36 mm tall
+    ("orc-warior", "28mm", 40.0),       # 39 mm tall
+    ("treant", "28mm", 60.0),           # 66 mm tall
+    ("soldier-human", "54mm", 75.0),    # same human, twice as tall
+])
+def test_automatic_base_size_follows_the_height(stem: str, scale: str, size: float) -> None:
+    box, _ = render(f"--Scale={scale}")
+    character = box._load(miniature.CHARACTER_DIR, stem)
+    assert box.auto_base_size(character, []) == size
+
+
+def test_automatic_base_size_leaves_room_for_feet_and_slots() -> None:
+    box, _ = render()
+    dwarf = box._load(miniature.CHARACTER_DIR, "dwarf-cleric")
+    rat, crow = (box._load(miniature.PET_DIR, stem) for stem in ("rat", "crow"))
+    assert dwarf is not None and rat is not None and crow is not None
+    alone = box.auto_base_size(dwarf, [])
+    crowded = box.auto_base_size(dwarf, [rat, crow])  # the pets' slots would leave a 25 mm base
+    assert crowded > alone
+    assert box._slots_fit(crowded, dwarf, [rat, crow]) and not box._slots_fit(alone, dwarf, [rat, crow])
+    assert dwarf.footprint <= 0.9 * alone
+
+
+def test_automatic_base_size_overrides_base_size() -> None:
+    _, manual = render("--Character_resource=treant", "--Base_resource=wood", "--Base_size=25mm")
+    box, automatic = render("--Character_resource=treant", "--Base_resource=wood", "--Base_size=25mm",
+                            "--Base_auto_size=1")
+    assert manual != automatic
+    assert ERROR_STROKE in manual and ERROR_STROKE not in automatic  # the treant's feet need a larger base

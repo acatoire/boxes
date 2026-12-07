@@ -7,7 +7,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: PACKAGE VERSION\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-07 21:07+0100\n"
+"POT-Creation-Date: 2026-12-07 22:41+0100\n"
 "PO-Revision-Date: 2019-08-23 19:42+0200\n"
 "Last-Translator: Florian Festi <florian@festi.info>\n"
 "Language-Team: English\n"
@@ -7264,6 +7264,18 @@ msgstr ""
 #. help for parameter Base_size_custom
 #: boxes/generators/miniature.py
 msgid "Diameter of the base [mm], used when Base size is custom"
+msgstr ""
+
+#. parameter name
+#: boxes/generators/miniature.py
+msgid "Base_auto_size"
+msgstr ""
+
+#. help for parameter Base_auto_size
+#: boxes/generators/miniature.py
+msgid ""
+"Choose the base size from the miniature: the standard size closest to its "
+"height, never one too small for its feet. Base size is then ignored"
 msgstr ""
 
 #. parameter name
