@@ -14,9 +14,9 @@ installing Python:
 
 1.  Download ``boxes-windows.zip`` from the latest release:
     https://github.com/acatoire/boxes/releases/latest/download/boxes-windows.zip
-    (builds of every change on master are in the artifacts of the
-    *Windows executable* workflow, in the
-    `Actions tab <https://github.com/acatoire/boxes/actions>`_).
+    (to build the current master, run the *Windows executable* workflow by
+    hand in the `Actions tab <https://github.com/acatoire/boxes/actions>`_;
+    the zip is in the artifacts of the run).
 2.  Extract the whole zip and run ``boxes\boxes.exe``. Windows SmartScreen
     may warn about an unknown publisher: *More info* then *Run anyway*.
 3.  The browser opens on the interface. The console window shows its address;
