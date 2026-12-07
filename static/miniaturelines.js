@@ -73,9 +73,37 @@
         return value > 0 ? value : null;
     }
 
-    /** Where the subject's feet are: the ground line, unless it flies or stands on something. */
+    /** Where the subject's feet are: at the ground line or above it (margin
+     *  of the cut outline, a subject that flies or stands on something). */
     function feetY() {
-        return state.feetY === null ? state.groundY : Math.min(state.feetY, state.groundY);
+        return Math.min(state.feetY, state.groundY);
+    }
+
+    /** Top and bottom, in drawing units, of what is not a cut line: the
+     *  drawing itself, without the margin of its cut outline. Null if none. */
+    function drawingExtent(view) {
+        const isCut = color => {
+            const m = /^#([0-9a-f]{2})([0-9a-f]{2})([0-9a-f]{2})$/i.exec(color || '');
+            return !!m && parseInt(m[1], 16) > 200 && parseInt(m[2], 16) < 60 && parseInt(m[3], 16) < 60;
+        };
+        const paint = (node, name) => {
+            const match = new RegExp('(?:^|;)\\s*' + name + '\\s*:\\s*([^;]+)').exec(node.getAttribute('style') || '');
+            const value = ((match ? match[1] : node.getAttribute(name)) || '').trim().toLowerCase();
+            return value === 'none' ? '' : value;
+        };
+        let top = Infinity, bottom = -Infinity;
+        view.querySelectorAll('path, line, polygon, polyline, rect, circle, ellipse').forEach(node => {
+            const color = paint(node, 'fill') || paint(node, 'stroke');
+            if (!color || isCut(color)) return;
+            const rect = node.getBoundingClientRect();
+            if (!rect.height && !rect.width) return;
+            top = Math.min(top, rect.top);
+            bottom = Math.max(bottom, rect.bottom);
+        });
+        if (top === Infinity) return null;
+        const toDrawing = view.getScreenCTM().inverse();
+        const at = y => { const pt = view.createSVGPoint(); pt.x = 0; pt.y = y; return pt.matrixTransform(toDrawing).y; };
+        return {top: at(top), bottom: at(bottom)};
     }
 
     /** Geometry of the scale line for the current state, or null. */
@@ -144,10 +172,17 @@
             doc: doc, view: view, filename: filename, unit: unit,
             groundY: box.y + box.height, groundX0: box.x + box.width * 0.2, groundX1: box.x + box.width * 0.8,
             topY: box.y, left: box.x, right: box.x + box.width,
-            feetY: null,   // null: the feet are on the ground line
+            feetY: box.y + box.height,
             scaleX: box.x + box.width + 3 * unit,
             box: box, fileBox: {x: viewBox.x, y: viewBox.y, width: viewBox.width, height: viewBox.height},
         };
+
+        // Head and feet start on the drawing itself, inside the margin of its cut outline.
+        const extent = drawingExtent(view);
+        if (extent && extent.bottom > extent.top) {
+            state.topY = extent.top;
+            state.feetY = extent.bottom;
+        }
 
         // A file edited here before: start from its lines.
         for (const node of previous) {
@@ -164,13 +199,12 @@
                     el('ml-height').value = String(height);
                     el('ml-scale').value = String(length);
                     const feet = parseFloat(node.getAttribute('data-feet'));
-                    if (!isNaN(feet)) state.feetY = feet;
+                    state.feetY = isNaN(feet) ? coords[1] : feet;
                     state.topY = (isNaN(feet) ? coords[1] : feet) - Math.abs(coords[3] - coords[1]) / length * height;
                 }
             }
         }
 
-        el('ml-feet').checked = state.feetY !== null;
         buildOverlay();
         el('ml-filename').textContent = filename;
         el('ml-download').disabled = false;
@@ -266,9 +300,8 @@
         setLine('ml-top', s.left, s.topY, s.scaleX + 2 * s.unit, s.topY);
         setLine('ml-top-grip', s.left, s.topY, s.scaleX + 2 * s.unit, s.topY);
         const feet = feetY();
-        const shown = s.feetY === null ? 'none' : '';
-        setLine('ml-feetline', s.left, feet, s.scaleX + 2 * s.unit, feet).style.display = shown;
-        setLine('ml-feet-grip', s.left, feet, s.scaleX + 2 * s.unit, feet).style.display = shown;
+        setLine('ml-feetline', s.left, feet, s.scaleX + 2 * s.unit, feet);
+        setLine('ml-feet-grip', s.left, feet, s.scaleX + 2 * s.unit, feet);
         s.view.querySelector('#ml-end0').setAttribute('cx', s.groundX0);
         s.view.querySelector('#ml-end0').setAttribute('cy', s.groundY);
         s.view.querySelector('#ml-end1').setAttribute('cx', s.groundX1);
@@ -319,7 +352,7 @@
         const line = path('scale', scale.color, scale.x, scale.y0, scale.x, scale.y1);
         line.setAttribute('data-real-height', String(scale.realHeight));
         line.setAttribute('data-real-length', String(chosenScale(scale.realHeight).length));
-        if (s.feetY !== null) line.setAttribute('data-feet', String(round(feetY())));
+        line.setAttribute('data-feet', String(round(feetY())));
         // Its length in words, in the same color: never read by the generator.
         const label = out.createElementNS(SVG_NS, 'text');
         label.textContent = scale.label;
@@ -350,19 +383,25 @@
             if (event.target.files[0]) openFile(event.target.files[0]);
             event.target.value = '';
         });
+        // The height is typed, or taken from the catalogue: its drop-down
+        // and the guide on the side are two views of the same list.
+        const pickSubject = index => {
+            el('ml-catalogue').value = index;
+            document.querySelectorAll('.ml-species-button').forEach(b => b.classList.toggle('is-active', b.dataset.index === index));
+        };
         el('ml-height').addEventListener('input', () => {
-            document.querySelectorAll('.ml-species-button.is-active').forEach(b => b.classList.remove('is-active'));
+            pickSubject('');
+            frame();
+        });
+        el('ml-catalogue').addEventListener('change', event => {
+            const option = event.target.selectedOptions[0];
+            if (option.dataset.height) el('ml-height').value = option.dataset.height;
+            pickSubject(event.target.value);
             frame();
         });
         el('ml-scale').addEventListener('change', frame);
         el('ml-download').addEventListener('click', download);
         el('ml-artwork').addEventListener('change', event => openArtwork(event.target.value));
-        el('ml-feet').addEventListener('change', event => {
-            if (!state) return;
-            // Start the feet line a little above the ground line, where it can be grabbed.
-            state.feetY = event.target.checked ? state.groundY - 0.15 * (state.groundY - state.topY) : null;
-            frame();
-        });
         el('ml-next').addEventListener('click', () => {
             // First artwork after the current one that has no lines yet.
             const options = Array.from(el('ml-artwork').options).filter(o => o.value);
@@ -376,7 +415,7 @@
         document.querySelectorAll('.ml-species-button').forEach(button => {
             button.addEventListener('click', () => {
                 el('ml-height').value = button.dataset.height;
-                document.querySelectorAll('.ml-species-button').forEach(b => b.classList.toggle('is-active', b === button));
+                pickSubject(button.dataset.index);
                 frame();
             });
         });

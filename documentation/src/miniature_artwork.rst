@@ -161,18 +161,19 @@ adds both lines without a drawing tool. The file stays in your browser.
 1. Open the svg file, or pick artwork of the Miniature Workshop in the list.
    A check mark shows the files that already have their lines, and *Next
    without lines* opens the next one that does not.
-2. Drag the solid orange line to where the feet touch the ground. Its round
-   ends only show which feet you mean; the height is what counts.
-3. Drag the dashed line to the top of the head.
-   If the subject flies or stands on something (a rock, a mount), tick the
-   box under this step: a dotted line appears, to drag under its feet. The
-   height is then measured between the feet and the head, while the ground
-   line stays where the miniature meets its base.
-4. Type the real height of the subject in meters, or press a subject in the
-   *Typical heights* guide on the side (fantasy species, monsters, science
-   fiction). The page draws the scale
-   line that suits it (or the one you choose) with the right length, and tells
-   how tall the miniature will be at the 28 mm scale.
+2. Drag the solid orange line to where the miniature meets its base: the tab
+   hangs from it. Its round ends only show which part you mean; the height is
+   what counts.
+3. Drag the dotted line under the feet and the dashed line to the top of the
+   head. They start on the drawing itself, inside the margin of the cut
+   outline. The real height is measured between these two lines, so a subject
+   that flies or stands on something keeps its true size.
+4. Type the real height of the subject in meters, or choose it in the
+   catalogue of typical heights: the drop-down under the field and the guide
+   on the side list the same subjects (fantasy species, monsters, science
+   fiction). The page draws the scale line that suits it (or the one you
+   choose) with the right length, writes that length next to it, and tells how
+   tall the miniature will be at the 28 mm scale.
 5. Download the svg and put it in ``boxes/generators/miniature/fantasy/``
    (``character`` or ``pet``).
 

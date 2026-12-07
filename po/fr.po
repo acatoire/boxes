@@ -7,7 +7,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: PACKAGE VERSION\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-07 14:19+0100\n"
+"POT-Creation-Date: 2026-12-07 14:34+0100\n"
 "PO-Revision-Date: 2019-10-27 22:58+0100\n"
 "Last-Translator: Georges Khaznadar <georgesk@debian.org>\n"
 "Language-Team: French\n"
@@ -17010,76 +17010,77 @@ msgstr "Suivante sans traits"
 
 #: boxes/scripts/pages/templates/miniaturelines.html:38
 msgid ""
-"Drag the solid orange line to where the feet touch the ground. Whatever is "
-"drawn under it, such as an old tab, is cut off by the generator."
+"Drag the solid orange line to where the miniature meets its base: the tab "
+"hangs from it. Whatever is drawn under it, such as an old tab, is cut off by "
+"the generator."
 msgstr ""
-"Glissez le trait orange plein là où les pieds touchent le sol. Tout ce qui "
-"est dessiné dessous, comme un ancien tenon, est coupé par le générateur."
+"Glissez le trait orange plein là où la figurine rejoint son socle : le tenon "
+"part de ce trait. Tout ce qui est dessiné dessous, comme un ancien tenon, "
+"est coupé par le générateur."
 
 #: boxes/scripts/pages/templates/miniaturelines.html:39
-msgid "Drag the dashed line to the top of the head."
-msgstr "Glissez le trait pointillé au sommet de la tête."
-
-#: boxes/scripts/pages/templates/miniaturelines.html:42
 msgid ""
-"The subject flies or stands on something: add a dotted line to drag under "
-"its feet. The height is then measured from that line, not from the ground."
+"Drag the dotted line under the feet and the dashed line to the top of the "
+"head. The height is measured between these two lines."
 msgstr ""
-"Le sujet vole ou se tient sur quelque chose : ajoute un trait en pointillé "
-"fin à glisser sous ses pieds. La taille est alors mesurée depuis ce trait, "
-"pas depuis le sol."
+"Glissez le trait en pointillé fin sous les pieds et le trait en tirets au "
+"sommet de la tête. La taille est mesurée entre ces deux traits."
 
-#: boxes/scripts/pages/templates/miniaturelines.html:46
-msgid "Real height of the subject, from the ground to the top of the head [m]"
-msgstr "Taille réelle du sujet, du sol au sommet de la tête [m]"
+#: boxes/scripts/pages/templates/miniaturelines.html:41
+msgid "Real height of the subject, from the feet to the top of the head [m]"
+msgstr "Taille réelle du sujet, des pieds au sommet de la tête [m]"
 
-#: boxes/scripts/pages/templates/miniaturelines.html:50
-msgid "Scale line"
-msgstr "Trait d’échelle"
-
-#: boxes/scripts/pages/templates/miniaturelines.html:53
-msgid "10 cm"
-msgstr "10 cm"
-
-#: boxes/scripts/pages/templates/miniaturelines.html:54
-msgid "50 cm"
-msgstr "50 cm"
-
-#: boxes/scripts/pages/templates/miniaturelines.html:55
-msgid "1 m"
-msgstr "1 m"
-
-#: boxes/scripts/pages/templates/miniaturelines.html:56
-msgid "2 m"
-msgstr "2 m"
-
-#: boxes/scripts/pages/templates/miniaturelines.html:60
-msgid "Download the svg"
-msgstr "Télécharger le svg"
-
-#: boxes/scripts/pages/templates/miniaturelines.html:66
-msgid "Open the Miniature Workshop"
-msgstr "Ouvrir le Miniature Workshop"
-
-#: boxes/scripts/pages/templates/miniaturelines.html:69
-msgid "Drawing"
-msgstr "Dessin"
-
-#: boxes/scripts/pages/templates/miniaturelines.html:70
-msgid "No file opened yet."
-msgstr "Aucun fichier ouvert."
-
-#: boxes/scripts/pages/templates/miniaturelines.html:74
+#: boxes/scripts/pages/templates/miniaturelines.html:43
 msgid "Typical heights"
 msgstr "Tailles typiques"
 
+#: boxes/scripts/pages/templates/miniaturelines.html:44
+msgid "typed by hand"
+msgstr "saisie à la main"
+
+#: boxes/scripts/pages/templates/miniaturelines.html:56
+msgid "Scale line"
+msgstr "Trait d’échelle"
+
+#: boxes/scripts/pages/templates/miniaturelines.html:59
+msgid "10 cm"
+msgstr "10 cm"
+
+#: boxes/scripts/pages/templates/miniaturelines.html:60
+msgid "50 cm"
+msgstr "50 cm"
+
+#: boxes/scripts/pages/templates/miniaturelines.html:61
+msgid "1 m"
+msgstr "1 m"
+
+#: boxes/scripts/pages/templates/miniaturelines.html:62
+msgid "2 m"
+msgstr "2 m"
+
+#: boxes/scripts/pages/templates/miniaturelines.html:66
+msgid "Download the svg"
+msgstr "Télécharger le svg"
+
+#: boxes/scripts/pages/templates/miniaturelines.html:72
+msgid "Open the Miniature Workshop"
+msgstr "Ouvrir le Miniature Workshop"
+
 #: boxes/scripts/pages/templates/miniaturelines.html:75
+msgid "Drawing"
+msgstr "Dessin"
+
+#: boxes/scripts/pages/templates/miniaturelines.html:76
+msgid "No file opened yet."
+msgstr "Aucun fichier ouvert."
+
+#: boxes/scripts/pages/templates/miniaturelines.html:81
 msgid ""
-"Press a subject to use its height. Indicative values, from the ground to the "
+"Press a subject to use its height. Indicative values, from the feet to the "
 "top of the head."
 msgstr ""
-"Appuyez sur un sujet pour utiliser sa taille. Valeurs indicatives, du sol au "
-"sommet de la tête."
+"Appuyez sur un sujet pour utiliser sa taille. Valeurs indicatives, des pieds "
+"au sommet de la tête."
 
 #: boxes/Color.py:101
 msgid "Outer Cut"
@@ -17449,6 +17450,36 @@ msgstr "Personnages"
 #: boxes/scripts/pages/miniature_lines.py:80
 msgid "Pets"
 msgstr "Familiers"
+
+#~ msgid ""
+#~ "Drag the solid orange line to where the feet touch the ground. Whatever "
+#~ "is drawn under it, such as an old tab, is cut off by the generator."
+#~ msgstr ""
+#~ "Glissez le trait orange plein là où les pieds touchent le sol. Tout ce "
+#~ "qui est dessiné dessous, comme un ancien tenon, est coupé par le "
+#~ "générateur."
+
+#~ msgid "Drag the dashed line to the top of the head."
+#~ msgstr "Glissez le trait pointillé au sommet de la tête."
+
+#~ msgid ""
+#~ "The subject flies or stands on something: add a dotted line to drag under "
+#~ "its feet. The height is then measured from that line, not from the ground."
+#~ msgstr ""
+#~ "Le sujet vole ou se tient sur quelque chose : ajoute un trait en "
+#~ "pointillé fin à glisser sous ses pieds. La taille est alors mesurée "
+#~ "depuis ce trait, pas depuis le sol."
+
+#~ msgid ""
+#~ "Real height of the subject, from the ground to the top of the head [m]"
+#~ msgstr "Taille réelle du sujet, du sol au sommet de la tête [m]"
+
+#~ msgid ""
+#~ "Press a subject to use its height. Indicative values, from the ground to "
+#~ "the top of the head."
+#~ msgstr ""
+#~ "Appuyez sur un sujet pour utiliser sa taille. Valeurs indicatives, du sol "
+#~ "au sommet de la tête."
 
 #~ msgid ""
 #~ "Press a species to use its height. Indicative values, from the ground to "

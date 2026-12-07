@@ -157,6 +157,10 @@ def test_miniature_lines_page_lists_typical_heights(server: BServer) -> None:
     text = body.decode()
     assert status == "200 OK"
     assert 'data-height="1.35"' in text and "Nain" in text
+    # The same catalogue under the height field and in the guide on the side.
+    assert '<option value="0-4" data-height="1.35">Nain – 1.35 m</option>' in text
+    assert 'data-height="1.35" data-index="0-4"' in text
+    assert 'id="ml-feet"' not in text  # the feet line is always there, no switch
     assert '"ground":"#ff8000"' in text
 
 

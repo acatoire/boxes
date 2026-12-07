@@ -3,7 +3,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: boxes.py\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-07 14:19+0100\n"
+"POT-Creation-Date: 2026-12-07 14:34+0100\n"
 "PO-Revision-Date: 2019-01-01 00:00+0000\n"
 "Last-Translator: 裘炯涛 <qiujiongtao@163.com>\n"
 "Language-Team: qiujiongtao@163.com\n"
@@ -15992,72 +15992,72 @@ msgstr "下一个没有辅助线的"
 
 #: boxes/scripts/pages/templates/miniaturelines.html:38
 msgid ""
-"Drag the solid orange line to where the feet touch the ground. Whatever is "
-"drawn under it, such as an old tab, is cut off by the generator."
+"Drag the solid orange line to where the miniature meets its base: the tab "
+"hangs from it. Whatever is drawn under it, such as an old tab, is cut off by "
+"the generator."
 msgstr ""
-"将橙色实线拖到脚接触地面的位置。线下方的内容（例如旧的插榫）会被生成器裁掉。"
+"将橙色实线拖到模型与底座相接的位置：插榫从这条线向下延伸。线下方的内容（例如"
+"旧的插榫）会被生成器裁掉。"
 
 #: boxes/scripts/pages/templates/miniaturelines.html:39
-msgid "Drag the dashed line to the top of the head."
-msgstr "将虚线拖到头顶。"
-
-#: boxes/scripts/pages/templates/miniaturelines.html:42
 msgid ""
-"The subject flies or stands on something: add a dotted line to drag under "
-"its feet. The height is then measured from that line, not from the ground."
-msgstr ""
-"主体在飞行或站在某物上：添加一条点线并拖到其脚下。身高将从该线量起，而不是从"
-"地面量起。"
+"Drag the dotted line under the feet and the dashed line to the top of the "
+"head. The height is measured between these two lines."
+msgstr "将点线拖到脚下，将虚线拖到头顶。身高在这两条线之间测量。"
 
-#: boxes/scripts/pages/templates/miniaturelines.html:46
-msgid "Real height of the subject, from the ground to the top of the head [m]"
-msgstr "主体的实际高度，从地面到头顶 [m]"
+#: boxes/scripts/pages/templates/miniaturelines.html:41
+msgid "Real height of the subject, from the feet to the top of the head [m]"
+msgstr "主体的实际高度，从脚到头顶 [m]"
 
-#: boxes/scripts/pages/templates/miniaturelines.html:50
-msgid "Scale line"
-msgstr "比例线"
-
-#: boxes/scripts/pages/templates/miniaturelines.html:53
-msgid "10 cm"
-msgstr "10 cm"
-
-#: boxes/scripts/pages/templates/miniaturelines.html:54
-msgid "50 cm"
-msgstr "50 cm"
-
-#: boxes/scripts/pages/templates/miniaturelines.html:55
-msgid "1 m"
-msgstr "1 m"
-
-#: boxes/scripts/pages/templates/miniaturelines.html:56
-msgid "2 m"
-msgstr "2 m"
-
-#: boxes/scripts/pages/templates/miniaturelines.html:60
-msgid "Download the svg"
-msgstr "下载 svg"
-
-#: boxes/scripts/pages/templates/miniaturelines.html:66
-msgid "Open the Miniature Workshop"
-msgstr "打开 Miniature Workshop"
-
-#: boxes/scripts/pages/templates/miniaturelines.html:69
-msgid "Drawing"
-msgstr "图稿"
-
-#: boxes/scripts/pages/templates/miniaturelines.html:70
-msgid "No file opened yet."
-msgstr "尚未打开文件。"
-
-#: boxes/scripts/pages/templates/miniaturelines.html:74
+#: boxes/scripts/pages/templates/miniaturelines.html:43
 msgid "Typical heights"
 msgstr "典型身高"
 
+#: boxes/scripts/pages/templates/miniaturelines.html:44
+msgid "typed by hand"
+msgstr "手动输入"
+
+#: boxes/scripts/pages/templates/miniaturelines.html:56
+msgid "Scale line"
+msgstr "比例线"
+
+#: boxes/scripts/pages/templates/miniaturelines.html:59
+msgid "10 cm"
+msgstr "10 cm"
+
+#: boxes/scripts/pages/templates/miniaturelines.html:60
+msgid "50 cm"
+msgstr "50 cm"
+
+#: boxes/scripts/pages/templates/miniaturelines.html:61
+msgid "1 m"
+msgstr "1 m"
+
+#: boxes/scripts/pages/templates/miniaturelines.html:62
+msgid "2 m"
+msgstr "2 m"
+
+#: boxes/scripts/pages/templates/miniaturelines.html:66
+msgid "Download the svg"
+msgstr "下载 svg"
+
+#: boxes/scripts/pages/templates/miniaturelines.html:72
+msgid "Open the Miniature Workshop"
+msgstr "打开 Miniature Workshop"
+
 #: boxes/scripts/pages/templates/miniaturelines.html:75
+msgid "Drawing"
+msgstr "图稿"
+
+#: boxes/scripts/pages/templates/miniaturelines.html:76
+msgid "No file opened yet."
+msgstr "尚未打开文件。"
+
+#: boxes/scripts/pages/templates/miniaturelines.html:81
 msgid ""
-"Press a subject to use its height. Indicative values, from the ground to the "
+"Press a subject to use its height. Indicative values, from the feet to the "
 "top of the head."
-msgstr "点击一个对象以使用其身高。数值仅供参考，从地面到头顶。"
+msgstr "点击一个对象以使用其身高。数值仅供参考，从脚到头顶。"
 
 #: boxes/Color.py:101
 msgid "Outer Cut"
@@ -16425,6 +16425,32 @@ msgstr "角色"
 #: boxes/scripts/pages/miniature_lines.py:80
 msgid "Pets"
 msgstr "宠物"
+
+#~ msgid ""
+#~ "Drag the solid orange line to where the feet touch the ground. Whatever "
+#~ "is drawn under it, such as an old tab, is cut off by the generator."
+#~ msgstr ""
+#~ "将橙色实线拖到脚接触地面的位置。线下方的内容（例如旧的插榫）会被生成器裁"
+#~ "掉。"
+
+#~ msgid "Drag the dashed line to the top of the head."
+#~ msgstr "将虚线拖到头顶。"
+
+#~ msgid ""
+#~ "The subject flies or stands on something: add a dotted line to drag under "
+#~ "its feet. The height is then measured from that line, not from the ground."
+#~ msgstr ""
+#~ "主体在飞行或站在某物上：添加一条点线并拖到其脚下。身高将从该线量起，而不是"
+#~ "从地面量起。"
+
+#~ msgid ""
+#~ "Real height of the subject, from the ground to the top of the head [m]"
+#~ msgstr "主体的实际高度，从地面到头顶 [m]"
+
+#~ msgid ""
+#~ "Press a subject to use its height. Indicative values, from the ground to "
+#~ "the top of the head."
+#~ msgstr "点击一个对象以使用其身高。数值仅供参考，从地面到头顶。"
 
 #~ msgid ""
 #~ "Press a species to use its height. Indicative values, from the ground to "

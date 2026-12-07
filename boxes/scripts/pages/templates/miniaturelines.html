@@ -35,16 +35,22 @@
         <button type="button" id="ml-next" class="ml-button ml-button-light">{{ _("Next without lines") }}</button>
         <span id="ml-filename" class="ml-filename"></span>
       </li>
-      <li>{{ _("Drag the solid orange line to where the feet touch the ground. Whatever is drawn under it, such as an old tab, is cut off by the generator.") }}</li>
-      <li>{{ _("Drag the dashed line to the top of the head.") }}
-        <label class="ml-check">
-          <input type="checkbox" id="ml-feet">
-          <span>{{ _("The subject flies or stands on something: add a dotted line to drag under its feet. The height is then measured from that line, not from the ground.") }}</span>
-        </label>
-      </li>
+      <li>{{ _("Drag the solid orange line to where the miniature meets its base: the tab hangs from it. Whatever is drawn under it, such as an old tab, is cut off by the generator.") }}</li>
+      <li>{{ _("Drag the dotted line under the feet and the dashed line to the top of the head. The height is measured between these two lines.") }}</li>
       <li>
-        <label for="ml-height">{{ _("Real height of the subject, from the ground to the top of the head [m]") }}</label>
+        <label for="ml-height">{{ _("Real height of the subject, from the feet to the top of the head [m]") }}</label>
         <input type="number" id="ml-height" value="1.75" min="0.01" step="0.05" inputmode="decimal">
+        <select id="ml-catalogue" aria-label="{{ _("Typical heights") }}">
+          <option value="">{{ _("typed by hand") }}</option>
+{% for group, entries in species %}
+{% set group_index = loop.index0 %}
+          <optgroup label="{{ _(group) }}">
+{% for name, height in entries %}
+            <option value="{{ group_index }}-{{ loop.index0 }}" data-height="{{ height }}">{{ _(name) }} – {{ "%.2f"|format(height) }} m</option>
+{% endfor %}
+          </optgroup>
+{% endfor %}
+        </select>
       </li>
       <li>
         <label for="ml-scale">{{ _("Scale line") }}</label>
@@ -72,12 +78,13 @@
 
   <aside class="ml-guide">
     <h2>{{ _("Typical heights") }}</h2>
-    <p>{{ _("Press a subject to use its height. Indicative values, from the ground to the top of the head.") }}</p>
+    <p>{{ _("Press a subject to use its height. Indicative values, from the feet to the top of the head.") }}</p>
 {% for group, entries in species %}
+{% set group_index = loop.index0 %}
     <h3>{{ _(group) }}</h3>
     <ul class="ml-species">
 {% for name, height in entries %}
-      <li><button type="button" class="ml-species-button" data-height="{{ height }}">
+      <li><button type="button" class="ml-species-button" data-height="{{ height }}" data-index="{{ group_index }}-{{ loop.index0 }}">
         <span>{{ _(name) }}</span><span class="ml-species-height">{{ "%.2f"|format(height) }} m</span>
       </button></li>
 {% endfor %}

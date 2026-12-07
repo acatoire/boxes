@@ -7,7 +7,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: PACKAGE VERSION\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-07 14:19+0100\n"
+"POT-Creation-Date: 2026-12-07 14:34+0100\n"
 "PO-Revision-Date: 2019-08-23 19:42+0200\n"
 "Last-Translator: Florian Festi <florian@festi.info>\n"
 "Language-Team: English\n"
@@ -15152,67 +15152,68 @@ msgstr ""
 
 #: boxes/scripts/pages/templates/miniaturelines.html:38
 msgid ""
-"Drag the solid orange line to where the feet touch the ground. Whatever is "
-"drawn under it, such as an old tab, is cut off by the generator."
+"Drag the solid orange line to where the miniature meets its base: the tab "
+"hangs from it. Whatever is drawn under it, such as an old tab, is cut off by "
+"the generator."
 msgstr ""
 
 #: boxes/scripts/pages/templates/miniaturelines.html:39
-msgid "Drag the dashed line to the top of the head."
-msgstr ""
-
-#: boxes/scripts/pages/templates/miniaturelines.html:42
 msgid ""
-"The subject flies or stands on something: add a dotted line to drag under "
-"its feet. The height is then measured from that line, not from the ground."
+"Drag the dotted line under the feet and the dashed line to the top of the "
+"head. The height is measured between these two lines."
 msgstr ""
 
-#: boxes/scripts/pages/templates/miniaturelines.html:46
-msgid "Real height of the subject, from the ground to the top of the head [m]"
+#: boxes/scripts/pages/templates/miniaturelines.html:41
+msgid "Real height of the subject, from the feet to the top of the head [m]"
 msgstr ""
 
-#: boxes/scripts/pages/templates/miniaturelines.html:50
-msgid "Scale line"
-msgstr ""
-
-#: boxes/scripts/pages/templates/miniaturelines.html:53
-msgid "10 cm"
-msgstr ""
-
-#: boxes/scripts/pages/templates/miniaturelines.html:54
-msgid "50 cm"
-msgstr ""
-
-#: boxes/scripts/pages/templates/miniaturelines.html:55
-msgid "1 m"
-msgstr ""
-
-#: boxes/scripts/pages/templates/miniaturelines.html:56
-msgid "2 m"
-msgstr ""
-
-#: boxes/scripts/pages/templates/miniaturelines.html:60
-msgid "Download the svg"
-msgstr ""
-
-#: boxes/scripts/pages/templates/miniaturelines.html:66
-msgid "Open the Miniature Workshop"
-msgstr ""
-
-#: boxes/scripts/pages/templates/miniaturelines.html:69
-msgid "Drawing"
-msgstr ""
-
-#: boxes/scripts/pages/templates/miniaturelines.html:70
-msgid "No file opened yet."
-msgstr ""
-
-#: boxes/scripts/pages/templates/miniaturelines.html:74
+#: boxes/scripts/pages/templates/miniaturelines.html:43
 msgid "Typical heights"
 msgstr ""
 
+#: boxes/scripts/pages/templates/miniaturelines.html:44
+msgid "typed by hand"
+msgstr ""
+
+#: boxes/scripts/pages/templates/miniaturelines.html:56
+msgid "Scale line"
+msgstr ""
+
+#: boxes/scripts/pages/templates/miniaturelines.html:59
+msgid "10 cm"
+msgstr ""
+
+#: boxes/scripts/pages/templates/miniaturelines.html:60
+msgid "50 cm"
+msgstr ""
+
+#: boxes/scripts/pages/templates/miniaturelines.html:61
+msgid "1 m"
+msgstr ""
+
+#: boxes/scripts/pages/templates/miniaturelines.html:62
+msgid "2 m"
+msgstr ""
+
+#: boxes/scripts/pages/templates/miniaturelines.html:66
+msgid "Download the svg"
+msgstr ""
+
+#: boxes/scripts/pages/templates/miniaturelines.html:72
+msgid "Open the Miniature Workshop"
+msgstr ""
+
 #: boxes/scripts/pages/templates/miniaturelines.html:75
+msgid "Drawing"
+msgstr ""
+
+#: boxes/scripts/pages/templates/miniaturelines.html:76
+msgid "No file opened yet."
+msgstr ""
+
+#: boxes/scripts/pages/templates/miniaturelines.html:81
 msgid ""
-"Press a subject to use its height. Indicative values, from the ground to the "
+"Press a subject to use its height. Indicative values, from the feet to the "
 "top of the head."
 msgstr ""
 
