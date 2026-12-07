@@ -268,6 +268,11 @@ class MiniatureWorkshop(Boxes):
     Show_technical_lines: bool
     Board_corner_radius: float
     Auto_label: bool
+    # Set by FontSettings (the caption font, also used for the date).
+    Font_font: str
+    Font_bold: bool
+    Font_italic: bool
+    Font_font_as_path: bool
     Font_size: float
     burn: float
     gap: float
@@ -497,6 +502,9 @@ class MiniatureWorkshop(Boxes):
 
     # Margin between the outer cut border and every other piece [mm].
     OUTER_BORDER_MARGIN = 5.0
+    # Date stamp: height of its text, and distance above the bottom of the outer cut border [mm].
+    DATE_SIZE = 3.0
+    DATE_INSET = 1.0
 
     def render(self) -> None:
         character = self._load(CHARACTER_DIR, self.Character_resource)
@@ -618,17 +626,18 @@ class MiniatureWorkshop(Boxes):
             draw_text_block(self, (min_x + max_x) / 2, max_y + label_padding,
                              color=Color.ETCHING, text_override=raw_label, valign_override="bottom")
 
-        # Small date stamp tucked in the bottom-right corner of the outer
-        # cut border. set_font is reset first since it isn't part of the
-        # save/restore state and would otherwise still be the caption's font.
+        # Small date stamp, in the font of the caption, centered just above
+        # the bottom of the outer cut border (below every piece: they keep
+        # the whole margin). set_font is set again since it isn't part of
+        # the save/restore state.
         ctx = cast(Context, self.ctx)
-        ctx.set_font("sans-serif")
-        date_inset = margin / 2.0
+        ctx.set_font(self.Font_font, bold=self.Font_bold, italic=self.Font_italic,
+                     as_path=self.Font_font_as_path)
         self.text(
             self.dateStamp(),
-            x=max_x + margin - date_inset,
-            y=min_y - margin + date_inset,
-            align="bottom right",
-            fontsize=3.0,
+            x=(min_x + max_x) / 2,
+            y=min_y - margin + self.DATE_INSET,
+            align="bottom center",
+            fontsize=self.DATE_SIZE,
             color=Color.ETCHING,
         )

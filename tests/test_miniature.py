@@ -315,3 +315,13 @@ def test_automatic_base_size_overrides_base_size() -> None:
                             "--Base_auto_size=1")
     assert manual != automatic
     assert ERROR_STROKE in manual and ERROR_STROKE not in automatic  # the treant's feet need a larger base
+
+
+def test_date_uses_the_caption_font_centered_at_the_bottom() -> None:
+    box, svg = render("--Character_resource=test-human", "--Pet_resource=none", "--Font_font_as_path=0",
+                      "--Font_font=unifrakturCook", "--Text_text=Caption", "--Auto_label=0")
+    texts = {m.group(3): (m.group(1), float(m.group(2))) for m in re.finditer(
+        r'<text[^>]*font-family: ([^ ;]+)[^>]*matrix\( [^ ]+ [^ ]+ [^ ]+ [^ ]+ ([-\d.]+) [-\d.]+ \)">([^<]*)', svg)}
+    caption, date = texts["Caption"], texts[box.REPRODUCIBLE_DATE_STAMP]
+    assert date[0] == caption[0] == "unifrakturCook"
+    assert date[1] == pytest.approx(caption[1])  # both centered on the board
