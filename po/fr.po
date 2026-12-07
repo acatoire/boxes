@@ -7,7 +7,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: PACKAGE VERSION\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-07 22:41+0100\n"
+"POT-Creation-Date: 2026-12-07 23:28+0100\n"
 "PO-Revision-Date: 2019-10-27 22:58+0100\n"
 "Last-Translator: Georges Khaznadar <georgesk@debian.org>\n"
 "Language-Team: French\n"
@@ -7673,6 +7673,127 @@ msgstr "texte central"
 #: boxes/generators/game/gamecards.py
 msgid "text engraved in the middle of each card (\\n for a new line)"
 msgstr "texte gravé au milieu de chaque carte (\\n pour passer à la ligne)"
+
+#. name of box generator
+#: boxes/generators/game/scrabble_frame.py
+msgid "ScrabbleFrame"
+msgstr "ScrabbleFrame"
+
+#. description of ScrabbleFrame
+#: boxes/generators/game/scrabble_frame.py
+msgid ""
+"Letter tiles of a word list laid out as a crossword, for a picture frame"
+msgstr ""
+"Tuiles de lettres d'une liste de mots agencée en mots croisés, pour un "
+"cadre photo"
+
+#. long description of ScrabbleFrame in markdown
+#: boxes/generators/game/scrabble_frame.py
+msgid ""
+"\n"
+"Enter a list of words (first names of a family, for example), one per line "
+"or\n"
+"separated by commas. The generator finds the most compact crossword grid "
+"where\n"
+"the words cross on a shared letter, then cuts one square tile per letter of "
+"the\n"
+"grid, with the letter engraved and, if wanted, its value in points.\n"
+"\n"
+"Accents are removed and words are upper-cased. A word that shares no letter "
+"with\n"
+"the others can't be placed: it is listed in green on the plan, without "
+"tiles.\n"
+"\n"
+"The assembly plan (in green, never sent to the laser) shows where each tile "
+"goes.\n"
+"Glue the tiles on a background of your choice and put it in a frame.\n"
+msgstr ""
+"\n"
+"Entrez une liste de mots (les prénoms d'une famille, par exemple), un par ligne\n"
+"ou séparés par des virgules. Le générateur trouve la grille de mots croisés la\n"
+"plus compacte où les mots se croisent sur une lettre commune, puis découpe une\n"
+"tuile carrée par lettre de la grille, avec la lettre gravée et, si voulu, sa\n"
+"valeur en points.\n"
+"\n"
+"Les accents sont retirés et les mots passés en majuscules. Un mot qui n'a aucune\n"
+"lettre en commun avec les autres ne peut pas être placé : il est listé en vert\n"
+"sur le plan, sans tuiles.\n"
+"\n"
+"Le plan de montage (en vert, jamais envoyé au laser) montre où va chaque tuile.\n"
+"Collez les tuiles sur le fond de votre choix et mettez-le dans un cadre.\n"
+
+msgid "ScrabbleFrame Settings"
+msgstr "Réglages de ScrabbleFrame"
+
+#. parameter name
+#: boxes/generators/game/scrabble_frame.py
+msgid "words"
+msgstr "mots"
+
+#. help for parameter words
+#: boxes/generators/game/scrabble_frame.py
+msgid "Words to lay out, one per line or separated by commas"
+msgstr "Mots à agencer, un par ligne ou séparés par des virgules"
+
+#. parameter name
+#: boxes/generators/game/scrabble_frame.py
+msgid "tile_size"
+msgstr "taille des tuiles"
+
+#. help for parameter tile_size
+#: boxes/generators/game/scrabble_frame.py
+msgid "Side of a square tile [mm] (19 mm like the board game)"
+msgstr "Côté d'une tuile carrée [mm] (19 mm comme le jeu de société)"
+
+#. parameter name
+#: boxes/generators/game/scrabble_frame.py
+msgid "corner_radius"
+msgstr "rayon des coins"
+
+#. help for parameter corner_radius
+#: boxes/generators/game/scrabble_frame.py
+msgid "Radius of the tile corners [mm]"
+msgstr "Rayon des coins des tuiles [mm]"
+
+#. parameter name
+#: boxes/generators/game/scrabble_frame.py
+msgid "points"
+msgstr "points"
+
+#. help for parameter points
+#: boxes/generators/game/scrabble_frame.py
+msgid "Engrave the value of each letter: none, French or English edition"
+msgstr "Graver la valeur de chaque lettre : aucune, édition française ou anglaise"
+
+#. possible choice for points
+#: boxes/generators/game/scrabble_frame.py
+msgid "fr"
+msgstr "fr"
+
+#. possible choice for points
+#: boxes/generators/game/scrabble_frame.py
+msgid "en"
+msgstr "en"
+
+#. parameter name
+#: boxes/generators/game/scrabble_frame.py
+msgid "points_size"
+msgstr "taille des points"
+
+#. help for parameter points_size
+#: boxes/generators/game/scrabble_frame.py
+msgid "Font size of the letter values [mm]"
+msgstr "Taille de police de la valeur des lettres [mm]"
+
+#. parameter name
+#: boxes/generators/game/scrabble_frame.py
+msgid "plan"
+msgstr "plan"
+
+#. help for parameter plan
+#: boxes/generators/game/scrabble_frame.py
+msgid "Draw the assembly plan (annotation only, not cut)"
+msgstr "Dessiner le plan de montage (annotation seule, non découpée)"
 
 #. name of box generator
 #: boxes/generators/hole/fanhole.py

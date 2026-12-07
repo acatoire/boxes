@@ -1,0 +1,150 @@
+<?xml version='1.0' encoding='utf-8'?>
+<svg height="111.65mm" viewBox="0.0 0.0 218.42 111.65" width="218.42mm" xmlns="http://www.w3.org/2000/svg" xmlns:cc="http://creativecommons.org/ns#" xmlns:dc="http://purl.org/dc/elements/1.1/" xmlns:inkscape="http://www.inkscape.org/namespaces/inkscape" xmlns:rdf="http://www.w3.org/1999/02/22-rdf-syntax-ns#" xmlns:svg="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink">
+<!--
+ScrabbleFrame - Letter tiles of a word list laid out as a crossword, for a picture frame
+
+
+
+Enter a list of words (first names of a family, for example), one per line or
+separated by commas. The generator finds the most compact crossword grid where
+the words cross on a shared letter, then cuts one square tile per letter of the
+grid, with the letter engraved and, if wanted, its value in points.
+
+Accents are removed and words are upper-cased. A word that shares no letter with
+the others can't be placed: it is listed in green on the plan, without tiles.
+
+The assembly plan (in green, never sent to the laser) shows where each tile goes.
+Glue the tiles on a background of your choice and put it in a frame.
+
+
+
+Created with Boxes.py (https://boxes.hackerspace-bamberg.de/)
+Command line (remove spaces between dashes): boxes ScrabbleFrame '- -words=Papa, Maman, Théo, Noah, Lily' - -points=en
+-->
+<title>ScrabbleFrame</title>
+<metadata>
+<rdf:RDF><cc:Work>
+<dc:title>Game - ScrabbleFrame</dc:title>
+<dc:source>boxes ScrabbleFrame '--words=Papa, Maman, Théo, Noah, Lily' --points=en</dc:source>
+<dc:description>Letter tiles of a word list laid out as a crossword, for a picture frame
+
+
+Enter a list of words (first names of a family, for example), one per line or
+separated by commas. The generator finds the most compact crossword grid where
+the words cross on a shared letter, then cuts one square tile per letter of the
+grid, with the letter engraved and, if wanted, its value in points.
+
+Accents are removed and words are upper-cased. A word that shares no letter with
+the others can't be placed: it is listed in green on the plan, without tiles.
+
+The assembly plan (in green, never sent to the laser) shows where each tile goes.
+Glue the tiles on a background of your choice and put it in a frame.
+
+
+Created with Boxes.py (https://boxes.hackerspace-bamberg.de/)
+Command line: boxes ScrabbleFrame '--words=Papa, Maman, Théo, Noah, Lily' --points=en
+Command line short: boxes ScrabbleFrame '--words=Papa, Maman, Théo, Noah, Lily' --points=en
+</dc:description>
+</cc:Work></rdf:RDF></metadata>
+<g id="p-0" style="fill:none;stroke-linecap:round;stroke-linejoin:round;">
+  <text font-size="12.0px" style="font-family: sans-serif ; font-weight: normal; font-style: normal; fill: rgb(0,0,255)" text-anchor="middle" transform="matrix( 1.000 0.000 0.000 1.000 18.650 85.170 )">E</text>
+  <text font-size="4.0px" style="font-family: sans-serif ; font-weight: normal; font-style: normal; fill: rgb(0,0,255)" text-anchor="end" transform="matrix( 1.000 0.000 0.000 1.000 27.200 88.840 )">1</text>
+  <path d="M 11.100 91.300 H 28.100 C 28.293 91.300 28.483 91.249 28.650 91.153 C 28.817 91.056 28.956 90.917 29.053 90.750 C 29.149 90.583 29.200 90.393 29.200 90.200 V 73.200 C 29.200 73.007 29.149 72.817 29.053 72.650 C 28.956 72.483 28.817 72.344 28.650 72.247 C 28.483 72.151 28.293 72.100 28.100 72.100 H 11.100 C 10.907 72.100 10.717 72.151 10.550 72.247 C 10.383 72.344 10.244 72.483 10.147 72.650 C 10.051 72.817 10.000 73.007 10.000 73.200 V 90.200 C 10.000 90.393 10.051 90.583 10.147 90.750 C 10.244 90.917 10.383 91.056 10.550 91.153 C 10.717 91.249 10.907 91.300 11.100 91.300" stroke="rgb(255,0,0)" stroke-width="0.20" />
+</g>
+<g id="p-1" style="fill:none;stroke-linecap:round;stroke-linejoin:round;">
+  <text font-size="12.0px" style="font-family: sans-serif ; font-weight: normal; font-style: normal; fill: rgb(0,0,255)" text-anchor="middle" transform="matrix( 1.000 0.000 0.000 1.000 39.350 85.170 )">O</text>
+  <text font-size="4.0px" style="font-family: sans-serif ; font-weight: normal; font-style: normal; fill: rgb(0,0,255)" text-anchor="end" transform="matrix( 1.000 0.000 0.000 1.000 47.900 88.840 )">1</text>
+  <path d="M 31.800 91.300 H 48.800 C 48.993 91.300 49.183 91.249 49.350 91.153 C 49.517 91.056 49.656 90.917 49.753 90.750 C 49.849 90.583 49.900 90.393 49.900 90.200 V 73.200 C 49.900 73.007 49.849 72.817 49.753 72.650 C 49.656 72.483 49.517 72.344 49.350 72.247 C 49.183 72.151 48.993 72.100 48.800 72.100 H 31.800 C 31.607 72.100 31.417 72.151 31.250 72.247 C 31.083 72.344 30.944 72.483 30.847 72.650 C 30.751 72.817 30.700 73.007 30.700 73.200 V 90.200 C 30.700 90.393 30.751 90.583 30.847 90.750 C 30.944 90.917 31.083 91.056 31.250 91.153 C 31.417 91.249 31.607 91.300 31.800 91.300" stroke="rgb(255,0,0)" stroke-width="0.20" />
+</g>
+<g id="p-2" style="fill:none;stroke-linecap:round;stroke-linejoin:round;">
+  <text font-size="12.0px" style="font-family: sans-serif ; font-weight: normal; font-style: normal; fill: rgb(0,0,255)" text-anchor="middle" transform="matrix( 1.000 0.000 0.000 1.000 18.650 64.470 )">A</text>
+  <text font-size="4.0px" style="font-family: sans-serif ; font-weight: normal; font-style: normal; fill: rgb(0,0,255)" text-anchor="end" transform="matrix( 1.000 0.000 0.000 1.000 27.200 68.140 )">1</text>
+  <path d="M 11.100 70.600 H 28.100 C 28.293 70.600 28.483 70.549 28.650 70.453 C 28.817 70.356 28.956 70.217 29.053 70.050 C 29.149 69.883 29.200 69.693 29.200 69.500 V 52.500 C 29.200 52.307 29.149 52.117 29.053 51.950 C 28.956 51.783 28.817 51.644 28.650 51.547 C 28.483 51.451 28.293 51.400 28.100 51.400 H 11.100 C 10.907 51.400 10.717 51.451 10.550 51.547 C 10.383 51.644 10.244 51.783 10.147 51.950 C 10.051 52.117 10.000 52.307 10.000 52.500 V 69.500 C 10.000 69.693 10.051 69.883 10.147 70.050 C 10.244 70.217 10.383 70.356 10.550 70.453 C 10.717 70.549 10.907 70.600 11.100 70.600" stroke="rgb(255,0,0)" stroke-width="0.20" />
+</g>
+<g id="p-3" style="fill:none;stroke-linecap:round;stroke-linejoin:round;">
+  <text font-size="12.0px" style="font-family: sans-serif ; font-weight: normal; font-style: normal; fill: rgb(0,0,255)" text-anchor="middle" transform="matrix( 1.000 0.000 0.000 1.000 39.350 64.470 )">A</text>
+  <text font-size="4.0px" style="font-family: sans-serif ; font-weight: normal; font-style: normal; fill: rgb(0,0,255)" text-anchor="end" transform="matrix( 1.000 0.000 0.000 1.000 47.900 68.140 )">1</text>
+  <path d="M 31.800 70.600 H 48.800 C 48.993 70.600 49.183 70.549 49.350 70.453 C 49.517 70.356 49.656 70.217 49.753 70.050 C 49.849 69.883 49.900 69.693 49.900 69.500 V 52.500 C 49.900 52.307 49.849 52.117 49.753 51.950 C 49.656 51.783 49.517 51.644 49.350 51.547 C 49.183 51.451 48.993 51.400 48.800 51.400 H 31.800 C 31.607 51.400 31.417 51.451 31.250 51.547 C 31.083 51.644 30.944 51.783 30.847 51.950 C 30.751 52.117 30.700 52.307 30.700 52.500 V 69.500 C 30.700 69.693 30.751 69.883 30.847 70.050 C 30.944 70.217 31.083 70.356 31.250 70.453 C 31.417 70.549 31.607 70.600 31.800 70.600" stroke="rgb(255,0,0)" stroke-width="0.20" />
+</g>
+<g id="p-4" style="fill:none;stroke-linecap:round;stroke-linejoin:round;">
+  <text font-size="12.0px" style="font-family: sans-serif ; font-weight: normal; font-style: normal; fill: rgb(0,0,255)" text-anchor="middle" transform="matrix( 1.000 0.000 0.000 1.000 60.050 64.470 )">T</text>
+  <text font-size="4.0px" style="font-family: sans-serif ; font-weight: normal; font-style: normal; fill: rgb(0,0,255)" text-anchor="end" transform="matrix( 1.000 0.000 0.000 1.000 68.600 68.140 )">1</text>
+  <path d="M 52.500 70.600 H 69.500 C 69.693 70.600 69.883 70.549 70.050 70.453 C 70.217 70.356 70.356 70.217 70.453 70.050 C 70.549 69.883 70.600 69.693 70.600 69.500 V 52.500 C 70.600 52.307 70.549 52.117 70.453 51.950 C 70.356 51.783 70.217 51.644 70.050 51.547 C 69.883 51.451 69.693 51.400 69.500 51.400 H 52.500 C 52.307 51.400 52.117 51.451 51.950 51.547 C 51.783 51.644 51.644 51.783 51.547 51.950 C 51.451 52.117 51.400 52.307 51.400 52.500 V 69.500 C 51.400 69.693 51.451 69.883 51.547 70.050 C 51.644 70.217 51.783 70.356 51.950 70.453 C 52.117 70.549 52.307 70.600 52.500 70.600" stroke="rgb(255,0,0)" stroke-width="0.20" />
+</g>
+<g id="p-5" style="fill:none;stroke-linecap:round;stroke-linejoin:round;">
+  <text font-size="12.0px" style="font-family: sans-serif ; font-weight: normal; font-style: normal; fill: rgb(0,0,255)" text-anchor="middle" transform="matrix( 1.000 0.000 0.000 1.000 80.750 64.470 )">H</text>
+  <text font-size="4.0px" style="font-family: sans-serif ; font-weight: normal; font-style: normal; fill: rgb(0,0,255)" text-anchor="end" transform="matrix( 1.000 0.000 0.000 1.000 89.300 68.140 )">4</text>
+  <path d="M 73.200 70.600 H 90.200 C 90.393 70.600 90.583 70.549 90.750 70.453 C 90.917 70.356 91.056 70.217 91.153 70.050 C 91.249 69.883 91.300 69.693 91.300 69.500 V 52.500 C 91.300 52.307 91.249 52.117 91.153 51.950 C 91.056 51.783 90.917 51.644 90.750 51.547 C 90.583 51.451 90.393 51.400 90.200 51.400 H 73.200 C 73.007 51.400 72.817 51.451 72.650 51.547 C 72.483 51.644 72.344 51.783 72.247 51.950 C 72.151 52.117 72.100 52.307 72.100 52.500 V 69.500 C 72.100 69.693 72.151 69.883 72.247 70.050 C 72.344 70.217 72.483 70.356 72.650 70.453 C 72.817 70.549 73.007 70.600 73.200 70.600" stroke="rgb(255,0,0)" stroke-width="0.20" />
+</g>
+<g id="p-6" style="fill:none;stroke-linecap:round;stroke-linejoin:round;">
+  <text font-size="12.0px" style="font-family: sans-serif ; font-weight: normal; font-style: normal; fill: rgb(0,0,255)" text-anchor="middle" transform="matrix( 1.000 0.000 0.000 1.000 18.650 43.770 )">A</text>
+  <text font-size="4.0px" style="font-family: sans-serif ; font-weight: normal; font-style: normal; fill: rgb(0,0,255)" text-anchor="end" transform="matrix( 1.000 0.000 0.000 1.000 27.200 47.440 )">1</text>
+  <path d="M 11.100 49.900 H 28.100 C 28.293 49.900 28.483 49.849 28.650 49.753 C 28.817 49.656 28.956 49.517 29.053 49.350 C 29.149 49.183 29.200 48.993 29.200 48.800 V 31.800 C 29.200 31.607 29.149 31.417 29.053 31.250 C 28.956 31.083 28.817 30.944 28.650 30.847 C 28.483 30.751 28.293 30.700 28.100 30.700 H 11.100 C 10.907 30.700 10.717 30.751 10.550 30.847 C 10.383 30.944 10.244 31.083 10.147 31.250 C 10.051 31.417 10.000 31.607 10.000 31.800 V 48.800 C 10.000 48.993 10.051 49.183 10.147 49.350 C 10.244 49.517 10.383 49.656 10.550 49.753 C 10.717 49.849 10.907 49.900 11.100 49.900" stroke="rgb(255,0,0)" stroke-width="0.20" />
+</g>
+<g id="p-7" style="fill:none;stroke-linecap:round;stroke-linejoin:round;">
+  <text font-size="12.0px" style="font-family: sans-serif ; font-weight: normal; font-style: normal; fill: rgb(0,0,255)" text-anchor="middle" transform="matrix( 1.000 0.000 0.000 1.000 39.350 43.770 )">N</text>
+  <text font-size="4.0px" style="font-family: sans-serif ; font-weight: normal; font-style: normal; fill: rgb(0,0,255)" text-anchor="end" transform="matrix( 1.000 0.000 0.000 1.000 47.900 47.440 )">1</text>
+  <path d="M 31.800 49.900 H 48.800 C 48.993 49.900 49.183 49.849 49.350 49.753 C 49.517 49.656 49.656 49.517 49.753 49.350 C 49.849 49.183 49.900 48.993 49.900 48.800 V 31.800 C 49.900 31.607 49.849 31.417 49.753 31.250 C 49.656 31.083 49.517 30.944 49.350 30.847 C 49.183 30.751 48.993 30.700 48.800 30.700 H 31.800 C 31.607 30.700 31.417 30.751 31.250 30.847 C 31.083 30.944 30.944 31.083 30.847 31.250 C 30.751 31.417 30.700 31.607 30.700 31.800 V 48.800 C 30.700 48.993 30.751 49.183 30.847 49.350 C 30.944 49.517 31.083 49.656 31.250 49.753 C 31.417 49.849 31.607 49.900 31.800 49.900" stroke="rgb(255,0,0)" stroke-width="0.20" />
+</g>
+<g id="p-8" style="fill:none;stroke-linecap:round;stroke-linejoin:round;">
+  <text font-size="12.0px" style="font-family: sans-serif ; font-weight: normal; font-style: normal; fill: rgb(0,0,255)" text-anchor="middle" transform="matrix( 1.000 0.000 0.000 1.000 60.050 43.770 )">P</text>
+  <text font-size="4.0px" style="font-family: sans-serif ; font-weight: normal; font-style: normal; fill: rgb(0,0,255)" text-anchor="end" transform="matrix( 1.000 0.000 0.000 1.000 68.600 47.440 )">3</text>
+  <path d="M 52.500 49.900 H 69.500 C 69.693 49.900 69.883 49.849 70.050 49.753 C 70.217 49.656 70.356 49.517 70.453 49.350 C 70.549 49.183 70.600 48.993 70.600 48.800 V 31.800 C 70.600 31.607 70.549 31.417 70.453 31.250 C 70.356 31.083 70.217 30.944 70.050 30.847 C 69.883 30.751 69.693 30.700 69.500 30.700 H 52.500 C 52.307 30.700 52.117 30.751 51.950 30.847 C 51.783 30.944 51.644 31.083 51.547 31.250 C 51.451 31.417 51.400 31.607 51.400 31.800 V 48.800 C 51.400 48.993 51.451 49.183 51.547 49.350 C 51.644 49.517 51.783 49.656 51.950 49.753 C 52.117 49.849 52.307 49.900 52.500 49.900" stroke="rgb(255,0,0)" stroke-width="0.20" />
+</g>
+<g id="p-9" style="fill:none;stroke-linecap:round;stroke-linejoin:round;">
+  <text font-size="12.0px" style="font-family: sans-serif ; font-weight: normal; font-style: normal; fill: rgb(0,0,255)" text-anchor="middle" transform="matrix( 1.000 0.000 0.000 1.000 80.750 43.770 )">O</text>
+  <text font-size="4.0px" style="font-family: sans-serif ; font-weight: normal; font-style: normal; fill: rgb(0,0,255)" text-anchor="end" transform="matrix( 1.000 0.000 0.000 1.000 89.300 47.440 )">1</text>
+  <path d="M 73.200 49.900 H 90.200 C 90.393 49.900 90.583 49.849 90.750 49.753 C 90.917 49.656 91.056 49.517 91.153 49.350 C 91.249 49.183 91.300 48.993 91.300 48.800 V 31.800 C 91.300 31.607 91.249 31.417 91.153 31.250 C 91.056 31.083 90.917 30.944 90.750 30.847 C 90.583 30.751 90.393 30.700 90.200 30.700 H 73.200 C 73.007 30.700 72.817 30.751 72.650 30.847 C 72.483 30.944 72.344 31.083 72.247 31.250 C 72.151 31.417 72.100 31.607 72.100 31.800 V 48.800 C 72.100 48.993 72.151 49.183 72.247 49.350 C 72.344 49.517 72.483 49.656 72.650 49.753 C 72.817 49.849 73.007 49.900 73.200 49.900" stroke="rgb(255,0,0)" stroke-width="0.20" />
+</g>
+<g id="p-10" style="fill:none;stroke-linecap:round;stroke-linejoin:round;">
+  <text font-size="12.0px" style="font-family: sans-serif ; font-weight: normal; font-style: normal; fill: rgb(0,0,255)" text-anchor="middle" transform="matrix( 1.000 0.000 0.000 1.000 18.650 23.070 )">P</text>
+  <text font-size="4.0px" style="font-family: sans-serif ; font-weight: normal; font-style: normal; fill: rgb(0,0,255)" text-anchor="end" transform="matrix( 1.000 0.000 0.000 1.000 27.200 26.740 )">3</text>
+  <path d="M 11.100 29.200 H 28.100 C 28.293 29.200 28.483 29.149 28.650 29.053 C 28.817 28.956 28.956 28.817 29.053 28.650 C 29.149 28.483 29.200 28.293 29.200 28.100 V 11.100 C 29.200 10.907 29.149 10.717 29.053 10.550 C 28.956 10.383 28.817 10.244 28.650 10.147 C 28.483 10.051 28.293 10.000 28.100 10.000 H 11.100 C 10.907 10.000 10.717 10.051 10.550 10.147 C 10.383 10.244 10.244 10.383 10.147 10.550 C 10.051 10.717 10.000 10.907 10.000 11.100 V 28.100 C 10.000 28.293 10.051 28.483 10.147 28.650 C 10.244 28.817 10.383 28.956 10.550 29.053 C 10.717 29.149 10.907 29.200 11.100 29.200" stroke="rgb(255,0,0)" stroke-width="0.20" />
+</g>
+<g id="p-11" style="fill:none;stroke-linecap:round;stroke-linejoin:round;">
+  <text font-size="12.0px" style="font-family: sans-serif ; font-weight: normal; font-style: normal; fill: rgb(0,0,255)" text-anchor="middle" transform="matrix( 1.000 0.000 0.000 1.000 39.350 23.070 )">M</text>
+  <text font-size="4.0px" style="font-family: sans-serif ; font-weight: normal; font-style: normal; fill: rgb(0,0,255)" text-anchor="end" transform="matrix( 1.000 0.000 0.000 1.000 47.900 26.740 )">3</text>
+  <path d="M 31.800 29.200 H 48.800 C 48.993 29.200 49.183 29.149 49.350 29.053 C 49.517 28.956 49.656 28.817 49.753 28.650 C 49.849 28.483 49.900 28.293 49.900 28.100 V 11.100 C 49.900 10.907 49.849 10.717 49.753 10.550 C 49.656 10.383 49.517 10.244 49.350 10.147 C 49.183 10.051 48.993 10.000 48.800 10.000 H 31.800 C 31.607 10.000 31.417 10.051 31.250 10.147 C 31.083 10.244 30.944 10.383 30.847 10.550 C 30.751 10.717 30.700 10.907 30.700 11.100 V 28.100 C 30.700 28.293 30.751 28.483 30.847 28.650 C 30.944 28.817 31.083 28.956 31.250 29.053 C 31.417 29.149 31.607 29.200 31.800 29.200" stroke="rgb(255,0,0)" stroke-width="0.20" />
+</g>
+<g id="p-12" style="fill:none;stroke-linecap:round;stroke-linejoin:round;">
+  <text font-size="12.0px" style="font-family: sans-serif ; font-weight: normal; font-style: normal; fill: rgb(0,0,255)" text-anchor="middle" transform="matrix( 1.000 0.000 0.000 1.000 60.050 23.070 )">A</text>
+  <text font-size="4.0px" style="font-family: sans-serif ; font-weight: normal; font-style: normal; fill: rgb(0,0,255)" text-anchor="end" transform="matrix( 1.000 0.000 0.000 1.000 68.600 26.740 )">1</text>
+  <path d="M 52.500 29.200 H 69.500 C 69.693 29.200 69.883 29.149 70.050 29.053 C 70.217 28.956 70.356 28.817 70.453 28.650 C 70.549 28.483 70.600 28.293 70.600 28.100 V 11.100 C 70.600 10.907 70.549 10.717 70.453 10.550 C 70.356 10.383 70.217 10.244 70.050 10.147 C 69.883 10.051 69.693 10.000 69.500 10.000 H 52.500 C 52.307 10.000 52.117 10.051 51.950 10.147 C 51.783 10.244 51.644 10.383 51.547 10.550 C 51.451 10.717 51.400 10.907 51.400 11.100 V 28.100 C 51.400 28.293 51.451 28.483 51.547 28.650 C 51.644 28.817 51.783 28.956 51.950 29.053 C 52.117 29.149 52.307 29.200 52.500 29.200" stroke="rgb(255,0,0)" stroke-width="0.20" />
+</g>
+<g id="p-13" style="fill:none;stroke-linecap:round;stroke-linejoin:round;">
+  <text font-size="12.0px" style="font-family: sans-serif ; font-weight: normal; font-style: normal; fill: rgb(0,0,255)" text-anchor="middle" transform="matrix( 1.000 0.000 0.000 1.000 80.750 23.070 )">M</text>
+  <text font-size="4.0px" style="font-family: sans-serif ; font-weight: normal; font-style: normal; fill: rgb(0,0,255)" text-anchor="end" transform="matrix( 1.000 0.000 0.000 1.000 89.300 26.740 )">3</text>
+  <path d="M 73.200 29.200 H 90.200 C 90.393 29.200 90.583 29.149 90.750 29.053 C 90.917 28.956 91.056 28.817 91.153 28.650 C 91.249 28.483 91.300 28.293 91.300 28.100 V 11.100 C 91.300 10.907 91.249 10.717 91.153 10.550 C 91.056 10.383 90.917 10.244 90.750 10.147 C 90.583 10.051 90.393 10.000 90.200 10.000 H 73.200 C 73.007 10.000 72.817 10.051 72.650 10.147 C 72.483 10.244 72.344 10.383 72.247 10.550 C 72.151 10.717 72.100 10.907 72.100 11.100 V 28.100 C 72.100 28.293 72.151 28.483 72.247 28.650 C 72.344 28.817 72.483 28.956 72.650 29.053 C 72.817 29.149 73.007 29.200 73.200 29.200" stroke="rgb(255,0,0)" stroke-width="0.20" />
+</g>
+<g id="p-14" style="fill:none;stroke-linecap:round;stroke-linejoin:round;">
+  <path d="M 92.050 63.650 H 101.550 V 54.150 H 92.050 V 63.650 Z" stroke="rgb(0,255,0)" stroke-width="0.20" />
+  <path d="M 101.550 63.650 H 111.050 V 54.150 H 101.550 V 63.650 Z" stroke="rgb(0,255,0)" stroke-width="0.20" />
+  <path d="M 111.050 63.650 H 120.550 V 54.150 H 111.050 V 63.650 Z" stroke="rgb(0,255,0)" stroke-width="0.20" />
+  <path d="M 120.550 63.650 H 130.050 V 54.150 H 120.550 V 63.650 Z" stroke="rgb(0,255,0)" stroke-width="0.20" />
+  <path d="M 130.050 63.650 H 139.550 V 54.150 H 130.050 V 63.650 Z" stroke="rgb(0,255,0)" stroke-width="0.20" />
+  <path d="M 101.550 54.150 H 111.050 V 44.650 H 101.550 V 54.150 Z" stroke="rgb(0,255,0)" stroke-width="0.20" />
+  <path d="M 101.550 73.150 H 111.050 V 63.650 H 101.550 V 73.150 Z" stroke="rgb(0,255,0)" stroke-width="0.20" />
+  <path d="M 101.550 82.650 H 111.050 V 73.150 H 101.550 V 82.650 Z" stroke="rgb(0,255,0)" stroke-width="0.20" />
+  <path d="M 130.050 73.150 H 139.550 V 63.650 H 130.050 V 73.150 Z" stroke="rgb(0,255,0)" stroke-width="0.20" />
+  <path d="M 130.050 82.650 H 139.550 V 73.150 H 130.050 V 82.650 Z" stroke="rgb(0,255,0)" stroke-width="0.20" />
+  <path d="M 130.050 92.150 H 139.550 V 82.650 H 130.050 V 92.150 Z" stroke="rgb(0,255,0)" stroke-width="0.20" />
+  <path d="M 120.550 92.150 H 130.050 V 82.650 H 120.550 V 92.150 Z" stroke="rgb(0,255,0)" stroke-width="0.20" />
+  <path d="M 139.550 92.150 H 149.050 V 82.650 H 139.550 V 92.150 Z" stroke="rgb(0,255,0)" stroke-width="0.20" />
+  <path d="M 149.050 92.150 H 158.550 V 82.650 H 149.050 V 92.150 Z" stroke="rgb(0,255,0)" stroke-width="0.20" />
+  <text font-size="5.7px" style="font-family: sans-serif ; font-weight: normal; font-style: normal; fill: rgb(0,255,0)" text-anchor="middle" transform="matrix( 1.000 0.000 0.000 1.000 96.800 60.952 )">M</text>
+  <text font-size="5.7px" style="font-family: sans-serif ; font-weight: normal; font-style: normal; fill: rgb(0,255,0)" text-anchor="middle" transform="matrix( 1.000 0.000 0.000 1.000 106.300 60.952 )">A</text>
+  <text font-size="5.7px" style="font-family: sans-serif ; font-weight: normal; font-style: normal; fill: rgb(0,255,0)" text-anchor="middle" transform="matrix( 1.000 0.000 0.000 1.000 115.800 60.952 )">M</text>
+  <text font-size="5.7px" style="font-family: sans-serif ; font-weight: normal; font-style: normal; fill: rgb(0,255,0)" text-anchor="middle" transform="matrix( 1.000 0.000 0.000 1.000 125.300 60.952 )">A</text>
+  <text font-size="5.7px" style="font-family: sans-serif ; font-weight: normal; font-style: normal; fill: rgb(0,255,0)" text-anchor="middle" transform="matrix( 1.000 0.000 0.000 1.000 134.800 60.952 )">N</text>
+  <text font-size="5.7px" style="font-family: sans-serif ; font-weight: normal; font-style: normal; fill: rgb(0,255,0)" text-anchor="middle" transform="matrix( 1.000 0.000 0.000 1.000 106.300 51.452 )">P</text>
+  <text font-size="5.7px" style="font-family: sans-serif ; font-weight: normal; font-style: normal; fill: rgb(0,255,0)" text-anchor="middle" transform="matrix( 1.000 0.000 0.000 1.000 106.300 70.452 )">P</text>
+  <text font-size="5.7px" style="font-family: sans-serif ; font-weight: normal; font-style: normal; fill: rgb(0,255,0)" text-anchor="middle" transform="matrix( 1.000 0.000 0.000 1.000 106.300 79.952 )">A</text>
+  <text font-size="5.7px" style="font-family: sans-serif ; font-weight: normal; font-style: normal; fill: rgb(0,255,0)" text-anchor="middle" transform="matrix( 1.000 0.000 0.000 1.000 134.800 70.452 )">O</text>
+  <text font-size="5.7px" style="font-family: sans-serif ; font-weight: normal; font-style: normal; fill: rgb(0,255,0)" text-anchor="middle" transform="matrix( 1.000 0.000 0.000 1.000 134.800 79.952 )">A</text>
+  <text font-size="5.7px" style="font-family: sans-serif ; font-weight: normal; font-style: normal; fill: rgb(0,255,0)" text-anchor="middle" transform="matrix( 1.000 0.000 0.000 1.000 134.800 89.452 )">H</text>
+  <text font-size="5.7px" style="font-family: sans-serif ; font-weight: normal; font-style: normal; fill: rgb(0,255,0)" text-anchor="middle" transform="matrix( 1.000 0.000 0.000 1.000 125.300 89.452 )">T</text>
+  <text font-size="5.7px" style="font-family: sans-serif ; font-weight: normal; font-style: normal; fill: rgb(0,255,0)" text-anchor="middle" transform="matrix( 1.000 0.000 0.000 1.000 144.300 89.452 )">E</text>
+  <text font-size="5.7px" style="font-family: sans-serif ; font-weight: normal; font-style: normal; fill: rgb(0,255,0)" text-anchor="middle" transform="matrix( 1.000 0.000 0.000 1.000 153.800 89.452 )">O</text>
+  <text font-size="4.75px" style="font-family: sans-serif ; font-weight: normal; font-style: normal; fill: rgb(0,255,0)" text-anchor="left" transform="matrix( 1.000 0.000 0.000 1.000 92.050 100.985 )">Not placed (no shared letter): LILY</text>
+</g>
+</svg>
