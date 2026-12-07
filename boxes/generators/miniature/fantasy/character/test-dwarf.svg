@@ -4,8 +4,8 @@
   <!-- Wireframe test piece for the technical lines, see documentation/src/miniature_artwork.rst -->
   <!-- Outer cut: left open along the ground line -->
   <path d="M7.100,42.000 L4.720,28.000 L2.000,22.000 L2.000,17.200 L12.880,14.000 L12.200,8.000 L15.600,2.000 L22.400,2.000 L25.800,8.000 L25.120,14.000 L36.000,17.200 L36.000,22.000 L33.280,28.000 L30.900,42.000" fill="none" stroke="#ff0000" stroke-width="0.3"/>
-  <!-- Etching -->
-  <path d="M4.720,28.000 L33.280,28.000" fill="none" stroke="#0000ff" stroke-width="0.3"/>
+  <!-- Etching: stick figure -->
+  <path d="M19.000,3.231 C21.039,3.231 22.692,4.884 22.692,6.923 C22.692,8.962 21.039,10.615 19.000,10.615 C16.961,10.615 15.308,8.962 15.308,6.923 C15.308,4.884 16.961,3.231 19.000,3.231 Z M19.000,10.615 L19.000,25.077 M9.154,22.000 L19.000,12.769 L28.846,22.000 M12.231,42.000 L19.000,25.077 L25.769,42.000" fill="none" stroke="#0000ff" stroke-width="0.3"/>
   <!-- Ground line -->
   <path d="M7.100,42.000 L30.900,42.000" fill="none" stroke="#ff8000" stroke-width="0.3"/>
   <!-- Scale line: 0.5 m -->
