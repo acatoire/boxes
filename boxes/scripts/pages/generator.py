@@ -20,6 +20,16 @@ from boxes.generators import ui_groups_by_name, ui_groups
 from boxes.scripts.pages.header import TouchHeaderMixin
 
 
+def option_label(text: str) -> str:
+    """Display form of an option name: ``base_size`` -> ``Base size``.
+
+    Applied after gettext, so untranslated keys and translations alike start
+    with a capital and show no underscore.
+    """
+    text = text.replace("_", " ").strip()
+    return text[:1].upper() + text[1:]
+
+
 class GeneratorUIMixin(TouchHeaderMixin):
     """Mixin that renders the touch-mode generator configuration page (/GeneratorName)."""
 
@@ -56,7 +66,7 @@ class GeneratorUIMixin(TouchHeaderMixin):
         return {
             "name": name,
             # gettext maps msgid "" to the .po header: never translate an empty label.
-            "label": _(viewname) if viewname else "",
+            "label": option_label(_(viewname)) if viewname else "",
             "help_html": Markup(markdown.markdown(_(a.help))) if a.help else "",
             "input": input_,
         }

@@ -65,7 +65,7 @@ BASE_SIZES: dict[str, tuple[float, str]] = {
 }
 BASE_SIZE_LABELS: dict[str, str] = {
     **{name: label for name, (_, label) in BASE_SIZES.items()},
-    CUSTOM_CHOICE: N_("custom – uses the base height of the base settings"),
+    CUSTOM_CHOICE: N_("custom – uses the custom base diameter"),
 }
 
 # A miniature scale is named after the height of a standing human measured
@@ -181,7 +181,7 @@ def _draw_hole(
     """Draw one horizontal, thickness-tall peg hole centered at
     (*cx_fraction*, *cy_fraction*) of *piece*'s (width, height) -- position
     is expressed as a fraction so it still lands correctly however big the
-    chosen base artwork is or however --Base_height scales it.
+    chosen base artwork is or however --Base_size scales it.
 
     Shrunk by ``2 * burn`` on both dimensions, same kerf compensation as
     :meth:`Boxes.hole`/:meth:`Boxes.rectangularHole` -- the laser removes
@@ -255,8 +255,8 @@ class MiniatureWorkshop(Boxes):
     Pet_resource: str
     Pet2_resource: str
     Base_resource: str
-    Base_height: float
     Base_size: str
+    Base_size_custom: float
     Base_shape: str
     Base_invert_pet_hole_side: bool
     Scale: str
@@ -281,13 +281,16 @@ class MiniatureWorkshop(Boxes):
                                   folder=PET_DIR, label="Second pet", optional=True,
                                   default=None)
             self.addSettingsArgs(ResourceSettings, prefix="Base",
-                                  folder=BASE_DIR, label="Base", height=40.0,
+                                  folder=BASE_DIR, label="Base",
                                   optional=True, default="random")
             base_action = self.argparser.add_argument(
                 "--Base_size", action="store", type=str, default="40mm",
                 choices=[*BASE_SIZES, CUSTOM_CHOICE],
                 help="Diameter of the base, by the kind of miniature that stands on it in each game")
             base_action.choice_labels = BASE_SIZE_LABELS  # type: ignore[attr-defined]
+            self.argparser.add_argument(
+                "--Base_size_custom", action="store", type=FloatStepper(1.0), default=40.0,
+                help="Diameter of the base [mm], used when Base size is custom")
             self.argparser.add_argument(
                 "--Base_shape", action="store", type=str, default="round",
                 choices=["round", "square"],
@@ -341,7 +344,7 @@ class MiniatureWorkshop(Boxes):
 
     def base_height(self) -> float:
         """Height (diameter of a round base) the base is scaled to [mm]."""
-        return self.Base_height if self.Base_size == CUSTOM_CHOICE else BASE_SIZES[self.Base_size][0]
+        return self.Base_size_custom if self.Base_size == CUSTOM_CHOICE else BASE_SIZES[self.Base_size][0]
 
     def mm_per_meter(self) -> float:
         """Millimeters one real-world meter measures at the chosen scale."""
@@ -503,7 +506,7 @@ class MiniatureWorkshop(Boxes):
                     ctx.rectangle(x_cursor, 0.0, base.width, base.height)
                     ctx.stroke()
             # Peg holes stay full material thickness wide even when
-            # --Base_height scales the artwork, so they are drawn outside
+            # --Base_size scales the artwork, so they are drawn outside
             # the scaled context, at the piece's scaled size. A piece with a
             # generated tab gets a hole of that tab's width, any other the
             # fixed legacy length.

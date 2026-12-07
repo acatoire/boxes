@@ -124,8 +124,8 @@ def test_drop_down_choices_have_labels(dest: str) -> None:
 
 
 def test_base_size_sets_the_base_diameter() -> None:
-    preset, _ = render("--Base_resource=wood", "--Base_size=60mm", "--Base_height=33")
-    custom, _ = render("--Base_resource=wood", "--Base_size=custom", "--Base_height=33")
+    preset, _ = render("--Base_resource=wood", "--Base_size=60mm", "--Base_size_custom=33")
+    custom, _ = render("--Base_resource=wood", "--Base_size=custom", "--Base_size_custom=33")
     assert preset.base_height() == 60.0
     assert custom.base_height() == 33.0
     base = preset._load(miniature.BASE_DIR, "wood", preset.base_height())
