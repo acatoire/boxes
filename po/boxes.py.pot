@@ -8,7 +8,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: PACKAGE VERSION\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-07 23:28+0100\n"
+"POT-Creation-Date: 2026-12-07 23:40+0100\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: LANGUAGE <LL@li.org>\n"
@@ -6894,6 +6894,16 @@ msgstr ""
 #. help for parameter plan
 #: boxes/generators/game/scrabble_frame.py
 msgid "Draw the assembly plan (annotation only, not cut)"
+msgstr ""
+
+#. parameter name
+#: boxes/generators/game/scrabble_frame.py
+msgid "plan_gap"
+msgstr ""
+
+#. help for parameter plan_gap
+#: boxes/generators/game/scrabble_frame.py
+msgid "Distance between the tiles and the assembly plan [mm]"
 msgstr ""
 
 #. name of box generator

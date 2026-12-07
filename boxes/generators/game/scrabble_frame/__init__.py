@@ -64,6 +64,7 @@ Glue the tiles on a background of your choice and put it in a frame.
     points: str = "fr"
     points_size: float = 4.0
     plan: bool = True
+    plan_gap: float = 20.0
     # Set by FontSettings.
     Font_font: str
     Font_size: float
@@ -93,6 +94,9 @@ Glue the tiles on a background of your choice and put it in a frame.
         self.argparser.add_argument(
             "--plan", action="store", type=boolarg, default=self.plan,
             help="Draw the assembly plan (annotation only, not cut)")
+        self.argparser.add_argument(
+            "--plan_gap", action="store", type=FloatStepper(1.0), default=self.plan_gap,
+            help="Distance between the tiles and the assembly plan [mm]")
 
     def _set_font(self) -> None:
         ctx = cast(Context, self.ctx)
@@ -158,5 +162,7 @@ Glue the tiles on a background of your choice and put it in a frame.
                 self.move(s, s, "up only", before=True)
         if self.plan or layout.unplaced or not grid:
             if letters:
-                self.move(per_row * (s + self.spacing) - self.spacing, s, "right only", before=True)
+                # Tiles end half a spacing before the last move position.
+                self.moveTo(per_row * (s + self.spacing) - self.spacing / 2 + self.plan_gap,
+                            self.spacing / 2)
             self.draw_plan(layout)

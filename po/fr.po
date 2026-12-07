@@ -7,7 +7,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: PACKAGE VERSION\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-07 23:28+0100\n"
+"POT-Creation-Date: 2026-12-07 23:40+0100\n"
 "PO-Revision-Date: 2019-10-27 22:58+0100\n"
 "Last-Translator: Georges Khaznadar <georgesk@debian.org>\n"
 "Language-Team: French\n"
@@ -7684,8 +7684,8 @@ msgstr "ScrabbleFrame"
 msgid ""
 "Letter tiles of a word list laid out as a crossword, for a picture frame"
 msgstr ""
-"Tuiles de lettres d'une liste de mots agencée en mots croisés, pour un "
-"cadre photo"
+"Tuiles de lettres d'une liste de mots agencée en mots croisés, pour un cadre "
+"photo"
 
 #. long description of ScrabbleFrame in markdown
 #: boxes/generators/game/scrabble_frame.py
@@ -7709,17 +7709,24 @@ msgid ""
 "Glue the tiles on a background of your choice and put it in a frame.\n"
 msgstr ""
 "\n"
-"Entrez une liste de mots (les prénoms d'une famille, par exemple), un par ligne\n"
-"ou séparés par des virgules. Le générateur trouve la grille de mots croisés la\n"
-"plus compacte où les mots se croisent sur une lettre commune, puis découpe une\n"
-"tuile carrée par lettre de la grille, avec la lettre gravée et, si voulu, sa\n"
+"Entrez une liste de mots (les prénoms d'une famille, par exemple), un par "
+"ligne\n"
+"ou séparés par des virgules. Le générateur trouve la grille de mots croisés "
+"la\n"
+"plus compacte où les mots se croisent sur une lettre commune, puis découpe "
+"une\n"
+"tuile carrée par lettre de la grille, avec la lettre gravée et, si voulu, "
+"sa\n"
 "valeur en points.\n"
 "\n"
-"Les accents sont retirés et les mots passés en majuscules. Un mot qui n'a aucune\n"
-"lettre en commun avec les autres ne peut pas être placé : il est listé en vert\n"
+"Les accents sont retirés et les mots passés en majuscules. Un mot qui n'a "
+"aucune\n"
+"lettre en commun avec les autres ne peut pas être placé : il est listé en "
+"vert\n"
 "sur le plan, sans tuiles.\n"
 "\n"
-"Le plan de montage (en vert, jamais envoyé au laser) montre où va chaque tuile.\n"
+"Le plan de montage (en vert, jamais envoyé au laser) montre où va chaque "
+"tuile.\n"
 "Collez les tuiles sur le fond de votre choix et mettez-le dans un cadre.\n"
 
 msgid "ScrabbleFrame Settings"
@@ -7763,7 +7770,8 @@ msgstr "points"
 #. help for parameter points
 #: boxes/generators/game/scrabble_frame.py
 msgid "Engrave the value of each letter: none, French or English edition"
-msgstr "Graver la valeur de chaque lettre : aucune, édition française ou anglaise"
+msgstr ""
+"Graver la valeur de chaque lettre : aucune, édition française ou anglaise"
 
 #. possible choice for points
 #: boxes/generators/game/scrabble_frame.py
@@ -7794,6 +7802,16 @@ msgstr "plan"
 #: boxes/generators/game/scrabble_frame.py
 msgid "Draw the assembly plan (annotation only, not cut)"
 msgstr "Dessiner le plan de montage (annotation seule, non découpée)"
+
+#. parameter name
+#: boxes/generators/game/scrabble_frame.py
+msgid "plan_gap"
+msgstr "écart du plan"
+
+#. help for parameter plan_gap
+#: boxes/generators/game/scrabble_frame.py
+msgid "Distance between the tiles and the assembly plan [mm]"
+msgstr "Distance entre les tuiles et le plan de montage [mm]"
 
 #. name of box generator
 #: boxes/generators/hole/fanhole.py

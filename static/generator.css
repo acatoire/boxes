@@ -144,7 +144,8 @@ body.touch-args table select option {
   background: var(--th-container-bg, #fff);
   color: var(--th-text, #222);
 }
-body.touch-args table textarea    { height: auto; max-height: 70px; overflow-y: auto; padding: 8px 10px; width: 100%; min-width: 0; max-width: none; resize: vertical; }
+/* Grows with its lines and with the resize handle, up to 60% of the screen. */
+body.touch-args table textarea    { height: auto; min-height: 70px; max-height: 60vh; overflow-y: auto; padding: 8px 10px; width: 100%; min-width: 0; max-width: none; resize: vertical; }
 
 /* Wide free-text entry (e.g. Score_values comma list) */
 .textarea-values {
