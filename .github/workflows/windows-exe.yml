@@ -3,13 +3,14 @@ name: Windows executable
 # Builds boxes.exe (PyInstaller, scripts/windows/boxes-desktop.spec), checks
 # that it serves and renders a generator, and uploads the zipped folder as an
 # artifact. On a v*.*.* tag the zip is also attached to the GitHub release.
+# It does not run on every push to master: the build is only needed for a
+# release, or to check a pull request that touches the packaging.
 # To publish a release without git: Actions > Windows executable > Run workflow,
 # with a version such as 1.2.1; it creates the tag v1.2.1 on the chosen branch
 # and the release with the zip.
 
 on:
   push:
-    branches: ["master"]
     tags: ["v*.*.*"]
   pull_request:
     paths:

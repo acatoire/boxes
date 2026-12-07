@@ -4,6 +4,12 @@ on:
     branches: ["master"]
   workflow_dispatch: # Allows you to run this workflow manually from the Actions tab
 
+# A new commit on a pull request cancels the run of the previous one; runs on
+# master always finish.
+concurrency:
+  group: ${{ github.workflow }}-${{ github.event.pull_request.number || github.sha }}
+  cancel-in-progress: ${{ github.event_name == 'pull_request' }}
+
 jobs:
   main:
     runs-on: ubuntu-latest

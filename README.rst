@@ -63,7 +63,7 @@ of the server::
     python -m boxes.scripts.boxesserver --port 8000
 
 On Windows, ``boxes.exe`` runs it without installing Python: download
-``boxes-windows.zip`` from the releases or the *Windows executable* workflow,
+``boxes-windows.zip`` from the releases (or run the *Windows executable* workflow),
 extract it and start ``boxes\boxes.exe`` (see
 ``documentation/src/install/windows.rst``).
 
