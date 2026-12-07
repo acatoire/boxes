@@ -76,7 +76,11 @@
     </g>
   </g>
 
+
+
+
+
 <path d="M44.461,110.717 L66.645,110.717" fill="none" stroke="#ff8000" stroke-width="0.147" data-boxes-technical="ground"/>
-<path d="M83.446,110.717 L83.446,85.215" fill="none" stroke="#ff9e00" stroke-width="0.147" data-boxes-technical="scale" data-real-height="1.35" data-real-length="1" data-feet="109.528"/>
-<text x="83.936" y="97.966" fill="#ff9e00" font-family="sans-serif" font-size="1.47" data-boxes-technical="label">1 m</text>
+<path d="M83.446,110.717 L83.446,79.134" fill="none" stroke="#ff9e00" stroke-width="0.147" data-boxes-technical="scale" data-real-height="1.35" data-real-length="1" data-feet="109.528"/>
+<text x="83.936" y="94.926" fill="#ff9e00" font-family="sans-serif" font-size="1.47" data-boxes-technical="label">1 m</text>
 </svg>

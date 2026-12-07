@@ -54,7 +54,11 @@
 <path transform="matrix(0.00766,0,-5.0065e-9,-0.00766,183.791475,242.006223)" stroke="none" fill="#000000" data-view-type="laser" data-name="path612" d="m 6535,6814 c -16,-25 -109,-74 -140,-74 -8,0 -15,-4 -15,-9 0,-11 25,-21 50,-21 10,0 22,-9 25,-20 9,-29 39,-27 32,2 -5,17 3,31 33,58 27,25 40,45 40,63 0,34 -3,34 -25,1 z" fill-rule="nonzero"/>
 <path transform="matrix(0.00766,0,-5.0065e-9,-0.00766,183.791556,242.00616)" stroke="none" fill="#000000" data-view-type="laser" data-name="path613" d="m 6172,6621 c -9,-5 30,-25 115,-59 170,-67 159,-66 154,-12 -4,54 -4,54 -28,40 -15,-10 -34,-7 -96,14 -80,27 -122,32 -145,17 z" fill-rule="nonzero"/>
 <path transform="matrix(0.00766,0,-5.0065e-9,-0.00766,183.791326,242.005987)" stroke="none" fill="#000000" data-view-type="laser" data-name="path614" d="m 6750,6161 c 0,-41 31,-91 56,-91 18,0 18,1 -11,51 -14,24 -25,52 -25,62 0,9 -4,17 -10,17 -5,0 -10,-17 -10,-39 z" fill-rule="nonzero"/></g></g>
+
+
+
+
 <path d="M243.218,205.011 L270.28,205.011" fill="none" stroke="#ff8000" stroke-width="0.299" data-boxes-technical="ground"/>
-<path d="M313.306,205.011 L313.306,167.956" fill="none" stroke="#ffa800" stroke-width="0.299" data-boxes-technical="scale" data-real-height="3" data-real-length="2" data-feet="202.036"/>
-<text x="314.304" y="186.484" fill="#ffa800" font-family="sans-serif" font-size="2.993" data-boxes-technical="label">2 m</text>
+<path d="M313.306,205.011 L313.306,160.883" fill="none" stroke="#ffa800" stroke-width="0.299" data-boxes-technical="scale" data-real-height="3" data-real-length="2" data-feet="202.036"/>
+<text x="314.304" y="182.947" fill="#ffa800" font-family="sans-serif" font-size="2.993" data-boxes-technical="label">2 m</text>
 </svg>
