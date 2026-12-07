@@ -47,6 +47,10 @@
                 node.remove();
             }
         });
+        // The length written next to the scale line.
+        root.querySelectorAll('text').forEach(node => {
+            if (TECH_COLORS.includes((node.getAttribute('fill') || '').toLowerCase())) node.remove();
+        });
         return removed;
     }
 
@@ -69,13 +73,19 @@
         return value > 0 ? value : null;
     }
 
+    /** Where the subject's feet are: the ground line, unless it flies or stands on something. */
+    function feetY() {
+        return state.feetY === null ? state.groundY : Math.min(state.feetY, state.groundY);
+    }
+
     /** Geometry of the scale line for the current state, or null. */
     function scaleLine() {
         const height = realHeight();
-        const drawn = state.groundY - state.topY;
+        const drawn = feetY() - state.topY;
         if (!height || drawn <= 0) return null;
         const scale = chosenScale(height);
-        return {color: scale.color, x: state.scaleX, y0: state.groundY, y1: state.groundY - drawn / height * scale.length,
+        return {color: scale.color, label: scale.length >= 1 ? scale.length + ' m' : scale.length * 100 + ' cm',
+                x: state.scaleX, y0: state.groundY, y1: state.groundY - drawn / height * scale.length,
                 realHeight: height};
     }
 
@@ -94,6 +104,16 @@
             }
             load(doc, file.name);
         });
+    }
+
+    /** Open artwork of the Miniature Workshop by its "<kind>/<name>" reference. */
+    function openArtwork(reference) {
+        if (!reference) return;
+        showError('');
+        fetch('miniaturelines?art=' + encodeURIComponent(reference))
+            .then(response => response.ok ? response.text() : Promise.reject(new Error('not found')))
+            .then(text => load(new DOMParser().parseFromString(text, 'image/svg+xml'), reference.split('/').pop() + '.svg'))
+            .catch(() => showError(bxT('This file is not a valid svg file.')));
     }
 
     function load(doc, filename) {
@@ -124,6 +144,7 @@
             doc: doc, view: view, filename: filename, unit: unit,
             groundY: box.y + box.height, groundX0: box.x + box.width * 0.2, groundX1: box.x + box.width * 0.8,
             topY: box.y, left: box.x, right: box.x + box.width,
+            feetY: null,   // null: the feet are on the ground line
             scaleX: box.x + box.width + 3 * unit,
             box: box, fileBox: {x: viewBox.x, y: viewBox.y, width: viewBox.width, height: viewBox.height},
         };
@@ -142,11 +163,14 @@
                 if (height > 0 && length > 0) {
                     el('ml-height').value = String(height);
                     el('ml-scale').value = String(length);
-                    state.topY = coords[1] - Math.abs(coords[3] - coords[1]) / length * height;
+                    const feet = parseFloat(node.getAttribute('data-feet'));
+                    if (!isNaN(feet)) state.feetY = feet;
+                    state.topY = (isNaN(feet) ? coords[1] : feet) - Math.abs(coords[3] - coords[1]) / length * height;
                 }
             }
         }
 
+        el('ml-feet').checked = state.feetY !== null;
         buildOverlay();
         el('ml-filename').textContent = filename;
         el('ml-download').disabled = false;
@@ -161,7 +185,7 @@
         const pad = 6 * s.unit;
         const scale = scaleLine();
         const left = Math.min(s.fileBox.x, s.box.x, s.groundX0);
-        const right = Math.max(s.fileBox.x + s.fileBox.width, s.scaleX + 2 * s.unit, s.groundX1);
+        const right = Math.max(s.fileBox.x + s.fileBox.width, s.scaleX + 12 * s.unit, s.groundX1);  // room for the label
         const top = Math.min(s.fileBox.y, s.box.y, s.topY, scale ? scale.y1 : s.topY);
         const bottom = Math.max(s.fileBox.y + s.fileBox.height, s.box.y + s.box.height, s.groundY);
         s.view.setAttribute('viewBox', [left - pad, top - pad, right - left + 2 * pad, bottom - top + 2 * pad].join(' '));
@@ -179,16 +203,22 @@
 
         overlay.append(
             line('ml-top', {stroke: TECH.ground, 'stroke-dasharray': 2 * u + ' ' + 2 * u}),
+            line('ml-feetline', {stroke: TECH.ground, 'stroke-dasharray': 0.6 * u + ' ' + 1.6 * u}),
             line('ml-ground', {stroke: TECH.ground}),
             line('ml-scaleline', {}),
+            svgEl('text', {id: 'ml-scalelabel', 'font-family': 'sans-serif', 'font-size': 3 * u}),
             grip('ml-top-grip', 'ml-handle'),
+            grip('ml-feet-grip', 'ml-handle'),
             grip('ml-ground-grip', 'ml-handle'),
             svgEl('circle', {id: 'ml-end0', class: 'ml-handle-end', r: 2.2 * u, fill: TECH.ground, stroke: '#fff', 'stroke-width': 0.4 * u}),
             svgEl('circle', {id: 'ml-end1', class: 'ml-handle-end', r: 2.2 * u, fill: TECH.ground, stroke: '#fff', 'stroke-width': 0.4 * u}),
         );
         state.view.append(overlay);
 
-        drag(overlay.querySelector('#ml-top-grip'), p => { state.topY = Math.min(p.y, state.groundY - state.unit); });
+        drag(overlay.querySelector('#ml-top-grip'), p => { state.topY = Math.min(p.y, feetY() - state.unit); });
+        drag(overlay.querySelector('#ml-feet-grip'), p => {
+            state.feetY = Math.min(Math.max(p.y, state.topY + state.unit), state.groundY);
+        });
         drag(overlay.querySelector('#ml-ground-grip'), p => { state.groundY = Math.max(p.y, state.topY + state.unit); });
         drag(overlay.querySelector('#ml-end0'), p => {
             state.groundX0 = Math.min(p.x, state.groundX1 - state.unit);
@@ -235,6 +265,10 @@
         setLine('ml-ground-grip', s.groundX0, s.groundY, s.groundX1, s.groundY);
         setLine('ml-top', s.left, s.topY, s.scaleX + 2 * s.unit, s.topY);
         setLine('ml-top-grip', s.left, s.topY, s.scaleX + 2 * s.unit, s.topY);
+        const feet = feetY();
+        const shown = s.feetY === null ? 'none' : '';
+        setLine('ml-feetline', s.left, feet, s.scaleX + 2 * s.unit, feet).style.display = shown;
+        setLine('ml-feet-grip', s.left, feet, s.scaleX + 2 * s.unit, feet).style.display = shown;
         s.view.querySelector('#ml-end0').setAttribute('cx', s.groundX0);
         s.view.querySelector('#ml-end0').setAttribute('cy', s.groundY);
         s.view.querySelector('#ml-end1').setAttribute('cx', s.groundX1);
@@ -244,11 +278,17 @@
         const node = s.view.querySelector('#ml-scaleline');
         if (scale) {
             setLine('ml-scaleline', scale.x, scale.y0, scale.x, scale.y1).setAttribute('stroke', scale.color);
+            const label = s.view.querySelector('#ml-scalelabel');
+            label.textContent = scale.label;
+            label.setAttribute('x', scale.x + s.unit);
+            label.setAttribute('y', (scale.y0 + scale.y1) / 2);
+            label.setAttribute('fill', scale.color);
             node.style.display = '';
             el('ml-info').textContent = bxT('At the 28 mm scale this miniature will be {height} mm tall.',
                 {height: (scale.realHeight * TECH.mmPerMeter).toFixed(1)});
         } else {
             node.style.display = 'none';
+            s.view.querySelector('#ml-scalelabel').textContent = '';
             el('ml-info').textContent = '';
         }
         el('ml-download').disabled = !scale;
@@ -279,7 +319,17 @@
         const line = path('scale', scale.color, scale.x, scale.y0, scale.x, scale.y1);
         line.setAttribute('data-real-height', String(scale.realHeight));
         line.setAttribute('data-real-length', String(chosenScale(scale.realHeight).length));
-        root.append('\n', ground, '\n', line, '\n');
+        if (s.feetY !== null) line.setAttribute('data-feet', String(round(feetY())));
+        // Its length in words, in the same color: never read by the generator.
+        const label = out.createElementNS(SVG_NS, 'text');
+        label.textContent = scale.label;
+        label.setAttribute('x', String(round(scale.x + s.unit)));
+        label.setAttribute('y', String(round((scale.y0 + scale.y1) / 2)));
+        label.setAttribute('fill', scale.color);
+        label.setAttribute('font-family', 'sans-serif');
+        label.setAttribute('font-size', String(round(3 * s.unit)));
+        label.setAttribute('data-boxes-technical', 'label');
+        root.append('\n', ground, '\n', line, '\n', label, '\n');
         return new XMLSerializer().serializeToString(out);
     }
 
@@ -306,6 +356,23 @@
         });
         el('ml-scale').addEventListener('change', frame);
         el('ml-download').addEventListener('click', download);
+        el('ml-artwork').addEventListener('change', event => openArtwork(event.target.value));
+        el('ml-feet').addEventListener('change', event => {
+            if (!state) return;
+            // Start the feet line a little above the ground line, where it can be grabbed.
+            state.feetY = event.target.checked ? state.groundY - 0.15 * (state.groundY - state.topY) : null;
+            frame();
+        });
+        el('ml-next').addEventListener('click', () => {
+            // First artwork after the current one that has no lines yet.
+            const options = Array.from(el('ml-artwork').options).filter(o => o.value);
+            const from = options.findIndex(o => o.selected) + 1;
+            const next = options.slice(from).concat(options.slice(0, from)).find(o => !o.dataset.done);
+            if (next) {
+                el('ml-artwork').value = next.value;
+                openArtwork(next.value);
+            }
+        });
         document.querySelectorAll('.ml-species-button').forEach(button => {
             button.addEventListener('click', () => {
                 el('ml-height').value = button.dataset.height;

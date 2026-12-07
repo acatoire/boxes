@@ -165,7 +165,9 @@ def test_artwork_under_the_ground_line_is_cut_off(tmp_path: Path) -> None:
     """A file as the /miniaturelines page writes it: an old drawn tab under the ground line goes."""
     source = miniature.CHARACTER_DIR / "dwarf-cleric.svg"
     lines = ('<path d="M44.461,109.913 L72.597,109.913" fill="none" stroke="#ff8000" data-boxes-technical="ground"/>'
-             '<path d="M83.446,109.913 L83.446,84.829" fill="none" stroke="#ff9e00" data-boxes-technical="scale"/>')
+             '<path d="M83.446,109.913 L83.446,84.829" fill="none" stroke="#ff9e00" data-boxes-technical="scale"'
+             ' data-real-height="1.75" data-real-length="1" data-feet="105"/>'
+             '<text x="84.4" y="97" fill="#ff9e00" font-size="1.5" data-boxes-technical="label">1 m</text>')
     marked = tmp_path / "dwarf-marked.svg"
     marked.write_text(source.read_text().replace("</svg>", lines + "</svg>"))
 

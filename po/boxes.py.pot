@@ -8,7 +8,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: PACKAGE VERSION\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-06 23:09+0100\n"
+"POT-Creation-Date: 2026-12-07 14:19+0100\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: LANGUAGE <LL@li.org>\n"
@@ -15098,72 +15098,90 @@ msgstr ""
 msgid "Contents"
 msgstr ""
 
-#: boxes/scripts/pages/templates/miniaturelines.html:17
+#: boxes/scripts/pages/templates/miniaturelines.html:18
 msgid ""
 "Add the ground line and the scale line to the svg file of a character or a "
 "pet, so the Miniature Workshop can resize it to a game scale and build its "
 "base tab. The file stays in your browser."
 msgstr ""
 
-#: boxes/scripts/pages/templates/miniaturelines.html:21
+#: boxes/scripts/pages/templates/miniaturelines.html:22
 msgid "Open an svg file"
 msgstr ""
 
-#: boxes/scripts/pages/templates/miniaturelines.html:25
+#: boxes/scripts/pages/templates/miniaturelines.html:24
+msgid "or pick artwork of the Miniature Workshop (✓ already has its lines)"
+msgstr ""
+
+#: boxes/scripts/pages/templates/miniaturelines.html:26
+msgid "Choose…"
+msgstr ""
+
+#: boxes/scripts/pages/templates/miniaturelines.html:35
+msgid "Next without lines"
+msgstr ""
+
+#: boxes/scripts/pages/templates/miniaturelines.html:38
 msgid ""
 "Drag the solid orange line to where the feet touch the ground. Whatever is "
 "drawn under it, such as an old tab, is cut off by the generator."
 msgstr ""
 
-#: boxes/scripts/pages/templates/miniaturelines.html:26
+#: boxes/scripts/pages/templates/miniaturelines.html:39
 msgid "Drag the dashed line to the top of the head."
 msgstr ""
 
-#: boxes/scripts/pages/templates/miniaturelines.html:28
+#: boxes/scripts/pages/templates/miniaturelines.html:42
+msgid ""
+"The subject flies or stands on something: add a dotted line to drag under "
+"its feet. The height is then measured from that line, not from the ground."
+msgstr ""
+
+#: boxes/scripts/pages/templates/miniaturelines.html:46
 msgid "Real height of the subject, from the ground to the top of the head [m]"
 msgstr ""
 
-#: boxes/scripts/pages/templates/miniaturelines.html:32
+#: boxes/scripts/pages/templates/miniaturelines.html:50
 msgid "Scale line"
 msgstr ""
 
-#: boxes/scripts/pages/templates/miniaturelines.html:35
+#: boxes/scripts/pages/templates/miniaturelines.html:53
 msgid "10 cm"
 msgstr ""
 
-#: boxes/scripts/pages/templates/miniaturelines.html:36
+#: boxes/scripts/pages/templates/miniaturelines.html:54
 msgid "50 cm"
 msgstr ""
 
-#: boxes/scripts/pages/templates/miniaturelines.html:37
+#: boxes/scripts/pages/templates/miniaturelines.html:55
 msgid "1 m"
 msgstr ""
 
-#: boxes/scripts/pages/templates/miniaturelines.html:38
+#: boxes/scripts/pages/templates/miniaturelines.html:56
 msgid "2 m"
 msgstr ""
 
-#: boxes/scripts/pages/templates/miniaturelines.html:42
+#: boxes/scripts/pages/templates/miniaturelines.html:60
 msgid "Download the svg"
 msgstr ""
 
-#: boxes/scripts/pages/templates/miniaturelines.html:48
+#: boxes/scripts/pages/templates/miniaturelines.html:66
 msgid "Open the Miniature Workshop"
 msgstr ""
 
-#: boxes/scripts/pages/templates/miniaturelines.html:51
+#: boxes/scripts/pages/templates/miniaturelines.html:69
 msgid "Drawing"
 msgstr ""
 
-#: boxes/scripts/pages/templates/miniaturelines.html:52
+#: boxes/scripts/pages/templates/miniaturelines.html:70
 msgid "No file opened yet."
 msgstr ""
 
-#: boxes/scripts/pages/templates/miniaturelines.html:56
+#: boxes/scripts/pages/templates/miniaturelines.html:74
 msgid "Typical heights"
 msgstr ""
 
-#: boxes/scripts/pages/templates/miniaturelines.html:57
+#: boxes/scripts/pages/templates/miniaturelines.html:75
 msgid ""
 "Press a subject to use its height. Indicative values, from the ground to the "
 "top of the head."
@@ -15405,122 +15423,130 @@ msgstr ""
 msgid "At the 28 mm scale this miniature will be {height} mm tall."
 msgstr ""
 
-#: boxes/scripts/pages/miniature_lines.py:37
+#: boxes/scripts/pages/miniature_lines.py:41
 msgid "Fantasy species"
 msgstr ""
 
-#: boxes/scripts/pages/miniature_lines.py:38
+#: boxes/scripts/pages/miniature_lines.py:42
 msgid "Kobold"
 msgstr ""
 
-#: boxes/scripts/pages/miniature_lines.py:39
+#: boxes/scripts/pages/miniature_lines.py:43
 msgid "Halfling"
 msgstr ""
 
-#: boxes/scripts/pages/miniature_lines.py:40
+#: boxes/scripts/pages/miniature_lines.py:44
 msgid "Goblin"
 msgstr ""
 
-#: boxes/scripts/pages/miniature_lines.py:41
+#: boxes/scripts/pages/miniature_lines.py:45
 msgid "Gnome"
 msgstr ""
 
-#: boxes/scripts/pages/miniature_lines.py:42
+#: boxes/scripts/pages/miniature_lines.py:46
 msgid "Dwarf"
 msgstr ""
 
-#: boxes/scripts/pages/miniature_lines.py:43
+#: boxes/scripts/pages/miniature_lines.py:47
 msgid "Elf"
 msgstr ""
 
-#: boxes/scripts/pages/miniature_lines.py:44
+#: boxes/scripts/pages/miniature_lines.py:48
 msgid "Human"
 msgstr ""
 
-#: boxes/scripts/pages/miniature_lines.py:45
+#: boxes/scripts/pages/miniature_lines.py:49
 msgid "Tiefling"
 msgstr ""
 
-#: boxes/scripts/pages/miniature_lines.py:46
+#: boxes/scripts/pages/miniature_lines.py:50
 msgid "Orc"
 msgstr ""
 
-#: boxes/scripts/pages/miniature_lines.py:47
+#: boxes/scripts/pages/miniature_lines.py:51
 msgid "Dragonborn"
 msgstr ""
 
-#: boxes/scripts/pages/miniature_lines.py:49
+#: boxes/scripts/pages/miniature_lines.py:53
 msgid "Monsters and animals"
 msgstr ""
 
-#: boxes/scripts/pages/miniature_lines.py:50
+#: boxes/scripts/pages/miniature_lines.py:54
 msgid "Wolf (to the shoulder)"
 msgstr ""
 
-#: boxes/scripts/pages/miniature_lines.py:51
+#: boxes/scripts/pages/miniature_lines.py:55
 msgid "Horse (to the shoulder)"
 msgstr ""
 
-#: boxes/scripts/pages/miniature_lines.py:52
+#: boxes/scripts/pages/miniature_lines.py:56
 msgid "Owlbear"
 msgstr ""
 
-#: boxes/scripts/pages/miniature_lines.py:53
+#: boxes/scripts/pages/miniature_lines.py:57
 msgid "Troll"
 msgstr ""
 
-#: boxes/scripts/pages/miniature_lines.py:54
+#: boxes/scripts/pages/miniature_lines.py:58
 msgid "Ogre"
 msgstr ""
 
-#: boxes/scripts/pages/miniature_lines.py:55
+#: boxes/scripts/pages/miniature_lines.py:59
 msgid "Young dragon (to the shoulder)"
 msgstr ""
 
-#: boxes/scripts/pages/miniature_lines.py:56
+#: boxes/scripts/pages/miniature_lines.py:60
 msgid "Hill giant"
 msgstr ""
 
-#: boxes/scripts/pages/miniature_lines.py:57
+#: boxes/scripts/pages/miniature_lines.py:61
 msgid "Adult dragon (to the shoulder)"
 msgstr ""
 
-#: boxes/scripts/pages/miniature_lines.py:59
+#: boxes/scripts/pages/miniature_lines.py:63
 msgid "Science fiction"
 msgstr ""
 
-#: boxes/scripts/pages/miniature_lines.py:60
+#: boxes/scripts/pages/miniature_lines.py:64
 msgid "Yoda"
 msgstr ""
 
-#: boxes/scripts/pages/miniature_lines.py:61
+#: boxes/scripts/pages/miniature_lines.py:65
 msgid "R2-D2"
 msgstr ""
 
-#: boxes/scripts/pages/miniature_lines.py:62
+#: boxes/scripts/pages/miniature_lines.py:66
 msgid "Stormtrooper"
 msgstr ""
 
-#: boxes/scripts/pages/miniature_lines.py:63
+#: boxes/scripts/pages/miniature_lines.py:67
 msgid "B1 battle droid"
 msgstr ""
 
-#: boxes/scripts/pages/miniature_lines.py:64
+#: boxes/scripts/pages/miniature_lines.py:68
 msgid "Darth Vader"
 msgstr ""
 
-#: boxes/scripts/pages/miniature_lines.py:65
+#: boxes/scripts/pages/miniature_lines.py:69
 msgid "Space Marine"
 msgstr ""
 
-#: boxes/scripts/pages/miniature_lines.py:66
+#: boxes/scripts/pages/miniature_lines.py:70
 msgid "Chewbacca"
 msgstr ""
 
-#: boxes/scripts/pages/miniature_lines.py:67
+#: boxes/scripts/pages/miniature_lines.py:71
 msgid "Terminator (Warhammer)"
 msgstr ""
 
-#: boxes/scripts/pages/miniature_lines.py:68
+#: boxes/scripts/pages/miniature_lines.py:72
 msgid "Dreadnought (Warhammer)"
+msgstr ""
+
+#: boxes/scripts/pages/miniature_lines.py:79
+msgid "Characters"
+msgstr ""
+
+#: boxes/scripts/pages/miniature_lines.py:80
+msgid "Pets"
 msgstr ""

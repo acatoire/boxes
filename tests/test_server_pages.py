@@ -158,3 +158,21 @@ def test_miniature_lines_page_lists_typical_heights(server: BServer) -> None:
     assert status == "200 OK"
     assert 'data-height="1.35"' in text and "Nain" in text
     assert '"ground":"#ff8000"' in text
+
+
+def test_miniature_lines_page_offers_the_workshop_artwork(server: BServer) -> None:
+    page = _get(server, "/miniaturelines", "language=en")[2].decode()
+    assert '<option value="character/dragon">Dragon</option>' in page
+    assert '<option value="pet/test-pet" data-done="1">✓ Test Pet</option>' in page
+
+    status, headers, body = _get(server, "/miniaturelines", "art=character/dragon")
+    assert status == "200 OK" and headers["Content-type"] == "image/svg+xml"
+    assert body.lstrip().startswith(b"<?xml") and b"<svg" in body
+
+
+@pytest.mark.parametrize("reference", [
+    "character/nope", "base/wood", "character/../../../../pyproject", "character/", "/dragon", "dragon",
+])
+def test_miniature_lines_artwork_stays_in_its_folders(server: BServer, reference: str) -> None:
+    status, _, body = _get(server, "/miniaturelines", "art=" + reference)
+    assert status == "404 Not Found" and body == b"Unknown artwork"

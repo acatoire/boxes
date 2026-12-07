@@ -21,9 +21,13 @@ This module only hands it the exact colors of :class:`boxes.Color.Color`.
 """
 from __future__ import annotations
 
+from pathlib import Path
+from urllib.parse import parse_qs
+
 from boxes.Color import Color
-from boxes.generators.miniature import EYE_HEIGHT, SCALES
+from boxes.generators.miniature import CHARACTER_DIR, EYE_HEIGHT, PET_DIR, SCALES, _display_name
 from boxes.i18n import N_
+from boxes.settings.resource_settings import discover_resources, resource_path
 from boxes.scripts.pages.base import HTML_HEADERS
 from boxes.scripts.pages.header import TouchHeaderMixin
 
@@ -70,6 +74,40 @@ SPECIES_HEIGHTS: tuple[tuple[str, tuple[tuple[str, float], ...]], ...] = (
 )
 
 
+# Artwork of the Miniature Workshop the page can open directly: kind -> (group title, folder).
+ARTWORK_FOLDERS: dict[str, tuple[str, Path]] = {
+    "character": (N_("Characters"), CHARACTER_DIR),
+    "pet": (N_("Pets"), PET_DIR),
+}
+
+
+def artwork_path(reference: str) -> Path | None:
+    """File of the artwork named ``<kind>/<name>``, or None.
+
+    The name is only ever compared with the files found in the folder, never
+    joined to a path, so a reference cannot point outside it.
+    """
+    kind, _, name = reference.partition("/")
+    if kind not in ARTWORK_FOLDERS:
+        return None
+    folder = ARTWORK_FOLDERS[kind][1]
+    return resource_path(folder, name) if name in discover_resources(folder) else None
+
+
+def artwork_groups() -> list[tuple[str, list[dict[str, object]]]]:
+    """Artwork to offer, per group: reference, display name and whether it already has its lines."""
+    groups: list[tuple[str, list[dict[str, object]]]] = []
+    for kind, (title, folder) in ARTWORK_FOLDERS.items():
+        entries: list[dict[str, object]] = []
+        for name in discover_resources(folder):
+            path = resource_path(folder, name)
+            text = path.read_text(encoding="utf-8", errors="replace").lower() if path else ""
+            entries.append({"ref": f"{kind}/{name}", "label": _display_name(name),
+                            "done": Color.TECH_GROUND_HEX in text})
+        groups.append((title, entries))
+    return groups
+
+
 def technical_lines() -> dict[str, object]:
     """Colors and lengths of the technical lines, for the page script."""
     return {
@@ -86,7 +124,19 @@ class MiniatureLinesUIMixin(TouchHeaderMixin):
     """Mixin that renders the /miniaturelines page."""
 
     def serveMiniatureLines(self, environ: object, start_response: object, lang: object) -> list[bytes]:
-        """Render the /miniaturelines page (template ``miniaturelines.html``)."""
+        """Render the /miniaturelines page (template ``miniaturelines.html``).
+
+        ``?art=<kind>/<name>`` returns that artwork file instead, for the page to open.
+        """
+        reference = parse_qs(environ.get("QUERY_STRING", "")).get("art", [""])[0]  # type: ignore[attr-defined]
+        if reference:
+            path = artwork_path(reference)
+            if path is None:
+                start_response("404 Not Found", [("Content-type", "text/plain; charset=utf-8")])  # type: ignore[operator]
+                return [b"Unknown artwork"]
+            start_response("200 OK", [("Content-type", "image/svg+xml"),  # type: ignore[operator]
+                                      ("Cache-Control", "no-store")])
+            return [path.read_bytes()]
         lang_name = lang.info().get("language", None) or ""  # type: ignore[attr-defined]
         langparam = f"?language={lang_name}" if lang_name else ""
         start_response("200 OK", list(HTML_HEADERS))  # type: ignore[operator]
@@ -97,5 +147,6 @@ class MiniatureLinesUIMixin(TouchHeaderMixin):
             header=self._touch_header_html(lang, back_url=f"TouchHub{langparam}", back_icon_only=True),
             technical=technical_lines(),
             species=SPECIES_HEIGHTS,
+            artwork=artwork_groups(),
             generator_url=f"MiniatureWorkshop{langparam}",
         )

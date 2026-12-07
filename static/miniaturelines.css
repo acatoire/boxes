@@ -57,6 +57,15 @@ body.touch-miniaturelines {
   cursor: pointer;
 }
 .ml-button:disabled { opacity: .45; cursor: default; }
+.ml-steps label.ml-or { margin-top: 12px; font-size: .9em; }
+.ml-steps label.ml-check { display: flex; gap: 10px; align-items: flex-start; margin-top: 8px; font-size: .9em; }
+.ml-check input { flex: none; width: 22px; height: 22px; margin: 2px 0 0; }
+.ml-button-light {
+  margin-top: 8px;
+  background: transparent;
+  color: var(--th-accent);
+  border: 2px solid var(--th-accent);
+}
 .ml-filename { display: block; margin-top: 6px; word-break: break-all; }
 
 .ml-info { font-weight: bold; }

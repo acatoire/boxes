@@ -158,10 +158,16 @@ Adding the lines with the web page
 The *Miniature lines* page of the web interface (menu, or ``/miniaturelines``)
 adds both lines without a drawing tool. The file stays in your browser.
 
-1. Open the svg file.
+1. Open the svg file, or pick artwork of the Miniature Workshop in the list.
+   A check mark shows the files that already have their lines, and *Next
+   without lines* opens the next one that does not.
 2. Drag the solid orange line to where the feet touch the ground. Its round
    ends only show which feet you mean; the height is what counts.
 3. Drag the dashed line to the top of the head.
+   If the subject flies or stands on something (a rock, a mount), tick the
+   box under this step: a dotted line appears, to drag under its feet. The
+   height is then measured between the feet and the head, while the ground
+   line stays where the miniature meets its base.
 4. Type the real height of the subject in meters, or press a subject in the
    *Typical heights* guide on the side (fantasy species, monsters, science
    fiction). The page draws the scale

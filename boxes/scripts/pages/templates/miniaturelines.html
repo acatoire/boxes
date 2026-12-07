@@ -2,6 +2,7 @@
   /miniaturelines – add the ground and scale lines to a miniature svg file, in the browser.
   Variables: technical (colors and lengths of the technical lines, for miniaturelines.js),
              species (typical heights: list of (group, list of (name, height in meters))),
+             artwork (existing artwork: list of (group, list of {ref, label, done})),
              generator_url (link to the MiniatureWorkshop generator).
 #}
 {% extends "base.html" %}
@@ -20,10 +21,27 @@
       <li>
         <label class="ml-button" for="ml-file">{{ _("Open an svg file") }}</label>
         <input type="file" id="ml-file" accept=".svg,image/svg+xml" hidden>
+        <label for="ml-artwork" class="ml-or">{{ _("or pick artwork of the Miniature Workshop (✓ already has its lines)") }}</label>
+        <select id="ml-artwork">
+          <option value="">{{ _("Choose…") }}</option>
+{% for group, entries in artwork %}
+          <optgroup label="{{ _(group) }}">
+{% for entry in entries %}
+            <option value="{{ entry.ref }}"{% if entry.done %} data-done="1"{% endif %}>{% if entry.done %}✓ {% endif %}{{ entry.label }}</option>
+{% endfor %}
+          </optgroup>
+{% endfor %}
+        </select>
+        <button type="button" id="ml-next" class="ml-button ml-button-light">{{ _("Next without lines") }}</button>
         <span id="ml-filename" class="ml-filename"></span>
       </li>
       <li>{{ _("Drag the solid orange line to where the feet touch the ground. Whatever is drawn under it, such as an old tab, is cut off by the generator.") }}</li>
-      <li>{{ _("Drag the dashed line to the top of the head.") }}</li>
+      <li>{{ _("Drag the dashed line to the top of the head.") }}
+        <label class="ml-check">
+          <input type="checkbox" id="ml-feet">
+          <span>{{ _("The subject flies or stands on something: add a dotted line to drag under its feet. The height is then measured from that line, not from the ground.") }}</span>
+        </label>
+      </li>
       <li>
         <label for="ml-height">{{ _("Real height of the subject, from the ground to the top of the head [m]") }}</label>
         <input type="number" id="ml-height" value="1.75" min="0.01" step="0.05" inputmode="decimal">
