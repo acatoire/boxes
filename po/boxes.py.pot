@@ -8,7 +8,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: PACKAGE VERSION\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-07 16:49+0100\n"
+"POT-Creation-Date: 2026-12-07 21:07+0100\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: LANGUAGE <LL@li.org>\n"
@@ -7241,7 +7241,17 @@ msgstr ""
 
 #. possible choice for Base_size
 #: boxes/generators/miniature.py
-msgid "custom – uses the base height of the base settings"
+msgid "custom – uses the custom base diameter"
+msgstr ""
+
+#. parameter name
+#: boxes/generators/miniature.py
+msgid "Base_size_custom"
+msgstr ""
+
+#. help for parameter Base_size_custom
+#: boxes/generators/miniature.py
+msgid "Diameter of the base [mm], used when Base size is custom"
 msgstr ""
 
 #. parameter name
@@ -7621,13 +7631,6 @@ msgstr ""
 #. possible choice for resource
 #: boxes/generators/miniature.py
 msgid "Wood"
-msgstr ""
-
-#. help for parameter height
-#: boxes/generators/miniature.py
-msgid ""
-"Base height in mm (0 = use the artwork's native size; scales it "
-"proportionally, e.g. also changes a round piece's diameter)"
 msgstr ""
 
 #. name of box generator
@@ -15340,7 +15343,7 @@ msgstr ""
 msgid "Silver"
 msgstr ""
 
-#: boxes/scripts/pages/generator.py:164
+#: boxes/scripts/pages/generator.py:174
 msgid ""
 "There is no image yet. Please donate an image of your project on <a "
 "href=&quot;https://github.com/florianfesti/boxes/issues/628&quot; "
