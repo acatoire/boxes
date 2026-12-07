@@ -510,6 +510,10 @@ class BServer(
             http_headers.append(
                 ("Content-Disposition", f'attachment; filename="{box.__class__.__name__}.{ext}"')
             )
+        if render == "4":
+            # The page asks for its preview more than once (image, parts list):
+            # let the browser answer the repeats itself for a short while.
+            http_headers.append(("Cache-Control", "private, max-age=60"))
         start_response(status, http_headers)
         return environ["wsgi.file_wrapper"](data, 512 * 1024)
 

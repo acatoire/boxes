@@ -42,6 +42,7 @@ import math
 import re
 import xml.etree.ElementTree as ET
 from dataclasses import dataclass, field
+from functools import lru_cache
 from pathlib import Path
 
 import numpy
@@ -280,6 +281,22 @@ def _shift_ops(ops: Ops, dx: float, dy: float) -> Ops:
 
 
 def load_svg_piece(path: str | Path) -> SvgPiece:
+    """The piece drawn in an svg file, see :func:`_parse_svg_piece`.
+
+    Parsing is most of the time of a render, so the last few files are kept
+    in memory until they change on disk. The piece returned is shared between
+    renders (and threads): treat it as read-only.
+    """
+    stat = Path(path).stat()
+    return _cached_piece(str(path), stat.st_mtime_ns, stat.st_size)
+
+
+@lru_cache(maxsize=8)
+def _cached_piece(path: str, _modified: int, _size: int) -> SvgPiece:
+    return _parse_svg_piece(path)
+
+
+def _parse_svg_piece(path: str | Path) -> SvgPiece:
     """Parse an svg file into millimeter-space shapes, keeping each path's own color.
 
     Technical lines are taken out of the artwork. When a file has any, the

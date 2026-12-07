@@ -164,8 +164,8 @@ function _applySolidFillPreview(svgEl) {
 /** Fetch the preview svg as text and inline it so its paths can be restyled. */
 function _loadInlinePreviewFill(url) {
     if (!url || !previewFillEnabled) return;
-    fetch(url)
-        .then(r => r.text())
+    // Shared with the parts list (self.js): one request per preview.
+    (typeof fetchPreviewSvg === 'function' ? fetchPreviewSvg(url) : fetch(url).then(r => r.text()))
         .then(text => {
             if (!previewFillEnabled) return; // toggled off while the fetch was in flight
             const img = document.getElementById('preview_img');

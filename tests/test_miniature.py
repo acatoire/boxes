@@ -271,3 +271,14 @@ def test_outline_ending_a_hair_above_the_ground_line_is_joined(tmp_path: Path) -
     assert piece.ground[1] - piece.ground[0] == pytest.approx(14.0)  # the opening, not the drawn line
     (_, ops), = piece.shapes
     assert ops[0][2] == pytest.approx(piece.ground[2]) and ops[-1][2] == pytest.approx(piece.ground[2])
+
+
+def test_parsed_artwork_is_cached_until_the_file_changes(tmp_path: Path) -> None:
+    svg = ('<svg xmlns="http://www.w3.org/2000/svg" width="20mm" height="{h}mm" viewBox="0 0 20 {h}">'
+           '<path d="M2,2 L18,2 L18,{y} L2,{y} Z" fill="none" stroke="#ff0000"/></svg>')
+    path = tmp_path / "cached.svg"
+    path.write_text(svg.format(h=30, y=28))
+    first = load_svg_piece(path)
+    assert load_svg_piece(path) is first
+    path.write_text(svg.format(h=40, y=38))
+    assert load_svg_piece(path).height == pytest.approx(first.height + 10.0)

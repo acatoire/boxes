@@ -193,3 +193,11 @@ def test_artwork_names_are_translated(server: BServer) -> None:
     assert re.search(r'<option value="forset-druid"[^>]*>Druide de la forêt</option>', form)
     english = _get(server, "/MiniatureWorkshop", "language=en")[2].decode()
     assert re.search(r'<option value="forset-druid"[^>]*>Forest Druid</option>', english)
+
+
+def test_preview_render_can_be_reused_by_the_browser(server: BServer) -> None:
+    """The page asks for the same preview several times: only the first one reaches the server."""
+    _, preview, _ = _get(server, "/ABox", "render=4")
+    _, download, _ = _get(server, "/ABox", "render=2")
+    assert preview.get("Cache-Control") == "private, max-age=60"
+    assert "Cache-Control" not in download
