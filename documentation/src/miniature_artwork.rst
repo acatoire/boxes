@@ -25,16 +25,16 @@ The tab has a standard width per game scale, so that at one scale every
 miniature fits every base: 35 % of the scale, rounded to half a millimeter.
 It hangs from the middle of the ground line.
 
-==========  =========  ===========================  ======
-Scale       Character  Large creature (base 50 mm+)  Pet
-==========  =========  ===========================  ======
-15 mm       5 mm       10 mm                        2.5 mm
-25 mm       9 mm       18 mm                        4.5 mm
-28 mm       10 mm      20 mm                        5 mm
-32 mm       11 mm      22 mm                        5.5 mm
-54 mm       19 mm      38 mm                        9.5 mm
-75 mm       26 mm      52 mm                        13 mm
-==========  =========  ===========================  ======
+=====  =========  ============================  ======
+Scale  Character  Large creature (base 50 mm+)  Pet
+=====  =========  ============================  ======
+15 mm  5 mm       10 mm                         2.5 mm
+25 mm  9 mm       18 mm                         4.5 mm
+28 mm  10 mm      20 mm                         5 mm
+32 mm  11 mm      22 mm                         5.5 mm
+54 mm  19 mm      38 mm                         9.5 mm
+75 mm  26 mm      52 mm                         13 mm
+=====  =========  ============================  ======
 
 The tab only gets narrower when the base cannot carry it (more than 60 % of
 the diameter for a character alone, 50 % with pets, 35 % for a pet). If the
