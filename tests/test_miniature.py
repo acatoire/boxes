@@ -303,9 +303,10 @@ def test_automatic_base_size_leaves_room_for_feet_and_slots() -> None:
     rat, crow = (box._load(miniature.PET_DIR, stem) for stem in ("rat", "crow"))
     assert dwarf is not None and rat is not None and crow is not None
     alone = box.auto_base_size(dwarf, [])
-    crowded = box.auto_base_size(dwarf, [rat, crow])  # the pets' slots would leave a 25 mm base
+    crowded = box.auto_base_size(dwarf, [rat, crow])  # the rat's feet would leave a 25 mm base
     assert crowded > alone
-    assert box._slots_fit(crowded, dwarf, [rat, crow]) and not box._slots_fit(alone, dwarf, [rat, crow])
+    assert crowded >= rat.footprint / miniature._PET_FOOT_SHARE > alone
+    assert box._slots_fit(crowded, dwarf, [rat, crow])
     assert dwarf.footprint <= 0.9 * alone
 
 
