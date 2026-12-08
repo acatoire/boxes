@@ -25,7 +25,8 @@ from pathlib import Path
 from urllib.parse import parse_qs
 
 from boxes.Color import Color
-from boxes.generators.miniature import CHARACTER_DIR, EYE_HEIGHT, PET_DIR, SCALES
+from boxes.generators.miniature import EYE_HEIGHT, SCALES, kind_folders, resolve_resource
+from boxes.generators.miniature.library import discover_artists
 from boxes.i18n import N_
 from boxes.settings.resource_settings import discover_resources, resource_names, resource_path
 from boxes.scripts.pages.base import HTML_HEADERS
@@ -77,37 +78,40 @@ SPECIES_HEIGHTS: tuple[tuple[str, tuple[tuple[str, float], ...]], ...] = (
 )
 
 
-# Artwork of the Miniature Workshop the page can open directly: kind -> (group title, folder).
-ARTWORK_FOLDERS: dict[str, tuple[str, Path]] = {
-    "character": (N_("Characters"), CHARACTER_DIR),
-    "pet": (N_("Pets"), PET_DIR),
+# Artwork of the Miniature Workshop the page can open directly: kind -> group title.
+ARTWORK_KINDS: dict[str, str] = {
+    "character": N_("Characters"),
+    "pet": N_("Pets"),
 }
 
 
 def artwork_path(reference: str) -> Path | None:
-    """File of the artwork named ``<kind>/<name>``, or None.
+    """File of the artwork ``<kind>/<artist>/<name>`` (or ``<kind>/<name>``), or None.
 
-    The name is only ever compared with the files found in the folder, never
-    joined to a path, so a reference cannot point outside it.
+    The name is only ever compared with the files found in the folders, never
+    joined to a path, so a reference cannot point outside them.
     """
-    kind, _, name = reference.partition("/")
-    if kind not in ARTWORK_FOLDERS:
+    kind, _, drawing = reference.partition("/")
+    if kind not in ARTWORK_KINDS:
         return None
-    folder = ARTWORK_FOLDERS[kind][1]
-    return resource_path(folder, name) if name in discover_resources(folder) else None
+    found = resolve_resource(kind, drawing)
+    return resource_path(*found) if found else None
 
 
 def artwork_groups() -> list[tuple[str, list[dict[str, object]]]]:
-    """Artwork to offer, per group: reference, display name and whether it already has its lines."""
+    """Artwork to offer, per group: reference, display name, artist and whether it already has its lines."""
+    artist_names = {a.slug: a.name for a in discover_artists()}
     groups: list[tuple[str, list[dict[str, object]]]] = []
-    for kind, (title, folder) in ARTWORK_FOLDERS.items():
+    for kind, title in ARTWORK_KINDS.items():
         entries: list[dict[str, object]] = []
-        names = resource_names(folder)
-        for name in discover_resources(folder):
-            path = resource_path(folder, name)
-            text = path.read_text(encoding="utf-8", errors="replace").lower() if path else ""
-            entries.append({"ref": f"{kind}/{name}", "label": names[name],
-                            "done": Color.TECH_GROUND_HEX in text})
+        for artist, folder in kind_folders(kind).items():
+            names = resource_names(folder)
+            for name in discover_resources(folder):
+                path = resource_path(folder, name)
+                text = path.read_text(encoding="utf-8", errors="replace").lower() if path else ""
+                entries.append({"ref": f"{kind}/{artist}/{name}", "label": names[name],
+                                "artist": artist_names.get(artist, artist),
+                                "done": Color.TECH_GROUND_HEX in text})
         groups.append((title, entries))
     return groups
 
@@ -130,7 +134,7 @@ class MiniatureLinesUIMixin(TouchHeaderMixin):
     def serveMiniatureLines(self, environ: object, start_response: object, lang: object) -> list[bytes]:
         """Render the /miniaturelines page (template ``miniaturelines.html``).
 
-        ``?art=<kind>/<name>`` returns that artwork file instead, for the page to open.
+        ``?art=<kind>/<artist>/<name>`` returns that artwork file instead, for the page to open.
         """
         reference = parse_qs(environ.get("QUERY_STRING", "")).get("art", [""])[0]  # type: ignore[attr-defined]
         if reference:

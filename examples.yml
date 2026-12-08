@@ -103,3 +103,8 @@ Boxes:
     args:
       words: "Papa, Maman, Théo, Noah, Lily"
       points: en
+  - box_type: MiniatureWorkshop
+    name: MiniatureWorkshop_test_artist_gallery
+    args:
+      Artist: test
+      Artist_gallery: 1

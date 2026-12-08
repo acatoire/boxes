@@ -17,6 +17,7 @@ from __future__ import annotations
 
 import math
 import pathlib
+import random
 from dataclasses import dataclass, replace
 from types import SimpleNamespace
 from collections.abc import Callable
@@ -26,16 +27,47 @@ from boxes import Boxes, Color, FloatStepper, boolarg
 from boxes.drawing import Context
 from boxes.i18n import N_
 from boxes.settings.font_settings import FontSettings
-from boxes.settings.resource_settings import NONE_CHOICE, ResourceSettings, resource_name, resource_path
+from boxes.settings.resource_settings import (
+    NONE_CHOICE,
+    NamespacedChoice,
+    ResourceSettings,
+    namespaced_resources,
+    resource_name,
+    resource_path,
+    split_namespaced,
+)
 from boxes.settings.text_settings import TextSettings, draw_text_block, measure_text_block
 
+from . import library
+from .library import ARTISTS_DIR, discover_artists
 from .svgimport import SvgPiece, draw_piece, load_svg_piece, ops_bbox
 from .svgscan import NEAR_MATCH_DISTANCE, nearest_role
 
-THEME_DIR = pathlib.Path(__file__).parent / "fantasy"
-CHARACTER_DIR = THEME_DIR / "character"
-PET_DIR = THEME_DIR / "pet"
-BASE_DIR = THEME_DIR / "base"
+# Drawings of the first artist (see library.py), kept for the tools and docs
+# that work on one folder.
+_FIRST_ARTIST = next((a for a in discover_artists() if not a.test), None)
+_FIRST_FOLDER = _FIRST_ARTIST.folder if _FIRST_ARTIST else ARTISTS_DIR
+CHARACTER_DIR = _FIRST_FOLDER / "character"
+PET_DIR = _FIRST_FOLDER / "pet"
+BASE_DIR = _FIRST_FOLDER / "base"
+
+
+def kind_folders(kind: str) -> dict[str, pathlib.Path]:
+    """``{artist: folder}`` of the drawings of *kind* ("character", "pet", "base").
+
+    Reads ``ARTISTS_DIR`` of this module at call time, so tests can point it
+    to other drawings.
+    """
+    return library.kind_folders(kind, ARTISTS_DIR)
+
+
+def resolve_resource(kind: str, value: str | None) -> tuple[pathlib.Path, str] | None:
+    """``(folder, stem)`` of the drawing *value* (``"<artist>/<stem>"`` or a
+    bare stem), or None for "none" or an unknown drawing."""
+    if not value or value == NONE_CHOICE:
+        return None
+    folders = kind_folders(kind)
+    return split_namespaced(folders, NamespacedChoice(folders)(value))
 
 # Fraction-of-piece-size layout for the peg holes overlaid on the Base
 # artwork -- thickness-wide slots a character/pet peg is glued into.
@@ -48,11 +80,9 @@ _PET_HOLE_CY_FRACTION = 1 / 3
 _SLOT_MARGIN = 1.0
 
 CUSTOM_CHOICE = "custom"
-# Wireframe test pieces stay selectable but are never the random default.
-TEST_PREFIXES = ("test-",)
 # Standard tabletop miniature base diameters: name -> (diameter [mm], entry
 # shown in the base size drop-down). Who stands on which base comes from
-# fantasy/base/README.md.
+# artists/lofi-layers/base/README.md.
 BASE_SIZES: dict[str, tuple[float, str]] = {
     "25mm": (25.0, N_("25 mm – D&D Medium (humans, elves, orcs), HeroQuest heroes and monsters, "
                       "Warhammer small infantry")),
@@ -166,8 +196,12 @@ def _compose_label(character: str | None, pet1: str | None, pet2: str | None,
     """Build "Character with Pet1 and Pet2" (or a subset of that) from raw
     resource names -- "" / "none" entries are skipped. Names come from the
     ``names.json`` dictionaries and go through *translate*."""
-    character_name = translate(resource_name(CHARACTER_DIR, character)) if character and character != NONE_CHOICE else None
-    pet_names = [translate(resource_name(PET_DIR, r)) for r in (pet1, pet2) if r and r != NONE_CHOICE]
+    def name(kind: str, value: str | None) -> str | None:
+        found = resolve_resource(kind, value)
+        return translate(resource_name(*found)) if found else None
+
+    character_name = name("character", character)
+    pet_names = [n for n in (name("pet", pet1), name("pet", pet2)) if n]
     pets = pet_names[0] if pet_names else ""
     if len(pet_names) == 2:
         pets = translate(CAPTION_AND).format(first=pet_names[0], second=pet_names[1])
@@ -257,6 +291,8 @@ class MiniatureWorkshop(Boxes):
     shop = ["archichouette"]
     tags = ["rpg", "🎲", "wargame"]
 
+    Artist: str
+    Artist_gallery: bool
     Character_resource: str
     Pet_resource: str
     Pet2_resource: str
@@ -283,19 +319,38 @@ class MiniatureWorkshop(Boxes):
 
     def __init__(self) -> None:
         Boxes.__init__(self)
+        artists = discover_artists(ARTISTS_DIR)
+        first = next((a for a in artists if not a.test), artists[0] if artists else None)
+        # A random default comes from the first artist only.
+        others = tuple(f"{a.slug}/" for a in artists if a is not first)
         with self.settingsGroup("Miniature configuration"):
+            # First group of the configuration, like the drawing pickers below.
+            artist_group = self.argparser.add_argument_group("Artist Settings")
+            artist_group.super_group = "Miniature configuration"  # type: ignore[attr-defined]
+            artist_group.prefix = "Artist"  # type: ignore[attr-defined]
+            artist_action = artist_group.add_argument(
+                "--Artist", action="store", type=str, default=first.slug if first else "",
+                choices=[a.slug for a in artists] or [""],
+                help="Artist of the drawings: the web page lists only their characters, pets and bases")
+            artist_action.choice_labels = {a.slug: a.name for a in artists}  # type: ignore[attr-defined]
+            # Profile of each artist, shown by the web page.
+            artist_action.choice_info = {a.slug: a.profile() for a in artists}  # type: ignore[attr-defined]
+            artist_group.add_argument(
+                "--Artist_gallery", action="store", type=boolarg, default=False,
+                help="Draw a random patchwork of the artist's characters and pets instead of the "
+                     "miniature (the web page shows it while you choose an artist)")
             self.addSettingsArgs(ResourceSettings, prefix="Character",
-                                  folder=CHARACTER_DIR, label="Main character",
-                                  default="random", random_exclude=TEST_PREFIXES)
+                                  folders=kind_folders("character"), label="Main character",
+                                  default="random", random_exclude=others)
             self.addSettingsArgs(ResourceSettings, prefix="Pet",
-                                  folder=PET_DIR, label="Pet", optional=True,
-                                  default="random", random_exclude=TEST_PREFIXES)
+                                  folders=kind_folders("pet"), label="Pet", optional=True,
+                                  default="random", random_exclude=others)
             self.addSettingsArgs(ResourceSettings, prefix="Pet2",
-                                  folder=PET_DIR, label="Second pet", optional=True,
+                                  folders=kind_folders("pet"), label="Second pet", optional=True,
                                   default=None)
             self.addSettingsArgs(ResourceSettings, prefix="Base",
-                                  folder=BASE_DIR, label="Base",
-                                  optional=True, default="random")
+                                  folders=kind_folders("base"), label="Base",
+                                  optional=True, default="random", random_exclude=others)
             base_action = self.argparser.add_argument(
                 "--Base_size", action="store", type=str, default="40mm",
                 choices=[*BASE_SIZES, CUSTOM_CHOICE],
@@ -412,6 +467,11 @@ class MiniatureWorkshop(Boxes):
     def mm_per_meter(self) -> float:
         """Millimeters one real-world meter measures at the chosen scale."""
         return self.eye_height() / EYE_HEIGHT
+
+    def _load_resource(self, kind: str, value: str | None, target_height: float = 0.0) -> _Placed | None:
+        """Like :meth:`_load`, for the drawing *value* of *kind* (see :func:`resolve_resource`)."""
+        found = resolve_resource(kind, value)
+        return self._load(*found, target_height) if found else None
 
     def _load(
         self,
@@ -559,18 +619,56 @@ class MiniatureWorkshop(Boxes):
         self.text(label, x + length + self.SCALE_BAR_LABEL_GAP, y, align="bottom left",
                   fontsize=self.DATE_SIZE, color=Color.ETCHING)
 
+    # Artist gallery: how many characters and pets it shows, and the width of its rows [mm].
+    GALLERY_CHARACTERS = 6
+    GALLERY_PETS = 4
+    GALLERY_ROW_WIDTH = 150.0
+
+    def render_gallery(self) -> None:
+        """A random patchwork of the characters and pets of the chosen artist."""
+        picks: list[_Placed] = []
+        for kind, count in (("character", self.GALLERY_CHARACTERS), ("pet", self.GALLERY_PETS)):
+            folder = kind_folders(kind).get(self.Artist)
+            if folder is None:
+                continue
+            values = namespaced_resources({self.Artist: folder})
+            for value in random.sample(values, min(count, len(values))):
+                item = self._load_resource(kind, value)
+                if item is None:
+                    continue
+                # The standard tab of the scale, as without a base.
+                if kind == "pet":
+                    self._size_tab(item, None, _PET_TAB_SHARE, _PET_FOOT_SHARE, pet=True)
+                else:
+                    self._size_tab(item, None, _MINIATURE_TAB_SHARE, _MINIATURE_FOOT_SHARE)
+                picks.append(item)
+        random.shuffle(picks)
+        if not picks:
+            raise ValueError(f"The artist {self.Artist!r} has no character or pet")
+        # Rows from the bottom up, each as high as its tallest piece.
+        x = y = row_height = 0.0
+        for item in picks:
+            if x and x + item.width > self.GALLERY_ROW_WIDTH:
+                x, y, row_height = 0.0, y + row_height + self.gap, 0.0
+            self._draw_at(item, x, y)
+            x += item.width + self.gap
+            row_height = max(row_height, item.height)
+
     def render(self) -> None:
-        character = self._load(CHARACTER_DIR, self.Character_resource)
-        pets = [p for p in (self._load(PET_DIR, self.Pet_resource),
-                             self._load(PET_DIR, self.Pet2_resource)) if p is not None]
+        if self.Artist_gallery:
+            self.render_gallery()
+            return
+        character = self._load_resource("character", self.Character_resource)
+        pets = [p for p in (self._load_resource("pet", self.Pet_resource),
+                             self._load_resource("pet", self.Pet2_resource)) if p is not None]
         base_size = self.auto_base_size(character, pets) if self.Base_auto_size else self.base_height()
-        base = self._load(BASE_DIR, self.Base_resource, base_size)
+        base = self._load_resource("base", self.Base_resource, base_size)
         square = base is not None and self.Base_shape == "square"
         if base is not None and square:
             base.piece = _without_outline(base.piece)
 
         if base is None and character is None and not pets:
-            raise ValueError("No character, pet or base resource available -- add svg files under the fantasy folder")
+            raise ValueError("No character, pet or base resource available -- add svg files under the artists folder")
 
         base_width = base.width if base is not None else None
         fits = True

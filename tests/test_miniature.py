@@ -4,13 +4,14 @@ from __future__ import annotations
 import json
 import random
 import re
+import shutil
 from pathlib import Path
 
 import pytest
 
 import boxes.generators.miniature as miniature
 from boxes.Color import Color
-from boxes.generators.miniature import svgscan
+from boxes.generators.miniature import library, svgscan
 from boxes.generators.miniature.svgimport import load_svg_piece
 from boxes.settings.resource_settings import NAMES_FILE, discover_resources
 
@@ -27,11 +28,16 @@ SUBJECTS = {
 }
 
 
+TEST_ARTIST = miniature.ARTISTS_DIR / "test"
+
+
 @pytest.fixture
-def example_characters(monkeypatch: pytest.MonkeyPatch) -> None:
-    """Make the documentation examples the character and pet folders."""
-    monkeypatch.setattr(miniature, "CHARACTER_DIR", EXAMPLES)
-    monkeypatch.setattr(miniature, "PET_DIR", EXAMPLES)
+def example_characters(monkeypatch: pytest.MonkeyPatch, tmp_path: Path) -> None:
+    """Make the documentation examples the drawings of the only artist."""
+    for kind in ("character", "pet"):
+        shutil.copytree(EXAMPLES, tmp_path / "examples" / kind)
+    shutil.copytree(miniature.BASE_DIR, tmp_path / "examples" / "base")
+    monkeypatch.setattr(miniature, "ARTISTS_DIR", tmp_path)
 
 
 def render(*args: str) -> tuple[miniature.MiniatureWorkshop, str]:
@@ -143,9 +149,9 @@ def test_square_base_replaces_the_round_outline() -> None:
 
 
 @pytest.mark.parametrize("folder, stem, real_height", [
-    (miniature.CHARACTER_DIR, "test-human", 1.75),
-    (miniature.CHARACTER_DIR, "test-dwarf", 1.3),
-    (miniature.PET_DIR, "test-pet", 20.0 / 19.337 * 0.5),  # 20 mm drawn, 50 cm line of 19.337 mm
+    (TEST_ARTIST / "character", "test-human", 1.75),
+    (TEST_ARTIST / "character", "test-dwarf", 1.3),
+    (TEST_ARTIST / "pet", "test-pet", 20.0 / 19.337 * 0.5),  # 20 mm drawn, 50 cm line of 19.337 mm
 ])
 def test_wireframe_test_pieces(folder: Path, stem: str, real_height: float) -> None:
     """The selectable wireframe pieces come out at their real size for the scale."""
@@ -156,14 +162,48 @@ def test_wireframe_test_pieces(folder: Path, stem: str, real_height: float) -> N
     assert item.height == pytest.approx(real_height * 28 / miniature.EYE_HEIGHT, rel=1e-3)
 
 
-def test_random_default_never_picks_a_test_piece() -> None:
+def test_random_default_comes_from_the_first_artist() -> None:
     for seed in range(200):
         random.seed(seed)
         box = miniature.MiniatureWorkshop()
         defaults = {a.dest: a.default for a in box.argparser._actions}
-        assert not defaults["Character_resource"].startswith("test-")
-        assert not defaults["Pet_resource"].startswith("test-")
-    assert "test-human" in next(a for a in box.argparser._actions if a.dest == "Character_resource").choices
+        assert defaults["Artist"] == "lofi-layers"
+        for dest in ("Character_resource", "Pet_resource", "Base_resource"):
+            assert defaults[dest].startswith("lofi-layers/")
+    assert "test/test-human" in next(a for a in box.argparser._actions if a.dest == "Character_resource").choices
+
+
+def test_artists_and_their_profiles() -> None:
+    artists = library.discover_artists()
+    assert [a.slug for a in artists] == ["lofi-layers", "test"]  # test artists last
+    lofi = artists[0]
+    assert lofi.name == "LoFi Layers" and not lofi.test and artists[1].test
+    assert lofi.bio and lofi.license
+    assert all(url.startswith("https://") for url in lofi.links.values())
+    assert set(library.kind_folders("base")) == {"lofi-layers"}  # the test artist has no base
+
+
+def test_a_bare_drawing_name_still_works() -> None:
+    """Links and saved files from before the artists name the drawing only."""
+    box, _ = render("--Character_resource=dwarf-cleric", "--Pet_resource=test-pet", "--Base_resource=wood")
+    assert box.Character_resource == "lofi-layers/dwarf-cleric"
+    assert box.Pet_resource == "test/test-pet"
+    assert box._default_label() == "Dwarf Cleric\nwith Test Pet"
+
+
+def test_drawing_names_stay_inside_the_artists_folders() -> None:
+    assert miniature.resolve_resource("character", "lofi-layers/dragon") is not None
+    for value in ("lofi-layers/../test/test-human", "nobody/dragon", "lofi-layers/", "../../pyproject"):
+        assert miniature.resolve_resource("character", value) is None
+
+
+def test_gallery_shows_only_the_artist_drawings() -> None:
+    box, svg = render("--Artist=test", "--Artist_gallery=1", "--Font_font_as_path=0")
+    _, miniature_svg = render("--Character_resource=test/test-human", "--Artist_gallery=0",
+                              "--Font_font_as_path=0")
+    assert box.Artist == "test"
+    # The test drawings only: no board with its caption, date and scale bar.
+    assert "<text" not in svg and "<text" in miniature_svg
 
 
 def test_artwork_under_the_ground_line_is_cut_off(tmp_path: Path) -> None:
@@ -210,7 +250,7 @@ def test_every_artwork_has_a_name_in_its_dictionary(folder: Path) -> None:
 def test_drop_downs_show_the_names_of_the_dictionary() -> None:
     box = miniature.MiniatureWorkshop()
     action = next(a for a in box.argparser._actions if a.dest == "Character_resource")
-    assert action.choice_labels["forset-druid"] == "Forest Druid"  # type: ignore[attr-defined]
+    assert action.choice_labels["lofi-layers/forset-druid"] == "Forest Druid"  # type: ignore[attr-defined]
     assert set(action.choice_labels) == set(action.choices or [])  # type: ignore[attr-defined]
 
 

@@ -1,11 +1,14 @@
 """Smoke tests: every web UI page renders through the WSGI app."""
 from __future__ import annotations
 
+import html
+import json
 import re
 from typing import Any
 
 import pytest
 
+from boxes.generators.miniature.library import discover_artists
 from boxes.scripts.boxesserver import BServer
 
 
@@ -168,17 +171,19 @@ def test_miniature_lines_page_lists_typical_heights(server: BServer) -> None:
 
 def test_miniature_lines_page_offers_the_workshop_artwork(server: BServer) -> None:
     page = _get(server, "/miniaturelines", "language=en")[2].decode()
-    assert re.search(r'<option value="character/dragon"[^>]*>(✓ )?Dragon</option>', page)
-    assert '<option value="pet/test-pet" data-done="1">✓ Test Pet</option>' in page
+    assert re.search(r'<option value="character/lofi-layers/dragon"[^>]*>(✓ )?Dragon – LoFi Layers</option>', page)
+    assert '<option value="pet/test/test-pet" data-done="1">✓ Test Pet – Test</option>' in page
     assert all(f'<option value="{value}">' in page for value in ("all", "todo", "done"))  # the filter
 
-    status, headers, body = _get(server, "/miniaturelines", "art=character/dragon")
-    assert status == "200 OK" and headers["Content-type"] == "image/svg+xml"
-    assert b"<svg" in body[:300]
+    for reference in ("character/lofi-layers/dragon", "character/dragon"):  # the older form too
+        status, headers, body = _get(server, "/miniaturelines", "art=" + reference)
+        assert status == "200 OK" and headers["Content-type"] == "image/svg+xml"
+        assert b"<svg" in body[:300]
 
 
 @pytest.mark.parametrize("reference", [
-    "character/nope", "base/wood", "character/../../../../pyproject", "character/", "/dragon", "dragon",
+    "character/nope", "base/wood", "base/lofi-layers/wood", "character/../../../../pyproject", "character/",
+    "/dragon", "dragon", "character/lofi-layers/../test/test-human", "character/nobody/dragon",
 ])
 def test_miniature_lines_artwork_stays_in_its_folders(server: BServer, reference: str) -> None:
     status, _, body = _get(server, "/miniaturelines", "art=" + reference)
@@ -188,11 +193,21 @@ def test_miniature_lines_artwork_stays_in_its_folders(server: BServer, reference
 def test_artwork_names_are_translated(server: BServer) -> None:
     """Names of the artwork come from the names.json dictionaries and are translated."""
     page = _get(server, "/miniaturelines", "language=fr")[2].decode()
-    assert re.search(r'<option value="character/dwarf-cleric"[^>]*>(✓ )?Clerc nain</option>', page)
+    assert re.search(r'<option value="character/lofi-layers/dwarf-cleric"[^>]*>(✓ )?Clerc nain – LoFi Layers</option>', page)
     form = _get(server, "/MiniatureWorkshop", "language=fr")[2].decode()
-    assert re.search(r'<option value="forset-druid"[^>]*>Druide de la forêt</option>', form)
+    assert re.search(r'<option value="lofi-layers/forset-druid"[^>]*>Druide de la forêt</option>', form)
     english = _get(server, "/MiniatureWorkshop", "language=en")[2].decode()
-    assert re.search(r'<option value="forset-druid"[^>]*>Forest Druid</option>', english)
+    assert re.search(r'<option value="lofi-layers/forset-druid"[^>]*>Forest Druid</option>', english)
+
+
+def test_artist_drop_down_carries_the_translated_profile(server: BServer) -> None:
+    form = _get(server, "/MiniatureWorkshop", "language=fr")[2].decode()
+    option = re.search(r'<option value="lofi-layers"[^>]*data-info="([^"]*)"[^>]*>LoFi Layers</option>', form)
+    assert option is not None
+    info = json.loads(html.unescape(option.group(1)))
+    assert info["name"] == "LoFi Layers" and info["links"]["Patreon"].startswith("https://")
+    english = next(a for a in discover_artists() if a.slug == "lofi-layers")
+    assert info["bio"] and info["bio"] != english.bio  # translated
 
 
 def test_preview_render_can_be_reused_by_the_browser(server: BServer) -> None:

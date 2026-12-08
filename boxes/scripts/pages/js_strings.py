@@ -44,4 +44,9 @@ JS_MSGIDS: tuple[str, ...] = (
     # Caption of the Miniature Workshop (also used by the generator itself).
     N_("{character} with {pets}"),
     N_("{first} and {second}"),
+    # Artist step of the Miniature Workshop.
+    N_("Artist profile"),
+    N_("Choose this artist"),
+    N_("Change artist"),
+    N_("License: {license}"),
 )

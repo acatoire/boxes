@@ -13,7 +13,7 @@
 #   You should have received a copy of the GNU General Public License
 #   along with this program.  If not, see <http://www.gnu.org/licenses/>.
 
-"""Color audit for a folder of pre-drawn svg artwork (e.g. miniature/fantasy).
+"""Color audit for a folder of pre-drawn svg artwork (e.g. miniature/artists).
 
 Boxes.py maps colors to laser roles (:mod:`boxes.Color`): black = outer cut,
 blue = inner cut, red = annotations (never sent to the laser), green/cyan =
@@ -264,7 +264,7 @@ def fix_folder(folder: pathlib.Path, ask=input, tell=print) -> list[pathlib.Path
 if __name__ == "__main__":
     import sys
 
-    target = pathlib.Path(sys.argv[1]) if len(sys.argv) > 1 else pathlib.Path(__file__).parent / "fantasy"
+    target = pathlib.Path(sys.argv[1]) if len(sys.argv) > 1 else pathlib.Path(__file__).parent / "artists"
     out = write_scan_log(target)
     print(f"Wrote {out}")
 

@@ -558,3 +558,12 @@ body.touch-args form > p:last-of-type { display: none; }
 .price-details summary { cursor: pointer; white-space: nowrap; font-weight: bold; color: #2e7d32; }
 .price-details { position: relative; }
 .parts-info-list tr.price-selected { font-weight: bold; }
+
+/* Artist step of the Miniature Workshop (generator.js) */
+#arguments .artist-step-hidden,
+#arguments .artist-hidden-always { display: none !important; }
+.artist-actions { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 8px; }
+#arguments.artist-step .artist-btn:nth-child(3),
+#arguments:not(.artist-step) .artist-btn:nth-child(2) { display: none; }
+.artist-name { font-weight: bold; font-size: 1.2em; margin-top: 0; }
+.artist-license { font-style: italic; }

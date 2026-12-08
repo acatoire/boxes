@@ -8,7 +8,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: PACKAGE VERSION\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-08 22:19+0100\n"
+"POT-Creation-Date: 2026-12-08 22:37+0100\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: LANGUAGE <LL@li.org>\n"
@@ -7531,6 +7531,69 @@ msgid ""
 "edit it freely without it being overwritten"
 msgstr ""
 
+msgid "Artist Settings"
+msgstr ""
+
+#. parameter name
+#: boxes/generators/miniature.py
+msgid "Artist"
+msgstr ""
+
+#. help for parameter Artist
+#: boxes/generators/miniature.py
+msgid ""
+"Artist of the drawings: the web page lists only their characters, pets and "
+"bases"
+msgstr ""
+
+#. possible choice for Artist
+#: boxes/generators/miniature.py
+msgid "LoFi Layers"
+msgstr ""
+
+#. bio of lofi-layers (Artist)
+#: boxes/generators/miniature.py
+msgid ""
+"Designs 3D printable art, SVG cut files and laser cut miniatures, such as "
+"the Tiny Tavern Heroes series."
+msgstr ""
+
+#. license of lofi-layers (Artist)
+#: boxes/generators/miniature.py
+msgid ""
+"Standard Digital File License (MakerWorld). Commercial use needs a "
+"membership."
+msgstr ""
+
+#. possible choice for Artist
+#: boxes/generators/miniature.py
+msgid "Test"
+msgstr ""
+
+#. bio of test (Artist)
+#: boxes/generators/miniature.py
+msgid ""
+"Wireframe drawings carrying every technical line, to check game scales, tabs "
+"and slots."
+msgstr ""
+
+#. license of test (Artist)
+#: boxes/generators/miniature.py
+msgid "GPL-3.0-or-later, like the rest of Boxes.py."
+msgstr ""
+
+#. parameter name for Artist
+#: boxes/generators/miniature.py
+msgid "gallery"
+msgstr ""
+
+#. help for parameter gallery
+#: boxes/generators/miniature.py
+msgid ""
+"Draw a random patchwork of the artist's characters and pets instead of the "
+"miniature (the web page shows it while you choose an artist)"
+msgstr ""
+
 msgid "Main character Settings"
 msgstr ""
 
@@ -7590,7 +7653,7 @@ msgid "Goblin Queen"
 msgstr ""
 
 #. possible choice for resource
-#: boxes/generators/miniature.py boxes/scripts/pages/miniature_lines.py:42
+#: boxes/generators/miniature.py boxes/scripts/pages/miniature_lines.py:43
 msgid "Kobold"
 msgstr ""
 
@@ -7620,7 +7683,7 @@ msgid "Orc Warlock"
 msgstr ""
 
 #. possible choice for resource
-#: boxes/generators/miniature.py boxes/scripts/pages/miniature_lines.py:59
+#: boxes/generators/miniature.py boxes/scripts/pages/miniature_lines.py:60
 msgid "Owlbear"
 msgstr ""
 
@@ -7646,22 +7709,22 @@ msgstr ""
 
 #. possible choice for resource
 #: boxes/generators/miniature.py
-msgid "Test Dwarf"
-msgstr ""
-
-#. possible choice for resource
-#: boxes/generators/miniature.py
-msgid "Test Human"
-msgstr ""
-
-#. possible choice for resource
-#: boxes/generators/miniature.py
 msgid "Tiefling Warlock"
 msgstr ""
 
 #. possible choice for resource
 #: boxes/generators/miniature.py
 msgid "Treant"
+msgstr ""
+
+#. possible choice for resource
+#: boxes/generators/miniature.py
+msgid "Test Dwarf"
+msgstr ""
+
+#. possible choice for resource
+#: boxes/generators/miniature.py
+msgid "Test Human"
 msgstr ""
 
 msgid "Pet Settings"
@@ -7728,7 +7791,7 @@ msgid "Rabbit"
 msgstr ""
 
 #. possible choice for resource
-#: boxes/generators/miniature.py boxes/scripts/pages/miniature_lines.py:54
+#: boxes/generators/miniature.py boxes/scripts/pages/miniature_lines.py:55
 msgid "Rat"
 msgstr ""
 
@@ -7744,12 +7807,12 @@ msgstr ""
 
 #. possible choice for resource
 #: boxes/generators/miniature.py
-msgid "Test Pet"
+msgid "Mini Wolf"
 msgstr ""
 
 #. possible choice for resource
 #: boxes/generators/miniature.py
-msgid "Mini Wolf"
+msgid "Test Pet"
 msgstr ""
 
 msgid "Second pet Settings"
@@ -15032,75 +15095,75 @@ msgstr ""
 msgid "An error occurred!"
 msgstr ""
 
-#: boxes/scripts/pages/templates/generator.html:30
+#: boxes/scripts/pages/templates/generator.html:31
 msgid "%s - Boxes"
 msgstr ""
 
-#: boxes/scripts/pages/templates/generator.html:54
+#: boxes/scripts/pages/templates/generator.html:55
 msgid "Picture of box."
 msgstr ""
 
-#: boxes/scripts/pages/templates/generator.html:62
+#: boxes/scripts/pages/templates/generator.html:63
 msgid "Load template"
 msgstr ""
 
-#: boxes/scripts/pages/templates/generator.html:70
+#: boxes/scripts/pages/templates/generator.html:71
 msgid "Zoom out"
 msgstr ""
 
-#: boxes/scripts/pages/templates/generator.html:71
+#: boxes/scripts/pages/templates/generator.html:72
 msgid "Zoom in"
 msgstr ""
 
-#: boxes/scripts/pages/templates/generator.html:72
+#: boxes/scripts/pages/templates/generator.html:73
 msgid "Reset zoom"
 msgstr ""
 
-#: boxes/scripts/pages/templates/generator.html:73
+#: boxes/scripts/pages/templates/generator.html:74
 msgid ""
 "Show SOLID_FILL colored areas filled in, preview only -- the cut file is "
 "unaffected"
 msgstr ""
 
-#: boxes/scripts/pages/templates/generator.html:73
+#: boxes/scripts/pages/templates/generator.html:74
 msgid "Show fill"
 msgstr ""
 
-#: boxes/scripts/pages/templates/generator.html:108
+#: boxes/scripts/pages/templates/generator.html:109
 msgid "Loading…"
 msgstr ""
 
-#: boxes/scripts/pages/templates/generator.html:122
+#: boxes/scripts/pages/templates/generator.html:123
 msgid "Generate"
 msgstr ""
 
-#: boxes/scripts/pages/templates/generator.html:124
+#: boxes/scripts/pages/templates/generator.html:125
 msgid ""
 "Drag this onto your laser software -- works regardless of the Show fill "
 "toggle"
 msgstr ""
 
-#: boxes/scripts/pages/templates/generator.html:126
+#: boxes/scripts/pages/templates/generator.html:127
 msgid "Slide me"
 msgstr ""
 
-#: boxes/scripts/pages/templates/generator.html:127
+#: boxes/scripts/pages/templates/generator.html:128
 msgid "Grab me"
 msgstr ""
 
-#: boxes/scripts/pages/templates/generator.html:129
+#: boxes/scripts/pages/templates/generator.html:130
 msgid "Download"
 msgstr ""
 
-#: boxes/scripts/pages/templates/generator.html:130
+#: boxes/scripts/pages/templates/generator.html:131
 msgid "URL"
 msgstr ""
 
-#: boxes/scripts/pages/templates/generator.html:131
+#: boxes/scripts/pages/templates/generator.html:132
 msgid "QR"
 msgstr ""
 
-#: boxes/scripts/pages/templates/generator.html:133
+#: boxes/scripts/pages/templates/generator.html:134
 msgid "Import"
 msgstr ""
 
@@ -15498,7 +15561,7 @@ msgstr ""
 msgid "Silver"
 msgstr ""
 
-#: boxes/scripts/pages/generator.py:174
+#: boxes/scripts/pages/generator.py:191
 msgid ""
 "There is no image yet. Please donate an image of your project on <a "
 "href=&quot;https://github.com/florianfesti/boxes/issues/628&quot; "
@@ -15604,130 +15667,147 @@ msgstr ""
 msgid "{first} and {second}"
 msgstr ""
 
-#: boxes/scripts/pages/miniature_lines.py:41
+#: boxes/scripts/pages/js_strings.py:48
+msgid "Artist profile"
+msgstr ""
+
+#: boxes/scripts/pages/js_strings.py:49
+msgid "Choose this artist"
+msgstr ""
+
+#: boxes/scripts/pages/js_strings.py:50
+msgid "Change artist"
+msgstr ""
+
+#: boxes/scripts/pages/js_strings.py:51
+#, python-brace-format
+msgid "License: {license}"
+msgstr ""
+
+#: boxes/scripts/pages/miniature_lines.py:42
 msgid "Fantasy species"
 msgstr ""
 
-#: boxes/scripts/pages/miniature_lines.py:43
+#: boxes/scripts/pages/miniature_lines.py:44
 msgid "Halfling"
 msgstr ""
 
-#: boxes/scripts/pages/miniature_lines.py:44
+#: boxes/scripts/pages/miniature_lines.py:45
 msgid "Goblin"
 msgstr ""
 
-#: boxes/scripts/pages/miniature_lines.py:45
+#: boxes/scripts/pages/miniature_lines.py:46
 msgid "Gnome"
 msgstr ""
 
-#: boxes/scripts/pages/miniature_lines.py:46
+#: boxes/scripts/pages/miniature_lines.py:47
 msgid "Dwarf"
 msgstr ""
 
-#: boxes/scripts/pages/miniature_lines.py:47
+#: boxes/scripts/pages/miniature_lines.py:48
 msgid "Elf"
 msgstr ""
 
-#: boxes/scripts/pages/miniature_lines.py:48
+#: boxes/scripts/pages/miniature_lines.py:49
 msgid "Human"
 msgstr ""
 
-#: boxes/scripts/pages/miniature_lines.py:49
+#: boxes/scripts/pages/miniature_lines.py:50
 msgid "Tiefling"
 msgstr ""
 
-#: boxes/scripts/pages/miniature_lines.py:50
+#: boxes/scripts/pages/miniature_lines.py:51
 msgid "Orc"
 msgstr ""
 
-#: boxes/scripts/pages/miniature_lines.py:51
+#: boxes/scripts/pages/miniature_lines.py:52
 msgid "Dragonborn"
 msgstr ""
 
-#: boxes/scripts/pages/miniature_lines.py:53
+#: boxes/scripts/pages/miniature_lines.py:54
 msgid "Monsters and animals"
 msgstr ""
 
-#: boxes/scripts/pages/miniature_lines.py:55
+#: boxes/scripts/pages/miniature_lines.py:56
 msgid "Cat (to the shoulder)"
 msgstr ""
 
-#: boxes/scripts/pages/miniature_lines.py:56
+#: boxes/scripts/pages/miniature_lines.py:57
 msgid "Large dog (to the shoulder)"
 msgstr ""
 
-#: boxes/scripts/pages/miniature_lines.py:57
+#: boxes/scripts/pages/miniature_lines.py:58
 msgid "Wolf (to the shoulder)"
 msgstr ""
 
-#: boxes/scripts/pages/miniature_lines.py:58
+#: boxes/scripts/pages/miniature_lines.py:59
 msgid "Horse (to the shoulder)"
 msgstr ""
 
-#: boxes/scripts/pages/miniature_lines.py:60
+#: boxes/scripts/pages/miniature_lines.py:61
 msgid "Troll"
 msgstr ""
 
-#: boxes/scripts/pages/miniature_lines.py:61
+#: boxes/scripts/pages/miniature_lines.py:62
 msgid "Ogre"
 msgstr ""
 
-#: boxes/scripts/pages/miniature_lines.py:62
+#: boxes/scripts/pages/miniature_lines.py:63
 msgid "Young dragon (to the shoulder)"
 msgstr ""
 
-#: boxes/scripts/pages/miniature_lines.py:63
+#: boxes/scripts/pages/miniature_lines.py:64
 msgid "Hill giant"
 msgstr ""
 
-#: boxes/scripts/pages/miniature_lines.py:64
+#: boxes/scripts/pages/miniature_lines.py:65
 msgid "Adult dragon (to the shoulder)"
 msgstr ""
 
-#: boxes/scripts/pages/miniature_lines.py:66
+#: boxes/scripts/pages/miniature_lines.py:67
 msgid "Science fiction"
 msgstr ""
 
-#: boxes/scripts/pages/miniature_lines.py:67
+#: boxes/scripts/pages/miniature_lines.py:68
 msgid "Yoda"
 msgstr ""
 
-#: boxes/scripts/pages/miniature_lines.py:68
+#: boxes/scripts/pages/miniature_lines.py:69
 msgid "R2-D2"
 msgstr ""
 
-#: boxes/scripts/pages/miniature_lines.py:69
+#: boxes/scripts/pages/miniature_lines.py:70
 msgid "Stormtrooper"
 msgstr ""
 
-#: boxes/scripts/pages/miniature_lines.py:70
+#: boxes/scripts/pages/miniature_lines.py:71
 msgid "B1 battle droid"
 msgstr ""
 
-#: boxes/scripts/pages/miniature_lines.py:71
+#: boxes/scripts/pages/miniature_lines.py:72
 msgid "Darth Vader"
 msgstr ""
 
-#: boxes/scripts/pages/miniature_lines.py:72
+#: boxes/scripts/pages/miniature_lines.py:73
 msgid "Space Marine"
 msgstr ""
 
-#: boxes/scripts/pages/miniature_lines.py:73
+#: boxes/scripts/pages/miniature_lines.py:74
 msgid "Chewbacca"
 msgstr ""
 
-#: boxes/scripts/pages/miniature_lines.py:74
+#: boxes/scripts/pages/miniature_lines.py:75
 msgid "Terminator (Warhammer)"
 msgstr ""
 
-#: boxes/scripts/pages/miniature_lines.py:75
+#: boxes/scripts/pages/miniature_lines.py:76
 msgid "Dreadnought (Warhammer)"
 msgstr ""
 
-#: boxes/scripts/pages/miniature_lines.py:82
+#: boxes/scripts/pages/miniature_lines.py:83
 msgid "Characters"
 msgstr ""
 
-#: boxes/scripts/pages/miniature_lines.py:83
+#: boxes/scripts/pages/miniature_lines.py:84
 msgid "Pets"
 msgstr ""

@@ -9,6 +9,9 @@
  * numHide mirrors the same argument as initArgsPage().
  */
 function initTouchArgs(numHide) {
+    // Before initArgsPage: its change listeners then run after the artist filter.
+    _initArtistPicker();
+
     // Reuse the existing initArgsPage from self.js
     if (typeof initArgsPage === 'function') initArgsPage(numHide);
 
@@ -350,4 +353,141 @@ function _bindTouchActionBar() {
             form.target = prevTarget;
         });
     });
+}
+
+/* ----------------------------------------------------------------
+   Artist step (Miniature Workshop)
+   ----------------------------------------------------------------
+   A generator with an "Artist" drop-down and an "Artist_gallery" checkbox
+   starts on the artist step: only the artist drop-down is shown and the
+   preview is a random patchwork of the artist's drawings. "Choose this
+   artist" shows the whole form, its drawing drop-downs limited to that
+   artist. Values of the drop-downs are "<artist>/<drawing>".
+   No-op on generators without these fields. */
+
+const ARTIST_RESOURCES = ['Character_resource', 'Pet_resource', 'Pet2_resource', 'Base_resource'];
+
+function _artistOf(value) {
+    const slash = (value || '').indexOf('/');
+    return slash > 0 ? value.slice(0, slash) : '';
+}
+
+function _artistButton(label, onClick) {
+    const btn = document.createElement('button');
+    btn.type = 'button';
+    btn.className = 'stepper-btn artist-btn';
+    btn.textContent = label;
+    btn.addEventListener('click', onClick);
+    return btn;
+}
+
+function _initArtistPicker() {
+    const artist = document.getElementById('Artist');
+    const gallery = document.querySelector('input[type="checkbox"][name="Artist_gallery"]');
+    if (!artist || !gallery) return;
+    gallery.closest('tr').classList.add('artist-hidden-always');
+
+    // An old link or saved file names drawings only: follow their artist.
+    const character = document.getElementById('Character_resource');
+    const fromCharacter = character ? _artistOf(character.value) : '';
+    if (fromCharacter && fromCharacter !== artist.value
+            && [...artist.options].some(o => o.value === fromCharacter)) {
+        artist.value = fromCharacter;
+    }
+
+    const actions = document.createElement('div');
+    actions.className = 'artist-actions';
+    actions.append(
+        _artistButton(bxT('Artist profile'), _openArtistProfile),
+        _artistButton(bxT('Choose this artist'), () => _setArtistStep(true)),
+        _artistButton(bxT('Change artist'), () => _setArtistStep(false)),
+    );
+    artist.closest('td').appendChild(actions);
+    artist.addEventListener('change', () => _filterArtistDrawings(true));
+    _filterArtistDrawings(false);
+
+    // Start on the artist step unless the link already picks a drawing.
+    const picked = new URLSearchParams(location.search).has('Character_resource');
+    _setArtistStep(picked, false);
+}
+
+/** Show only the chosen artist's drawings; replace a selection of another artist. */
+function _filterArtistDrawings(changed) {
+    const artist = document.getElementById('Artist').value;
+    for (const id of ARTIST_RESOURCES) {
+        const select = document.getElementById(id);
+        if (!select) continue;
+        const mine = [];
+        for (const option of select.options) {
+            const keep = option.value === 'none' || _artistOf(option.value) === artist;
+            option.hidden = option.disabled = !keep;
+            if (keep && option.value !== 'none') mine.push(option);
+        }
+        if (_artistOf(select.value) === artist || select.value === 'none') continue;
+        if (!changed) continue;  // keep the drawings of a link until the artist changes
+        // A character, and a pet if there was one, at random; the second pet goes.
+        let next = null;
+        if (mine.length && (id === 'Character_resource' || id === 'Pet_resource')) {
+            next = mine[Math.floor(Math.random() * mine.length)];
+        } else if (mine.length && id === 'Base_resource') {
+            next = mine[0];
+        }
+        select.value = next ? next.value : 'none';
+    }
+}
+
+/** chosen=false: artist step (drop-down and patchwork only); true: the whole form. */
+function _setArtistStep(chosen, refresh = true) {
+    const artist = document.getElementById('Artist');
+    const gallery = document.querySelector('input[type="checkbox"][name="Artist_gallery"]');
+    const artistRow = artist.closest('tr');
+    const form = document.getElementById('arguments');
+    form.classList.toggle('artist-step', !chosen);
+    // Hide every row, table and heading that does not hold the artist drop-down.
+    form.querySelectorAll('tr, table, h3, .settings-supergroup').forEach(el => {
+        el.classList.toggle('artist-step-hidden', !chosen && !el.contains(artistRow));
+    });
+    gallery.checked = !chosen;
+    if (refresh && typeof refreshPreview === 'function') refreshPreview();
+}
+
+/** The profile of the chosen artist, in the help modal. */
+function _openArtistProfile() {
+    const option = document.getElementById('Artist').selectedOptions[0];
+    if (!option) return;
+    let info = {};
+    try { info = JSON.parse(option.dataset.info || '{}'); } catch (_) { /* no profile */ }
+    const box = document.getElementById('help-modal-content');
+    box.replaceChildren();
+    const title = document.createElement('p');
+    title.className = 'artist-name';
+    title.textContent = info.name || option.textContent;
+    box.appendChild(title);
+    if (info.bio) {
+        const bio = document.createElement('p');
+        bio.textContent = info.bio;
+        box.appendChild(bio);
+    }
+    if (info.license) {
+        const license = document.createElement('p');
+        license.className = 'artist-license';
+        license.textContent = bxT('License: {license}', {license: info.license});
+        box.appendChild(license);
+    }
+    const links = Object.entries(info.links || {}).filter(([, url]) => /^https?:\/\//.test(url));
+    if (links.length) {
+        const list = document.createElement('ul');
+        for (const [label, url] of links) {
+            const a = document.createElement('a');
+            a.href = url;
+            a.target = '_blank';
+            a.rel = 'noopener';
+            a.textContent = label;
+            const item = document.createElement('li');
+            item.appendChild(a);
+            list.appendChild(item);
+        }
+        box.appendChild(list);
+    }
+    document.getElementById('help-modal').style.display = 'flex';
 }

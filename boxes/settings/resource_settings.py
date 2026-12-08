@@ -44,6 +44,7 @@ import argparse
 import json
 import pathlib
 import random
+from collections.abc import Mapping
 from typing import cast
 
 from boxes import FloatStepper
@@ -111,6 +112,51 @@ def resource_name(folder, stem: str) -> str:
     return resource_names(folder).get(stem) or default_resource_name(stem)
 
 
+def namespaced_resources(folders: Mapping[str, pathlib.Path],
+                         extensions: tuple[str, ...] = (".svg",)) -> list[str]:
+    """``"<namespace>/<stem>"`` of every resource of *folders* ({namespace: folder})."""
+    return [f"{ns}/{stem}" for ns, folder in folders.items() for stem in discover_resources(folder, extensions)]
+
+
+def namespaced_names(folders: Mapping[str, pathlib.Path],
+                     extensions: tuple[str, ...] = (".svg",)) -> dict[str, str]:
+    """English display name of every ``"<namespace>/<stem>"`` resource of *folders*."""
+    return {f"{ns}/{stem}": name
+            for ns, folder in folders.items()
+            for stem, name in resource_names(folder, extensions).items()}
+
+
+def split_namespaced(folders: Mapping[str, pathlib.Path], value: str,
+                     extensions: tuple[str, ...] = (".svg",)) -> tuple[pathlib.Path, str] | None:
+    """``(folder, stem)`` of the resource ``"<namespace>/<stem>"``, or None.
+
+    The stem is only compared with the files found in the folder, never
+    joined to a path, so a value cannot point outside the folders.
+    """
+    namespace, sep, stem = value.partition("/")
+    folder = folders.get(namespace) if sep else None
+    if folder is None or stem not in discover_resources(folder, extensions):
+        return None
+    return folder, stem
+
+
+class NamespacedChoice:
+    """argparse type of a namespaced resource: a bare stem (an older link or
+    file) becomes ``"<namespace>/<stem>"`` of the first namespace holding it."""
+
+    def __init__(self, folders: Mapping[str, pathlib.Path], extensions: tuple[str, ...] = (".svg",)) -> None:
+        self.folders = dict(folders)
+        self.extensions = extensions
+
+    def __call__(self, value: str) -> str:
+        if "/" in value or value == NONE_CHOICE:
+            return value
+        for namespace, folder in self.folders.items():
+            if value in discover_resources(folder, self.extensions):
+                return f"{namespace}/{value}"
+        return value
+
+
 class ResourceSettings(Settings):
     """Resource Settings
 
@@ -141,7 +187,10 @@ class ResourceSettings(Settings):
     ) -> None:
         """Register a dynamic ``choices`` argument populated from *folder*.
 
-        Required keyword: ``folder`` (path to the resource directory).
+        Required keyword: ``folder`` (path to the resource directory), or
+        ``folders`` (``{namespace: directory}``: the choices are then
+        ``"<namespace>/<stem>"`` and a bare stem is still accepted, see
+        :class:`NamespacedChoice`).
         Optional keywords: ``label`` (group title, defaults to *prefix*),
         ``extensions`` (defaults to ``(".svg",)``), ``optional`` (adds a
         "none" choice, defaults to ``False``), ``height`` (a default mm
@@ -160,7 +209,8 @@ class ResourceSettings(Settings):
         picks, e.g. ``("test-",)``; those resources stay selectable).
         """
         folder = defaults.pop("folder", None)
-        if folder is None:
+        folders = cast(Mapping[str, pathlib.Path] | None, defaults.pop("folders", None))
+        if folder is None and folders is None:
             raise ValueError("ResourceSettings requires a 'folder' kwarg pointing to the resource directory")
         extensions = cast(tuple[str, ...], defaults.pop("extensions", (".svg",)))
         optional = bool(defaults.pop("optional", False))
@@ -174,7 +224,14 @@ class ResourceSettings(Settings):
         group = parser.add_argument_group(f"{label} Settings")
         group.prefix = prefix  # type: ignore[attr-defined]
 
-        choices = discover_resources(folder, extensions)
+        if folders is not None:
+            choices = namespaced_resources(folders, extensions)
+            labels = namespaced_names(folders, extensions)
+            value_type: object = NamespacedChoice(folders, extensions)
+        else:
+            choices = discover_resources(folder, extensions)
+            labels = resource_names(folder, extensions)
+            value_type = str
         if optional:
             choices = [NONE_CHOICE] + choices
         if not choices:
@@ -196,7 +253,7 @@ class ResourceSettings(Settings):
 
         resource_action = group.add_argument(
             f"--{prefix}_resource",
-            action="store", type=str,
+            action="store", type=value_type,  # type: ignore[arg-type]
             default=default,
             choices=choices,
             help=f"{label} to use")
@@ -204,7 +261,7 @@ class ResourceSettings(Settings):
         # so its own row label would just repeat "resource" -- blank it out.
         resource_action.display_name = ""  # type: ignore[attr-defined]
         # Drop-downs show the name of the dictionary instead of the file name.
-        resource_action.choice_labels = resource_names(folder, extensions)  # type: ignore[attr-defined]
+        resource_action.choice_labels = labels  # type: ignore[attr-defined]
 
         if height_default is not None:
             group.add_argument(
