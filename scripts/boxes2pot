@@ -95,6 +95,11 @@ class Boxes2pot:
                         continue
                     # A choice shown under a longer label is translated by that label.
                     self.add(getattr(a, "choice_labels", {}).get(c, c), "possible choice for " + name, location)
+                    # Translated texts of the choice's profile (see GeneratorUIMixin._choice_info).
+                    info = getattr(a, "choice_info", {}).get(c) or {}
+                    for key in ("bio", "license"):
+                        if info.get(key):
+                            self.add(info[key], f"{key} of {c} ({name})", location)
 
     def readBoxes(self):
         for group in self.groups:

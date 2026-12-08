@@ -58,8 +58,13 @@ class GeneratorUIMixin(TouchHeaderMixin):
             # ``choice_labels`` ({choice: text}) lets a generator show more
             # than the bare value in the drop-down.
             labels: dict[str, str] = getattr(a, "choice_labels", {})
+            # ``choice_info`` ({choice: {...}}) gives the page more about a
+            # choice (e.g. an artist's profile), as JSON in ``data-info``.
+            infos: dict[str, dict[str, Any]] = getattr(a, "choice_info", {})
             input_ = {"kind": "select", "options": [
-                (e, _(labels.get(e, e)), e == value or str(e) == str(value)) for e in a.choices
+                (e, _(labels.get(e, e)), e == value or str(e) == str(value),
+                 GeneratorUIMixin._choice_info(infos.get(e), _))
+                for e in a.choices
             ]}
         else:
             input_ = {"kind": "text", "value": value}
@@ -70,6 +75,18 @@ class GeneratorUIMixin(TouchHeaderMixin):
             "help_html": Markup(markdown.markdown(_(a.help))) if a.help else "",
             "input": input_,
         }
+
+    # Text fields of a ``choice_info`` entry that are translated.
+    TRANSLATED_INFO_FIELDS = ("bio", "license")
+
+    @staticmethod
+    def _choice_info(info: dict[str, Any] | None, _: Any) -> str:
+        """``data-info`` JSON of one choice, its texts translated ("" without info)."""
+        if not info:
+            return ""
+        translated = {key: _(val) if key in GeneratorUIMixin.TRANSLATED_INFO_FIELDS and val else val
+                      for key, val in info.items()}
+        return json.dumps(translated, ensure_ascii=False, sort_keys=True)
 
     def _form_sections(self, box: Any, defaults: dict | None, _: Any) -> list[dict[str, Any]]:
         """Group the generator's argparse groups for ``generator.html``.

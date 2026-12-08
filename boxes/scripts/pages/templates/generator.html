@@ -6,7 +6,8 @@
   sections: list of {super ({id, title} or None),
                      groups: [{id, title, nested, collapsed, rows}]}.
   rows: {name, label, help_html (Markup or ""), input} where input.kind is
-        custom (input.html), textarea (value, cols, rows), select (options) or text (value).
+        custom (input.html), textarea (value, cols, rows), select (options: value, label,
+        selected, info JSON or "") or text (value).
 #}
 {% extends "base.html" %}
 {% from "_macros.html" import alternate_links with context %}
@@ -19,8 +20,8 @@
 {%- if i.kind == "custom" %}{{ i.html }}
 {%- elif i.kind == "textarea" %}<textarea name="{{ row.name }}" id="{{ row.name }}" aria-labeledby="{{ row.name }}_id {{ row.name }}_description" cols="{{ i.cols }}" rows="{{ i.rows }}">{{ i.value }}</textarea>
 {%- elif i.kind == "select" %}<select name="{{ row.name }}" id="{{ row.name }}" aria-labeledby="{{ row.name }}_id {{ row.name }}_description" size="1">
-{% for value, label, selected in i.options %}
-    <option value="{{ value }}"{% if selected %} selected="selected"{% endif %}>{{ label }}</option>
+{% for value, label, selected, info in i.options %}
+    <option value="{{ value }}"{% if selected %} selected="selected"{% endif %}{% if info %} data-info="{{ info }}"{% endif %}>{{ label }}</option>
 {% endfor %}
 </select>
 {%- else %}<input name="{{ row.name }}" id="{{ row.name }}" aria-labeledby="{{ row.name }}_id {{ row.name }}_description" type="text" value="{{ i.value }}">

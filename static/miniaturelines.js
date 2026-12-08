@@ -134,7 +134,7 @@
         });
     }
 
-    /** Open artwork of the Miniature Workshop by its "<kind>/<name>" reference. */
+    /** Open artwork of the Miniature Workshop by its "<kind>/<artist>/<name>" reference. */
     function openArtwork(reference) {
         if (!reference) return;
         showError('');

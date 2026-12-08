@@ -2,7 +2,7 @@
   /miniaturelines – add the ground and scale lines to a miniature svg file, in the browser.
   Variables: technical (colors and lengths of the technical lines, for miniaturelines.js),
              species (typical heights: list of (group, list of (name, height in meters))),
-             artwork (existing artwork: list of (group, list of {ref, label, done})),
+             artwork (existing artwork: list of (group, list of {ref, label, artist, done})),
              generator_url (link to the MiniatureWorkshop generator).
 #}
 {% extends "base.html" %}
@@ -32,7 +32,7 @@
 {% for group, entries in artwork %}
           <optgroup label="{{ _(group) }}">
 {% for entry in entries %}
-            <option value="{{ entry.ref }}"{% if entry.done %} data-done="1"{% endif %}>{% if entry.done %}✓ {% endif %}{{ _(entry.label) }}</option>
+            <option value="{{ entry.ref }}"{% if entry.done %} data-done="1"{% endif %}>{% if entry.done %}✓ {% endif %}{{ _(entry.label) }} – {{ entry.artist }}</option>
 {% endfor %}
           </optgroup>
 {% endfor %}

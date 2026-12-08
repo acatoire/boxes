@@ -1,0 +1,44 @@
+<?xml version='1.0' encoding='utf-8'?>
+<svg height="53.06mm" viewBox="0.0 0.0 73.23 53.06" width="73.23mm" xmlns="http://www.w3.org/2000/svg" xmlns:cc="http://creativecommons.org/ns#" xmlns:dc="http://purl.org/dc/elements/1.1/" xmlns:inkscape="http://www.inkscape.org/namespaces/inkscape" xmlns:rdf="http://www.w3.org/1999/02/22-rdf-syntax-ns#" xmlns:svg="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink">
+<!--
+MiniatureWorkshop - Pick a main character, up to two optional pets and a base - - get one
+board with all pieces laid out ready to laser in a single job.
+
+
+Combines pre-drawn miniature artwork (main character, up to two optional pets, base) into a single laser-ready board. Each piece keeps the colors it was authored with; run boxes.generators.miniature.svgscan over an asset folder to check those colors against this app's cut/etch palette before trusting a new file.
+
+Artwork that carries technical lines (a ground line and a scale line, see the miniature artwork guide in the documentation) is resized to the chosen game scale, and its base tab is generated to fit the material thickness, with a standard width per scale so that miniatures and bases can be swapped. Artwork without them keeps its own size and tab. A base too small for the miniature's feet is drawn in the error color (violet).
+
+
+Created with Boxes.py (https://boxes.hackerspace-bamberg.de/)
+Command line (remove spaces between dashes): boxes MiniatureWorkshop - -Artist=test - -Artist_gallery=1
+-->
+<title>MiniatureWorkshop</title>
+<metadata>
+<rdf:RDF><cc:Work>
+<dc:title>Game - MiniatureWorkshop</dc:title>
+<dc:source>boxes MiniatureWorkshop --Artist=test --Artist_gallery=1</dc:source>
+<dc:description>Pick a main character, up to two optional pets and a base -- get one
+board with all pieces laid out ready to laser in a single job.
+
+Combines pre-drawn miniature artwork (main character, up to two optional pets, base) into a single laser-ready board. Each piece keeps the colors it was authored with; run boxes.generators.miniature.svgscan over an asset folder to check those colors against this app's cut/etch palette before trusting a new file.
+
+Artwork that carries technical lines (a ground line and a scale line, see the miniature artwork guide in the documentation) is resized to the chosen game scale, and its base tab is generated to fit the material thickness, with a standard width per scale so that miniatures and bases can be swapped. Artwork without them keeps its own size and tab. A base too small for the miniature's feet is drawn in the error color (violet).
+
+Created with Boxes.py (https://boxes.hackerspace-bamberg.de/)
+Command line: boxes MiniatureWorkshop --Artist=test --Artist_gallery=1
+Command line short: boxes MiniatureWorkshop --Artist=test --Artist_gallery=1
+</dc:description>
+</cc:Work></rdf:RDF></metadata>
+<g id="p-0" style="fill:none;stroke-linecap:round;stroke-linejoin:round;">
+  <path d="M 12.847 40.062 L 11.518 32.246 L 10.000 28.896 V 26.217 L 16.074 24.430 L 15.694 21.081 L 17.592 17.731 H 21.389 L 23.287 21.081 L 22.907 24.430 L 28.981 26.217 V 28.896 L 27.463 32.246 L 26.134 40.062" stroke="rgb(255,0,0)" stroke-width="0.20" />
+  <path d="M 19.491 18.418 C 20.629 18.418 21.552 19.341 21.552 20.479 C 21.552 21.618 20.629 22.541 19.491 22.541 C 18.352 22.541 17.429 21.618 17.429 20.479 C 17.429 19.341 18.352 18.418 19.491 18.418 Z M 19.491 22.541 V 30.614 M 13.994 28.896 L 19.491 23.743 L 24.987 28.896 M 15.712 40.062 L 19.491 30.614 L 23.269 40.062" stroke="rgb(0,0,255)" stroke-width="0.20" />
+  <path d="M 12.847 40.062 H 14.391 V 43.062 H 24.591 V 40.062 H 26.134" stroke="rgb(255,0,0)" stroke-width="0.20" />
+  <path d="M 32.824 40.062 L 29.981 37.841 L 31.118 34.732 L 32.824 33.399 L 32.540 31.178 L 34.956 32.511 L 38.509 32.955 L 42.063 35.176 L 44.195 37.397 L 43.058 38.996 L 41.352 40.062" stroke="rgb(255,0,0)" stroke-width="0.20" />
+  <path d="M 32.380 34.687 C 32.895 34.687 33.312 35.105 33.312 35.620 C 33.312 36.135 32.895 36.553 32.380 36.553 C 31.864 36.553 31.447 36.135 31.447 35.620 C 31.447 35.105 31.864 34.687 32.380 34.687 Z M 33.224 36.020 L 40.419 36.331 M 34.201 36.064 L 33.623 39.751 M 34.201 36.064 L 35.134 39.751 M 39.753 36.286 L 39.131 39.751 M 39.753 36.286 L 40.819 39.751 M 40.419 36.331 L 42.684 37.308" stroke="rgb(0,0,255)" stroke-width="0.20" />
+  <path d="M 32.824 40.062 H 34.488 V 43.062 H 39.688 V 40.062 H 41.352" stroke="rgb(255,0,0)" stroke-width="0.20" />
+  <path d="M 47.900 40.062 L 46.638 29.540 L 45.195 25.031 V 21.423 L 50.966 19.019 L 50.606 14.509 L 52.409 10.000 H 56.017 L 57.821 14.509 L 57.460 19.019 L 63.232 21.423 V 25.031 L 61.789 29.540 L 60.526 40.062" stroke="rgb(255,0,0)" stroke-width="0.20" />
+  <path d="M 54.213 10.687 C 55.257 10.687 56.103 11.533 56.103 12.577 C 56.103 13.621 55.257 14.467 54.213 14.467 C 53.169 14.467 52.323 13.621 52.323 12.577 C 52.323 11.533 53.169 10.687 54.213 10.687 Z M 54.213 14.467 V 25.460 M 49.060 22.025 L 54.213 16.012 L 59.366 22.025 M 50.778 40.062 L 54.213 25.460 L 57.649 40.062" stroke="rgb(0,0,255)" stroke-width="0.20" />
+  <path d="M 47.900 40.062 H 49.113 V 43.062 H 59.313 V 40.062 H 60.526" stroke="rgb(255,0,0)" stroke-width="0.20" />
+</g>
+</svg>

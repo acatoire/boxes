@@ -169,7 +169,7 @@ References:
 * `HeroQuest 2021 review (FauxHammer) <https://www.fauxhammer.com/reviews/heroquest-2021-review-for-miniature-painters>`_
 
 Base sizes per game are listed in
-``boxes/generators/miniature/fantasy/base/README.md``.
+``boxes/generators/miniature/artists/lofi-layers/base/README.md``.
 
 Adding the lines with the web page
 ----------------------------------
@@ -194,8 +194,8 @@ adds both lines without a drawing tool. The file stays in your browser.
    fiction). The page draws the scale line that suits it (or the one you
    choose) with the right length, writes that length next to it, and tells how
    tall the miniature will be at the 28 mm scale.
-5. Download the svg and put it in ``boxes/generators/miniature/fantasy/``
-   (``character`` or ``pet``). Chrome and Edge ask where to save it: pick the
+5. Download the svg and put it in the folder of its artist,
+   ``boxes/generators/miniature/artists/<artist>/`` (``character`` or ``pet``). Chrome and Edge ask where to save it: pick the
    original file to replace it. Other browsers download it under the same
    name, and add ``(1)`` when a file of that name is already there.
 
@@ -214,14 +214,14 @@ Adding the lines in Inkscape
    1.75 m tall drawn 50 mm high, the 1 m line is 50 / 1.75 = 28.6 mm long.
    Type its color (``ff9e00ff`` for 1 m).
 4. Save as plain svg in the right folder of
-   ``boxes/generators/miniature/fantasy/`` (``character`` or ``pet``).
+   ``boxes/generators/miniature/artists/<artist>/`` (``character`` or ``pet``).
 
 Checking a file
 ---------------
 
 Run the scanner over the folder::
 
-    python -m boxes.generators.miniature.svgscan boxes/generators/miniature/fantasy
+    python -m boxes.generators.miniature.svgscan boxes/generators/miniature/artists/<artist>
 
 It writes ``scan.md`` in that folder, then offers to correct laser colors that
 are slightly off (answer ``q`` to skip). The report has two tables:
@@ -249,3 +249,46 @@ After adding a file, run ``python scripts/resource_names.py``: it adds the new
 file with a name guessed from the file name. Correct that name by hand if
 needed. The English names are then translated like every other text of the
 application (``po/*.po``, see the translation workflow).
+
+Artists
+-------
+
+The drawings are grouped by artist, one folder each::
+
+    boxes/generators/miniature/artists/<artist>/
+        artist.json
+        character/   pet/   base/   deco/
+
+The web page first asks for the artist, showing a random patchwork of their
+characters and pets, then lists only that artist's drawings. In links and
+saved files a drawing is named ``<artist>/<file name>``, such as
+``lofi-layers/dwarf-cleric``; a file name alone still works and picks the
+first artist that has it.
+
+``artist.json`` holds the profile shown by the *Artist profile* button::
+
+    {
+      "name": "LoFi Layers",
+      "bio": "One or two sentences about the artist, in English.",
+      "license": "What the drawings may be used for.",
+      "links": {"Patreon": "https://www.patreon.com/LoFi_Layers"},
+      "test": false
+    }
+
+``bio`` and ``license`` are translated like the names. Only ``https://``
+links are shown. An artist with ``"test": true`` (the wireframe drawings of
+``artists/test``) is listed last and its drawings are never picked at random.
+
+To add an artist: create the folder and its ``artist.json``, put the drawings
+in the subfolders, run ``python scripts/resource_names.py``, then update the
+translations. Check first that the artist agrees to their drawings being
+shipped with Boxes.py and generated online, and write the terms in
+``license``.
+
+Current artists:
+
+* **LoFi Layers** (``lofi-layers``) – the *Tiny Tavern Heroes* series:
+  `MakerWorld <https://makerworld.com/en/@LoFi_Layers>`_,
+  `Patreon <https://www.patreon.com/LoFi_Layers>`_,
+  `Buy Me a Coffee <https://www.buymeacoffee.com/keithshann1>`_.
+* **Test** (``test``) – wireframe drawings carrying every technical line.
