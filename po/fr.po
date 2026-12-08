@@ -7,7 +7,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: PACKAGE VERSION\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-08 22:05+0100\n"
+"POT-Creation-Date: 2026-12-08 22:19+0100\n"
 "PO-Revision-Date: 2019-10-27 22:58+0100\n"
 "Last-Translator: Georges Khaznadar <georgesk@debian.org>\n"
 "Language-Team: French\n"
@@ -8486,9 +8486,9 @@ msgstr "barre d'échelle"
 #. help for parameter Scale_bar
 #: boxes/generators/miniature.py
 msgid ""
-"Engrave a bar measuring 1 m or 50 cm at the game scale next to the date. "
-"auto: 1 m if it fits beside the date, else 50 cm, else none"
-msgstr "Graver à côté de la date une barre mesurant 1 m ou 50 cm à l'échelle du jeu. auto : 1 m si elle tient à côté de la date, sinon 50 cm, sinon rien"
+"Engrave a vertical bar measuring 1 m or 50 cm at the game scale in the "
+"middle of the left margin. auto: 1 m if it fits, else 50 cm, else none"
+msgstr "Graver une barre verticale mesurant 1 m ou 50 cm à l'échelle du jeu au milieu de la marge gauche. auto : 1 m si elle tient, sinon 50 cm, sinon rien"
 
 #. possible choice for Scale_bar
 #: boxes/generators/miniature.py
@@ -17655,6 +17655,13 @@ msgstr "Personnages"
 #: boxes/scripts/pages/miniature_lines.py:83
 msgid "Pets"
 msgstr "Familiers"
+
+#~ msgid ""
+#~ "Engrave a bar measuring 1 m or 50 cm at the game scale next to the date. "
+#~ "auto: 1 m if it fits beside the date, else 50 cm, else none"
+#~ msgstr ""
+#~ "Graver à côté de la date une barre mesurant 1 m ou 50 cm à l'échelle du "
+#~ "jeu. auto : 1 m si elle tient à côté de la date, sinon 50 cm, sinon rien"
 
 #~ msgid "custom – uses the base height of the base settings"
 #~ msgstr "personnalisé – utilise la hauteur de socle des réglages du socle"

@@ -7,7 +7,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: boxes.py\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-08 22:05+0100\n"
+"POT-Creation-Date: 2026-12-08 22:19+0100\n"
 "PO-Revision-Date: 2026-08-10 12:00+0200\n"
 "Last-Translator: Daniel López López <d.lopez.bioinfo@gmail.com>\n"
 "Language-Team: Spanish\n"
@@ -8203,8 +8203,8 @@ msgstr ""
 #. help for parameter Scale_bar
 #: boxes/generators/miniature.py
 msgid ""
-"Engrave a bar measuring 1 m or 50 cm at the game scale next to the date. "
-"auto: 1 m if it fits beside the date, else 50 cm, else none"
+"Engrave a vertical bar measuring 1 m or 50 cm at the game scale in the "
+"middle of the left margin. auto: 1 m if it fits, else 50 cm, else none"
 msgstr ""
 
 #. possible choice for Scale_bar

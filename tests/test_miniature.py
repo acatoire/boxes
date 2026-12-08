@@ -332,22 +332,24 @@ def test_date_uses_the_caption_font_centered_at_the_bottom() -> None:
 def test_scale_bar_measures_a_meter_at_the_game_scale(scale: str) -> None:
     box = miniature.MiniatureWorkshop()
     box.parseArgs([f"--Scale={scale}", "--Scale_bar=1m"])
-    assert box.scale_bar(0.0, 0.0) == (pytest.approx(box.eye_height() / miniature.EYE_HEIGHT), "1 m")
+    assert box.scale_bar(0.0) == (pytest.approx(box.eye_height() / miniature.EYE_HEIGHT), "1 m")
     box.parseArgs([f"--Scale={scale}", "--Scale_bar=50cm"])
-    length, label = box.scale_bar(0.0, 0.0) or (0.0, "")
+    length, label = box.scale_bar(0.0) or (0.0, "")
     assert label == "50 cm" and length == pytest.approx(box.mm_per_meter() / 2)
 
 
-def test_auto_scale_bar_keeps_clear_of_the_date() -> None:
+def test_auto_scale_bar_fits_the_left_margin() -> None:
     box = miniature.MiniatureWorkshop()
     box.parseArgs(["--Scale=28mm", "--Scale_bar=auto"])
     meter = box.mm_per_meter()
-    assert box.scale_bar(0.0, 1000.0) == (pytest.approx(meter), "1 m")
+    assert box.scale_bar(1000.0) == (pytest.approx(meter), "1 m")
     # Room for 50 cm and its label, not for 1 m and its label.
-    assert box.scale_bar(0.0, meter / 2 + 12) == (pytest.approx(meter / 2), "50 cm")
-    assert box.scale_bar(0.0, 1.0) is None
+    room = box.scale_bar_extent(meter / 2, "50 cm")
+    assert room < box.scale_bar_extent(meter, "1 m")
+    assert box.scale_bar(room) == (pytest.approx(meter / 2), "50 cm")
+    assert box.scale_bar(1.0) is None
     box.parseArgs(["--Scale_bar=none"])
-    assert box.scale_bar(0.0, 1000.0) is None
+    assert box.scale_bar(1000.0) is None
 
 
 def test_scale_bar_is_engraved() -> None:
