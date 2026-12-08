@@ -7,7 +7,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: PACKAGE VERSION\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-07 23:40+0100\n"
+"POT-Creation-Date: 2026-12-08 22:05+0100\n"
 "PO-Revision-Date: 2019-10-27 22:58+0100\n"
 "Last-Translator: Georges Khaznadar <georgesk@debian.org>\n"
 "Language-Team: French\n"
@@ -8477,6 +8477,33 @@ msgid ""
 msgstr ""
 "Hauteur d’un humain debout, de la semelle aux yeux [mm], utilisée quand "
 "Scale vaut custom"
+
+#. parameter name
+#: boxes/generators/miniature.py
+msgid "Scale_bar"
+msgstr "barre d'échelle"
+
+#. help for parameter Scale_bar
+#: boxes/generators/miniature.py
+msgid ""
+"Engrave a bar measuring 1 m or 50 cm at the game scale next to the date. "
+"auto: 1 m if it fits beside the date, else 50 cm, else none"
+msgstr "Graver à côté de la date une barre mesurant 1 m ou 50 cm à l'échelle du jeu. auto : 1 m si elle tient à côté de la date, sinon 50 cm, sinon rien"
+
+#. possible choice for Scale_bar
+#: boxes/generators/miniature.py
+msgid "auto"
+msgstr "auto"
+
+#. possible choice for Scale_bar
+#: boxes/generators/miniature.py
+msgid "1m"
+msgstr "1m"
+
+#. possible choice for Scale_bar
+#: boxes/generators/miniature.py
+msgid "50cm"
+msgstr "50cm"
 
 #. parameter name
 #: boxes/generators/miniature.py

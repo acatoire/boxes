@@ -326,3 +326,30 @@ def test_date_uses_the_caption_font_centered_at_the_bottom() -> None:
     caption, date = texts["Caption"], texts[box.REPRODUCIBLE_DATE_STAMP]
     assert date[0] == caption[0] == "unifrakturCook"
     assert date[1] == pytest.approx(caption[1])  # both centered on the board
+
+
+@pytest.mark.parametrize("scale", ["28mm", "54mm"])
+def test_scale_bar_measures_a_meter_at_the_game_scale(scale: str) -> None:
+    box = miniature.MiniatureWorkshop()
+    box.parseArgs([f"--Scale={scale}", "--Scale_bar=1m"])
+    assert box.scale_bar(0.0, 0.0) == (pytest.approx(box.eye_height() / miniature.EYE_HEIGHT), "1 m")
+    box.parseArgs([f"--Scale={scale}", "--Scale_bar=50cm"])
+    length, label = box.scale_bar(0.0, 0.0) or (0.0, "")
+    assert label == "50 cm" and length == pytest.approx(box.mm_per_meter() / 2)
+
+
+def test_auto_scale_bar_keeps_clear_of_the_date() -> None:
+    box = miniature.MiniatureWorkshop()
+    box.parseArgs(["--Scale=28mm", "--Scale_bar=auto"])
+    meter = box.mm_per_meter()
+    assert box.scale_bar(0.0, 1000.0) == (pytest.approx(meter), "1 m")
+    # Room for 50 cm and its label, not for 1 m and its label.
+    assert box.scale_bar(0.0, meter / 2 + 12) == (pytest.approx(meter / 2), "50 cm")
+    assert box.scale_bar(0.0, 1.0) is None
+    box.parseArgs(["--Scale_bar=none"])
+    assert box.scale_bar(0.0, 1000.0) is None
+
+
+def test_scale_bar_is_engraved() -> None:
+    _, svg = render("--Scale_bar=1m", "--Font_font_as_path=0")
+    assert ">1 m<" in svg
