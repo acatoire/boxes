@@ -3,7 +3,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: boxes.py\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-07 23:40+0100\n"
+"POT-Creation-Date: 2026-12-08 22:19+0100\n"
 "PO-Revision-Date: 2019-01-01 00:00+0000\n"
 "Last-Translator: 裘炯涛 <qiujiongtao@163.com>\n"
 "Language-Team: qiujiongtao@163.com\n"
@@ -7905,6 +7905,33 @@ msgstr ""
 msgid ""
 "Height of a standing human from the sole to the eyes [mm], used when Scale "
 "is custom"
+msgstr ""
+
+#. parameter name
+#: boxes/generators/miniature.py
+msgid "Scale_bar"
+msgstr ""
+
+#. help for parameter Scale_bar
+#: boxes/generators/miniature.py
+msgid ""
+"Engrave a vertical bar measuring 1 m or 50 cm at the game scale in the "
+"middle of the left margin. auto: 1 m if it fits, else 50 cm, else none"
+msgstr ""
+
+#. possible choice for Scale_bar
+#: boxes/generators/miniature.py
+msgid "auto"
+msgstr ""
+
+#. possible choice for Scale_bar
+#: boxes/generators/miniature.py
+msgid "1m"
+msgstr ""
+
+#. possible choice for Scale_bar
+#: boxes/generators/miniature.py
+msgid "50cm"
 msgstr ""
 
 #. parameter name

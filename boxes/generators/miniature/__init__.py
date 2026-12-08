@@ -75,6 +75,9 @@ BASE_SIZE_LABELS: dict[str, str] = {
 # from the sole to the eyes [mm]. Reference human: 1.75 m tall, eyes at 1.63 m.
 EYE_HEIGHT = 1.63
 CUSTOM_SCALE = CUSTOM_CHOICE
+# Scale bar engraved next to the date: choice -> real length [m] and label.
+SCALE_BARS: dict[str, tuple[float, str]] = {"1m": (1.0, "1 m"), "50cm": (0.5, "50 cm")}
+SCALE_BAR_CHOICES = ["auto", *SCALE_BARS, "none"]
 # name -> (height to the eyes [mm], entry shown in the scale drop-down)
 SCALES: dict[str, tuple[float, str]] = {
     "15mm": (15.0, N_("15 mm – historical wargames (human 16 mm tall)")),
@@ -266,6 +269,7 @@ class MiniatureWorkshop(Boxes):
     Scale: str
     Scale_custom: float
     Show_technical_lines: bool
+    Scale_bar: str
     Board_corner_radius: float
     Auto_label: bool
     # Set by FontSettings (the caption font, also used for the date).
@@ -319,6 +323,11 @@ class MiniatureWorkshop(Boxes):
                 "--Scale_custom", action="store", type=FloatStepper(1.0), default=28.0,
                 help="Height of a standing human from the sole to the eyes [mm], "
                      "used when Scale is custom")
+            self.argparser.add_argument(
+                "--Scale_bar", action="store", type=str, default="auto",
+                choices=SCALE_BAR_CHOICES,
+                help="Engrave a vertical bar measuring 1 m or 50 cm at the game scale in the middle "
+                     "of the left margin. auto: 1 m if it fits, else 50 cm, else none")
             self.argparser.add_argument(
                 "--Show_technical_lines", action="store", type=boolarg, default=False,
                 help="Also draw the ground and scale lines of the artwork (orange, never sent to the laser)")
@@ -505,6 +514,50 @@ class MiniatureWorkshop(Boxes):
     # Date stamp: height of its text, and distance above the bottom of the outer cut border [mm].
     DATE_SIZE = 3.0
     DATE_INSET = 1.0
+    # Scale bar: height of its end ticks as a share of DATE_SIZE, and space
+    # before its label [mm]. Its text is DATE_SIZE high, DATE_INSET from the border.
+    SCALE_BAR_TICK = 0.65
+    SCALE_BAR_LABEL_GAP = 1.0
+
+    def _text_width(self, text: str, size: float) -> float:
+        """Estimated width of *text* at font *size*, as Context.text_extents does."""
+        return 0.6 * size * len(text)
+
+    def scale_bar_extent(self, length: float, label: str) -> float:
+        """Length of a scale bar and its label, end to end [mm]."""
+        return length + self.SCALE_BAR_LABEL_GAP + self._text_width(label, self.DATE_SIZE)
+
+    def scale_bar(self, available: float) -> tuple[float, str] | None:
+        """``(length [mm], label)`` of the scale bar to draw, or None.
+
+        In auto mode, the longest bar that fits with its label in
+        *available* millimeters is kept.
+        """
+        if self.Scale_bar == "none":
+            return None
+        choices = list(SCALE_BARS) if self.Scale_bar == "auto" else [self.Scale_bar]
+        for name in choices:
+            meters, label = SCALE_BARS[name]
+            length = meters * self.mm_per_meter()
+            if self.Scale_bar != "auto" or self.scale_bar_extent(length, label) <= available:
+                return length, label
+        return None
+
+    def draw_scale_bar(self, x: float, y: float, length: float, label: str) -> None:
+        """Bar with an end tick on each side, its bottom at *y*, label on its right.
+
+        Drawn horizontally in the current coordinate system: rotate it first
+        for a vertical bar.
+        """
+        tick = self.SCALE_BAR_TICK * self.DATE_SIZE
+        with self.saved_context():
+            self.set_source_color(Color.ETCHING)
+            self.moveTo(x, y + tick, -90)
+            self.polyline(tick, 90, length, 90, tick)
+            # Stroke while the etching color is still set.
+            cast(Context, self.ctx).stroke()
+        self.text(label, x + length + self.SCALE_BAR_LABEL_GAP, y, align="bottom left",
+                  fontsize=self.DATE_SIZE, color=Color.ETCHING)
 
     def render(self) -> None:
         character = self._load(CHARACTER_DIR, self.Character_resource)
@@ -641,3 +694,16 @@ class MiniatureWorkshop(Boxes):
             fontsize=self.DATE_SIZE,
             color=Color.ETCHING,
         )
+        # Vertical scale bar in the left margin, centered on the board's
+        # height, read from bottom to top. Its ticks and label point to the
+        # border and stay DATE_INSET away from it, like the date. Rotated a
+        # quarter turn, the bar's "up" points to the left.
+        board_height = (top_y - min_y) + 2 * margin
+        bar = self.scale_bar(board_height - 2 * radius)
+        if bar is not None:
+            length, label = bar
+            x = min_x - margin + self.DATE_INSET + self.SCALE_BAR_TICK * self.DATE_SIZE
+            y = (min_y + top_y - self.scale_bar_extent(length, label)) / 2
+            with self.saved_context():
+                self.moveTo(x, y, 90)
+                self.draw_scale_bar(0.0, 0.0, length, label)
