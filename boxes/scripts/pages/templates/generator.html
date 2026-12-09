@@ -42,7 +42,7 @@
 <div class="touch-args-body">
   <div class="gen-doc-row">
 {% if breadcrumb %}
-    <div class="gen-category-breadcrumb"><a class="gen-bc-cat" href="TouchHub{{ langparam }}" onclick="thNavToGroup({{ breadcrumb.group_id }});return false;">{{ _(breadcrumb.title) }}</a><span class="gen-bc-sep"> › </span><span class="gen-bc-name">{{ name }}</span></div>
+    <div class="gen-category-breadcrumb"><a class="gen-bc-cat" href="TouchHub{{ langparam }}" onclick="thNavToGroup({{ breadcrumb.group_id }});return false;">{{ _(breadcrumb.title) }}</a><span class="gen-bc-sep"> › </span><a class="gen-bc-name" href="{{ name }}{{ langparam }}">{{ name }}</a></div>
 {% endif %}
     <p class="touch-gen-doc">{{ _(doc) if doc else "" }}</p>
   </div>
