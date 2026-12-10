@@ -395,3 +395,19 @@ def test_auto_scale_bar_fits_the_left_margin() -> None:
 def test_scale_bar_is_engraved() -> None:
     _, svg = render("--Scale_bar=1m", "--Font_font_as_path=0")
     assert ">1 m<" in svg
+
+
+def test_galleries_are_built_per_artist(tmp_path: Path) -> None:
+    """The build renders the patchworks the web page shows on its artist step."""
+    from boxes.generators.miniature import galleries
+
+    (tmp_path / galleries.GALLERY_FOLDER).mkdir()
+    stale = tmp_path / galleries.GALLERY_FOLDER / "gone-0.svg"
+    stale.write_text("<svg/>")
+    state = random.getstate()
+    written = galleries.build_galleries(tmp_path, count=1)
+    assert random.getstate() == state  # the seeds of the build stay in the build
+    assert [p.name for p in written] == ["lofi-layers-0.svg", "test-0.svg"] and not stale.exists()
+    assert galleries.built_galleries(tmp_path) == {"lofi-layers": ["lofi-layers-0.svg"], "test": ["test-0.svg"]}
+    assert written[1].read_bytes() == galleries.render_gallery("test", "test-0")  # same seed, same file
+    assert written[1].read_bytes().startswith(b"<?xml")

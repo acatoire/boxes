@@ -632,8 +632,12 @@ function refreshPreview() {
     const formData = new FormData(form);
     formData.set("format", "svg");
 
-    let url = form.action + "?" + new URLSearchParams(formData).toString() + "&render=4";
-    url = appendColorParams(url);
+    // A page may show a file rendered at build time instead (generator.js: artist step).
+    let url = typeof prebuiltPreviewUrl === 'function' ? prebuiltPreviewUrl() : '';
+    if (!url) {
+        url = form.action + "?" + new URLSearchParams(formData).toString() + "&render=4";
+        url = appendColorParams(url);
+    }
 
     const preview = document.getElementById("preview_img");
     preview.src = url;

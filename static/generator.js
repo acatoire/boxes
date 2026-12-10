@@ -28,6 +28,7 @@ function initTouchArgs(numHide) {
             else _hidePreviewLoading();
         });
         img.addEventListener('error', _hidePreviewLoading);
+        img.addEventListener('error', _onPreviewError);
         img.addEventListener('load',  _syncSlideMeIcon);
         img.addEventListener('load',  _updateAutoLabel);
     }
@@ -449,6 +450,40 @@ function _setArtistStep(chosen, refresh = true) {
     });
     gallery.checked = !chosen;
     if (refresh && typeof refreshPreview === 'function') refreshPreview();
+}
+
+/* Patchworks rendered at build time, {artist: [url, ...]} (form data-artist-galleries):
+   rendering one on the server takes seconds. */
+let _artistGalleries = null;
+const _artistGalleryPick = {};
+
+/** Url of a pre-rendered patchwork to show as the preview, '' for a live render.
+ *  Only on the artist step and with the default colors: the files are drawn with them. */
+function prebuiltPreviewUrl() {
+    const form = document.getElementById('arguments');
+    const artist = document.getElementById('Artist');
+    if (!form || !artist || !form.classList.contains('artist-step')) return '';
+    if (_artistGalleries === null) {
+        try { _artistGalleries = JSON.parse(form.dataset.artistGalleries || '{}'); } catch (_) { _artistGalleries = {}; }
+    }
+    const urls = _artistGalleries[artist.value] || [];
+    if (!urls.length || Object.keys(loadColorSettings()).length) return '';
+    // One patchwork per artist and page view: a refresh must not swap the picture.
+    if (!(artist.value in _artistGalleryPick)) {
+        const url = urls[Math.floor(Math.random() * urls.length)];
+        _artistGalleryPick[artist.value] = new URL(url, location.href).href;  // absolute, as img.src
+    }
+    return _artistGalleryPick[artist.value];
+}
+
+/** A pre-rendered patchwork that does not load: render it live from now on. */
+function _onPreviewError() {
+    const img = document.getElementById('preview_img');
+    const failed = Object.values(_artistGalleryPick).includes(img.src);
+    if (!failed) return;
+    _artistGalleries = {};
+    for (const key of Object.keys(_artistGalleryPick)) delete _artistGalleryPick[key];
+    refreshPreview();
 }
 
 /** The profile of the chosen artist, in the help modal. */

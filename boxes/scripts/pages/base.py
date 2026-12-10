@@ -50,6 +50,7 @@ class PageBase:
 
     # Attributes set by BServer.__init__
     static_url: str
+    staticdir: str
     groups: list
     groups_by_name: dict
     _cache: dict
