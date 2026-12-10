@@ -458,7 +458,8 @@ let _artistGalleries = null;
 const _artistGalleryPick = {};
 
 /** Url of a pre-rendered patchwork to show as the preview, '' for a live render.
- *  Only on the artist step and with the default colors: the files are drawn with them. */
+ *  Only on the artist step. The files are drawn with the default colors: with
+ *  colors of their own, the visitor gets a recolored copy. */
 function prebuiltPreviewUrl() {
     const form = document.getElementById('arguments');
     const artist = document.getElementById('Artist');
@@ -467,13 +468,43 @@ function prebuiltPreviewUrl() {
         try { _artistGalleries = JSON.parse(form.dataset.artistGalleries || '{}'); } catch (_) { _artistGalleries = {}; }
     }
     const urls = _artistGalleries[artist.value] || [];
-    if (!urls.length || Object.keys(loadColorSettings()).length) return '';
+    if (!urls.length) return '';
     // One patchwork per artist and page view: a refresh must not swap the picture.
     if (!(artist.value in _artistGalleryPick)) {
         const url = urls[Math.floor(Math.random() * urls.length)];
         _artistGalleryPick[artist.value] = new URL(url, location.href).href;  // absolute, as img.src
     }
-    return _artistGalleryPick[artist.value];
+    return _recoloredGallery(_artistGalleryPick[artist.value], loadColorSettings());
+}
+
+const _artistGalleryRecolored = {};  // "<url> <colors>" -> blob url, '' while it is made
+
+/** *url* in the visitor's colors ({ROLE: '#rrggbb'}): a copy made in the browser,
+ *  as asking the server for these colors means a full render. Returns *url*
+ *  itself until the copy is ready, then refreshes the preview. */
+function _recoloredGallery(url, overrides) {
+    const swaps = {};
+    for (const [role, hex] of Object.entries(overrides)) {
+        const from = typeof DEFAULT_ROLE_COLORS !== 'undefined' ? DEFAULT_ROLE_COLORS[role] : null;
+        if (from && /^#[0-9a-f]{6}$/i.test(hex)) swaps[_hexToRgbString(from)] = _hexToRgbString(hex);
+    }
+    if (!Object.keys(swaps).length) return url;
+    const key = url + ' ' + JSON.stringify(swaps);
+    if (key in _artistGalleryRecolored) return _artistGalleryRecolored[key] || url;
+    _artistGalleryRecolored[key] = '';
+    fetch(url)
+        .then(resp => {
+            if (!resp.ok) throw new Error('gallery failed');
+            return resp.text();
+        })
+        .then(text => {
+            // One pass, so two roles that swap their colors do not undo each other.
+            const recolored = text.replace(/rgb\(\d+,\d+,\d+\)/g, color => swaps[color] || color);
+            _artistGalleryRecolored[key] = URL.createObjectURL(new Blob([recolored], {type: 'image/svg+xml'}));
+            refreshPreview();
+        })
+        .catch(() => {});  // the default colors stay on screen
+    return url;
 }
 
 /** A pre-rendered patchwork that does not load: render it live from now on. */
