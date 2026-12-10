@@ -373,10 +373,10 @@ function _artistOf(value) {
     return slash > 0 ? value.slice(0, slash) : '';
 }
 
-function _artistButton(label, onClick) {
+function _artistButton(label, onClick, cls) {
     const btn = document.createElement('button');
     btn.type = 'button';
-    btn.className = 'stepper-btn artist-btn';
+    btn.className = 'stepper-btn artist-btn ' + cls;
     btn.textContent = label;
     btn.addEventListener('click', onClick);
     return btn;
@@ -396,14 +396,29 @@ function _initArtistPicker() {
         artist.value = fromCharacter;
     }
 
+    // Artist step: a title above the drop-down, an icon button beside it to
+    // choose the artist, the profile below. Whole form: the row's own label
+    // and a button to come back to the artist step.
+    const cell = artist.closest('td');
+    const heading = document.createElement('label');
+    heading.className = 'artist-heading';
+    heading.htmlFor = 'Artist';
+    heading.textContent = bxT('Choose the artist');
+    const choose = _artistButton('✓', () => _setArtistStep(true), 'artist-choose');
+    choose.title = bxT('Choose this artist');
+    choose.setAttribute('aria-label', choose.title);
+    const pick = document.createElement('div');
+    pick.className = 'artist-pick';
+    cell.insertBefore(pick, artist);
+    pick.append(artist, choose);
+    cell.insertBefore(heading, pick);
     const actions = document.createElement('div');
     actions.className = 'artist-actions';
     actions.append(
-        _artistButton(bxT('Artist profile'), _openArtistProfile),
-        _artistButton(bxT('Choose this artist'), () => _setArtistStep(true)),
-        _artistButton(bxT('Change artist'), () => _setArtistStep(false)),
+        _artistButton(bxT('Artist profile'), _openArtistProfile, 'artist-profile'),
+        _artistButton(bxT('Change artist'), () => _setArtistStep(false), 'artist-change'),
     );
-    artist.closest('td').appendChild(actions);
+    cell.appendChild(actions);
     artist.addEventListener('change', () => _filterArtistDrawings(true));
     _filterArtistDrawings(false);
 

@@ -567,7 +567,15 @@ body.touch-args form > p:last-of-type { display: none; }
 #arguments .artist-step-hidden,
 #arguments .artist-hidden-always { display: none !important; }
 .artist-actions { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 8px; }
-#arguments.artist-step .artist-btn:nth-child(3),
-#arguments:not(.artist-step) .artist-btn:nth-child(2) { display: none; }
+.artist-pick { display: flex; align-items: center; gap: 8px; }
+.artist-heading { display: block; font-weight: bold; margin-bottom: 6px; }
+.artist-choose { font-weight: bold; }
+/* Whole form: the label faces the drop-down, not the middle of the cell. */
+#Artist_id { vertical-align: top; padding-top: 10px; }
+/* Artist step: no row label, title and choose button instead; whole form: the reverse. */
+#arguments.artist-step #Artist_id,
+#arguments.artist-step .artist-change,
+#arguments:not(.artist-step) .artist-heading,
+#arguments:not(.artist-step) .artist-choose { display: none; }
 .artist-name { font-weight: bold; font-size: 1.2em; margin-top: 0; }
 .artist-license { font-style: italic; }

@@ -15858,14 +15858,18 @@ msgid "Artist profile"
 msgstr "Künstlerprofil"
 
 #: boxes/scripts/pages/js_strings.py:49
+msgid "Choose the artist"
+msgstr "Künstler auswählen"
+
+#: boxes/scripts/pages/js_strings.py:50
 msgid "Choose this artist"
 msgstr "Diesen Künstler wählen"
 
-#: boxes/scripts/pages/js_strings.py:50
+#: boxes/scripts/pages/js_strings.py:51
 msgid "Change artist"
 msgstr "Künstler wechseln"
 
-#: boxes/scripts/pages/js_strings.py:51
+#: boxes/scripts/pages/js_strings.py:52
 #, python-brace-format
 msgid "License: {license}"
 msgstr "Lizenz: {license}"
