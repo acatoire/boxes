@@ -4,6 +4,7 @@ from __future__ import annotations
 import html
 import json
 import re
+from pathlib import Path
 from typing import Any
 
 import pytest
@@ -216,3 +217,18 @@ def test_preview_render_can_be_reused_by_the_browser(server: BServer) -> None:
     _, download, _ = _get(server, "/ABox", "render=2")
     assert preview.get("Cache-Control") == "private, max-age=60"
     assert "Cache-Control" not in download
+
+
+def test_artist_step_uses_the_galleries_of_the_build(tmp_path: Path) -> None:
+    """With pre-rendered patchworks in the static folder, the page names them; without, it renders live."""
+    assert "data-artist-galleries" not in _get(BServer(static_path=str(tmp_path)), "/MiniatureWorkshop")[2].decode()
+    (tmp_path / "artist-galleries").mkdir()
+    for name in ("lofi-layers-0.svg", "lofi-layers-1.svg", "notes.txt"):
+        (tmp_path / "artist-galleries" / name).write_text("<svg/>")
+    server = BServer(static_path=str(tmp_path))
+    form = re.search(r'<form id="arguments"[^>]*data-artist-galleries="([^"]*)"',
+                     _get(server, "/MiniatureWorkshop")[2].decode())
+    assert form is not None
+    assert json.loads(html.unescape(form.group(1))) == {
+        "lofi-layers": ["static/artist-galleries/lofi-layers-0.svg", "static/artist-galleries/lofi-layers-1.svg"]}
+    assert "data-artist-galleries" not in _get(server, "/ABox")[2].decode()

@@ -7,6 +7,8 @@ RUN /app/env/bin/pip install gunicorn
 
 COPY . /app
 RUN /app/env/bin/pip install .
+# Artist patchworks of the Miniature Workshop: too slow to render on each visit.
+RUN /app/env/bin/python scripts/gen_artist_galleries.py
 
 # ---
 

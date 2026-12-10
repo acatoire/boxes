@@ -17,6 +17,7 @@ from markupsafe import Markup
 
 from boxes.Color import Color
 from boxes.generators import ui_groups_by_name, ui_groups
+from boxes.generators.miniature.galleries import GALLERY_FOLDER, built_galleries
 from boxes.scripts.pages.header import TouchHeaderMixin
 
 
@@ -152,6 +153,17 @@ class GeneratorUIMixin(TouchHeaderMixin):
         group_id = next((i for i, g in enumerate(ui_groups) if g.name == ui_group_name), 0)
         return {"group_id": group_id, "title": title}
 
+    def _artist_galleries(self, box: Any) -> str:
+        """JSON ``{artist: [url, ...]}`` of the patchworks rendered at build time ("" without any).
+
+        Only for a generator with an artist step; see ``boxes/generators/miniature/galleries.py``.
+        """
+        if not any(a.dest == "Artist_gallery" for a in box.argparser._actions):
+            return ""
+        galleries = {slug: [f"{self.static_url}/{GALLERY_FOLDER}/{name}" for name in names]
+                     for slug, names in built_galleries(Path(self.staticdir)).items()}
+        return json.dumps(galleries, sort_keys=True) if galleries else ""
+
     def genTouchArgs(
         self,
         name: str,
@@ -196,6 +208,7 @@ class GeneratorUIMixin(TouchHeaderMixin):
             action=action,
             sections=self._form_sections(box, defaults, _),
             presets=self._presets(box),
+            artist_galleries=self._artist_galleries(box),
             # Default role colors for the preview's "show fill" toggle; the color
             # settings saved in localStorage take precedence.
             default_role_colors={role: Color.to_hex(getattr(Color, role)) for role in Color.ROLE_LABELS},

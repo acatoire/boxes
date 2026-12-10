@@ -32,6 +32,7 @@ its reference SVG and photos, and many new generators (games, miniatures, labels
 python -m pytest -q                         # full suite (fast, ~10 s)
 python -m mypy boxes/                       # type check (config in pyproject.toml)
 python scripts/regen_svg.py MyGenerator     # regenerate one reference SVG (--all, --examples)
+python scripts/gen_artist_galleries.py      # pre-render the artist patchworks (build step of the Dockerfile)
 pre-commit run --all-files                  # everything CI runs (precommit.yml, Python 3.12)
 python -m boxes.scripts.boxesserver         # local web server on http://localhost:8000
 docker-compose up                           # gunicorn with reload on http://localhost:4455

@@ -2,7 +2,8 @@
   /<Generator> – description and configuration form of one generator, live preview.
   Variables: name, doc, description_html (Markup), image_url, no_img_msg,
              breadcrumb ({group_id, title} or None), action, sections, presets,
-             default_role_colors, tabs (Markup, header center).
+             default_role_colors, tabs (Markup, header center),
+             artist_galleries (JSON {artist: [url]} of the pre-rendered patchworks, or "").
   sections: list of {super ({id, title} or None),
                      groups: [{id, title, nested, collapsed, rows}]}.
   rows: {name, label, help_html (Markup or ""), input} where input.kind is
@@ -80,7 +81,7 @@
 </div>
     <div class="config-layout">
       <div class="config-form">
-        <form id="arguments" action="{{ action }}" method="GET" rel="nofollow">
+        <form id="arguments" action="{{ action }}" method="GET" rel="nofollow"{% if artist_galleries %} data-artist-galleries="{{ artist_galleries }}"{% endif %}>
 {% for section in sections %}
 {% if section.super %}
 <h3 id="h-{{ section.super.id }}" data-id="{{ section.super.id }}" role="button" aria-expanded="true" tabindex="0" class="toggle open settings-supergroup-title">{{ _(section.super.title) }}</h3>
