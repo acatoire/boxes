@@ -568,8 +568,8 @@ body.touch-args form > p:last-of-type { display: none; }
 #arguments .artist-hidden-always { display: none !important; }
 .artist-actions { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 8px; }
 .artist-pick { display: flex; align-items: center; gap: 8px; }
-/* Same width whatever the artist's name, wide enough for long ones. */
-body.touch-args table .artist-pick > select { field-sizing: fixed; flex: 0 1 auto; width: 20em; max-width: calc(100vw - 140px); min-width: 0; }
+/* Same width whatever the artist's name; with the choose button it fits the 420px form column. */
+body.touch-args table .artist-pick > select { field-sizing: fixed; flex: 0 1 auto; width: 16em; max-width: calc(100vw - 140px); min-width: 0; }
 .artist-heading { display: block; font-weight: bold; margin-bottom: 6px; }
 .artist-choose { font-weight: bold; }
 /* Whole form: the label faces the drop-down, not the middle of the cell. */
@@ -579,7 +579,9 @@ body.touch-args table .artist-pick > select { field-sizing: fixed; flex: 0 1 aut
 #arguments.artist-step .artist-change,
 #arguments:not(.artist-step) .artist-heading,
 #arguments:not(.artist-step) .artist-choose { display: none; }
-.artist-info { margin-top: 8px; width: 20em; max-width: calc(100vw - 90px); white-space: normal; }
+.artist-info { margin-top: 8px; width: 19em; max-width: calc(100vw - 90px); white-space: normal; }
+/* Whole form: the row label takes room, the profile keeps to the width of the drop-down. */
+#arguments:not(.artist-step) .artist-info { width: 16em; }
 .artist-info p { display: block; margin: 4px 0; }
 .artist-info ul { margin: 4px 0; padding-left: 1.2em; }
 .artist-license { font-style: italic; }
