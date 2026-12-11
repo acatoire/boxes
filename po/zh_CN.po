@@ -8021,8 +8021,8 @@ msgstr ""
 
 #. possible choice for Artist
 #: boxes/generators/miniature.py
-msgid "Test"
-msgstr ""
+msgid "Example artist"
+msgstr "示例艺术家"
 
 #. bio of test (Artist)
 #: boxes/generators/miniature.py
@@ -16546,14 +16546,18 @@ msgid "Artist profile"
 msgstr "艺术家简介"
 
 #: boxes/scripts/pages/js_strings.py:49
+msgid "Choose the artist"
+msgstr "选择艺术家"
+
+#: boxes/scripts/pages/js_strings.py:50
 msgid "Choose this artist"
 msgstr "选择此艺术家"
 
-#: boxes/scripts/pages/js_strings.py:50
+#: boxes/scripts/pages/js_strings.py:51
 msgid "Change artist"
 msgstr "更换艺术家"
 
-#: boxes/scripts/pages/js_strings.py:51
+#: boxes/scripts/pages/js_strings.py:52
 #, python-brace-format
 msgid "License: {license}"
 msgstr "许可：{license}"

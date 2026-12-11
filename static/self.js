@@ -513,7 +513,7 @@ function initArgsPage(num_hide = null) {
     initPage(num_hide);
     initColorInjection();
     initDescriptionImages();
-    const i = document.querySelectorAll("td > input, td > select, td > textarea, td .stepper-input");
+    const i = document.querySelectorAll("td > input, td > select, td > textarea, td .stepper-input, td .artist-pick > select");
     for (let el of i) {
         // Look refreshPreview up at call time: generator.js replaces it with a
         // wrapper that shows the loading state and can mute bulk updates.

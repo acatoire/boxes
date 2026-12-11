@@ -7579,7 +7579,7 @@ msgstr ""
 
 #. possible choice for Artist
 #: boxes/generators/miniature.py
-msgid "Test"
+msgid "Example artist"
 msgstr ""
 
 #. bio of test (Artist)
@@ -15701,14 +15701,18 @@ msgid "Artist profile"
 msgstr ""
 
 #: boxes/scripts/pages/js_strings.py:49
-msgid "Choose this artist"
+msgid "Choose the artist"
 msgstr ""
 
 #: boxes/scripts/pages/js_strings.py:50
-msgid "Change artist"
+msgid "Choose this artist"
 msgstr ""
 
 #: boxes/scripts/pages/js_strings.py:51
+msgid "Change artist"
+msgstr ""
+
+#: boxes/scripts/pages/js_strings.py:52
 #, python-brace-format
 msgid "License: {license}"
 msgstr ""

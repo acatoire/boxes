@@ -373,10 +373,10 @@ function _artistOf(value) {
     return slash > 0 ? value.slice(0, slash) : '';
 }
 
-function _artistButton(label, onClick) {
+function _artistButton(label, onClick, cls) {
     const btn = document.createElement('button');
     btn.type = 'button';
-    btn.className = 'stepper-btn artist-btn';
+    btn.className = 'stepper-btn artist-btn ' + cls;
     btn.textContent = label;
     btn.addEventListener('click', onClick);
     return btn;
@@ -396,16 +396,35 @@ function _initArtistPicker() {
         artist.value = fromCharacter;
     }
 
+    // Artist step: a title above the drop-down, an icon button beside it to
+    // choose the artist, the artist's profile below. Whole form: the row's own
+    // label and a button to come back to the artist step.
+    const cell = artist.closest('td');
+    const heading = document.createElement('label');
+    heading.className = 'artist-heading';
+    heading.htmlFor = 'Artist';
+    heading.textContent = bxT('Choose the artist');
+    const choose = _artistButton('✓', () => _setArtistStep(true), 'artist-choose');
+    choose.title = bxT('Choose this artist');
+    choose.setAttribute('aria-label', choose.title);
+    const pick = document.createElement('div');
+    pick.className = 'artist-pick';
+    cell.insertBefore(pick, artist);
+    pick.append(artist, choose);
+    cell.insertBefore(heading, pick);
+    const info = document.createElement('div');
+    info.className = 'artist-info';
+    cell.appendChild(info);
     const actions = document.createElement('div');
     actions.className = 'artist-actions';
-    actions.append(
-        _artistButton(bxT('Artist profile'), _openArtistProfile),
-        _artistButton(bxT('Choose this artist'), () => _setArtistStep(true)),
-        _artistButton(bxT('Change artist'), () => _setArtistStep(false)),
-    );
-    artist.closest('td').appendChild(actions);
-    artist.addEventListener('change', () => _filterArtistDrawings(true));
+    actions.append(_artistButton(bxT('Change artist'), () => _setArtistStep(false), 'artist-change'));
+    cell.appendChild(actions);
+    artist.addEventListener('change', () => {
+        _filterArtistDrawings(true);
+        _showArtistInfo();
+    });
     _filterArtistDrawings(false);
+    _showArtistInfo();
 
     // Start on the artist step unless the link already picks a drawing.
     const picked = new URLSearchParams(location.search).has('Character_resource');
@@ -458,7 +477,8 @@ let _artistGalleries = null;
 const _artistGalleryPick = {};
 
 /** Url of a pre-rendered patchwork to show as the preview, '' for a live render.
- *  Only on the artist step and with the default colors: the files are drawn with them. */
+ *  Only on the artist step. The files are drawn with the default colors: with
+ *  colors of their own, the visitor gets a recolored copy. */
 function prebuiltPreviewUrl() {
     const form = document.getElementById('arguments');
     const artist = document.getElementById('Artist');
@@ -467,13 +487,43 @@ function prebuiltPreviewUrl() {
         try { _artistGalleries = JSON.parse(form.dataset.artistGalleries || '{}'); } catch (_) { _artistGalleries = {}; }
     }
     const urls = _artistGalleries[artist.value] || [];
-    if (!urls.length || Object.keys(loadColorSettings()).length) return '';
+    if (!urls.length) return '';
     // One patchwork per artist and page view: a refresh must not swap the picture.
     if (!(artist.value in _artistGalleryPick)) {
         const url = urls[Math.floor(Math.random() * urls.length)];
         _artistGalleryPick[artist.value] = new URL(url, location.href).href;  // absolute, as img.src
     }
-    return _artistGalleryPick[artist.value];
+    return _recoloredGallery(_artistGalleryPick[artist.value], loadColorSettings());
+}
+
+const _artistGalleryRecolored = {};  // "<url> <colors>" -> blob url, '' while it is made
+
+/** *url* in the visitor's colors ({ROLE: '#rrggbb'}): a copy made in the browser,
+ *  as asking the server for these colors means a full render. Returns *url*
+ *  itself until the copy is ready, then refreshes the preview. */
+function _recoloredGallery(url, overrides) {
+    const swaps = {};
+    for (const [role, hex] of Object.entries(overrides)) {
+        const from = typeof DEFAULT_ROLE_COLORS !== 'undefined' ? DEFAULT_ROLE_COLORS[role] : null;
+        if (from && /^#[0-9a-f]{6}$/i.test(hex)) swaps[_hexToRgbString(from)] = _hexToRgbString(hex);
+    }
+    if (!Object.keys(swaps).length) return url;
+    const key = url + ' ' + JSON.stringify(swaps);
+    if (key in _artistGalleryRecolored) return _artistGalleryRecolored[key] || url;
+    _artistGalleryRecolored[key] = '';
+    fetch(url)
+        .then(resp => {
+            if (!resp.ok) throw new Error('gallery failed');
+            return resp.text();
+        })
+        .then(text => {
+            // One pass, so two roles that swap their colors do not undo each other.
+            const recolored = text.replace(/rgb\(\d+,\d+,\d+\)/g, color => swaps[color] || color);
+            _artistGalleryRecolored[key] = URL.createObjectURL(new Blob([recolored], {type: 'image/svg+xml'}));
+            refreshPreview();
+        })
+        .catch(() => {});  // the default colors stay on screen
+    return url;
 }
 
 /** A pre-rendered patchwork that does not load: render it live from now on. */
@@ -486,18 +536,32 @@ function _onPreviewError() {
     refreshPreview();
 }
 
-/** The profile of the chosen artist, in the help modal. */
-function _openArtistProfile() {
+/* Logos of the sites an artist links to (static/artist-links/), by host. */
+const ARTIST_LINK_LOGOS = {
+    'makerworld.com': 'makerworld.png',
+    'patreon.com': 'patreon.svg',
+    'buymeacoffee.com': 'buymeacoffee.svg',
+};
+
+/** Url of the logo for *url*'s site, '' when there is none. */
+function _artistLinkLogo(url) {
+    let host = '';
+    try { host = new URL(url).hostname.replace(/^www\./, ''); } catch (_) { return ''; }
+    const file = ARTIST_LINK_LOGOS[host];
+    const script = document.querySelector('script[src$="/generator.js"]');
+    if (!file || !script) return '';
+    return new URL('artist-links/' + file, script.src).href;
+}
+
+/** The profile of the chosen artist, under the drop-down. */
+function _showArtistInfo() {
+    const box = document.querySelector('.artist-info');
     const option = document.getElementById('Artist').selectedOptions[0];
+    if (!box) return;
+    box.replaceChildren();
     if (!option) return;
     let info = {};
     try { info = JSON.parse(option.dataset.info || '{}'); } catch (_) { /* no profile */ }
-    const box = document.getElementById('help-modal-content');
-    box.replaceChildren();
-    const title = document.createElement('p');
-    title.className = 'artist-name';
-    title.textContent = info.name || option.textContent;
-    box.appendChild(title);
     if (info.bio) {
         const bio = document.createElement('p');
         bio.textContent = info.bio;
@@ -512,17 +576,26 @@ function _openArtistProfile() {
     const links = Object.entries(info.links || {}).filter(([, url]) => /^https?:\/\//.test(url));
     if (links.length) {
         const list = document.createElement('ul');
+        list.className = 'artist-links';
         for (const [label, url] of links) {
             const a = document.createElement('a');
             a.href = url;
             a.target = '_blank';
             a.rel = 'noopener';
-            a.textContent = label;
+            a.title = label;
+            const logo = _artistLinkLogo(url);
+            if (logo) {
+                const img = document.createElement('img');
+                img.src = logo;
+                img.alt = label;
+                a.appendChild(img);
+            } else {
+                a.textContent = label;
+            }
             const item = document.createElement('li');
             item.appendChild(a);
             list.appendChild(item);
         }
         box.appendChild(list);
     }
-    document.getElementById('help-modal').style.display = 'flex';
 }

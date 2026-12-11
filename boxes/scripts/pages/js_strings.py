@@ -46,6 +46,7 @@ JS_MSGIDS: tuple[str, ...] = (
     N_("{first} and {second}"),
     # Artist step of the Miniature Workshop.
     N_("Artist profile"),
+    N_("Choose the artist"),
     N_("Choose this artist"),
     N_("Change artist"),
     N_("License: {license}"),

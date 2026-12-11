@@ -173,7 +173,7 @@ def test_miniature_lines_page_lists_typical_heights(server: BServer) -> None:
 def test_miniature_lines_page_offers_the_workshop_artwork(server: BServer) -> None:
     page = _get(server, "/miniaturelines", "language=en")[2].decode()
     assert re.search(r'<option value="character/lofi-layers/dragon"[^>]*>(✓ )?Dragon – LoFi Layers</option>', page)
-    assert '<option value="pet/test/test-pet" data-done="1">✓ Test Pet – Test</option>' in page
+    assert '<option value="pet/test/test-pet" data-done="1">✓ Test Pet – Example artist</option>' in page
     assert all(f'<option value="{value}">' in page for value in ("all", "todo", "done"))  # the filter
 
     for reference in ("character/lofi-layers/dragon", "character/dragon"):  # the older form too
