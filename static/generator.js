@@ -536,6 +536,23 @@ function _onPreviewError() {
     refreshPreview();
 }
 
+/* Logos of the sites an artist links to (static/artist-links/), by host. */
+const ARTIST_LINK_LOGOS = {
+    'makerworld.com': 'makerworld.png',
+    'patreon.com': 'patreon.svg',
+    'buymeacoffee.com': 'buymeacoffee.svg',
+};
+
+/** Url of the logo for *url*'s site, '' when there is none. */
+function _artistLinkLogo(url) {
+    let host = '';
+    try { host = new URL(url).hostname.replace(/^www\./, ''); } catch (_) { return ''; }
+    const file = ARTIST_LINK_LOGOS[host];
+    const script = document.querySelector('script[src$="/generator.js"]');
+    if (!file || !script) return '';
+    return new URL('artist-links/' + file, script.src).href;
+}
+
 /** The profile of the chosen artist, under the drop-down. */
 function _showArtistInfo() {
     const box = document.querySelector('.artist-info');
@@ -559,12 +576,22 @@ function _showArtistInfo() {
     const links = Object.entries(info.links || {}).filter(([, url]) => /^https?:\/\//.test(url));
     if (links.length) {
         const list = document.createElement('ul');
+        list.className = 'artist-links';
         for (const [label, url] of links) {
             const a = document.createElement('a');
             a.href = url;
             a.target = '_blank';
             a.rel = 'noopener';
-            a.textContent = label;
+            a.title = label;
+            const logo = _artistLinkLogo(url);
+            if (logo) {
+                const img = document.createElement('img');
+                img.src = logo;
+                img.alt = label;
+                a.appendChild(img);
+            } else {
+                a.textContent = label;
+            }
             const item = document.createElement('li');
             item.appendChild(a);
             list.appendChild(item);

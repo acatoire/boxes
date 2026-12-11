@@ -585,3 +585,7 @@ body.touch-args table .artist-pick > select { field-sizing: fixed; flex: 0 1 aut
 .artist-info p { display: block; margin: 4px 0; }
 .artist-info ul { margin: 4px 0; padding-left: 1.2em; }
 .artist-license { font-style: italic; }
+/* Links as a row of logos; a site without a logo keeps its text. */
+.artist-info ul.artist-links { display: flex; flex-wrap: wrap; align-items: center; gap: 12px; list-style: none; padding-left: 0; margin-top: 8px; }
+.artist-links a { display: inline-flex; align-items: center; min-height: 44px; }
+.artist-links img { width: 32px; height: 32px; display: block; }
