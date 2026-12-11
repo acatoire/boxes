@@ -397,8 +397,8 @@ function _initArtistPicker() {
     }
 
     // Artist step: a title above the drop-down, an icon button beside it to
-    // choose the artist, the profile below. Whole form: the row's own label
-    // and a button to come back to the artist step.
+    // choose the artist, the artist's profile below. Whole form: the row's own
+    // label and a button to come back to the artist step.
     const cell = artist.closest('td');
     const heading = document.createElement('label');
     heading.className = 'artist-heading';
@@ -412,15 +412,19 @@ function _initArtistPicker() {
     cell.insertBefore(pick, artist);
     pick.append(artist, choose);
     cell.insertBefore(heading, pick);
+    const info = document.createElement('div');
+    info.className = 'artist-info';
+    cell.appendChild(info);
     const actions = document.createElement('div');
     actions.className = 'artist-actions';
-    actions.append(
-        _artistButton(bxT('Artist profile'), _openArtistProfile, 'artist-profile'),
-        _artistButton(bxT('Change artist'), () => _setArtistStep(false), 'artist-change'),
-    );
+    actions.append(_artistButton(bxT('Change artist'), () => _setArtistStep(false), 'artist-change'));
     cell.appendChild(actions);
-    artist.addEventListener('change', () => _filterArtistDrawings(true));
+    artist.addEventListener('change', () => {
+        _filterArtistDrawings(true);
+        _showArtistInfo();
+    });
     _filterArtistDrawings(false);
+    _showArtistInfo();
 
     // Start on the artist step unless the link already picks a drawing.
     const picked = new URLSearchParams(location.search).has('Character_resource');
@@ -532,18 +536,15 @@ function _onPreviewError() {
     refreshPreview();
 }
 
-/** The profile of the chosen artist, in the help modal. */
-function _openArtistProfile() {
+/** The profile of the chosen artist, under the drop-down. */
+function _showArtistInfo() {
+    const box = document.querySelector('.artist-info');
     const option = document.getElementById('Artist').selectedOptions[0];
+    if (!box) return;
+    box.replaceChildren();
     if (!option) return;
     let info = {};
     try { info = JSON.parse(option.dataset.info || '{}'); } catch (_) { /* no profile */ }
-    const box = document.getElementById('help-modal-content');
-    box.replaceChildren();
-    const title = document.createElement('p');
-    title.className = 'artist-name';
-    title.textContent = info.name || option.textContent;
-    box.appendChild(title);
     if (info.bio) {
         const bio = document.createElement('p');
         bio.textContent = info.bio;
@@ -570,5 +571,4 @@ function _openArtistProfile() {
         }
         box.appendChild(list);
     }
-    document.getElementById('help-modal').style.display = 'flex';
 }

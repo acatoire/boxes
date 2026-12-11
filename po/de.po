@@ -7584,8 +7584,8 @@ msgstr ""
 
 #. possible choice for Artist
 #: boxes/generators/miniature.py
-msgid "Test"
-msgstr ""
+msgid "Example artist"
+msgstr "Beispielkünstler"
 
 #. bio of test (Artist)
 #: boxes/generators/miniature.py

@@ -8021,8 +8021,8 @@ msgstr ""
 
 #. possible choice for Artist
 #: boxes/generators/miniature.py
-msgid "Test"
-msgstr ""
+msgid "Example artist"
+msgstr "示例艺术家"
 
 #. bio of test (Artist)
 #: boxes/generators/miniature.py

@@ -8603,8 +8603,8 @@ msgstr "Standard Digital File License (MakerWorld). Un usage commercial demande 
 
 #. possible choice for Artist
 #: boxes/generators/miniature.py
-msgid "Test"
-msgstr "Test"
+msgid "Example artist"
+msgstr "Artiste d'exemple"
 
 #. bio of test (Artist)
 #: boxes/generators/miniature.py
