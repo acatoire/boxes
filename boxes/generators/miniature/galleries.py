@@ -20,6 +20,8 @@ Rendering one loads ten drawings: too slow to do on every visit. The build
 (``scripts/gen_artist_galleries.py``, run by the Dockerfile) renders a few of
 them per artist as static files, ``<static>/artist-galleries/<artist>-<n>.svg``;
 the page picks one and falls back to a live render when there is none.
+An artist folder may hold a chosen patchwork, ``gallery.svg``: the build
+then copies it as the artist's only one, so it never changes.
 """
 from __future__ import annotations
 
@@ -32,6 +34,7 @@ from .library import discover_artists
 GALLERY_FOLDER = "artist-galleries"
 # Patchworks rendered per artist; the page shows one of them at random.
 GALLERY_COUNT = 4
+FIXED_GALLERY = "gallery.svg"  # in an artist folder: the patchwork to always show
 
 _GALLERY_FILE = re.compile(r"(?P<slug>.+)-\d+\.svg")
 
@@ -57,7 +60,8 @@ def build_galleries(static_dir: pathlib.Path, count: int = GALLERY_COUNT) -> lis
     """Render *count* patchworks per artist into *static_dir*; returns the files written.
 
     Files of a previous build are removed first, so an artist that is gone
-    leaves nothing behind. An artist without a character or a pet gets none.
+    leaves nothing behind. An artist with a ``gallery.svg`` gets that one
+    only; an artist without a character or a pet gets none.
     """
     folder = static_dir / GALLERY_FOLDER
     folder.mkdir(parents=True, exist_ok=True)
@@ -65,6 +69,12 @@ def build_galleries(static_dir: pathlib.Path, count: int = GALLERY_COUNT) -> lis
         old.unlink()
     written: list[pathlib.Path] = []
     for artist in discover_artists():
+        fixed = artist.folder / FIXED_GALLERY
+        if fixed.is_file():
+            path = folder / f"{artist.slug}-0.svg"
+            path.write_bytes(fixed.read_bytes())
+            written.append(path)
+            continue
         for index in range(count):
             try:
                 data = render_gallery(artist.slug, f"{artist.slug}-{index}")

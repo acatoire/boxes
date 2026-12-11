@@ -411,3 +411,7 @@ def test_galleries_are_built_per_artist(tmp_path: Path) -> None:
     assert galleries.built_galleries(tmp_path) == {"lofi-layers": ["lofi-layers-0.svg"], "test": ["test-0.svg"]}
     assert written[1].read_bytes() == galleries.render_gallery("test", "test-0")  # same seed, same file
     assert written[1].read_bytes().startswith(b"<?xml")
+    # The patchwork chosen for an artist is copied as it is, and alone.
+    chosen = galleries.discover_artists()[0].folder / galleries.FIXED_GALLERY
+    assert written[0].read_bytes() == chosen.read_bytes()
+    assert len(galleries.build_galleries(tmp_path, count=3)) == 1 + 3
