@@ -14,7 +14,12 @@ Accents are removed and words are upper-cased. A word that shares no letter with
 the others can't be placed: it is listed in green on the plan, without tiles.
 
 The assembly plan (in green, never sent to the laser) shows where each tile goes.
-Glue the tiles on a background of your choice and put it in a frame.
+
+Optional backing at the inner size of the frame, with the grid centred on it:
+the place of each tile is either engraved, to glue the tiles on it, or cut out,
+to drop them in before gluing the backing on a board. In the cut-out backing,
+tiles that touch share one hole, so no thin bridge is left between them. The
+backing grows if the grid does not fit the frame.
 
 
 
@@ -38,7 +43,12 @@ Accents are removed and words are upper-cased. A word that shares no letter with
 the others can't be placed: it is listed in green on the plan, without tiles.
 
 The assembly plan (in green, never sent to the laser) shows where each tile goes.
-Glue the tiles on a background of your choice and put it in a frame.
+
+Optional backing at the inner size of the frame, with the grid centred on it:
+the place of each tile is either engraved, to glue the tiles on it, or cut out,
+to drop them in before gluing the backing on a board. In the cut-out backing,
+tiles that touch share one hole, so no thin bridge is left between them. The
+backing grows if the grid does not fit the frame.
 
 
 Created with Boxes.py (https://boxes.hackerspace-bamberg.de/)

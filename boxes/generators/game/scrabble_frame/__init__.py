@@ -21,6 +21,7 @@ from typing import cast
 from boxes import *
 from boxes.args import FloatStepper
 from boxes.drawing import Context
+from boxes.generators.game.scrabble_frame._backing import Point, hole_outlines
 from boxes.generators.game.scrabble_frame._layout import Layout, arrange, normalize_words
 from boxes.settings.font_settings import FontSettings
 
@@ -55,7 +56,12 @@ Accents are removed and words are upper-cased. A word that shares no letter with
 the others can't be placed: it is listed in green on the plan, without tiles.
 
 The assembly plan (in green, never sent to the laser) shows where each tile goes.
-Glue the tiles on a background of your choice and put it in a frame.
+
+Optional backing at the inner size of the frame, with the grid centred on it:
+the place of each tile is either engraved, to glue the tiles on it, or cut out,
+to drop them in before gluing the backing on a board. In the cut-out backing,
+tiles that touch share one hole, so no thin bridge is left between them. The
+backing grows if the grid does not fit the frame.
 """
 
     words: str = "AXEL\nMARIE\nLEO\nEMMA\nHUGO\nCHLOE"
@@ -65,6 +71,12 @@ Glue the tiles on a background of your choice and put it in a frame.
     points_size: float = 4.0
     plan: bool = True
     plan_gap: float = 20.0
+    backing: str = "none"
+    frame_width: float = 210.0
+    frame_height: float = 297.0
+    tile_gap: float = 1.0
+    play: float = 0.2
+    burn: float  # set by Boxes
     # Set by FontSettings.
     Font_font: str
     Font_size: float
@@ -97,6 +109,22 @@ Glue the tiles on a background of your choice and put it in a frame.
         self.argparser.add_argument(
             "--plan_gap", action="store", type=FloatStepper(1.0), default=self.plan_gap,
             help="Distance between the tiles and the assembly plan [mm]")
+        self.argparser.add_argument(
+            "--backing", action="store", type=str, default=self.backing,
+            choices=["none", "engraved", "holes"],
+            help="Backing at the frame size: none, tile places engraved, or tile places cut out")
+        self.argparser.add_argument(
+            "--frame_width", action="store", type=FloatStepper(1.0), default=self.frame_width,
+            help="Inner width of the frame, width of the backing [mm]")
+        self.argparser.add_argument(
+            "--frame_height", action="store", type=FloatStepper(1.0), default=self.frame_height,
+            help="Inner height of the frame, height of the backing [mm]")
+        self.argparser.add_argument(
+            "--tile_gap", action="store", type=FloatStepper(0.5), default=self.tile_gap,
+            help="Space between two neighbouring tiles on the backing [mm]")
+        self.argparser.add_argument(
+            "--play", action="store", type=FloatStepper(0.1), default=self.play,
+            help="Extra room around the tiles in the cut-out backing [mm]")
 
     def _set_font(self) -> None:
         ctx = cast(Context, self.ctx)
@@ -146,6 +174,65 @@ Glue the tiles on a background of your choice and put it in a frame.
         for i, note in enumerate(notes):
             self.text(note, 0, -(i + 1) * cell, fontsize=cell * 0.5, color=Color.ANNOTATIONS)
 
+    @restore
+    @holeCol
+    def outline_hole(self, points: list[Point], x0: float, y0: float) -> None:
+        """Cut a closed outline of right-angled turns, clockwise (the hole on the right)."""
+        n = len(points)
+        sides: list[tuple[float, float]] = []
+        for k in range(n):
+            (ax, ay), (bx, by) = points[k], points[(k + 1) % n]
+            sides.append((math.hypot(bx - ax, by - ay), math.degrees(math.atan2(by - ay, bx - ax))))
+        (ax, ay), (bx, by) = points[0], points[1 % n]
+        length, heading = sides[0]
+        rad = math.radians(heading)
+        # Start in the middle of the first side, moved into the hole by the burn.
+        self.moveTo(x0 + (ax + bx) / 2 + self.burn * math.sin(rad),
+                    y0 + (ay + by) / 2 - self.burn * math.cos(rad), heading)
+        self.edge(length / 2)
+        for k in range(1, n + 1):
+            self.corner((sides[k % n][1] - sides[k - 1][1] + 180) % 360 - 180)
+            self.edge(sides[k % n][0] if k < n else length / 2)
+
+    def backing_size(self, layout: Layout) -> tuple[float, float, float, float]:
+        """Width and height of the backing, then of the grid on it."""
+        s, gap = self.tile_size, self.tile_gap
+        gw = max(0.0, layout.cols * (s + gap) - gap)
+        gh = max(0.0, layout.rows * (s + gap) - gap)
+        # At least half a tile of backing around the grid.
+        return max(self.frame_width, gw + s), max(self.frame_height, gh + s), gw, gh
+
+    def draw_backing(self, layout: Layout) -> None:
+        """Backing plate with the tile places engraved or cut out, grid centred."""
+        s, gap = self.tile_size, self.tile_gap
+        pitch = s + gap
+        bw, bh, gw, gh = self.backing_size(layout)
+        x0, y0 = (bw - gw) / 2, (bh - gh) / 2
+        ctx = cast(Context, self.ctx)
+        r = max(0.0, min(self.corner_radius, s / 2))
+
+        def fill() -> None:
+            if self.backing == "holes":
+                for points in hole_outlines(layout.cells, layout.rows, pitch, gap, self.play):
+                    self.outline_hole(points, x0, y0)
+            self._set_font()
+            for (row, col), letter in sorted(layout.cells.items()):
+                x = x0 + col * pitch
+                y = y0 + (layout.rows - 1 - row) * pitch
+                if self.backing == "engraved":
+                    with self.saved_context():
+                        self.set_source_color(Color.ETCHING)
+                        self.moveTo(x + r, y)
+                        self.polyline(*([s - 2 * r, (90, r)] * 4))
+                        ctx.stroke()
+                self.text(letter, x + s / 2, y + s / 2, align="middle center",
+                          fontsize=s * 0.4, color=Color.ANNOTATIONS)
+            if (bw, bh) != (self.frame_width, self.frame_height):
+                self.text(f"Backing enlarged to {bw:.0f} x {bh:.0f} mm: the grid does not fit the frame",
+                          x0, y0 - s / 2, fontsize=max(3.0, s * 0.2), color=Color.ANNOTATIONS)
+
+        self.roundedPlate(bw, bh, 0, edge="e", extend_corners=False, callback=[fill])
+
     def render(self) -> None:
         layout = arrange(normalize_words(self.words))
         grid = layout.cells
@@ -160,9 +247,14 @@ Glue the tiles on a background of your choice and put it in a frame.
                     for letter in row:
                         self.tile(letter, move="right")
                 self.move(s, s, "up only", before=True)
+        # Tiles end half a spacing before the last move position.
+        x = per_row * (s + self.spacing) - self.spacing / 2 + self.plan_gap
+        if self.backing != "none" and letters:
+            with self.saved_context():
+                self.moveTo(x, self.spacing / 2)
+                self.draw_backing(layout)
+            x += self.backing_size(layout)[0] + self.plan_gap
         if self.plan or layout.unplaced or not grid:
             if letters:
-                # Tiles end half a spacing before the last move position.
-                self.moveTo(per_row * (s + self.spacing) - self.spacing / 2 + self.plan_gap,
-                            self.spacing / 2)
+                self.moveTo(x, self.spacing / 2)
             self.draw_plan(layout)

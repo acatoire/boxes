@@ -4,6 +4,7 @@ from __future__ import annotations
 import pytest
 
 from boxes.generators.game.scrabble_frame import POINTS, ScrabbleFrame
+from boxes.generators.game.scrabble_frame._backing import hole_outlines
 from boxes.generators.game.scrabble_frame._layout import Layout, arrange, normalize_words
 
 
@@ -82,3 +83,43 @@ def test_one_tile_per_grid_cell() -> None:
     svg = render("--words=MAMAN,PAPA", "--points=none", "--plan=0", "--Font_font_as_path=0")
     # 8 tiles: MAMAN (5) + PAPA (4) sharing one A.
     assert svg.count(">M<") == 2 and svg.count(">A<") == 3 and svg.count(">P<") == 2
+
+
+def rounded(outline: list[tuple[float, float]]) -> list[tuple[float, float]]:
+    return [(round(x, 6), round(y, 6)) for x, y in outline]
+
+
+def test_hole_of_a_single_word() -> None:
+    # One rectangle around the tiles, *play* away from them.
+    assert [rounded(o) for o in hole_outlines({(0, 0), (0, 1), (0, 2)}, 1, 20, 1, 0.2)] == [
+        [(-0.2, -0.2), (-0.2, 19.2), (59.2, 19.2), (59.2, -0.2)]]
+
+
+def test_crossing_words_share_one_hole() -> None:
+    # .B.
+    # .O.   an upside-down T, inner corners moved like the outer ones
+    # ABC
+    cells = {(2, 0), (2, 1), (2, 2), (1, 1), (0, 1)}
+    (outline,) = hole_outlines(cells, 3, 10, 1, 0.2)
+    assert rounded(outline) == [
+        (-0.2, -0.2), (-0.2, 9.2), (9.8, 9.2), (9.8, 29.2),
+        (19.2, 29.2), (19.2, 9.2), (29.2, 9.2), (29.2, -0.2)]
+
+
+def test_tiles_touching_at_a_corner_keep_separate_holes() -> None:
+    outlines = hole_outlines({(0, 0), (1, 1)}, 2, 10, 1, 0.2)
+    assert len(outlines) == 2 and all(len(o) == 4 for o in outlines)
+
+
+@pytest.mark.parametrize("backing", ["engraved", "holes"])
+def test_backing(backing: str) -> None:
+    svg = render("--words=MAMAN,PAPA", f"--backing={backing}", "--plan=0", "--Font_font_as_path=0")
+    assert "Backing enlarged" not in svg
+    # The backing shows the letter of each place, in the annotation color.
+    assert svg.count(">M<") == 4
+
+
+def test_backing_grows_with_the_grid() -> None:
+    svg = render("--words=MAMAN,PAPA", "--backing=holes", "--frame_width=50", "--frame_height=50",
+                 "--Font_font_as_path=0")
+    assert "Backing enlarged to 118 x 98 mm" in svg

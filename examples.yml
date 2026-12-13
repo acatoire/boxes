@@ -103,6 +103,14 @@ Boxes:
     args:
       words: "Papa, Maman, Théo, Noah, Lily"
       points: en
+  - box_type: ScrabbleFrame
+    name: ScrabbleFrame_holes_backing
+    args:
+      words: "Atelier, Laser, Bois, Cadre, Arbre"
+      backing: holes
+      frame_width: 297
+      frame_height: 210
+      plan: 0
   - box_type: MiniatureWorkshop
     name: MiniatureWorkshop_test_artist_gallery
     args:
