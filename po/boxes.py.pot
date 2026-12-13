@@ -6820,7 +6820,15 @@ msgid ""
 "\n"
 "The assembly plan (in green, never sent to the laser) shows where each tile "
 "goes.\n"
-"Glue the tiles on a background of your choice and put it in a frame.\n"
+"\n"
+"Optional backing at the inner size of the frame, with the grid centred on "
+"it:\n"
+"the place of each tile is either engraved, to glue the tiles on it, or cut "
+"out,\n"
+"to drop them in before gluing the backing on a board. In the cut-out "
+"backing,\n"
+"tiles that touch share one hole, so no thin bridge is left between them. The\n"
+"backing grows if the grid does not fit the frame.\n"
 msgstr ""
 
 msgid "ScrabbleFrame Settings"
@@ -15814,4 +15822,56 @@ msgstr ""
 
 #: boxes/scripts/pages/miniature_lines.py:84
 msgid "Pets"
+msgstr ""
+
+#. parameter name
+#: boxes/generators/game/scrabble_frame.py
+msgid "backing"
+msgstr ""
+
+#. help for parameter backing
+#: boxes/generators/game/scrabble_frame.py
+msgid ""
+"Backing at the frame size: none, tile places engraved, or tile places cut "
+"out"
+msgstr ""
+
+#. possible choice for backing
+#: boxes/generators/game/scrabble_frame.py
+msgid "engraved"
+msgstr ""
+
+#. parameter name
+#: boxes/generators/game/scrabble_frame.py
+msgid "frame_width"
+msgstr ""
+
+#. help for parameter frame_width
+#: boxes/generators/game/scrabble_frame.py
+msgid "Inner width of the frame, width of the backing [mm]"
+msgstr ""
+
+#. parameter name
+#: boxes/generators/game/scrabble_frame.py
+msgid "frame_height"
+msgstr ""
+
+#. help for parameter frame_height
+#: boxes/generators/game/scrabble_frame.py
+msgid "Inner height of the frame, height of the backing [mm]"
+msgstr ""
+
+#. parameter name
+#: boxes/generators/game/scrabble_frame.py
+msgid "tile_gap"
+msgstr ""
+
+#. help for parameter tile_gap
+#: boxes/generators/game/scrabble_frame.py
+msgid "Space between two neighbouring tiles on the backing [mm]"
+msgstr ""
+
+#. help for parameter play
+#: boxes/generators/game/scrabble_frame.py
+msgid "Extra room around the tiles in the cut-out backing [mm]"
 msgstr ""
