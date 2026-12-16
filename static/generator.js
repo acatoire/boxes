@@ -397,8 +397,8 @@ function _initArtistPicker() {
     }
 
     // Artist step: a title above the drop-down, an icon button beside it to
-    // choose the artist, the artist's profile below. Whole form: the row's own
-    // label and a button to come back to the artist step.
+    // choose the artist, the artist's profile below. Whole form: no artist
+    // row, the breadcrumb leads back to the artist step.
     const cell = artist.closest('td');
     const heading = document.createElement('label');
     heading.className = 'artist-heading';
@@ -415,10 +415,7 @@ function _initArtistPicker() {
     const info = document.createElement('div');
     info.className = 'artist-info';
     cell.appendChild(info);
-    const actions = document.createElement('div');
-    actions.className = 'artist-actions';
-    actions.append(_artistButton(bxT('Change artist'), () => _setArtistStep(false), 'artist-change'));
-    cell.appendChild(actions);
+    _initArtistBreadcrumb();
     artist.addEventListener('change', () => {
         _filterArtistDrawings(true);
         _showArtistInfo();
@@ -428,7 +425,53 @@ function _initArtistPicker() {
 
     // Start on the artist step unless the link already picks a drawing.
     const picked = new URLSearchParams(location.search).has('Character_resource');
+    // The server's random base is drawn once for every visitor: draw again.
+    if (!picked) _pickRandomBase();
     _setArtistStep(picked, false);
+}
+
+/** "› Artist › <name>" after the generator in the breadcrumb: the artist step and the chosen artist. */
+function _initArtistBreadcrumb() {
+    const crumbs = document.querySelector('.gen-category-breadcrumb');
+    if (!crumbs) return;
+    const sep = () => {
+        const span = document.createElement('span');
+        span.className = 'gen-bc-sep';
+        span.textContent = ' › ';
+        return span;
+    };
+    const step = document.createElement('a');
+    step.className = 'gen-bc-artist-step';
+    step.href = '#configuration';
+    step.textContent = bxT('Artist');
+    step.addEventListener('click', event => {
+        event.preventDefault();
+        _setArtistStep(false);
+    });
+    const name = document.createElement('span');
+    name.className = 'gen-bc-artist';
+    const nameSep = sep();
+    nameSep.classList.add('gen-bc-artist');
+    crumbs.append(sep(), step, nameSep, name);
+}
+
+/** Breadcrumb in step with the form: the artist's name once chosen. */
+function _updateArtistBreadcrumb(chosen) {
+    const option = document.getElementById('Artist').selectedOptions[0];
+    const name = document.querySelector('span.gen-bc-artist:not(.gen-bc-sep)');
+    if (name) name.textContent = option ? option.textContent : '';
+    document.querySelectorAll('.gen-bc-artist').forEach(el => { el.hidden = !chosen; });
+    const step = document.querySelector('.gen-bc-artist-step');
+    if (step) step.classList.toggle('gen-bc-current', !chosen);
+}
+
+/** A base of the chosen artist at random, '' (none) when it has none. */
+function _pickRandomBase() {
+    const select = document.getElementById('Base_resource');
+    const artist = document.getElementById('Artist').value;
+    if (!select) return;
+    const mine = [...select.options].filter(o => o.value !== 'none' && _artistOf(o.value) === artist);
+    if (mine.length) select.value = mine[Math.floor(Math.random() * mine.length)].value;
 }
 
 /** Show only the chosen artist's drawings; replace a selection of another artist. */
@@ -443,14 +486,18 @@ function _filterArtistDrawings(changed) {
             option.hidden = option.disabled = !keep;
             if (keep && option.value !== 'none') mine.push(option);
         }
-        if (_artistOf(select.value) === artist || select.value === 'none') continue;
         if (!changed) continue;  // keep the drawings of a link until the artist changes
+        // A base is always wanted: one of the artist's, even after an artist without any.
+        if (id === 'Base_resource') {
+            if (_artistOf(select.value) !== artist) _pickRandomBase();
+            if (_artistOf(select.value) !== artist) select.value = 'none';
+            continue;
+        }
+        if (_artistOf(select.value) === artist || select.value === 'none') continue;
         // A character, and a pet if there was one, at random; the second pet goes.
         let next = null;
         if (mine.length && (id === 'Character_resource' || id === 'Pet_resource')) {
             next = mine[Math.floor(Math.random() * mine.length)];
-        } else if (mine.length && id === 'Base_resource') {
-            next = mine[0];
         }
         select.value = next ? next.value : 'none';
     }
@@ -467,6 +514,12 @@ function _setArtistStep(chosen, refresh = true) {
     form.querySelectorAll('tr, table, h3, .settings-supergroup').forEach(el => {
         el.classList.toggle('artist-step-hidden', !chosen && !el.contains(artistRow));
     });
+    // Whole form: the artist's group goes, the breadcrumb leads back to it.
+    const artistTable = artistRow.closest('table');
+    const artistTitle = artistTable.previousElementSibling;
+    artistTable.classList.toggle('artist-hidden-in-form', chosen);
+    if (artistTitle && artistTitle.matches('h3')) artistTitle.classList.toggle('artist-hidden-in-form', chosen);
+    _updateArtistBreadcrumb(chosen);
     gallery.checked = !chosen;
     if (refresh && typeof refreshPreview === 'function') refreshPreview();
 }

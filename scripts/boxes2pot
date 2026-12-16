@@ -76,6 +76,9 @@ class Boxes2pot:
             if not group._group_actions:
                 continue
             self.add(group.title)
+            # Umbrella heading of settingsGroup(), shown above its groups.
+            if getattr(group, "super_group", None):
+                self.add(group.super_group)
             for a in group._group_actions:
                 if a.dest in ("input", "output"):
                     continue

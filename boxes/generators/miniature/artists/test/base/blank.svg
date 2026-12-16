@@ -1,0 +1,5 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="30.000mm" height="30.000mm" viewBox="0 0 30.000 30.000">
+  <title>Blank base: the outline only</title>
+  <!-- Outer cut -->
+  <path d="M29.850,15.000 C29.850,23.201 23.201,29.850 15.000,29.850 C6.799,29.850 0.150,23.201 0.150,15.000 C0.150,6.799 6.799,0.150 15.000,0.150 C23.201,0.150 29.850,6.799 29.850,15.000 Z" fill="none" stroke="#ff0000" stroke-width="0.3"/>
+</svg>

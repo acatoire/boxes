@@ -169,6 +169,30 @@ def resolve_font_path(name: str) -> pathlib.Path | None:
     return result
 
 
+def text_advance(text: str, font_name: str, size_mm: float) -> float | None:
+    """Width of *text* at *size_mm* in the file-based font *font_name* [mm].
+
+    The sum of the glyph advances, as :func:`text_to_svg_path` lays them out.
+    Returns ``None`` when the font has no file or fontTools is unavailable.
+    """
+    fpath = font_path(font_name)
+    if fpath is None:
+        return None
+    try:
+        from fontTools.ttLib import TTFont
+        font = TTFont(str(fpath))
+    except Exception:
+        return None
+    glyph_set = font.getGlyphSet()
+    cmap: dict[int, str] = font.getBestCmap() or {}
+    scale = size_mm / font["head"].unitsPerEm
+    width = 0.0
+    for char in text:
+        gname = cmap.get(ord(char))
+        width += (glyph_set[gname].width * scale) if gname else (size_mm * 0.5)
+    return width
+
+
 def text_to_svg_path(
     text: str,
     font_name: str,

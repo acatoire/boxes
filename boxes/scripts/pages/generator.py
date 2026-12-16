@@ -94,7 +94,8 @@ class GeneratorUIMixin(TouchHeaderMixin):
 
         Consecutive groups tagged by ``settingsGroup()`` (same ``super_group``)
         share one section under an umbrella toggle; other groups get a section
-        without one. Settings groups (``prefix`` set) start collapsed.
+        without one. Settings groups (``prefix`` set) start collapsed, unless
+        the group says otherwise with a ``collapsed`` attribute.
         """
         sections: list[dict[str, Any]] = []
         groupid = 0
@@ -117,7 +118,8 @@ class GeneratorUIMixin(TouchHeaderMixin):
                 "id": f"g{groupid}",
                 "title": group.title,
                 "nested": super_group is not None,
-                "collapsed": prefix is not None,
+                # A generator may open or close a group of its own (``group.collapsed``).
+                "collapsed": getattr(group, "collapsed", prefix is not None),
                 "rows": [
                     self._arg_row(a, prefix, defaults, _)
                     for a in actions
