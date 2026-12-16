@@ -411,8 +411,13 @@ def _parse_svg_piece(path: str | Path) -> SvgPiece:
                     ground=ground, scale_line=scale_line, technical=technical)
 
 
-def _replay(boxes, shapes: list[tuple[str, Ops]], override: list[float] | None = None) -> None:
+def _replay(boxes, shapes: list[tuple[str, Ops]], override: list[float] | None = None,
+            fill_outline: list[float] | None = None) -> None:
+    """Stroke every shape in its own color (or *override*); *fill_outline* draws the
+    solid-fill shapes a second time in that color."""
     ctx = boxes.ctx
+    # Artwork is drawn in black; the solid-fill color may be overridden by the visitor.
+    fill_rgbs = ([0.0, 0.0, 0.0], [float(v) for v in Color.SOLID_FILL])
     for color, ops in shapes:
         try:
             rgb = Color.from_hex(color) if color.startswith("#") else None
@@ -420,25 +425,30 @@ def _replay(boxes, shapes: list[tuple[str, Ops]], override: list[float] | None =
             rgb = None
         if rgb is None:
             continue
-        ctx.set_source_rgb(*(override or rgb))
-        for op in ops:
-            code = op[0]
-            if code == "M":
-                ctx.move_to(op[1], op[2])
-            elif code == "L":
-                ctx.line_to(op[1], op[2])
-            elif code == "C":
-                ctx.curve_to(*op[1:])
-        ctx.stroke()
+        passes = [override or rgb]
+        if fill_outline is not None and override is None and [float(v) for v in rgb] in fill_rgbs:
+            passes.append(fill_outline)
+        for pass_rgb in passes:
+            ctx.set_source_rgb(*pass_rgb)
+            for op in ops:
+                code = op[0]
+                if code == "M":
+                    ctx.move_to(op[1], op[2])
+                elif code == "L":
+                    ctx.line_to(op[1], op[2])
+                elif code == "C":
+                    ctx.curve_to(*op[1:])
+            ctx.stroke()
 
 
 def draw_piece(boxes, piece: SvgPiece, color: list[float] | None = None,
-               technical: bool = False) -> None:
+               technical: bool = False, fill_outline: list[float] | None = None) -> None:
     """Replay a parsed SvgPiece onto boxes.ctx at the current origin, mm for mm.
 
     *color* draws every shape in that one color (e.g. ``Color.ERROR``);
-    *technical* also draws the technical lines, in their own colors.
+    *technical* also draws the technical lines, in their own colors;
+    *fill_outline* draws the solid-fill shapes again in that color.
     """
-    _replay(boxes, piece.shapes, color)
+    _replay(boxes, piece.shapes, color, fill_outline)
     if technical:
         _replay(boxes, piece.technical)

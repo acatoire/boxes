@@ -3,7 +3,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: boxes.py\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-16 12:57+0100\n"
+"POT-Creation-Date: 2026-12-16 16:12+0100\n"
 "PO-Revision-Date: 2019-01-01 00:00+0000\n"
 "Last-Translator: 裘炯涛 <qiujiongtao@163.com>\n"
 "Language-Team: qiujiongtao@163.com\n"
@@ -8323,6 +8323,19 @@ msgstr "自动标签"
 msgid ""
 "Keep the caption in sync with the selected character/pet names; turn off to "
 "edit it freely without it being overwritten"
+msgstr ""
+
+#. parameter name
+#: boxes/generators/miniature.py
+msgid "Fill_outline"
+msgstr ""
+
+#. help for parameter Fill_outline
+#: boxes/generators/miniature.py
+msgid ""
+"Draw every black (solid fill) area, artwork and texts, a second time as a "
+"blue (etching) line: a layer of its own in the laser software, for a clean "
+"border"
 msgstr ""
 
 #. parameter name

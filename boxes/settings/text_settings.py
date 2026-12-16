@@ -81,7 +81,8 @@ def measure_text_block(boxes_obj, text_prefix: str = "Text", font_prefix: str = 
 
 
 def draw_text_block(boxes_obj, cx: float, cy: float, text_prefix: str = "Text", font_prefix: str = "Font",
-                     color=None, text_override: str | None = None, valign_override: str | None = None) -> float:
+                     color=None, text_override: str | None = None, valign_override: str | None = None,
+                     outline_color=None) -> float:
     """Draw *text_prefix*'s text (see :func:`measure_text_block`) anchored at
     ``(cx + {prefix}_x, cy + {prefix}_y)`` per ``{prefix}_align`` (one of
     :attr:`TextSettings.ALIGN_CHOICES`), using *font_prefix*'s font.
@@ -122,7 +123,7 @@ def draw_text_block(boxes_obj, cx: float, cy: float, text_prefix: str = "Text", 
     text_color = color if color is not None else Color.ETCHING
     for line, size in zip(lines, sizes):
         boxes_obj.text(line, x=x, y=top, align=f"top {halign}",
-                        fontsize=size, color=text_color, outline_lw=outline)
+                        fontsize=size, color=text_color, outline_lw=outline, outline_color=outline_color)
         top -= size + gap
     return total_height
 
