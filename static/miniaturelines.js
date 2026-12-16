@@ -428,6 +428,9 @@
         // (The list is rebuilt: hiding <option>s does not work in every browser.)
         const allGroups = Array.from(el('ml-artwork').querySelectorAll('optgroup')).map(group => group.cloneNode(true));
         const allOptions = () => allGroups.flatMap(group => Array.from(group.children));
+        // Artist and kind ('' = all) narrow the list and the "next without lines" button.
+        const inScope = option => (!el('ml-artist-filter').value || option.dataset.artist === el('ml-artist-filter').value)
+            && (!el('ml-kind-filter').value || option.dataset.kind === el('ml-kind-filter').value);
         const applyFilter = () => {
             const select = el('ml-artwork');
             const current = select.value;
@@ -437,7 +440,8 @@
                 const copy = group.cloneNode(false);
                 for (const option of group.children) {
                     const done = !!option.dataset.done;
-                    if (wanted === 'all' || (wanted === 'done') === done || option.value === current) {
+                    const shown = inScope(option) && (wanted === 'all' || (wanted === 'done') === done);
+                    if (shown || option.value === current) {
                         copy.append(option.cloneNode(true));
                     }
                 }
@@ -445,10 +449,10 @@
             }
             select.value = current;
         };
-        el('ml-filter').addEventListener('change', applyFilter);
+        ['ml-filter', 'ml-artist-filter', 'ml-kind-filter'].forEach(id => el(id).addEventListener('change', applyFilter));
         el('ml-next').addEventListener('click', () => {
             // First artwork after the current one that has no lines yet.
-            const options = allOptions();
+            const options = allOptions().filter(o => inScope(o) || o.value === el('ml-artwork').value);
             const from = options.findIndex(o => o.value === el('ml-artwork').value) + 1;
             const next = options.slice(from).concat(options.slice(0, from)).find(o => !o.dataset.done);
             if (next) {

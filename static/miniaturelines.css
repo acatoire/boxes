@@ -59,7 +59,8 @@ body.touch-miniaturelines {
 .ml-button:disabled { opacity: .45; cursor: default; }
 .ml-steps label.ml-or { margin-top: 12px; font-size: .9em; }
 .ml-steps #ml-catalogue { margin-top: 8px; }
-.ml-steps #ml-filter { margin-bottom: 8px; }
+.ml-steps .ml-filters { display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 8px; }
+.ml-steps .ml-filters select { flex: 1 1 8em; min-width: 0; }
 .ml-button-light {
   margin-top: 8px;
   background: transparent;
