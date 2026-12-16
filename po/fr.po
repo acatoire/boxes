@@ -7,7 +7,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: PACKAGE VERSION\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-16 11:41+0100\n"
+"POT-Creation-Date: 2026-12-16 11:55+0100\n"
 "PO-Revision-Date: 2019-10-27 22:58+0100\n"
 "Last-Translator: Georges Khaznadar <georgesk@debian.org>\n"
 "Language-Team: French\n"
@@ -8297,288 +8297,11 @@ msgstr ""
 msgid "MiniatureWorkshop Settings"
 msgstr "Réglages de MiniatureWorkshop"
 
-#. parameter name
-#: boxes/generators/miniature.py
-msgid "Base_size"
-msgstr "taille du socle"
-
-#. help for parameter Base_size
-#: boxes/generators/miniature.py
-msgid ""
-"Diameter of the base, by the kind of miniature that stands on it in each game"
-msgstr ""
-"Diamètre du socle, selon le type de figurine qui l’utilise dans chaque jeu"
-
-#. possible choice for Base_size
-#: boxes/generators/miniature.py
-msgid ""
-"25 mm – D&D Medium (humans, elves, orcs), HeroQuest heroes and monsters, "
-"Warhammer small infantry"
-msgstr ""
-"25 mm – D&D taille M (humains, elfes, orcs), héros et monstres HeroQuest, "
-"petite infanterie Warhammer"
-
-#. possible choice for Base_size
-#: boxes/generators/miniature.py
-msgid "28.5 mm – Warhammer medium infantry"
-msgstr "28,5 mm – infanterie moyenne Warhammer"
-
-#. possible choice for Base_size
-#: boxes/generators/miniature.py
-msgid ""
-"32 mm – Warhammer standard infantry (Space Marines), HeroQuest large monsters"
-msgstr ""
-"32 mm – infanterie standard Warhammer (Space Marines), grands monstres "
-"HeroQuest"
-
-#. possible choice for Base_size
-#: boxes/generators/miniature.py
-msgid ""
-"40 mm – Warhammer heavy infantry and elites (Terminators), HeroQuest bosses"
-msgstr ""
-"40 mm – infanterie lourde et élites Warhammer (Terminators), boss HeroQuest"
-
-#. possible choice for Base_size
-#: boxes/generators/miniature.py
-msgid "50 mm – D&D Large (ogres, trolls), Warhammer monsters"
-msgstr "50 mm – D&D taille G (ogres, trolls), monstres Warhammer"
-
-#. possible choice for Base_size
-#: boxes/generators/miniature.py
-msgid "60 mm – Warhammer monsters and large vehicles"
-msgstr "60 mm – monstres et grands véhicules Warhammer"
-
-#. possible choice for Base_size
-#: boxes/generators/miniature.py
-msgid "75 mm – D&D Huge (young dragons, giants)"
-msgstr "75 mm – D&D taille TG (jeunes dragons, géants)"
-
-#. possible choice for Base_size
-#: boxes/generators/miniature.py
-msgid "80 mm – Warhammer large monsters"
-msgstr "80 mm – grands monstres Warhammer"
-
-#. possible choice for Base_size
-#: boxes/generators/miniature.py
-msgid ""
-"100 mm – D&D Gargantuan (ancient dragons), Warhammer very large monsters"
-msgstr ""
-"100 mm – D&D taille Gig (dragons vénérables), très grands monstres Warhammer"
-
-#. possible choice for Base_size
-#: boxes/generators/miniature.py
-msgid "130 mm – Warhammer largest monsters and vehicles"
-msgstr "130 mm – plus grands monstres et véhicules Warhammer"
-
-#. possible choice for Base_size
-#: boxes/generators/miniature.py
-msgid "custom – uses the custom base diameter"
-msgstr "personnalisé – utilise le diamètre personnalisé du socle"
-
-#. parameter name
-#: boxes/generators/miniature.py
-msgid "Base_size_custom"
-msgstr "diamètre personnalisé du socle"
-
-#. help for parameter Base_size_custom
-#: boxes/generators/miniature.py
-msgid "Diameter of the base [mm], used when Base size is custom"
-msgstr ""
-"Diamètre du socle [mm], utilisé quand la taille du socle est personnalisée"
-
-#. parameter name
-#: boxes/generators/miniature.py
-msgid "Base_auto_size"
-msgstr "taille du socle automatique"
-
-#. help for parameter Base_auto_size
-#: boxes/generators/miniature.py
-msgid ""
-"Choose the base size from the miniature: the standard size closest to its "
-"height, never one too small for its feet. Base size is then ignored"
-msgstr ""
-"Choisit la taille du socle d’après la figurine : la taille standard la plus "
-"proche de sa hauteur, jamais trop petite pour ses pieds. La taille de socle "
-"est alors ignorée"
-
-#. parameter name
-#: boxes/generators/miniature.py
-msgid "Base_shape"
-msgstr "forme du socle"
-
-#. help for parameter Base_shape
-#: boxes/generators/miniature.py
-msgid ""
-"Outline of the base. square cuts a square as wide as the base size around "
-"the artwork instead of its own round outline"
-msgstr ""
-"Contour du socle. square découpe un carré de la taille du socle autour de "
-"l’illustration, à la place de son contour rond"
-
-#. parameter name
-#: boxes/generators/miniature.py
-msgid "Scale"
-msgstr "échelle"
-
-#. help for parameter Scale
-#: boxes/generators/miniature.py
-msgid ""
-"Game scale: the height of a standing human from the sole to the eyes. Only "
-"resizes artwork that carries a scale line"
-msgstr ""
-"Échelle de jeu : la hauteur d’un humain debout, de la semelle aux yeux. Ne "
-"redimensionne que les illustrations qui portent un trait d’échelle"
-
-#. possible choice for Scale
-#: boxes/generators/miniature.py
-msgid "15 mm – historical wargames (human 16 mm tall)"
-msgstr "15 mm – wargames historiques (humain de 16 mm)"
-
-#. possible choice for Scale
-#: boxes/generators/miniature.py
-msgid "25 mm – older miniatures (human 27 mm tall)"
-msgstr "25 mm – anciennes figurines (humain de 27 mm)"
-
-#. possible choice for Scale
-#: boxes/generators/miniature.py
-msgid "28 mm – D&D, HeroQuest, classic Warhammer (human 30 mm tall)"
-msgstr "28 mm – D&D, HeroQuest, Warhammer classique (humain de 30 mm)"
-
-#. possible choice for Scale
-#: boxes/generators/miniature.py
-msgid "32 mm – recent Warhammer (human 34 mm tall)"
-msgstr "32 mm – Warhammer récent (humain de 34 mm)"
-
-#. possible choice for Scale
-#: boxes/generators/miniature.py
-msgid "54 mm – display figures (human 58 mm tall)"
-msgstr "54 mm – figurines de vitrine (humain de 58 mm)"
-
-#. possible choice for Scale
-#: boxes/generators/miniature.py
-msgid "75 mm – display figures (human 80 mm tall)"
-msgstr "75 mm – figurines de vitrine (humain de 80 mm)"
-
-#. possible choice for Scale
-#: boxes/generators/miniature.py
-msgid "custom – uses the custom scale below"
-msgstr "personnalisée – utilise l’échelle personnalisée ci-dessous"
-
-#. parameter name
-#: boxes/generators/miniature.py
-msgid "Scale_custom"
-msgstr "échelle personnalisée"
-
-#. help for parameter Scale_custom
-#: boxes/generators/miniature.py
-msgid ""
-"Height of a standing human from the sole to the eyes [mm], used when Scale "
-"is custom"
-msgstr ""
-"Hauteur d’un humain debout, de la semelle aux yeux [mm], utilisée quand "
-"Scale vaut custom"
-
-#. parameter name
-#: boxes/generators/miniature.py
-msgid "Scale_bar"
-msgstr "barre d'échelle"
-
-#. help for parameter Scale_bar
-#: boxes/generators/miniature.py
-msgid ""
-"Engrave a vertical bar measuring 1 m or 50 cm at the game scale in the "
-"middle of the left margin. auto: 1 m if it fits, else 50 cm, else none"
-msgstr ""
-"Graver une barre verticale mesurant 1 m ou 50 cm à l'échelle du jeu au "
-"milieu de la marge gauche. auto : 1 m si elle tient, sinon 50 cm, sinon rien"
-
-#. possible choice for Scale_bar
-#: boxes/generators/miniature.py
-msgid "auto"
-msgstr "auto"
-
-#. possible choice for Scale_bar
-#: boxes/generators/miniature.py
-msgid "1m"
-msgstr "1m"
-
-#. possible choice for Scale_bar
-#: boxes/generators/miniature.py
-msgid "50cm"
-msgstr "50cm"
-
-#. parameter name
-#: boxes/generators/miniature.py
-msgid "Scale_label"
-msgstr "échelle gravée"
-
-#. help for parameter Scale_label
-#: boxes/generators/miniature.py
-msgid "Engrave the game scale (28 mm...) in the middle of the right margin"
-msgstr "Graver l'échelle de jeu (28 mm...) au milieu de la marge droite"
-
-#. parameter name
-#: boxes/generators/miniature.py
-msgid "Show_technical_lines"
-msgstr "afficher les lignes techniques"
-
-#. help for parameter Show_technical_lines
-#: boxes/generators/miniature.py
-msgid ""
-"Also draw the ground and scale lines of the artwork (orange, never sent to "
-"the laser)"
-msgstr ""
-"Dessine aussi les traits de sol et d’échelle de l’illustration (orange, "
-"jamais envoyés au laser)"
-
-#. help for parameter gap
-#: boxes/generators/miniature.py
-msgid "Space between pieces on the board [mm]"
-msgstr "Espace entre les pièces sur la planche [mm]"
-
-#. parameter name
-#: boxes/generators/miniature.py
-msgid "Base_invert_pet_hole_side"
-msgstr "inverser le côté du trou de l’animal"
-
-#. help for parameter Base_invert_pet_hole_side
-#: boxes/generators/miniature.py
-msgid ""
-"With exactly one pet, put its peg hole on the left of the base instead of "
-"the right"
-msgstr ""
-"Avec un seul animal, place son trou de tenon à gauche du socle au lieu de la "
-"droite"
-
-#. parameter name
-#: boxes/generators/miniature.py
-msgid "Board_corner_radius"
-msgstr "rayon des coins de la planche"
-
-#. help for parameter Board_corner_radius
-#: boxes/generators/miniature.py
-msgid "Corner radius of the outer cut border [mm] (0 = sharp right angles)"
-msgstr ""
-"Rayon des coins de la bordure de découpe extérieure [mm] (0 = angles droits "
-"vifs)"
-
-#. parameter name
-#: boxes/generators/miniature.py
-msgid "Auto_label"
-msgstr "étiquette automatique"
-
-#. help for parameter Auto_label
-#: boxes/generators/miniature.py
-msgid ""
-"Keep the caption in sync with the selected character/pet names; turn off to "
-"edit it freely without it being overwritten"
-msgstr ""
-"Garde la légende synchronisée avec les noms du personnage/des animaux "
-"sélectionnés ; désactivez pour la modifier librement sans qu’elle soit "
-"écrasée"
-
 msgid "Artist Settings"
 msgstr "Réglages de l'artiste"
+
+msgid "Miniature choice"
+msgstr "Choix de la miniature"
 
 #. parameter name
 #: boxes/generators/miniature.py boxes/scripts/pages/js_strings.py:48
@@ -8650,8 +8373,8 @@ msgstr ""
 "Dessiner un patchwork aléatoire des personnages et animaux de l'artiste au "
 "lieu de la miniature (la page web l'affiche pendant le choix de l'artiste)"
 
-msgid "Main character Settings"
-msgstr "Réglages du personnage principal"
+msgid "Character"
+msgstr "Personnage"
 
 #. parameter name for Character
 #: boxes/generators/miniature.py
@@ -8783,8 +8506,8 @@ msgstr "Nain de test"
 msgid "Test Human"
 msgstr "Humain de test"
 
-msgid "Pet Settings"
-msgstr "Réglages de l’animal"
+msgid "Pet"
+msgstr "Animal"
 
 #. help for parameter resource
 #: boxes/generators/miniature.py
@@ -8871,16 +8594,16 @@ msgstr "Mini loup"
 msgid "Test Pet"
 msgstr "Familier de test"
 
-msgid "Second pet Settings"
-msgstr "Réglages du second animal"
+msgid "Second pet"
+msgstr "Second animal"
 
 #. help for parameter resource
 #: boxes/generators/miniature.py
 msgid "Second pet to use"
 msgstr "Second animal à utiliser"
 
-msgid "Base Settings"
-msgstr "Réglages du socle"
+msgid "Base design"
+msgstr "Style du socle"
 
 #. help for parameter resource
 #: boxes/generators/miniature.py
@@ -8916,6 +8639,295 @@ msgstr "Bois"
 #: boxes/generators/miniature.py
 msgid "Basic"
 msgstr "Simple"
+
+msgid "Scale basic"
+msgstr "Échelle"
+
+#. parameter name
+#: boxes/generators/miniature.py
+msgid "Scale"
+msgstr "échelle"
+
+#. help for parameter Scale
+#: boxes/generators/miniature.py
+msgid ""
+"Game scale: the height of a standing human from the sole to the eyes. Only "
+"resizes artwork that carries a scale line"
+msgstr ""
+"Échelle de jeu : la hauteur d’un humain debout, de la semelle aux yeux. Ne "
+"redimensionne que les illustrations qui portent un trait d’échelle"
+
+#. possible choice for Scale
+#: boxes/generators/miniature.py
+msgid "15 mm – historical wargames (human 16 mm tall)"
+msgstr "15 mm – wargames historiques (humain de 16 mm)"
+
+#. possible choice for Scale
+#: boxes/generators/miniature.py
+msgid "25 mm – older miniatures (human 27 mm tall)"
+msgstr "25 mm – anciennes figurines (humain de 27 mm)"
+
+#. possible choice for Scale
+#: boxes/generators/miniature.py
+msgid "28 mm – D&D, HeroQuest, classic Warhammer (human 30 mm tall)"
+msgstr "28 mm – D&D, HeroQuest, Warhammer classique (humain de 30 mm)"
+
+#. possible choice for Scale
+#: boxes/generators/miniature.py
+msgid "32 mm – recent Warhammer (human 34 mm tall)"
+msgstr "32 mm – Warhammer récent (humain de 34 mm)"
+
+#. possible choice for Scale
+#: boxes/generators/miniature.py
+msgid "54 mm – display figures (human 58 mm tall)"
+msgstr "54 mm – figurines de vitrine (humain de 58 mm)"
+
+#. possible choice for Scale
+#: boxes/generators/miniature.py
+msgid "75 mm – display figures (human 80 mm tall)"
+msgstr "75 mm – figurines de vitrine (humain de 80 mm)"
+
+#. possible choice for Scale
+#: boxes/generators/miniature.py
+msgid "custom – uses the custom scale below"
+msgstr "personnalisée – utilise l’échelle personnalisée ci-dessous"
+
+#. parameter name
+#: boxes/generators/miniature.py
+msgid "Base_auto_size"
+msgstr "taille du socle automatique"
+
+#. help for parameter Base_auto_size
+#: boxes/generators/miniature.py
+msgid ""
+"Choose the base size from the miniature: the standard size closest to its "
+"height, never one too small for its feet. Base size is then ignored"
+msgstr ""
+"Choisit la taille du socle d’après la figurine : la taille standard la plus "
+"proche de sa hauteur, jamais trop petite pour ses pieds. La taille de socle "
+"est alors ignorée"
+
+#. parameter name
+#: boxes/generators/miniature.py
+msgid "Base_size"
+msgstr "taille du socle"
+
+#. help for parameter Base_size
+#: boxes/generators/miniature.py
+msgid ""
+"Diameter of the base, by the kind of miniature that stands on it in each game"
+msgstr ""
+"Diamètre du socle, selon le type de figurine qui l’utilise dans chaque jeu"
+
+#. possible choice for Base_size
+#: boxes/generators/miniature.py
+msgid ""
+"25 mm – D&D Medium (humans, elves, orcs), HeroQuest heroes and monsters, "
+"Warhammer small infantry"
+msgstr ""
+"25 mm – D&D taille M (humains, elfes, orcs), héros et monstres HeroQuest, "
+"petite infanterie Warhammer"
+
+#. possible choice for Base_size
+#: boxes/generators/miniature.py
+msgid "28.5 mm – Warhammer medium infantry"
+msgstr "28,5 mm – infanterie moyenne Warhammer"
+
+#. possible choice for Base_size
+#: boxes/generators/miniature.py
+msgid ""
+"32 mm – Warhammer standard infantry (Space Marines), HeroQuest large monsters"
+msgstr ""
+"32 mm – infanterie standard Warhammer (Space Marines), grands monstres "
+"HeroQuest"
+
+#. possible choice for Base_size
+#: boxes/generators/miniature.py
+msgid ""
+"40 mm – Warhammer heavy infantry and elites (Terminators), HeroQuest bosses"
+msgstr ""
+"40 mm – infanterie lourde et élites Warhammer (Terminators), boss HeroQuest"
+
+#. possible choice for Base_size
+#: boxes/generators/miniature.py
+msgid "50 mm – D&D Large (ogres, trolls), Warhammer monsters"
+msgstr "50 mm – D&D taille G (ogres, trolls), monstres Warhammer"
+
+#. possible choice for Base_size
+#: boxes/generators/miniature.py
+msgid "60 mm – Warhammer monsters and large vehicles"
+msgstr "60 mm – monstres et grands véhicules Warhammer"
+
+#. possible choice for Base_size
+#: boxes/generators/miniature.py
+msgid "75 mm – D&D Huge (young dragons, giants)"
+msgstr "75 mm – D&D taille TG (jeunes dragons, géants)"
+
+#. possible choice for Base_size
+#: boxes/generators/miniature.py
+msgid "80 mm – Warhammer large monsters"
+msgstr "80 mm – grands monstres Warhammer"
+
+#. possible choice for Base_size
+#: boxes/generators/miniature.py
+msgid ""
+"100 mm – D&D Gargantuan (ancient dragons), Warhammer very large monsters"
+msgstr ""
+"100 mm – D&D taille Gig (dragons vénérables), très grands monstres Warhammer"
+
+#. possible choice for Base_size
+#: boxes/generators/miniature.py
+msgid "130 mm – Warhammer largest monsters and vehicles"
+msgstr "130 mm – plus grands monstres et véhicules Warhammer"
+
+#. possible choice for Base_size
+#: boxes/generators/miniature.py
+msgid "custom – uses the custom base diameter"
+msgstr "personnalisé – utilise le diamètre personnalisé du socle"
+
+msgid "Scale advance"
+msgstr "Échelle avancée"
+
+#. parameter name
+#: boxes/generators/miniature.py
+msgid "Scale_custom"
+msgstr "échelle personnalisée"
+
+#. help for parameter Scale_custom
+#: boxes/generators/miniature.py
+msgid ""
+"Height of a standing human from the sole to the eyes [mm], used when Scale "
+"is custom"
+msgstr ""
+"Hauteur d’un humain debout, de la semelle aux yeux [mm], utilisée quand "
+"Scale vaut custom"
+
+#. parameter name
+#: boxes/generators/miniature.py
+msgid "Scale_bar"
+msgstr "barre d'échelle"
+
+#. help for parameter Scale_bar
+#: boxes/generators/miniature.py
+msgid ""
+"Engrave a vertical bar measuring 1 m or 50 cm at the game scale in the "
+"middle of the left margin. auto: 1 m if it fits, else 50 cm, else none"
+msgstr ""
+"Graver une barre verticale mesurant 1 m ou 50 cm à l'échelle du jeu au "
+"milieu de la marge gauche. auto : 1 m si elle tient, sinon 50 cm, sinon rien"
+
+#. possible choice for Scale_bar
+#: boxes/generators/miniature.py
+msgid "auto"
+msgstr "auto"
+
+#. possible choice for Scale_bar
+#: boxes/generators/miniature.py
+msgid "1m"
+msgstr "1m"
+
+#. possible choice for Scale_bar
+#: boxes/generators/miniature.py
+msgid "50cm"
+msgstr "50cm"
+
+#. parameter name
+#: boxes/generators/miniature.py
+msgid "Scale_label"
+msgstr "échelle gravée"
+
+#. help for parameter Scale_label
+#: boxes/generators/miniature.py
+msgid "Engrave the game scale (28 mm...) in the middle of the right margin"
+msgstr "Graver l'échelle de jeu (28 mm...) au milieu de la marge droite"
+
+#. parameter name
+#: boxes/generators/miniature.py
+msgid "Base_size_custom"
+msgstr "diamètre personnalisé du socle"
+
+#. help for parameter Base_size_custom
+#: boxes/generators/miniature.py
+msgid "Diameter of the base [mm], used when Base size is custom"
+msgstr ""
+"Diamètre du socle [mm], utilisé quand la taille du socle est personnalisée"
+
+#. parameter name
+#: boxes/generators/miniature.py
+msgid "Base_shape"
+msgstr "forme du socle"
+
+#. help for parameter Base_shape
+#: boxes/generators/miniature.py
+msgid ""
+"Outline of the base. square cuts a square as wide as the base size around "
+"the artwork instead of its own round outline"
+msgstr ""
+"Contour du socle. square découpe un carré de la taille du socle autour de "
+"l’illustration, à la place de son contour rond"
+
+#. parameter name
+#: boxes/generators/miniature.py
+msgid "Base_invert_pet_hole_side"
+msgstr "inverser le côté du trou de l’animal"
+
+#. help for parameter Base_invert_pet_hole_side
+#: boxes/generators/miniature.py
+msgid ""
+"With exactly one pet, put its peg hole on the left of the base instead of "
+"the right"
+msgstr ""
+"Avec un seul animal, place son trou de tenon à gauche du socle au lieu de la "
+"droite"
+
+msgid "Others"
+msgstr "Autres"
+
+#. help for parameter gap
+#: boxes/generators/miniature.py
+msgid "Space between pieces on the board [mm]"
+msgstr "Espace entre les pièces sur la planche [mm]"
+
+#. parameter name
+#: boxes/generators/miniature.py
+msgid "Board_corner_radius"
+msgstr "rayon des coins de la planche"
+
+#. help for parameter Board_corner_radius
+#: boxes/generators/miniature.py
+msgid "Corner radius of the outer cut border [mm] (0 = sharp right angles)"
+msgstr ""
+"Rayon des coins de la bordure de découpe extérieure [mm] (0 = angles droits "
+"vifs)"
+
+#. parameter name
+#: boxes/generators/miniature.py
+msgid "Auto_label"
+msgstr "étiquette automatique"
+
+#. help for parameter Auto_label
+#: boxes/generators/miniature.py
+msgid ""
+"Keep the caption in sync with the selected character/pet names; turn off to "
+"edit it freely without it being overwritten"
+msgstr ""
+"Garde la légende synchronisée avec les noms du personnage/des animaux "
+"sélectionnés ; désactivez pour la modifier librement sans qu’elle soit "
+"écrasée"
+
+#. parameter name
+#: boxes/generators/miniature.py
+msgid "Show_technical_lines"
+msgstr "afficher les lignes techniques"
+
+#. help for parameter Show_technical_lines
+#: boxes/generators/miniature.py
+msgid ""
+"Also draw the ground and scale lines of the artwork (orange, never sent to "
+"the laser)"
+msgstr ""
+"Dessine aussi les traits de sol et d’échelle de l’illustration (orange, "
+"jamais envoyés au laser)"
 
 #. name of box generator
 #: boxes/generators/misc/alledges.py
@@ -17512,7 +17524,7 @@ msgstr "Bordeaux"
 msgid "Silver"
 msgstr "Argent"
 
-#: boxes/scripts/pages/generator.py:203
+#: boxes/scripts/pages/generator.py:205
 msgid ""
 "There is no image yet. Please donate an image of your project on <a "
 "href=&quot;https://github.com/florianfesti/boxes/issues/628&quot; "
@@ -17763,6 +17775,18 @@ msgstr "Personnages"
 #: boxes/scripts/pages/miniature_lines.py:84
 msgid "Pets"
 msgstr "Familiers"
+
+#~ msgid "Main character Settings"
+#~ msgstr "Réglages du personnage principal"
+
+#~ msgid "Pet Settings"
+#~ msgstr "Réglages de l’animal"
+
+#~ msgid "Second pet Settings"
+#~ msgstr "Réglages du second animal"
+
+#~ msgid "Base Settings"
+#~ msgstr "Réglages du socle"
 
 #~ msgid "Artist profile"
 #~ msgstr "Fiche de l'artiste"

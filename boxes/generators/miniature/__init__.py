@@ -325,10 +325,12 @@ class MiniatureWorkshop(Boxes):
         first = next((a for a in artists if not a.test), artists[0] if artists else None)
         # A random default comes from the first artist only.
         others = tuple(f"{a.slug}/" for a in artists if a is not first)
-        with self.settingsGroup("Miniature configuration"):
-            # First group of the configuration, like the drawing pickers below.
+        # Form of the web page, in this order: the drawings, the scale and
+        # base size, the same in detail, the caption, its font, the rest.
+        with self.settingsGroup("Miniature choice"):
+            # First, hidden once the artist is chosen (see static/generator.js).
             artist_group = self.argparser.add_argument_group("Artist Settings")
-            artist_group.super_group = "Miniature configuration"  # type: ignore[attr-defined]
+            artist_group.super_group = "Miniature choice"  # type: ignore[attr-defined]
             artist_group.prefix = "Artist"  # type: ignore[attr-defined]
             artist_action = artist_group.add_argument(
                 "--Artist", action="store", type=str, default=first.slug if first else "",
@@ -353,57 +355,56 @@ class MiniatureWorkshop(Boxes):
             self.addSettingsArgs(ResourceSettings, prefix="Base",
                                   folders=kind_folders("base"), label="Base",
                                   optional=True, default="random", random_exclude=others)
-            base_action = self.argparser.add_argument(
-                "--Base_size", action="store", type=str, default="40mm",
-                choices=[*BASE_SIZES, CUSTOM_CHOICE],
-                help="Diameter of the base, by the kind of miniature that stands on it in each game")
-            base_action.choice_labels = BASE_SIZE_LABELS  # type: ignore[attr-defined]
-            self.argparser.add_argument(
-                "--Base_size_custom", action="store", type=FloatStepper(1.0), default=40.0,
-                help="Diameter of the base [mm], used when Base size is custom")
-            self.argparser.add_argument(
-                "--Base_auto_size", action="store", type=boolarg, default=True,
-                help="Choose the base size from the miniature: the standard size closest to its "
-                     "height, never one too small for its feet. Base size is then ignored")
-            self.argparser.add_argument(
-                "--Base_shape", action="store", type=str, default="round",
-                choices=["round", "square"],
-                help="Outline of the base. square cuts a square as wide as the base size around "
-                     "the artwork instead of its own round outline")
-            scale_action = self.argparser.add_argument(
-                "--Scale", action="store", type=str, default="28mm",
-                choices=[*SCALES, CUSTOM_SCALE],
-                help="Game scale: the height of a standing human from the sole to the eyes. "
-                     "Only resizes artwork that carries a scale line")
-            scale_action.choice_labels = SCALE_LABELS  # type: ignore[attr-defined]
-            self.argparser.add_argument(
-                "--Scale_custom", action="store", type=FloatStepper(1.0), default=28.0,
-                help="Height of a standing human from the sole to the eyes [mm], "
-                     "used when Scale is custom")
-            self.argparser.add_argument(
-                "--Scale_bar", action="store", type=str, default="auto",
-                choices=SCALE_BAR_CHOICES,
-                help="Engrave a vertical bar measuring 1 m or 50 cm at the game scale in the middle "
-                     "of the left margin. auto: 1 m if it fits, else 50 cm, else none")
-            self.argparser.add_argument(
-                "--Scale_label", action="store", type=boolarg, default=True,
-                help="Engrave the game scale (28 mm...) in the middle of the right margin")
-            self.argparser.add_argument(
-                "--Show_technical_lines", action="store", type=boolarg, default=False,
-                help="Also draw the ground and scale lines of the artwork (orange, never sent to the laser)")
-            self.argparser.add_argument(
-                "--gap", action="store", type=FloatStepper(0.5), default=1.0,
-                help="Space between pieces on the board [mm]")
-            self.argparser.add_argument(
-                "--Base_invert_pet_hole_side", action="store", type=boolarg, default=False,
-                help="With exactly one pet, put its peg hole on the left of the base instead of the right")
-            self.argparser.add_argument(
-                "--Board_corner_radius", action="store", type=FloatStepper(0.5), default=8.0,
-                help="Corner radius of the outer cut border [mm] (0 = sharp right angles)")
-            self.argparser.add_argument(
-                "--Auto_label", action="store", type=boolarg, default=True,
-                help="Keep the caption in sync with the selected character/pet names; "
-                     "turn off to edit it freely without it being overwritten")
+        # Short titles: the group of one drop-down names it.
+        for group in self.argparser._action_groups:
+            title = self.CHOICE_TITLES.get(getattr(group, "prefix", ""))
+            if title and (group.title or "").endswith(" Settings"):
+                group.title = title
+
+        scale = self.argparser.add_argument_group("Scale basic")
+        scale.collapsed = False  # type: ignore[attr-defined]
+        scale_action = scale.add_argument(
+            "--Scale", action="store", type=str, default="28mm",
+            choices=[*SCALES, CUSTOM_SCALE],
+            help="Game scale: the height of a standing human from the sole to the eyes. "
+                 "Only resizes artwork that carries a scale line")
+        scale_action.choice_labels = SCALE_LABELS  # type: ignore[attr-defined]
+        scale.add_argument(
+            "--Base_auto_size", action="store", type=boolarg, default=True,
+            help="Choose the base size from the miniature: the standard size closest to its "
+                 "height, never one too small for its feet. Base size is then ignored")
+        base_action = scale.add_argument(
+            "--Base_size", action="store", type=str, default="40mm",
+            choices=[*BASE_SIZES, CUSTOM_CHOICE],
+            help="Diameter of the base, by the kind of miniature that stands on it in each game")
+        base_action.choice_labels = BASE_SIZE_LABELS  # type: ignore[attr-defined]
+
+        advanced = self.argparser.add_argument_group("Scale advance")
+        advanced.collapsed = True  # type: ignore[attr-defined]
+        advanced.add_argument(
+            "--Scale_custom", action="store", type=FloatStepper(1.0), default=28.0,
+            help="Height of a standing human from the sole to the eyes [mm], "
+                 "used when Scale is custom")
+        advanced.add_argument(
+            "--Scale_bar", action="store", type=str, default="auto",
+            choices=SCALE_BAR_CHOICES,
+            help="Engrave a vertical bar measuring 1 m or 50 cm at the game scale in the middle "
+                 "of the left margin. auto: 1 m if it fits, else 50 cm, else none")
+        advanced.add_argument(
+            "--Scale_label", action="store", type=boolarg, default=True,
+            help="Engrave the game scale (28 mm...) in the middle of the right margin")
+        advanced.add_argument(
+            "--Base_size_custom", action="store", type=FloatStepper(1.0), default=40.0,
+            help="Diameter of the base [mm], used when Base size is custom")
+        advanced.add_argument(
+            "--Base_shape", action="store", type=str, default="round",
+            choices=["round", "square"],
+            help="Outline of the base. square cuts a square as wide as the base size around "
+                 "the artwork instead of its own round outline")
+        advanced.add_argument(
+            "--Base_invert_pet_hole_side", action="store", type=boolarg, default=False,
+            help="With exactly one pet, put its peg hole on the left of the base instead of the right")
+
         # Seed the caption with the label the just-resolved character/pet
         # selections would produce, so editing it starts from real text
         # instead of an empty box (render() still recomputes it from
@@ -415,6 +416,25 @@ class MiniatureWorkshop(Boxes):
         )
         self.addSettingsArgs(TextSettings, text=initial_label)
         self.addSettingsArgs(FontSettings, size=8.0, font="unifrakturCook", secondary_size_coef=0.45)
+
+        others_group = self.argparser.add_argument_group("Others")
+        others_group.collapsed = True  # type: ignore[attr-defined]
+        others_group.add_argument(
+            "--gap", action="store", type=FloatStepper(0.5), default=1.0,
+            help="Space between pieces on the board [mm]")
+        others_group.add_argument(
+            "--Board_corner_radius", action="store", type=FloatStepper(0.5), default=8.0,
+            help="Corner radius of the outer cut border [mm] (0 = sharp right angles)")
+        others_group.add_argument(
+            "--Auto_label", action="store", type=boolarg, default=True,
+            help="Keep the caption in sync with the selected character/pet names; "
+                 "turn off to edit it freely without it being overwritten")
+        others_group.add_argument(
+            "--Show_technical_lines", action="store", type=boolarg, default=False,
+            help="Also draw the ground and scale lines of the artwork (orange, never sent to the laser)")
+
+    # Group titles of the drawing drop-downs, by prefix.
+    CHOICE_TITLES = {"Character": "Character", "Pet": "Pet", "Pet2": "Second pet", "Base": "Base design"}
 
     def _resolved_default(self, dest: str) -> str | None:
         """Look up the default just registered for argparse dest *dest*
