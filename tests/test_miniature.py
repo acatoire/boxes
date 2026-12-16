@@ -367,6 +367,12 @@ def test_board_is_as_wide_as_its_caption() -> None:
     assert width >= box._caption_width(caption, box.Font_size) + 2 * box.OUTER_BORDER_MARGIN
 
 
+def test_file_slug_keeps_a_portable_name() -> None:
+    from boxes import file_slug
+    assert file_slug("Clerc nain") == "Clerc-nain"
+    assert file_slug("Élémentaire d'eau !") == "Elementaire-d-eau"
+
+
 def test_game_scale_is_engraved_in_the_right_margin() -> None:
     box, svg = render("--Character_resource=test-human", "--Pet_resource=none", "--Font_font_as_path=0",
                       "--Scale=32mm")

@@ -219,6 +219,15 @@ def test_preview_render_can_be_reused_by_the_browser(server: BServer) -> None:
     assert "Cache-Control" not in download
 
 
+def test_downloaded_file_is_named_after_the_miniature(server: BServer) -> None:
+    """A miniature downloads as "<main character>-<date>.svg", other generators under their name."""
+    _, box, _ = _get(server, "/ABox", "render=2")
+    assert box["Content-Disposition"] == 'attachment; filename="ABox.svg"'
+    _, miniature, _ = _get(server, "/MiniatureWorkshop",
+                           "render=2&Character_resource=lofi-layers/dwarf-cleric&Pet_resource=none&language=fr")
+    assert re.fullmatch(r'attachment; filename="Clerc-nain-\d{4}-\d{2}-\d{2}\.svg"', miniature["Content-Disposition"])
+
+
 def test_artist_step_uses_the_galleries_of_the_build(tmp_path: Path) -> None:
     """With pre-rendered patchworks in the static folder, the page names them; without, it renders live."""
     assert "data-artist-galleries" not in _get(BServer(static_path=str(tmp_path)), "/MiniatureWorkshop")[2].decode()

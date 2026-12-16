@@ -30,6 +30,8 @@ function initTouchArgs(numHide) {
         img.addEventListener('error', _hidePreviewLoading);
         img.addEventListener('error', _onPreviewError);
         img.addEventListener('load',  _syncSlideMeIcon);
+        const slideMe = document.getElementById('slide-me-icon');
+        if (slideMe) slideMe.addEventListener('dragstart', _onSlideMeDragStart);
         img.addEventListener('load',  _updateAutoLabel);
     }
 
@@ -74,6 +76,39 @@ let previewFillEnabled = true;
    in sync on every preview reload, so dragging works regardless of the
    Show fill toggle. */
 
+/** Name of the file to download, as the server gives it (Boxes.fileName): for the
+ *  Miniature Workshop the main character and the date, else the generator. */
+function _downloadFileName() {
+    const form = document.getElementById('arguments');
+    const generator = form ? form.getAttribute('action').split('/').pop() : 'boxes';
+    if (!document.getElementById('Character_resource')) return generator;
+    // The first line of the caption: the main character, else the pets.
+    const [characterName, pets] = _captionParts();
+    const subject = characterName || pets;
+    const slug = subject.normalize('NFKD').replace(/[^\x00-\x7f]/g, '')
+        .replace(/[^A-Za-z0-9]+/g, '-').replace(/^-+|-+$/g, '');
+    const now = new Date();
+    const date = [now.getFullYear(), now.getMonth() + 1, now.getDate()]
+        .map(n => String(n).padStart(2, '0')).join('-');
+    return slug ? slug + '-' + date : generator;
+}
+
+/** Url of the file to download (render=2), with the visitor's colors. */
+function _downloadUrl() {
+    const form = document.getElementById('arguments');
+    if (typeof injectColorHiddenFields === 'function') injectColorHiddenFields(form);
+    const params = new URLSearchParams(new FormData(form));
+    params.set('render', '2');
+    return new URL(form.getAttribute('action') + '?' + params.toString(), location.href).href;
+}
+
+/* Dragging the icon gives the file under its name (Chromium browsers: "DownloadURL",
+   which the Finder and the desktop take). Apps such as xTool Studio take no file
+   from a browser drag: drop it on the desktop first, or download it. */
+function _onSlideMeDragStart(event) {
+    event.dataTransfer.setData('DownloadURL', 'image/svg+xml:' + _downloadFileName() + '.svg:' + _downloadUrl());
+}
+
 function _syncSlideMeIcon() {
     const img = document.getElementById('preview_img');
     const slideMe = document.getElementById('slide-me-icon');
@@ -104,6 +139,19 @@ function _updateAutoLabel() {
     const textField = document.getElementById('Text_text');
     const autoCheckbox = document.getElementById('Auto_label');
     if (!textField || (autoCheckbox && !autoCheckbox.checked)) return;
+    textField.value = _autoLabel();
+}
+
+/** The caption the server makes from the chosen character and pets ('' without any). */
+function _autoLabel() {
+    const [characterName, pets] = _captionParts();
+    let label = characterName || pets;
+    if (characterName && pets) label = bxT('{character} with {pets}', {character: characterName, pets: pets});
+    return label;
+}
+
+/** [main character's name, pets' names] as the drop-downs show them ('' when none). */
+function _captionParts() {
     // The drop-downs show the translated names of the artwork: use them as they are.
     const selName = (id) => {
         const el = document.getElementById(id);
@@ -114,9 +162,7 @@ function _updateAutoLabel() {
     const petNames = ['Pet_resource', 'Pet2_resource'].map(selName).filter(Boolean);
     let pets = petNames[0] || '';
     if (petNames.length === 2) pets = bxT('{first} and {second}', {first: petNames[0], second: petNames[1]});
-    let label = characterName || pets;
-    if (characterName && pets) label = bxT('{character} with {pets}', {character: characterName, pets: pets});
-    textField.value = label;
+    return [characterName, pets];
 }
 
 /** Keep both the <img> and the inline-svg preview at the same zoom level. */
