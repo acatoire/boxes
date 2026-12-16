@@ -102,14 +102,11 @@ function _downloadUrl() {
     return new URL(form.getAttribute('action') + '?' + params.toString(), location.href).href;
 }
 
-/* Dragging the icon gives the file under its name (Chrome, Edge: "DownloadURL",
-   which the Finder and the desktop take) and its address (other apps may fetch it). */
+/* Dragging the icon gives the file under its name (Chromium browsers: "DownloadURL",
+   which the Finder and the desktop take). Apps such as xTool Studio take no file
+   from a browser drag: drop it on the desktop first, or download it. */
 function _onSlideMeDragStart(event) {
-    const url = _downloadUrl();
-    const dt = event.dataTransfer;
-    dt.setData('DownloadURL', 'image/svg+xml:' + _downloadFileName() + '.svg:' + url);
-    dt.setData('text/uri-list', url);
-    dt.setData('text/plain', url);
+    event.dataTransfer.setData('DownloadURL', 'image/svg+xml:' + _downloadFileName() + '.svg:' + _downloadUrl());
 }
 
 function _syncSlideMeIcon() {
