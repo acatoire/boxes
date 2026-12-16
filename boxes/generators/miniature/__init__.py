@@ -25,6 +25,7 @@ from typing import Protocol, cast
 
 from boxes import Boxes, Color, FloatStepper, boolarg
 from boxes.drawing import Context
+from boxes.fontmanager import text_advance
 from boxes.i18n import N_
 from boxes.settings.font_settings import FontSettings
 from boxes.settings.resource_settings import (
@@ -305,6 +306,7 @@ class MiniatureWorkshop(Boxes):
     Scale: str
     Scale_custom: float
     Show_technical_lines: bool
+    Scale_label: bool
     Scale_bar: str
     Board_corner_radius: float
     Auto_label: bool
@@ -360,7 +362,7 @@ class MiniatureWorkshop(Boxes):
                 "--Base_size_custom", action="store", type=FloatStepper(1.0), default=40.0,
                 help="Diameter of the base [mm], used when Base size is custom")
             self.argparser.add_argument(
-                "--Base_auto_size", action="store", type=boolarg, default=False,
+                "--Base_auto_size", action="store", type=boolarg, default=True,
                 help="Choose the base size from the miniature: the standard size closest to its "
                      "height, never one too small for its feet. Base size is then ignored")
             self.argparser.add_argument(
@@ -383,6 +385,9 @@ class MiniatureWorkshop(Boxes):
                 choices=SCALE_BAR_CHOICES,
                 help="Engrave a vertical bar measuring 1 m or 50 cm at the game scale in the middle "
                      "of the left margin. auto: 1 m if it fits, else 50 cm, else none")
+            self.argparser.add_argument(
+                "--Scale_label", action="store", type=boolarg, default=True,
+                help="Engrave the game scale (28 mm...) in the middle of the right margin")
             self.argparser.add_argument(
                 "--Show_technical_lines", action="store", type=boolarg, default=False,
                 help="Also draw the ground and scale lines of the artwork (orange, never sent to the laser)")
@@ -494,6 +499,10 @@ class MiniatureWorkshop(Boxes):
             scale = self.mm_per_meter() / piece.drawn_mm_per_m
         return _Placed(piece, scale)
 
+    def scale_label(self) -> str:
+        """The game scale as engraved on the board, e.g. "28 mm"."""
+        return f"{self.eye_height():g} mm"
+
     def eye_height(self) -> float:
         """The chosen game scale: height of a human's eyes [mm]."""
         return self.Scale_custom if self.Scale == CUSTOM_SCALE else SCALES[self.Scale][0]
@@ -578,10 +587,17 @@ class MiniatureWorkshop(Boxes):
     # before its label [mm]. Its text is DATE_SIZE high, DATE_INSET from the border.
     SCALE_BAR_TICK = 0.65
     SCALE_BAR_LABEL_GAP = 1.0
+    # Height of a line of text as a share of its font size, as Context.text_extents says.
+    SCALE_TEXT_HEIGHT = 0.65
 
     def _text_width(self, text: str, size: float) -> float:
         """Estimated width of *text* at font *size*, as Context.text_extents does."""
         return 0.6 * size * len(text)
+
+    def _caption_width(self, text: str, size: float) -> float:
+        """Width of a caption line in the caption font [mm], estimated without its file."""
+        width = text_advance(text, self.Font_font, size)
+        return width if width is not None else self._text_width(text, size)
 
     def scale_bar_extent(self, length: float, label: str) -> float:
         """Length of a scale bar and its label, end to end [mm]."""
@@ -754,12 +770,18 @@ class MiniatureWorkshop(Boxes):
         # FontSettings' shared job, not this generator's -- see
         # draw_text_block()/measure_text_block().
         raw_label = self._default_label() if self.Auto_label else None
-        _, _, _, text_height = measure_text_block(self, text_override=raw_label)
+        lines, sizes, _, text_height = measure_text_block(self, text_override=raw_label)
         label_padding = 0.3 * self.Font_size if text_height else 0.0  # breathing room top/bottom
         label_height = text_height + 2 * label_padding
 
         assert bbox is not None
         min_x, min_y, max_x, max_y = bbox
+        # A caption wider than the pieces (a character alone, no base) widens
+        # the board around its middle, so the text stays inside the border.
+        text_width = max((self._caption_width(line, size) for line, size in zip(lines, sizes)), default=0.0)
+        if text_width > max_x - min_x:
+            grow = (text_width - (max_x - min_x)) / 2
+            min_x, max_x = min_x - grow, max_x + grow
         top_y = max_y + label_height
         margin = self.OUTER_BORDER_MARGIN
         radius = self.Board_corner_radius
@@ -805,3 +827,11 @@ class MiniatureWorkshop(Boxes):
             with self.saved_context():
                 self.moveTo(x, y, 90)
                 self.draw_scale_bar(0.0, 0.0, length, label)
+        # Game scale in the right margin, centered on the board's height and
+        # read from top to bottom: the mirror of the scale bar.
+        if self.Scale_label:
+            x = max_x + margin - self.DATE_INSET - self.SCALE_TEXT_HEIGHT * self.DATE_SIZE
+            with self.saved_context():
+                self.moveTo(x, (min_y + top_y) / 2, -90)
+                self.text(self.scale_label(), 0.0, 0.0, align="bottom center",
+                          fontsize=self.DATE_SIZE, color=Color.ETCHING)

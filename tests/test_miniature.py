@@ -89,8 +89,8 @@ def test_tab_follows_thickness_and_base(example_characters: None) -> None:
 
 
 def test_base_too_small_is_drawn_in_error_color(example_characters: None) -> None:
-    _, fits = render("--Character_resource=example-ogre-2m", "--Base_size=40mm")
-    _, too_small = render("--Character_resource=example-ogre-2m", "--Base_size=25mm")
+    _, fits = render("--Character_resource=example-ogre-2m", "--Base_size=40mm", "--Base_auto_size=0")
+    _, too_small = render("--Character_resource=example-ogre-2m", "--Base_size=25mm", "--Base_auto_size=0")
     assert ERROR_STROKE not in fits
     assert ERROR_STROKE in too_small
 
@@ -180,7 +180,7 @@ def test_artists_and_their_profiles() -> None:
     assert lofi.name == "LoFi Layers" and not lofi.test and artists[1].test
     assert lofi.bio and lofi.license
     assert all(url.startswith("https://") for url in lofi.links.values())
-    assert set(library.kind_folders("base")) == {"lofi-layers"}  # the test artist has no base
+    assert set(library.kind_folders("base")) == {"lofi-layers", "test"}
 
 
 def test_a_bare_drawing_name_still_works() -> None:
@@ -351,11 +351,29 @@ def test_automatic_base_size_leaves_room_for_feet_and_slots() -> None:
 
 
 def test_automatic_base_size_overrides_base_size() -> None:
-    _, manual = render("--Character_resource=treant", "--Base_resource=wood", "--Base_size=25mm")
+    _, manual = render("--Character_resource=treant", "--Base_resource=wood", "--Base_size=25mm",
+                       "--Base_auto_size=0")
     box, automatic = render("--Character_resource=treant", "--Base_resource=wood", "--Base_size=25mm",
                             "--Base_auto_size=1")
     assert manual != automatic
     assert ERROR_STROKE in manual and ERROR_STROKE not in automatic  # the treant's feet need a larger base
+
+
+def test_board_is_as_wide_as_its_caption() -> None:
+    """A narrow character alone, its caption wider than it: the border goes around the caption."""
+    box, svg = render("--Character_resource=kobold-warrior", "--Pet_resource=none", "--Base_resource=none")
+    caption = box._default_label().split("\n")[0]
+    width = float(re.search(r'width="([\d.]+)mm"', svg).group(1))
+    assert width >= box._caption_width(caption, box.Font_size) + 2 * box.OUTER_BORDER_MARGIN
+
+
+def test_game_scale_is_engraved_in_the_right_margin() -> None:
+    box, svg = render("--Character_resource=test-human", "--Pet_resource=none", "--Font_font_as_path=0",
+                      "--Scale=32mm")
+    assert box.scale_label() == "32 mm" and ">32 mm<" in svg
+    _, without = render("--Character_resource=test-human", "--Pet_resource=none", "--Font_font_as_path=0",
+                        "--Scale=32mm", "--Scale_label=0")
+    assert ">32 mm<" not in without
 
 
 def test_date_uses_the_caption_font_centered_at_the_bottom() -> None:
