@@ -15,6 +15,7 @@
 
 from __future__ import annotations
 
+import argparse
 import datetime
 import math
 import pathlib
@@ -28,6 +29,7 @@ from boxes import Boxes, Color, FloatStepper, boolarg, file_slug
 from boxes.drawing import Context
 from boxes.fontmanager import text_advance, text_ink_extent
 from boxes.i18n import N_
+from boxes.settings.fill_outline_settings import FillOutlineSettings
 from boxes.settings.font_settings import FontSettings
 from boxes.settings.resource_settings import (
     NONE_CHOICE,
@@ -315,7 +317,6 @@ class MiniatureWorkshop(Boxes):
     Scale: str
     Scale_custom: float
     Show_technical_lines: bool
-    Fill_outline: bool
     Scale_label: bool
     Scale_bar: str
     Board_corner_radius: float
@@ -427,6 +428,10 @@ class MiniatureWorkshop(Boxes):
         )
         self.addSettingsArgs(TextSettings, text=initial_label)
         self.addSettingsArgs(FontSettings, size=8.0, font="unifrakturCook", secondary_size_coef=0.45)
+        self.addSettingsArgs(FillOutlineSettings, enabled=True)
+        # Former name of FillOutline_enabled, kept for saved links (hidden).
+        self.argparser.add_argument("--Fill_outline", dest="FillOutline_enabled", type=boolarg,
+                                    default=argparse.SUPPRESS, help=argparse.SUPPRESS)
 
         others_group = self.argparser.add_argument_group("Others")
         others_group.collapsed = True  # type: ignore[attr-defined]
@@ -440,10 +445,6 @@ class MiniatureWorkshop(Boxes):
             "--Auto_label", action="store", type=boolarg, default=True,
             help="Keep the caption in sync with the selected character/pet names; "
                  "turn off to edit it freely without it being overwritten")
-        others_group.add_argument(
-            "--Fill_outline", action="store", type=boolarg, default=True,
-            help="Draw every black (solid fill) area, artwork and texts, a second time as a blue "
-                 "(etching) line: a layer of its own in the laser software, for a clean border")
         others_group.add_argument(
             "--Show_technical_lines", action="store", type=boolarg, default=False,
             help="Also draw the ground and scale lines of the artwork (orange, never sent to the laser)")
@@ -602,8 +603,7 @@ class MiniatureWorkshop(Boxes):
             with self.saved_context():
                 if item.scale != 1.0:
                     ctx.scale(item.scale, item.scale)
-                draw_piece(self, item.piece, color=color, technical=self.Show_technical_lines,
-                           fill_outline=self._fill_outline())
+                draw_piece(self, item.piece, color=color, technical=self.Show_technical_lines)
             self._draw_tab(item)
 
     def _rounded_rect(self, w: float, h: float, r: float) -> None:
@@ -633,12 +633,9 @@ class MiniatureWorkshop(Boxes):
                               self.translations.gettext)
 
     # Every text of the board (caption, date, scale labels) is a filled area:
-    # the laser fills the letters. Only the lines of the scale bar are etched.
+    # the laser fills the letters (FillOutlineSettings traces their border in
+    # blue). The scale bar is a deep etching, in cyan.
     TEXT_COLOR = Color.SOLID_FILL
-
-    def _fill_outline(self) -> list[float] | None:
-        """Color of the second, outline-only copy of the black areas (None: no copy)."""
-        return list(Color.ETCHING) if self.Fill_outline else None
 
     # Margin between the outer cut border and every other piece [mm].
     OUTER_BORDER_MARGIN = 5.0
@@ -718,14 +715,14 @@ class MiniatureWorkshop(Boxes):
         """
         tick = self.SCALE_BAR_TICK * self.DATE_SIZE
         with self.saved_context():
-            self.set_source_color(Color.ETCHING)
+            # Deep etching (cyan): another blue than the outline of the black areas.
+            self.set_source_color(Color.ETCHING_DEEP)
             self.moveTo(x, y + tick, -90)
             self.polyline(tick, 90, length, 90, tick)
             # Stroke while the etching color is still set.
             cast(Context, self.ctx).stroke()
         self.text(label, x + length + self.SCALE_BAR_LABEL_GAP, y, align="bottom left",
-                  fontsize=self.DATE_SIZE, color=self.TEXT_COLOR,
-                          outline_color=self._fill_outline())
+                  fontsize=self.DATE_SIZE, color=self.TEXT_COLOR)
 
     # Artist gallery: how many characters and pets it shows, and the width of its rows [mm].
     GALLERY_CHARACTERS = 6
@@ -897,8 +894,7 @@ class MiniatureWorkshop(Boxes):
             # half: this band is sized to fit the text exactly, so there is
             # no slack to align within -- only the horizontal half matters.
             draw_text_block(self, (min_x + max_x) / 2, max_y + label_base,
-                             color=self.TEXT_COLOR, text_override=raw_label, valign_override="bottom",
-                             outline_color=self._fill_outline())
+                             color=self.TEXT_COLOR, text_override=raw_label, valign_override="bottom")
 
         # Small date stamp, in the font of the caption, centered just above
         # the bottom of the outer cut border (below every piece: they keep
@@ -914,7 +910,6 @@ class MiniatureWorkshop(Boxes):
             align="bottom center",
             fontsize=self.DATE_SIZE,
             color=self.TEXT_COLOR,
-            outline_color=self._fill_outline(),
         )
         # Vertical scale bar in the left margin, centered on the board's
         # height, read from bottom to top. Its ticks and label point to the
@@ -937,5 +932,4 @@ class MiniatureWorkshop(Boxes):
             with self.saved_context():
                 self.moveTo(x, (min_y + top_y) / 2, 90)
                 self.text(self.scale_label(), 0.0, 0.0, align="bottom center",
-                          fontsize=self.DATE_SIZE, color=self.TEXT_COLOR,
-                          outline_color=self._fill_outline())
+                          fontsize=self.DATE_SIZE, color=self.TEXT_COLOR)

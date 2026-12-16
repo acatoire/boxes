@@ -82,8 +82,8 @@ class Boxes2pot:
             for a in group._group_actions:
                 if a.dest in ("input", "output"):
                     continue
-                if isinstance(a, argparse._HelpAction):
-                    continue
+                if isinstance(a, argparse._HelpAction) or a.help == argparse.SUPPRESS:
+                    continue  # hidden: never shown in the web UI
                 prefix = getattr(group, "prefix", "")
                 name = a.option_strings[0].replace("-", "")
                 if prefix and name.startswith(prefix + '_'):

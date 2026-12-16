@@ -101,7 +101,8 @@ class GeneratorUIMixin(TouchHeaderMixin):
         groupid = 0
         supergroupid = 0
         for group in box.argparser._action_groups[3:] + box.argparser._action_groups[:3]:
-            actions = [a for a in group._group_actions if not isinstance(a, argparse._HelpAction)]
+            actions = [a for a in group._group_actions
+                       if not isinstance(a, argparse._HelpAction) and a.help != argparse.SUPPRESS]
             if not actions:
                 continue
             super_group = getattr(group, "super_group", None)

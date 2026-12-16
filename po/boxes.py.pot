@@ -8,7 +8,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: PACKAGE VERSION\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-16 16:29+0100\n"
+"POT-Creation-Date: 2026-12-16 20:58+0100\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: LANGUAGE <LL@li.org>\n"
@@ -7573,6 +7573,11 @@ msgstr ""
 
 #. possible choice for resource
 #: boxes/generators/miniature.py
+msgid "Test Grass (1 mm to 0.1 mm)"
+msgstr ""
+
+#. possible choice for resource
+#: boxes/generators/miniature.py
 msgid "Test Pet"
 msgstr ""
 
@@ -7842,6 +7847,28 @@ msgid ""
 "the right"
 msgstr ""
 
+msgid "Fill Outline Settings"
+msgstr ""
+
+#. help for parameter enabled
+#: boxes/generators/miniature.py
+msgid ""
+"Trace the border of the black (solid fill) areas, artwork and texts, in blue "
+"(etching): a layer of its own in the laser software, for a clean edge"
+msgstr ""
+
+#. parameter name for FillOutline
+#: boxes/generators/miniature.py
+msgid "min_width"
+msgstr ""
+
+#. help for parameter min_width
+#: boxes/generators/miniature.py
+msgid ""
+"Only black areas at least this wide get the border [mm]: the two edges of a "
+"thinner line are closer than the laser beam, tracing them would burn it"
+msgstr ""
+
 msgid "Others"
 msgstr ""
 
@@ -7870,19 +7897,6 @@ msgstr ""
 msgid ""
 "Keep the caption in sync with the selected character/pet names; turn off to "
 "edit it freely without it being overwritten"
-msgstr ""
-
-#. parameter name
-#: boxes/generators/miniature.py
-msgid "Fill_outline"
-msgstr ""
-
-#. help for parameter Fill_outline
-#: boxes/generators/miniature.py
-msgid ""
-"Draw every black (solid fill) area, artwork and texts, a second time as a "
-"blue (etching) line: a layer of its own in the laser software, for a clean "
-"border"
 msgstr ""
 
 #. parameter name
@@ -11229,11 +11243,6 @@ msgstr ""
 #. help for parameter number
 #: boxes/generators/misc/wallwrenchholder.py
 msgid "number of wrenches (in mm)"
-msgstr ""
-
-#. parameter name
-#: boxes/generators/misc/wallwrenchholder.py
-msgid "min_width"
 msgstr ""
 
 #. help for parameter min_width
@@ -15629,7 +15638,7 @@ msgstr ""
 msgid "Silver"
 msgstr ""
 
-#: boxes/scripts/pages/generator.py:205
+#: boxes/scripts/pages/generator.py:206
 msgid ""
 "There is no image yet. Please donate an image of your project on <a "
 "href=&quot;https://github.com/florianfesti/boxes/issues/628&quot; "
