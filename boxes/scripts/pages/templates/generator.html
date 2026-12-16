@@ -113,6 +113,15 @@
             <div id="preview_svg_inline" style="width:100%;display:none"></div>
           </figure>
         </div>
+        <section id="batch-panel" class="batch-panel" hidden aria-labelledby="batch-title">
+          <h3 id="batch-title" class="batch-title"></h3>
+          <ol id="batch-list" class="batch-list"></ol>
+          <div class="batch-actions">
+            <button type="button" id="batch-download" class="touch-action-btn">{{ _("Download the batch") }}</button>
+            <button type="button" id="batch-clear" class="touch-action-btn secondary">{{ _("Empty") }}</button>
+          </div>
+          <p id="batch-status" class="batch-status" role="status"></p>
+        </section>
       </div>
     </div>
   </div>
@@ -129,8 +138,12 @@
     <span class="slide-me-label" aria-hidden="true">{{ _("Grab me") }}</span>
   </span>
   <button class="touch-action-btn secondary" data-render="2" data-target="_self">{{ _("Download") }}</button>
+  <button class="touch-action-btn secondary" type="button" id="batch-add"
+          title="{{ _("Keeps this configuration aside, to download several of them in one file laid out on your plates") }}">{{ _("Add to batch") }}</button>
   <button class="touch-action-btn secondary" data-render="0" data-target="_self">{{ _("URL") }}</button>
   <button class="touch-action-btn secondary" data-render="3" data-target="_blank">{{ _("QR") }}</button>
+  <button class="touch-action-btn secondary" data-render="image" data-target="_blank"
+          title="{{ _("Opens the svg alone: its address is the link of the configuration followed by &image") }}">{{ _("Image") }}</button>
   <button class="touch-action-btn secondary" type="button" onclick="saveParamsAsJson()">{{ _("Save") }}</button>
   <label class="touch-action-btn secondary" style="cursor:pointer;">{{ _("Import") }}<input type="file" accept=".json" style="display:none" onchange="loadParamsFromJson(this)"></label>
 </div>

@@ -3,7 +3,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: boxes.py\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-16 20:58+0100\n"
+"POT-Creation-Date: 2026-12-16 21:37+0100\n"
 "PO-Revision-Date: 2019-01-01 00:00+0000\n"
 "Last-Translator: 裘炯涛 <qiujiongtao@163.com>\n"
 "Language-Team: qiujiongtao@163.com\n"
@@ -7750,7 +7750,7 @@ msgid "Miniature choice"
 msgstr "微缩模型选择"
 
 #. parameter name
-#: boxes/generators/miniature.py boxes/scripts/pages/js_strings.py:48
+#: boxes/generators/miniature.py boxes/scripts/pages/js_strings.py:53
 msgid "Artist"
 msgstr "艺术家"
 
@@ -16052,37 +16052,65 @@ msgstr "显示填充"
 msgid "Loading…"
 msgstr "加载中…"
 
-#: boxes/scripts/pages/templates/generator.html:124
+#: boxes/scripts/pages/templates/generator.html:120
+msgid "Download the batch"
+msgstr "下载批次"
+
+#: boxes/scripts/pages/templates/generator.html:121
+msgid "Empty"
+msgstr "清空"
+
+#: boxes/scripts/pages/templates/generator.html:133
 msgid "Generate"
 msgstr "生成"
 
-#: boxes/scripts/pages/templates/generator.html:126
+#: boxes/scripts/pages/templates/generator.html:135
 msgid ""
 "Drag this onto your laser software -- works regardless of the Show fill "
 "toggle"
 msgstr "将此拖到您的激光软件中——与“显示填充”开关无关"
 
-#: boxes/scripts/pages/templates/generator.html:128
+#: boxes/scripts/pages/templates/generator.html:137
 msgid "Slide me"
 msgstr "滑动我"
 
-#: boxes/scripts/pages/templates/generator.html:129
+#: boxes/scripts/pages/templates/generator.html:138
 msgid "Grab me"
 msgstr "抓住我"
 
-#: boxes/scripts/pages/templates/generator.html:131
+#: boxes/scripts/pages/templates/generator.html:140
 msgid "Download"
 msgstr "下载"
 
-#: boxes/scripts/pages/templates/generator.html:132
+#: boxes/scripts/pages/templates/generator.html:142
+msgid ""
+"Keeps this configuration aside, to download several of them in one file laid "
+"out on your plates"
+msgstr "保存此配置，以便将多个配置排布在板材上并下载为一个文件"
+
+#: boxes/scripts/pages/templates/generator.html:142
+msgid "Add to batch"
+msgstr "加入批次"
+
+#: boxes/scripts/pages/templates/generator.html:143
 msgid "URL"
 msgstr "URL"
 
-#: boxes/scripts/pages/templates/generator.html:133
+#: boxes/scripts/pages/templates/generator.html:144
 msgid "QR"
 msgstr "二维码"
 
-#: boxes/scripts/pages/templates/generator.html:135
+#: boxes/scripts/pages/templates/generator.html:146
+msgid ""
+"Opens the svg alone: its address is the link of the configuration followed "
+"by &image"
+msgstr "单独打开 SVG：其地址为配置链接后加 &image"
+
+#: boxes/scripts/pages/templates/generator.html:146
+msgid "Image"
+msgstr "图像"
+
+#: boxes/scripts/pages/templates/generator.html:148
 msgid "Import"
 msgstr "导入"
 
@@ -16218,6 +16246,7 @@ msgid "Price (€/m²)"
 msgstr "价格（€/m²）"
 
 #: boxes/scripts/pages/templates/machine.html:65
+#: boxes/scripts/pages/js_strings.py:38
 msgid "Remove"
 msgstr "删除"
 
@@ -16509,7 +16538,7 @@ msgstr "栗色"
 msgid "Silver"
 msgstr "银色"
 
-#: boxes/scripts/pages/generator.py:206
+#: boxes/scripts/pages/generator.py:205
 msgid ""
 "There is no image yet. Please donate an image of your project on <a "
 "href=&quot;https://github.com/florianfesti/boxes/issues/628&quot; "
@@ -16577,56 +16606,75 @@ msgid "Invalid JSON file."
 msgstr "无效的 JSON 文件。"
 
 #: boxes/scripts/pages/js_strings.py:37
+#, python-brace-format
+msgid "My batch ({count})"
+msgstr "我的批次（{count}）"
+
+#: boxes/scripts/pages/js_strings.py:39
+msgid "Empty the batch?"
+msgstr "清空批次？"
+
+#: boxes/scripts/pages/js_strings.py:40
+#, python-brace-format
+msgid "Generating {count} pieces…"
+msgstr "正在生成 {count} 个部件…"
+
+#: boxes/scripts/pages/js_strings.py:41
+#, python-brace-format
+msgid "Added to the batch ({count})"
+msgstr "已加入批次（{count}）"
+
+#: boxes/scripts/pages/js_strings.py:42
 msgid "You have manually updated the Layout.  Do you wish to regenerate it?"
 msgstr "您已手动更改了布局。是否要重新生成？"
 
-#: boxes/scripts/pages/js_strings.py:38
+#: boxes/scripts/pages/js_strings.py:43
 #, python-brace-format
 msgid "Enter a name and a price (0 or more) in row {rows}."
 msgstr "请在第 {rows} 行输入名称和价格（0 或以上）。"
 
-#: boxes/scripts/pages/js_strings.py:39
+#: boxes/scripts/pages/js_strings.py:44
 msgid ""
 "Put the default materials back in the list? Nothing is saved until you press "
 "Save."
 msgstr "将默认材料放回列表？在按下保存之前不会保存任何内容。"
 
-#: boxes/scripts/pages/js_strings.py:40
+#: boxes/scripts/pages/js_strings.py:45
 msgid "The file does not contain a valid list of materials."
 msgstr "该文件不包含有效的材料列表。"
 
-#: boxes/scripts/pages/js_strings.py:41
+#: boxes/scripts/pages/js_strings.py:46
 msgid "Could not save in this browser (storage not available)."
 msgstr "无法在此浏览器中保存（存储不可用）。"
 
-#: boxes/scripts/pages/js_strings.py:42
+#: boxes/scripts/pages/js_strings.py:47
 msgid "This file is not a valid svg file."
 msgstr "此文件不是有效的 svg 文件。"
 
-#: boxes/scripts/pages/js_strings.py:43
+#: boxes/scripts/pages/js_strings.py:48
 #, python-brace-format
 msgid "At the 28 mm scale this miniature will be {height} mm tall."
 msgstr "在 28 mm 比例下，此模型高 {height} mm。"
 
-#: boxes/scripts/pages/js_strings.py:45
+#: boxes/scripts/pages/js_strings.py:50
 #, python-brace-format
 msgid "{character} with {pets}"
 msgstr "{character}与{pets}"
 
-#: boxes/scripts/pages/js_strings.py:46
+#: boxes/scripts/pages/js_strings.py:51
 #, python-brace-format
 msgid "{first} and {second}"
 msgstr "{first}和{second}"
 
-#: boxes/scripts/pages/js_strings.py:49
+#: boxes/scripts/pages/js_strings.py:54
 msgid "Choose the artist"
 msgstr "选择艺术家"
 
-#: boxes/scripts/pages/js_strings.py:50
+#: boxes/scripts/pages/js_strings.py:55
 msgid "Choose this artist"
 msgstr "选择此艺术家"
 
-#: boxes/scripts/pages/js_strings.py:51
+#: boxes/scripts/pages/js_strings.py:56
 #, python-brace-format
 msgid "License: {license}"
 msgstr "许可：{license}"
@@ -16750,6 +16798,15 @@ msgstr "终结者（战锤）"
 #: boxes/scripts/pages/miniature_lines.py:76
 msgid "Dreadnought (Warhammer)"
 msgstr "无畏机甲（战锤）"
+
+#: scripts/boxesserver:418
+#, python-format
+msgid "At most %d pieces in a batch"
+msgstr ""
+
+#: scripts/boxesserver:429
+msgid "Batch"
+msgstr ""
 
 #~ msgid "Main character Settings"
 #~ msgstr "主角设置"

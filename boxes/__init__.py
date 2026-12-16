@@ -372,6 +372,13 @@ class Boxes:
 
     REPRODUCIBLE_DATE_STAMP = "YYYY-MM-DD"
 
+    def link_args(self) -> tuple[set[str], set[str]]:
+        """(always, never): arguments a link to this configuration must always
+        name (a default drawn at random), and those it never needs (ignored in
+        the current configuration). The others are named when not at their default."""
+        always = {a.dest for a in self.argparser._actions if getattr(a, "random_default", False)}
+        return always, set()
+
     def fileName(self) -> str:
         """Name of the downloaded file, without extension: the generator's by default."""
         return self.__class__.__name__

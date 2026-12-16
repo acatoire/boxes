@@ -7,7 +7,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: PACKAGE VERSION\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-16 20:58+0100\n"
+"POT-Creation-Date: 2026-12-16 21:37+0100\n"
 "PO-Revision-Date: 2019-08-23 19:42+0200\n"
 "Last-Translator: Florian Festi <florian@festi.info>\n"
 "Language-Team: Deutsch\n"
@@ -7313,7 +7313,7 @@ msgid "Miniature choice"
 msgstr "Miniaturauswahl"
 
 #. parameter name
-#: boxes/generators/miniature.py boxes/scripts/pages/js_strings.py:48
+#: boxes/generators/miniature.py boxes/scripts/pages/js_strings.py:53
 msgid "Artist"
 msgstr "Künstler"
 
@@ -15331,11 +15331,19 @@ msgstr "Füllung anzeigen"
 msgid "Loading…"
 msgstr "Lädt …"
 
-#: boxes/scripts/pages/templates/generator.html:124
+#: boxes/scripts/pages/templates/generator.html:120
+msgid "Download the batch"
+msgstr "Stapel herunterladen"
+
+#: boxes/scripts/pages/templates/generator.html:121
+msgid "Empty"
+msgstr "Leeren"
+
+#: boxes/scripts/pages/templates/generator.html:133
 msgid "Generate"
 msgstr "Erzeuge"
 
-#: boxes/scripts/pages/templates/generator.html:126
+#: boxes/scripts/pages/templates/generator.html:135
 msgid ""
 "Drag this onto your laser software -- works regardless of the Show fill "
 "toggle"
@@ -15343,27 +15351,47 @@ msgstr ""
 "Ziehen Sie dies in Ihre Lasersoftware -- funktioniert unabhängig vom "
 "Schalter „Füllung anzeigen“"
 
-#: boxes/scripts/pages/templates/generator.html:128
+#: boxes/scripts/pages/templates/generator.html:137
 msgid "Slide me"
 msgstr "Zieh mich"
 
-#: boxes/scripts/pages/templates/generator.html:129
+#: boxes/scripts/pages/templates/generator.html:138
 msgid "Grab me"
 msgstr "Pack mich"
 
-#: boxes/scripts/pages/templates/generator.html:131
+#: boxes/scripts/pages/templates/generator.html:140
 msgid "Download"
 msgstr "Herunterladen"
 
-#: boxes/scripts/pages/templates/generator.html:132
+#: boxes/scripts/pages/templates/generator.html:142
+msgid ""
+"Keeps this configuration aside, to download several of them in one file laid "
+"out on your plates"
+msgstr "Legt diese Konfiguration beiseite, um mehrere in einer Datei herunterzuladen, auf Ihren Platten angeordnet"
+
+#: boxes/scripts/pages/templates/generator.html:142
+msgid "Add to batch"
+msgstr "Zum Stapel hinzufügen"
+
+#: boxes/scripts/pages/templates/generator.html:143
 msgid "URL"
 msgstr "URL"
 
-#: boxes/scripts/pages/templates/generator.html:133
+#: boxes/scripts/pages/templates/generator.html:144
 msgid "QR"
 msgstr "QR"
 
-#: boxes/scripts/pages/templates/generator.html:135
+#: boxes/scripts/pages/templates/generator.html:146
+msgid ""
+"Opens the svg alone: its address is the link of the configuration followed "
+"by &image"
+msgstr "Öffnet nur das SVG: seine Adresse ist der Link der Konfiguration mit &image"
+
+#: boxes/scripts/pages/templates/generator.html:146
+msgid "Image"
+msgstr "Bild"
+
+#: boxes/scripts/pages/templates/generator.html:148
 msgid "Import"
 msgstr "Importieren"
 
@@ -15515,6 +15543,7 @@ msgid "Price (€/m²)"
 msgstr "Preis (€/m²)"
 
 #: boxes/scripts/pages/templates/machine.html:65
+#: boxes/scripts/pages/js_strings.py:38
 msgid "Remove"
 msgstr "Entfernen"
 
@@ -15819,7 +15848,7 @@ msgstr "Kastanienbraun"
 msgid "Silver"
 msgstr "Silber"
 
-#: boxes/scripts/pages/generator.py:206
+#: boxes/scripts/pages/generator.py:205
 msgid ""
 "There is no image yet. Please donate an image of your project on <a "
 "href=&quot;https://github.com/florianfesti/boxes/issues/628&quot; "
@@ -15887,15 +15916,34 @@ msgid "Invalid JSON file."
 msgstr "Ungültige JSON-Datei."
 
 #: boxes/scripts/pages/js_strings.py:37
+#, python-brace-format
+msgid "My batch ({count})"
+msgstr "Mein Stapel ({count})"
+
+#: boxes/scripts/pages/js_strings.py:39
+msgid "Empty the batch?"
+msgstr "Stapel leeren?"
+
+#: boxes/scripts/pages/js_strings.py:40
+#, python-brace-format
+msgid "Generating {count} pieces…"
+msgstr "{count} Teile werden erzeugt…"
+
+#: boxes/scripts/pages/js_strings.py:41
+#, python-brace-format
+msgid "Added to the batch ({count})"
+msgstr "Zum Stapel hinzugefügt ({count})"
+
+#: boxes/scripts/pages/js_strings.py:42
 msgid "You have manually updated the Layout.  Do you wish to regenerate it?"
 msgstr "Sie haben das Layout manuell geändert.  Möchten Sie es neu generieren?"
 
-#: boxes/scripts/pages/js_strings.py:38
+#: boxes/scripts/pages/js_strings.py:43
 #, python-brace-format
 msgid "Enter a name and a price (0 or more) in row {rows}."
 msgstr "Bitte Name und Preis (0 oder mehr) in Zeile {rows} eingeben."
 
-#: boxes/scripts/pages/js_strings.py:39
+#: boxes/scripts/pages/js_strings.py:44
 msgid ""
 "Put the default materials back in the list? Nothing is saved until you press "
 "Save."
@@ -15903,42 +15951,42 @@ msgstr ""
 "Standardmaterialien wieder in die Liste setzen? Gespeichert wird erst mit "
 "Speichern."
 
-#: boxes/scripts/pages/js_strings.py:40
+#: boxes/scripts/pages/js_strings.py:45
 msgid "The file does not contain a valid list of materials."
 msgstr "Die Datei enthält keine gültige Materialliste."
 
-#: boxes/scripts/pages/js_strings.py:41
+#: boxes/scripts/pages/js_strings.py:46
 msgid "Could not save in this browser (storage not available)."
 msgstr "Speichern in diesem Browser nicht möglich (Speicher nicht verfügbar)."
 
-#: boxes/scripts/pages/js_strings.py:42
+#: boxes/scripts/pages/js_strings.py:47
 msgid "This file is not a valid svg file."
 msgstr "Diese Datei ist keine gültige svg-Datei."
 
-#: boxes/scripts/pages/js_strings.py:43
+#: boxes/scripts/pages/js_strings.py:48
 #, python-brace-format
 msgid "At the 28 mm scale this miniature will be {height} mm tall."
 msgstr "Im 28-mm-Maßstab wird diese Miniatur {height} mm hoch."
 
-#: boxes/scripts/pages/js_strings.py:45
+#: boxes/scripts/pages/js_strings.py:50
 #, python-brace-format
 msgid "{character} with {pets}"
 msgstr "{character} mit {pets}"
 
-#: boxes/scripts/pages/js_strings.py:46
+#: boxes/scripts/pages/js_strings.py:51
 #, python-brace-format
 msgid "{first} and {second}"
 msgstr "{first} und {second}"
 
-#: boxes/scripts/pages/js_strings.py:49
+#: boxes/scripts/pages/js_strings.py:54
 msgid "Choose the artist"
 msgstr "Künstler auswählen"
 
-#: boxes/scripts/pages/js_strings.py:50
+#: boxes/scripts/pages/js_strings.py:55
 msgid "Choose this artist"
 msgstr "Diesen Künstler wählen"
 
-#: boxes/scripts/pages/js_strings.py:51
+#: boxes/scripts/pages/js_strings.py:56
 #, python-brace-format
 msgid "License: {license}"
 msgstr "Lizenz: {license}"
@@ -16062,6 +16110,15 @@ msgstr "Terminator (Warhammer)"
 #: boxes/scripts/pages/miniature_lines.py:76
 msgid "Dreadnought (Warhammer)"
 msgstr "Dreadnought (Warhammer)"
+
+#: scripts/boxesserver:418
+#, python-format
+msgid "At most %d pieces in a batch"
+msgstr ""
+
+#: scripts/boxesserver:429
+msgid "Batch"
+msgstr ""
 
 #~ msgid "Main character Settings"
 #~ msgstr "Einstellungen Hauptfigur"

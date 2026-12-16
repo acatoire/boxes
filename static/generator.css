@@ -584,3 +584,49 @@ body.touch-args table .artist-pick > select { field-sizing: fixed; flex: 0 1 aut
 .artist-info ul.artist-links { display: flex; flex-wrap: wrap; align-items: center; gap: 12px; list-style: none; padding-left: 0; margin-top: 8px; }
 .artist-links a { display: inline-flex; align-items: center; min-height: 44px; }
 .artist-links img { width: 32px; height: 32px; display: block; }
+
+/* Batch: configurations kept aside to download in one file (generator.js) */
+.batch-panel {
+  margin-top: 12px;
+  padding: 10px 12px;
+  border-radius: 10px;
+  background: var(--th-card-bg, rgba(0, 0, 0, 0.04));
+  max-width: 500px;
+}
+.batch-title { margin: 0 0 8px; font-size: 1em; }
+.batch-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(110px, 1fr));
+  gap: 8px;
+}
+.batch-item {
+  position: relative;
+  background: #fff;
+  border-radius: 8px;
+  padding: 4px;
+  text-align: center;
+  font-size: 0.8em;
+}
+.batch-item a { color: inherit; text-decoration: none; display: block; }
+.batch-item img { width: 100%; height: 90px; object-fit: contain; display: block; }
+.batch-item .batch-remove {
+  position: absolute;
+  top: 2px;
+  right: 2px;
+  width: 28px;
+  height: 28px;
+  border: none;
+  border-radius: 50%;
+  background: rgba(0, 0, 0, 0.55);
+  color: #fff;
+  cursor: pointer;
+  font-size: 1em;
+  line-height: 1;
+}
+.batch-actions { display: flex; gap: 8px; margin-top: 10px; flex-wrap: wrap; }
+.batch-status { margin: 6px 0 0; font-size: 0.85em; min-height: 1em; }
+.batch-status.error { color: #c00; }
+.batch-title::before { content: none; }
