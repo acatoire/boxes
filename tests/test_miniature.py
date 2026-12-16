@@ -325,14 +325,26 @@ def test_parsed_artwork_is_cached_until_the_file_changes(tmp_path: Path) -> None
 
 
 @pytest.mark.parametrize("stem, scale, size", [
-    ("dwarf-cleric", "28mm", 25.0),     # 25 mm tall
-    ("soldier-human", "28mm", 32.0),    # 36 mm tall
-    ("orc-warior", "28mm", 40.0),       # 39 mm tall
-    ("treant", "28mm", 60.0),           # 66 mm tall
+    ("soldier-human", "32mm", 40.0),    # 41 mm tall: the standard size closest to its height
+    ("treant", "32mm", 75.0),           # 75 mm tall
     ("soldier-human", "54mm", 75.0),    # same human, twice as tall
 ])
 def test_automatic_base_size_follows_the_height(stem: str, scale: str, size: float) -> None:
     box, _ = render(f"--Scale={scale}")
+    character = box._load(miniature.CHARACTER_DIR, stem)
+    assert box.auto_base_size(character, []) == size
+
+
+@pytest.mark.parametrize("stem, size", [
+    ("dwarf-cleric", 25.0),         # Medium
+    ("soldier-human", 25.0),
+    ("ork-warlock", 25.0),          # 2.5 m with its hat: still Medium
+    ("owlbear", 50.0),              # Large
+    ("treant", 50.0),
+])
+def test_automatic_base_size_alone_at_the_dnd_scale_is_a_dnd_size(stem: str, size: float) -> None:
+    """A character alone at 28 mm gets the D&D base of its size category, not the closest size."""
+    box, _ = render("--Scale=28mm")
     character = box._load(miniature.CHARACTER_DIR, stem)
     assert box.auto_base_size(character, []) == size
 
