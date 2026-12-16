@@ -534,7 +534,7 @@ class BServer(
         if box_format != "svg" or render == "2":
             ext = box_format if box_format != "svg_Ponoko" else "svg"
             http_headers.append(
-                ("Content-Disposition", f'attachment; filename="{box.__class__.__name__}.{ext}"')
+                ("Content-Disposition", f'attachment; filename="{boxes.file_slug(box.fileName()) or name}.{ext}"')
             )
         if render == "4":
             # The page asks for its preview more than once (image, parts list):

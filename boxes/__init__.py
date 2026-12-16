@@ -24,6 +24,7 @@ import math
 import random
 import re
 import sys
+import unicodedata
 from boxes.args import ArgparseEdgeType, boolarg, BoxesArgumentParser as ArgumentParser, FloatStepper
 from contextlib import contextmanager
 from functools import wraps
@@ -287,6 +288,12 @@ Values:
 ### Main class
 ##############################################################################
 
+def file_slug(text: str) -> str:
+    """*text* as a portable file name: ASCII letters, digits and dashes ("Clerc nain" -> "Clerc-nain")."""
+    ascii_text = unicodedata.normalize("NFKD", text).encode("ascii", "ignore").decode("ascii")
+    return re.sub(r"[^A-Za-z0-9]+", "-", ascii_text).strip("-")
+
+
 class Boxes:
     """Main class -- Generator should subclass this """
 
@@ -364,6 +371,10 @@ class Boxes:
         self.ctx.set_font(style, bold, italic, as_path)
 
     REPRODUCIBLE_DATE_STAMP = "YYYY-MM-DD"
+
+    def fileName(self) -> str:
+        """Name of the downloaded file, without extension: the generator's by default."""
+        return self.__class__.__name__
 
     def dateStamp(self, fmt: str = "%Y-%m-%d") -> str:
         """Date to etch on the parts.
