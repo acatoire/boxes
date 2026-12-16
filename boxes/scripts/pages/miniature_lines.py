@@ -99,7 +99,8 @@ def artwork_path(reference: str) -> Path | None:
 
 
 def artwork_groups() -> list[tuple[str, list[dict[str, object]]]]:
-    """Artwork to offer, per group: reference, display name, artist and whether it already has its lines."""
+    """Artwork to offer, per group: reference, kind, display name, artist (slug and name) and
+    whether it already has its lines."""
     artist_names = {a.slug: a.name for a in discover_artists()}
     groups: list[tuple[str, list[dict[str, object]]]] = []
     for kind, title in ARTWORK_KINDS.items():
@@ -109,11 +110,17 @@ def artwork_groups() -> list[tuple[str, list[dict[str, object]]]]:
             for name in discover_resources(folder):
                 path = resource_path(folder, name)
                 text = path.read_text(encoding="utf-8", errors="replace").lower() if path else ""
-                entries.append({"ref": f"{kind}/{artist}/{name}", "label": names[name],
-                                "artist": artist_names.get(artist, artist),
+                entries.append({"ref": f"{kind}/{artist}/{name}", "kind": kind, "label": names[name],
+                                "artist_slug": artist, "artist": artist_names.get(artist, artist),
                                 "done": Color.TECH_GROUND_HEX in text})
         groups.append((title, entries))
     return groups
+
+
+def artwork_artists(groups: list[tuple[str, list[dict[str, object]]]]) -> list[tuple[str, str]]:
+    """(slug, name) of every artist with artwork in *groups*, sorted by name."""
+    found = {str(e["artist_slug"]): str(e["artist"]) for _, entries in groups for e in entries}
+    return sorted(found.items(), key=lambda item: item[1].lower())
 
 
 def technical_lines() -> dict[str, object]:
@@ -145,6 +152,7 @@ class MiniatureLinesUIMixin(TouchHeaderMixin):
             start_response("200 OK", [("Content-type", "image/svg+xml"),  # type: ignore[operator]
                                       ("Cache-Control", "no-store")])
             return [path.read_bytes()]
+        groups = artwork_groups()
         lang_name = lang.info().get("language", None) or ""  # type: ignore[attr-defined]
         langparam = f"?language={lang_name}" if lang_name else ""
         start_response("200 OK", list(HTML_HEADERS))  # type: ignore[operator]
@@ -155,6 +163,7 @@ class MiniatureLinesUIMixin(TouchHeaderMixin):
             header=self._touch_header_html(lang, back_url=f"TouchHub{langparam}", back_icon_only=True),
             technical=technical_lines(),
             species=SPECIES_HEIGHTS,
-            artwork=artwork_groups(),
+            artwork=groups,
+            artwork_artists=artwork_artists(groups),
             generator_url=f"MiniatureWorkshop{langparam}",
         )
