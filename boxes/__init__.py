@@ -1500,9 +1500,13 @@ class Boxes:
         self.edge(2 * rs, tabs)
 
     @restore
-    def text(self, text, x=0, y=0, angle=0, align="", fontsize=10, color=[0.0, 0.0, 0.0], font="Arial", outline_lw=0.0):
+    def text(self, text, x=0, y=0, angle=0, align="", fontsize=10, color=[0.0, 0.0, 0.0], font="Arial", outline_lw=0.0,
+             outline_color=None):
         """
         Draw text
+
+        *outline_color* also draws the outline of the letters in that color, as a
+        separate unfilled element (its own layer in the laser software).
 
         :param text: text to render
         :param x:  (Default value = 0)
@@ -1535,7 +1539,8 @@ class Boxes:
                 raise ValueError(f"Unknown alignment: {align}")
 
         for line in reversed(text):
-            self.ctx.show_text(line, fs=fontsize, align=halign, rgb=color, font=font, outline_lw=outline_lw)
+            self.ctx.show_text(line, fs=fontsize, align=halign, rgb=color, font=font, outline_lw=outline_lw,
+                               outline_rgb=outline_color)
             self.moveTo(0, 1.4 * fontsize)
 
     tx_sizes = {

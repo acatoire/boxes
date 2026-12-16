@@ -193,6 +193,43 @@ def text_advance(text: str, font_name: str, size_mm: float) -> float | None:
     return width
 
 
+def text_ink_extent(text: str, font_name: str, size_mm: float) -> tuple[float, float] | None:
+    """Lowest and highest point of the letters of *text* at *size_mm*, from the
+    baseline, upward positive [mm] (an accent counts, a blank does not).
+
+    Returns ``None`` when the font has no file, fontTools is unavailable or the
+    text draws nothing.
+    """
+    fpath = font_path(font_name)
+    if fpath is None:
+        return None
+    try:
+        from fontTools.pens.boundsPen import BoundsPen
+        from fontTools.ttLib import TTFont
+        font = TTFont(str(fpath))
+    except Exception:
+        return None
+    glyph_set = font.getGlyphSet()
+    cmap: dict[int, str] = font.getBestCmap() or {}
+    scale = size_mm / font["head"].unitsPerEm
+    low: float | None = None
+    high: float | None = None
+    for char in text:
+        gname = cmap.get(ord(char))
+        if gname is None:
+            continue
+        pen = BoundsPen(glyph_set)
+        glyph_set[gname].draw(pen)
+        if pen.bounds is None:
+            continue
+        _, y_min, _, y_max = pen.bounds
+        low = y_min if low is None else min(low, y_min)
+        high = y_max if high is None else max(high, y_max)
+    if low is None or high is None:
+        return None
+    return low * scale, high * scale
+
+
 def text_to_svg_path(
     text: str,
     font_name: str,

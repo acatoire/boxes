@@ -7,7 +7,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: PACKAGE VERSION\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-16 12:57+0100\n"
+"POT-Creation-Date: 2026-12-16 16:12+0100\n"
 "PO-Revision-Date: 2019-10-27 22:58+0100\n"
 "Last-Translator: Georges Khaznadar <georgesk@debian.org>\n"
 "Language-Team: French\n"
@@ -8914,6 +8914,22 @@ msgstr ""
 "Garde la légende synchronisée avec les noms du personnage/des animaux "
 "sélectionnés ; désactivez pour la modifier librement sans qu’elle soit "
 "écrasée"
+
+#. parameter name
+#: boxes/generators/miniature.py
+msgid "Fill_outline"
+msgstr "Contour bleu des zones noires"
+
+#. help for parameter Fill_outline
+#: boxes/generators/miniature.py
+msgid ""
+"Draw every black (solid fill) area, artwork and texts, a second time as a "
+"blue (etching) line: a layer of its own in the laser software, for a clean "
+"border"
+msgstr ""
+"Trace une seconde fois chaque zone noire (remplissage), dessins et textes, "
+"en trait bleu (gravure) : un calque à part dans le logiciel laser, pour une "
+"bordure nette"
 
 #. parameter name
 #: boxes/generators/miniature.py

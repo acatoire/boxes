@@ -26,7 +26,7 @@ from typing import Protocol, cast
 
 from boxes import Boxes, Color, FloatStepper, boolarg, file_slug
 from boxes.drawing import Context
-from boxes.fontmanager import text_advance
+from boxes.fontmanager import text_advance, text_ink_extent
 from boxes.i18n import N_
 from boxes.settings.font_settings import FontSettings
 from boxes.settings.resource_settings import (
@@ -307,6 +307,7 @@ class MiniatureWorkshop(Boxes):
     Scale: str
     Scale_custom: float
     Show_technical_lines: bool
+    Fill_outline: bool
     Scale_label: bool
     Scale_bar: str
     Board_corner_radius: float
@@ -430,6 +431,10 @@ class MiniatureWorkshop(Boxes):
             "--Auto_label", action="store", type=boolarg, default=True,
             help="Keep the caption in sync with the selected character/pet names; "
                  "turn off to edit it freely without it being overwritten")
+        others_group.add_argument(
+            "--Fill_outline", action="store", type=boolarg, default=True,
+            help="Draw every black (solid fill) area, artwork and texts, a second time as a blue "
+                 "(etching) line: a layer of its own in the laser software, for a clean border")
         others_group.add_argument(
             "--Show_technical_lines", action="store", type=boolarg, default=False,
             help="Also draw the ground and scale lines of the artwork (orange, never sent to the laser)")
@@ -578,7 +583,8 @@ class MiniatureWorkshop(Boxes):
             with self.saved_context():
                 if item.scale != 1.0:
                     ctx.scale(item.scale, item.scale)
-                draw_piece(self, item.piece, color=color, technical=self.Show_technical_lines)
+                draw_piece(self, item.piece, color=color, technical=self.Show_technical_lines,
+                           fill_outline=self._fill_outline())
             self._draw_tab(item)
 
     def _rounded_rect(self, w: float, h: float, r: float) -> None:
@@ -611,11 +617,17 @@ class MiniatureWorkshop(Boxes):
     # the laser fills the letters. Only the lines of the scale bar are etched.
     TEXT_COLOR = Color.SOLID_FILL
 
+    def _fill_outline(self) -> list[float] | None:
+        """Color of the second, outline-only copy of the black areas (None: no copy)."""
+        return list(Color.ETCHING) if self.Fill_outline else None
+
     # Margin between the outer cut border and every other piece [mm].
     OUTER_BORDER_MARGIN = 5.0
     # Date stamp: height of its text, and distance above the bottom of the outer cut border [mm].
     DATE_SIZE = 3.0
     DATE_INSET = 1.0
+    # Space between the top of the outer cut border and the highest letter of the caption [mm].
+    CAPTION_TOP_MARGIN = 2.5
     # Scale bar: height of its end ticks as a share of DATE_SIZE, and space
     # before its label [mm]. Its text is DATE_SIZE high, DATE_INSET from the border.
     SCALE_BAR_TICK = 0.65
@@ -629,6 +641,35 @@ class MiniatureWorkshop(Boxes):
         """Width of a caption line in the caption font [mm], estimated without its file."""
         width = text_advance(text, self.Font_font, size)
         return width if width is not None else self._text_width(text, size)
+
+    # The text drawing raises each line by this fraction of its size above the
+    # bottom of its line box (boxes/drawing.py, cap-height centering).
+    TEXT_BASELINE_LIFT = 0.14
+
+    def _caption_ink(self, lines: list[str], sizes: list[float], gap: float) -> tuple[float, float] | None:
+        """Bottom and top of the letters of the caption, from the point
+        draw_text_block grows it from (valign bottom), upward positive [mm].
+
+        None when the font gives no outlines (a generic font): the caption then
+        keeps its whole line boxes.
+        """
+        total = sum(sizes) + gap * (len(lines) - 1)
+        top = total
+        bottom_ink: float | None = None
+        top_ink: float | None = None
+        for line, size in zip(lines, sizes):
+            baseline = top - size + self.TEXT_BASELINE_LIFT * size
+            extent = text_ink_extent(line, self.Font_font, size) if line.strip() else None
+            if line.strip() and extent is None:
+                return None
+            if extent is not None:
+                low, high = baseline + extent[0], baseline + extent[1]
+                bottom_ink = low if bottom_ink is None else min(bottom_ink, low)
+                top_ink = high if top_ink is None else max(top_ink, high)
+            top -= size + gap
+        if bottom_ink is None or top_ink is None:
+            return None
+        return bottom_ink, top_ink
 
     def scale_bar_extent(self, length: float, label: str) -> float:
         """Length of a scale bar and its label, end to end [mm]."""
@@ -664,7 +705,8 @@ class MiniatureWorkshop(Boxes):
             # Stroke while the etching color is still set.
             cast(Context, self.ctx).stroke()
         self.text(label, x + length + self.SCALE_BAR_LABEL_GAP, y, align="bottom left",
-                  fontsize=self.DATE_SIZE, color=self.TEXT_COLOR)
+                  fontsize=self.DATE_SIZE, color=self.TEXT_COLOR,
+                          outline_color=self._fill_outline())
 
     # Artist gallery: how many characters and pets it shows, and the width of its rows [mm].
     GALLERY_CHARACTERS = 6
@@ -801,9 +843,17 @@ class MiniatureWorkshop(Boxes):
         # FontSettings' shared job, not this generator's -- see
         # draw_text_block()/measure_text_block().
         raw_label = self._default_label() if self.Auto_label else None
-        lines, sizes, _, text_height = measure_text_block(self, text_override=raw_label)
+        lines, sizes, gap, text_height = measure_text_block(self, text_override=raw_label)
         label_padding = 0.3 * self.Font_size if text_height else 0.0  # breathing room top/bottom
         label_height = text_height + 2 * label_padding
+        # The band fits the letters themselves when the font file gives them:
+        # label_padding between the pieces and the lowest letter, and only
+        # CAPTION_TOP_MARGIN between the highest one and the border.
+        label_base = label_padding  # where the text block grows from, above the pieces
+        ink = self._caption_ink(lines, sizes, gap) if text_height else None
+        if ink is not None:
+            label_base = label_padding - ink[0]
+            label_height = label_base + ink[1] - (self.OUTER_BORDER_MARGIN - self.CAPTION_TOP_MARGIN)
 
         assert bbox is not None
         min_x, min_y, max_x, max_y = bbox
@@ -827,8 +877,9 @@ class MiniatureWorkshop(Boxes):
             # Grows upward from here regardless of --Text_align's vertical
             # half: this band is sized to fit the text exactly, so there is
             # no slack to align within -- only the horizontal half matters.
-            draw_text_block(self, (min_x + max_x) / 2, max_y + label_padding,
-                             color=self.TEXT_COLOR, text_override=raw_label, valign_override="bottom")
+            draw_text_block(self, (min_x + max_x) / 2, max_y + label_base,
+                             color=self.TEXT_COLOR, text_override=raw_label, valign_override="bottom",
+                             outline_color=self._fill_outline())
 
         # Small date stamp, in the font of the caption, centered just above
         # the bottom of the outer cut border (below every piece: they keep
@@ -844,6 +895,7 @@ class MiniatureWorkshop(Boxes):
             align="bottom center",
             fontsize=self.DATE_SIZE,
             color=self.TEXT_COLOR,
+            outline_color=self._fill_outline(),
         )
         # Vertical scale bar in the left margin, centered on the board's
         # height, read from bottom to top. Its ticks and label point to the
@@ -866,4 +918,5 @@ class MiniatureWorkshop(Boxes):
             with self.saved_context():
                 self.moveTo(x, (min_y + top_y) / 2, 90)
                 self.text(self.scale_label(), 0.0, 0.0, align="bottom center",
-                          fontsize=self.DATE_SIZE, color=self.TEXT_COLOR)
+                          fontsize=self.DATE_SIZE, color=self.TEXT_COLOR,
+                          outline_color=self._fill_outline())
