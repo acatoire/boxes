@@ -565,23 +565,18 @@ body.touch-args form > p:last-of-type { display: none; }
 
 /* Artist step of the Miniature Workshop (generator.js) */
 #arguments .artist-step-hidden,
-#arguments .artist-hidden-always { display: none !important; }
-.artist-actions { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 8px; }
+#arguments .artist-hidden-always,
+#arguments .artist-hidden-in-form { display: none !important; }
 .artist-pick { display: flex; align-items: center; gap: 8px; }
 /* Same width whatever the artist's name; with the choose button it fits the 420px form column. */
 body.touch-args table .artist-pick > select { field-sizing: fixed; flex: 0 1 auto; width: 16em; max-width: calc(100vw - 140px); min-width: 0; }
 .artist-heading { display: block; font-weight: bold; margin-bottom: 6px; }
 .artist-choose { font-weight: bold; }
-/* Whole form: the label faces the drop-down, not the middle of the cell. */
-#Artist_id { vertical-align: top; padding-top: 10px; }
-/* Artist step: no row label, title and choose button instead; whole form: the reverse. */
-#arguments.artist-step #Artist_id,
-#arguments.artist-step .artist-change,
-#arguments:not(.artist-step) .artist-heading,
-#arguments:not(.artist-step) .artist-choose { display: none; }
+/* Artist step: no row label, a title and the choose button instead. */
+#arguments.artist-step #Artist_id { display: none; }
+/* The breadcrumb's artist step, while it is the page shown. */
+.gen-category-breadcrumb .gen-bc-current { text-decoration: none; color: inherit; pointer-events: none; }
 .artist-info { margin-top: 8px; width: 19em; max-width: calc(100vw - 90px); white-space: normal; }
-/* Whole form: the row label takes room, the profile keeps to the width of the drop-down. */
-#arguments:not(.artist-step) .artist-info { width: 16em; }
 .artist-info p { display: block; margin: 4px 0; }
 .artist-info ul { margin: 4px 0; padding-left: 1.2em; }
 .artist-license { font-style: italic; }

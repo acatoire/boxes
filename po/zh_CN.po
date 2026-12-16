@@ -3,7 +3,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: boxes.py\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-08 22:37+0100\n"
+"POT-Creation-Date: 2026-12-16 11:41+0100\n"
 "PO-Revision-Date: 2019-01-01 00:00+0000\n"
 "Last-Translator: 裘炯涛 <qiujiongtao@163.com>\n"
 "Language-Team: qiujiongtao@163.com\n"
@@ -7936,6 +7936,16 @@ msgstr ""
 
 #. parameter name
 #: boxes/generators/miniature.py
+msgid "Scale_label"
+msgstr ""
+
+#. help for parameter Scale_label
+#: boxes/generators/miniature.py
+msgid "Engrave the game scale (28 mm...) in the middle of the right margin"
+msgstr ""
+
+#. parameter name
+#: boxes/generators/miniature.py
 msgid "Show_technical_lines"
 msgstr ""
 
@@ -7989,9 +7999,9 @@ msgid "Artist Settings"
 msgstr ""
 
 #. parameter name
-#: boxes/generators/miniature.py
+#: boxes/generators/miniature.py boxes/scripts/pages/js_strings.py:48
 msgid "Artist"
-msgstr ""
+msgstr "艺术家"
 
 #. help for parameter Artist
 #: boxes/generators/miniature.py
@@ -8287,6 +8297,11 @@ msgstr ""
 
 #. possible choice for resource
 #: boxes/generators/miniature.py
+msgid "Blank"
+msgstr "空白"
+
+#. possible choice for resource
+#: boxes/generators/miniature.py
 msgid "Dirt and Slabs"
 msgstr ""
 
@@ -8304,6 +8319,11 @@ msgstr ""
 #: boxes/generators/miniature.py
 msgid "Wood"
 msgstr ""
+
+#. possible choice for resource
+#: boxes/generators/miniature.py
+msgid "Basic"
+msgstr "简单"
 
 #. name of box generator
 #: boxes/generators/misc/alledges.py
@@ -15959,75 +15979,75 @@ msgstr "生成 %s 时出错"
 msgid "An error occurred!"
 msgstr "发生错误！"
 
-#: boxes/scripts/pages/templates/generator.html:31
+#: boxes/scripts/pages/templates/generator.html:32
 msgid "%s - Boxes"
 msgstr "%s - Boxes"
 
-#: boxes/scripts/pages/templates/generator.html:55
+#: boxes/scripts/pages/templates/generator.html:56
 msgid "Picture of box."
 msgstr "盒子图片。"
 
-#: boxes/scripts/pages/templates/generator.html:63
+#: boxes/scripts/pages/templates/generator.html:64
 msgid "Load template"
 msgstr "加载模板"
 
-#: boxes/scripts/pages/templates/generator.html:71
+#: boxes/scripts/pages/templates/generator.html:72
 msgid "Zoom out"
 msgstr "缩小"
 
-#: boxes/scripts/pages/templates/generator.html:72
+#: boxes/scripts/pages/templates/generator.html:73
 msgid "Zoom in"
 msgstr "放大"
 
-#: boxes/scripts/pages/templates/generator.html:73
+#: boxes/scripts/pages/templates/generator.html:74
 msgid "Reset zoom"
 msgstr "重置缩放"
 
-#: boxes/scripts/pages/templates/generator.html:74
+#: boxes/scripts/pages/templates/generator.html:75
 msgid ""
 "Show SOLID_FILL colored areas filled in, preview only -- the cut file is "
 "unaffected"
 msgstr "以填充方式显示 SOLID_FILL 颜色区域，仅用于预览——切割文件不受影响"
 
-#: boxes/scripts/pages/templates/generator.html:74
+#: boxes/scripts/pages/templates/generator.html:75
 msgid "Show fill"
 msgstr "显示填充"
 
-#: boxes/scripts/pages/templates/generator.html:109
+#: boxes/scripts/pages/templates/generator.html:110
 msgid "Loading…"
 msgstr "加载中…"
 
-#: boxes/scripts/pages/templates/generator.html:123
+#: boxes/scripts/pages/templates/generator.html:124
 msgid "Generate"
 msgstr "生成"
 
-#: boxes/scripts/pages/templates/generator.html:125
+#: boxes/scripts/pages/templates/generator.html:126
 msgid ""
 "Drag this onto your laser software -- works regardless of the Show fill "
 "toggle"
 msgstr "将此拖到您的激光软件中——与“显示填充”开关无关"
 
-#: boxes/scripts/pages/templates/generator.html:127
+#: boxes/scripts/pages/templates/generator.html:128
 msgid "Slide me"
 msgstr "滑动我"
 
-#: boxes/scripts/pages/templates/generator.html:128
+#: boxes/scripts/pages/templates/generator.html:129
 msgid "Grab me"
 msgstr "抓住我"
 
-#: boxes/scripts/pages/templates/generator.html:130
+#: boxes/scripts/pages/templates/generator.html:131
 msgid "Download"
 msgstr "下载"
 
-#: boxes/scripts/pages/templates/generator.html:131
+#: boxes/scripts/pages/templates/generator.html:132
 msgid "URL"
 msgstr "URL"
 
-#: boxes/scripts/pages/templates/generator.html:132
+#: boxes/scripts/pages/templates/generator.html:133
 msgid "QR"
 msgstr "二维码"
 
-#: boxes/scripts/pages/templates/generator.html:134
+#: boxes/scripts/pages/templates/generator.html:135
 msgid "Import"
 msgstr "导入"
 
@@ -16432,7 +16452,7 @@ msgstr "栗色"
 msgid "Silver"
 msgstr "银色"
 
-#: boxes/scripts/pages/generator.py:191
+#: boxes/scripts/pages/generator.py:203
 msgid ""
 "There is no image yet. Please donate an image of your project on <a "
 "href=&quot;https://github.com/florianfesti/boxes/issues/628&quot; "
@@ -16541,10 +16561,6 @@ msgstr "{character}与{pets}"
 msgid "{first} and {second}"
 msgstr "{first}和{second}"
 
-#: boxes/scripts/pages/js_strings.py:48
-msgid "Artist profile"
-msgstr "艺术家简介"
-
 #: boxes/scripts/pages/js_strings.py:49
 msgid "Choose the artist"
 msgstr "选择艺术家"
@@ -16554,10 +16570,6 @@ msgid "Choose this artist"
 msgstr "选择此艺术家"
 
 #: boxes/scripts/pages/js_strings.py:51
-msgid "Change artist"
-msgstr "更换艺术家"
-
-#: boxes/scripts/pages/js_strings.py:52
 #, python-brace-format
 msgid "License: {license}"
 msgstr "许可：{license}"
@@ -16689,6 +16701,12 @@ msgstr "角色"
 #: boxes/scripts/pages/miniature_lines.py:84
 msgid "Pets"
 msgstr "宠物"
+
+#~ msgid "Artist profile"
+#~ msgstr "艺术家简介"
+
+#~ msgid "Change artist"
+#~ msgstr "更换艺术家"
 
 #~ msgid "dragon"
 #~ msgstr "龙"

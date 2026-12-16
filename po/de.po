@@ -7,7 +7,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: PACKAGE VERSION\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-08 22:37+0100\n"
+"POT-Creation-Date: 2026-12-16 11:41+0100\n"
 "PO-Revision-Date: 2019-08-23 19:42+0200\n"
 "Last-Translator: Florian Festi <florian@festi.info>\n"
 "Language-Team: Deutsch\n"
@@ -7499,6 +7499,16 @@ msgstr ""
 
 #. parameter name
 #: boxes/generators/miniature.py
+msgid "Scale_label"
+msgstr ""
+
+#. help for parameter Scale_label
+#: boxes/generators/miniature.py
+msgid "Engrave the game scale (28 mm...) in the middle of the right margin"
+msgstr ""
+
+#. parameter name
+#: boxes/generators/miniature.py
 msgid "Show_technical_lines"
 msgstr ""
 
@@ -7552,9 +7562,9 @@ msgid "Artist Settings"
 msgstr ""
 
 #. parameter name
-#: boxes/generators/miniature.py
+#: boxes/generators/miniature.py boxes/scripts/pages/js_strings.py:48
 msgid "Artist"
-msgstr ""
+msgstr "Künstler"
 
 #. help for parameter Artist
 #: boxes/generators/miniature.py
@@ -7850,6 +7860,11 @@ msgstr ""
 
 #. possible choice for resource
 #: boxes/generators/miniature.py
+msgid "Blank"
+msgstr "Leer"
+
+#. possible choice for resource
+#: boxes/generators/miniature.py
 msgid "Dirt and Slabs"
 msgstr ""
 
@@ -7867,6 +7882,11 @@ msgstr ""
 #: boxes/generators/miniature.py
 msgid "Wood"
 msgstr ""
+
+#. possible choice for resource
+#: boxes/generators/miniature.py
+msgid "Basic"
+msgstr "Einfach"
 
 #. name of box generator
 #: boxes/generators/misc/alledges.py
@@ -15236,31 +15256,31 @@ msgstr "Fehler beim Generieren von %s"
 msgid "An error occurred!"
 msgstr "Ein Fehler ist aufgetreten!"
 
-#: boxes/scripts/pages/templates/generator.html:31
+#: boxes/scripts/pages/templates/generator.html:32
 msgid "%s - Boxes"
 msgstr "%s - Boxes"
 
-#: boxes/scripts/pages/templates/generator.html:55
+#: boxes/scripts/pages/templates/generator.html:56
 msgid "Picture of box."
 msgstr "Bild der Kiste."
 
-#: boxes/scripts/pages/templates/generator.html:63
+#: boxes/scripts/pages/templates/generator.html:64
 msgid "Load template"
 msgstr "Vorlage laden"
 
-#: boxes/scripts/pages/templates/generator.html:71
+#: boxes/scripts/pages/templates/generator.html:72
 msgid "Zoom out"
 msgstr "Verkleinern"
 
-#: boxes/scripts/pages/templates/generator.html:72
+#: boxes/scripts/pages/templates/generator.html:73
 msgid "Zoom in"
 msgstr "Vergrößern"
 
-#: boxes/scripts/pages/templates/generator.html:73
+#: boxes/scripts/pages/templates/generator.html:74
 msgid "Reset zoom"
 msgstr "Zoom zurücksetzen"
 
-#: boxes/scripts/pages/templates/generator.html:74
+#: boxes/scripts/pages/templates/generator.html:75
 msgid ""
 "Show SOLID_FILL colored areas filled in, preview only -- the cut file is "
 "unaffected"
@@ -15268,19 +15288,19 @@ msgstr ""
 "SOLID_FILL-gefärbte Flächen gefüllt anzeigen, nur Vorschau -- die "
 "Schneidedatei bleibt unverändert"
 
-#: boxes/scripts/pages/templates/generator.html:74
+#: boxes/scripts/pages/templates/generator.html:75
 msgid "Show fill"
 msgstr "Füllung anzeigen"
 
-#: boxes/scripts/pages/templates/generator.html:109
+#: boxes/scripts/pages/templates/generator.html:110
 msgid "Loading…"
 msgstr "Lädt …"
 
-#: boxes/scripts/pages/templates/generator.html:123
+#: boxes/scripts/pages/templates/generator.html:124
 msgid "Generate"
 msgstr "Erzeuge"
 
-#: boxes/scripts/pages/templates/generator.html:125
+#: boxes/scripts/pages/templates/generator.html:126
 msgid ""
 "Drag this onto your laser software -- works regardless of the Show fill "
 "toggle"
@@ -15288,27 +15308,27 @@ msgstr ""
 "Ziehen Sie dies in Ihre Lasersoftware -- funktioniert unabhängig vom "
 "Schalter „Füllung anzeigen“"
 
-#: boxes/scripts/pages/templates/generator.html:127
+#: boxes/scripts/pages/templates/generator.html:128
 msgid "Slide me"
 msgstr "Zieh mich"
 
-#: boxes/scripts/pages/templates/generator.html:128
+#: boxes/scripts/pages/templates/generator.html:129
 msgid "Grab me"
 msgstr "Pack mich"
 
-#: boxes/scripts/pages/templates/generator.html:130
+#: boxes/scripts/pages/templates/generator.html:131
 msgid "Download"
 msgstr "Herunterladen"
 
-#: boxes/scripts/pages/templates/generator.html:131
+#: boxes/scripts/pages/templates/generator.html:132
 msgid "URL"
 msgstr "URL"
 
-#: boxes/scripts/pages/templates/generator.html:132
+#: boxes/scripts/pages/templates/generator.html:133
 msgid "QR"
 msgstr "QR"
 
-#: boxes/scripts/pages/templates/generator.html:134
+#: boxes/scripts/pages/templates/generator.html:135
 msgid "Import"
 msgstr "Importieren"
 
@@ -15742,7 +15762,7 @@ msgstr "Kastanienbraun"
 msgid "Silver"
 msgstr "Silber"
 
-#: boxes/scripts/pages/generator.py:191
+#: boxes/scripts/pages/generator.py:203
 msgid ""
 "There is no image yet. Please donate an image of your project on <a "
 "href=&quot;https://github.com/florianfesti/boxes/issues/628&quot; "
@@ -15853,10 +15873,6 @@ msgstr "{character} mit {pets}"
 msgid "{first} and {second}"
 msgstr "{first} und {second}"
 
-#: boxes/scripts/pages/js_strings.py:48
-msgid "Artist profile"
-msgstr "Künstlerprofil"
-
 #: boxes/scripts/pages/js_strings.py:49
 msgid "Choose the artist"
 msgstr "Künstler auswählen"
@@ -15866,10 +15882,6 @@ msgid "Choose this artist"
 msgstr "Diesen Künstler wählen"
 
 #: boxes/scripts/pages/js_strings.py:51
-msgid "Change artist"
-msgstr "Künstler wechseln"
-
-#: boxes/scripts/pages/js_strings.py:52
 #, python-brace-format
 msgid "License: {license}"
 msgstr "Lizenz: {license}"
@@ -16001,6 +16013,12 @@ msgstr "Figuren"
 #: boxes/scripts/pages/miniature_lines.py:84
 msgid "Pets"
 msgstr "Begleiter"
+
+#~ msgid "Artist profile"
+#~ msgstr "Künstlerprofil"
+
+#~ msgid "Change artist"
+#~ msgstr "Künstler wechseln"
 
 #~ msgid "elf-ranger"
 #~ msgstr "Elfen-Waldläufer"
