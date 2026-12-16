@@ -46,8 +46,13 @@ GENERATORS = ROOT / "boxes" / "generators"
 
 
 def resource_folders() -> list[Path]:
-    """Folders of artwork: svg files in a folder that is not a Python package."""
-    folders = {path.parent for path in GENERATORS.rglob("*.svg") if not (path.parent / "__init__.py").exists()}
+    """Folders of artwork: svg files in a folder that is not a Python package.
+
+    An artist's own folder (with its artist.json) is not one: its gallery.svg
+    is a picture of the artist's drawings, not a drawing to pick.
+    """
+    folders = {path.parent for path in GENERATORS.rglob("*.svg")
+               if not (path.parent / "__init__.py").exists() and not (path.parent / "artist.json").exists()}
     return sorted(folders)
 
 
