@@ -7,7 +7,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: boxes.py\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-16 16:12+0100\n"
+"POT-Creation-Date: 2026-12-16 16:29+0100\n"
 "PO-Revision-Date: 2026-08-10 12:00+0200\n"
 "Last-Translator: Daniel López López <d.lopez.bioinfo@gmail.com>\n"
 "Language-Team: Spanish\n"
@@ -8423,7 +8423,8 @@ msgstr ""
 #: boxes/generators/miniature.py
 msgid ""
 "Choose the base size from the miniature: the standard size closest to its "
-"height, never one too small for its feet. Base size is then ignored"
+"height, never one too small for its feet (a character alone at the 28 mm "
+"scale gets a D&D size: 25, 50, 75 or 100 mm). Base size is then ignored"
 msgstr ""
 
 #. parameter name

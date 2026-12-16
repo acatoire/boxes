@@ -111,6 +111,14 @@ CUSTOM_SCALE = CUSTOM_CHOICE
 SCALE_BARS: dict[str, tuple[float, str]] = {"1m": (1.0, "1 m"), "50cm": (0.5, "50 cm")}
 SCALE_BAR_CHOICES = ["auto", *SCALE_BARS, "none"]
 # name -> (height to the eyes [mm], entry shown in the scale drop-down)
+# Base sizes of the D&D size categories, with the tallest real height [m] of
+# each (8, 16 and 32 ft, plus 10 % for hats and raised weapons): a character
+# alone at the D&D scale gets the one of its category when its base is chosen
+# automatically (Medium and Small: 25 mm, Large: 50 mm, Huge: 75 mm,
+# Gargantuan: 100 mm).
+DND_BASE_SIZES: tuple[tuple[float, float], ...] = ((25.0, 2.7), (50.0, 5.4), (75.0, 10.8), (100.0, math.inf))
+DND_SCALE = "28mm"
+
 SCALES: dict[str, tuple[float, str]] = {
     "15mm": (15.0, N_("15 mm – historical wargames (human 16 mm tall)")),
     "25mm": (25.0, N_("25 mm – older miniatures (human 27 mm tall)")),
@@ -374,7 +382,8 @@ class MiniatureWorkshop(Boxes):
         scale.add_argument(
             "--Base_auto_size", action="store", type=boolarg, default=True,
             help="Choose the base size from the miniature: the standard size closest to its "
-                 "height, never one too small for its feet. Base size is then ignored")
+                 "height, never one too small for its feet (a character alone at the 28 mm scale "
+                 "gets a D&D size: 25, 50, 75 or 100 mm). Base size is then ignored")
         base_action = scale.add_argument(
             "--Base_size", action="store", type=str, default="40mm",
             choices=[*BASE_SIZES, CUSTOM_CHOICE],
@@ -458,7 +467,11 @@ class MiniatureWorkshop(Boxes):
         """Standard base size for these pieces [mm]: the one closest to the
         height of the miniature (the tallest pet without a character), among
         those large enough for every pair of feet and for every slot. The
-        largest size when none is."""
+        largest size when none is.
+
+        A character without pets at the D&D scale gets the base of its D&D
+        size category instead, from its real height (25 mm for a human), or
+        the next D&D size its feet need."""
         sizes = sorted(size for size, _ in BASE_SIZES.values())
         needs = [pet.footprint / _PET_FOOT_SHARE for pet in pets]
         if character is not None:
@@ -467,6 +480,12 @@ class MiniatureWorkshop(Boxes):
         subject = [character] if character is not None else pets
         height = max((item.piece.height * item.scale for item in subject), default=0.0)
         large_enough = [size for size in sizes if size >= needed and self._slots_fit(size, character, pets)]
+        if character is not None and not pets and self.Scale == DND_SCALE:
+            meters = height / self.mm_per_meter()
+            category = next(size for size, tallest in DND_BASE_SIZES if meters <= tallest)
+            fitting = [size for size, _ in DND_BASE_SIZES if size >= category and size in large_enough]
+            if fitting:
+                return fitting[0]
         return min(large_enough or sizes[-1:], key=lambda size: abs(size - height))
 
     def _slots_fit(self, size: float, character: _Placed | None, pets: list[_Placed]) -> bool:
