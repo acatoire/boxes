@@ -93,20 +93,32 @@ function _downloadFileName() {
     return slug ? slug + '-' + date : generator;
 }
 
-/** Url of the file to download (render=2), with the visitor's colors. */
-function _downloadUrl() {
-    const form = document.getElementById('arguments');
-    if (typeof injectColorHiddenFields === 'function') injectColorHiddenFields(form);
-    const params = new URLSearchParams(new FormData(form));
-    params.set('render', '2');
-    return new URL(form.getAttribute('action') + '?' + params.toString(), location.href).href;
+/* The previewed file, kept in memory for the "Grab me" drag: {src, url} (blob url).
+   A drag that names a server address makes the browser render the file again when
+   it is dropped, which takes seconds: the Finder then got an empty file. */
+let _slideMeFile = {src: '', url: ''};
+
+/** Copy the preview just loaded (the browser has it in cache) into a blob url. */
+function _keepSlideMeFile(src) {
+    if (!/[?&]render=4/.test(src) || _slideMeFile.src === src) return;
+    if (_slideMeFile.url) URL.revokeObjectURL(_slideMeFile.url);
+    _slideMeFile = {src: src, url: ''};
+    fetch(src)
+        .then(resp => resp.ok ? resp.blob() : Promise.reject(new Error('preview failed')))
+        .then(blob => {
+            if (_slideMeFile.src !== src) return;  // a newer preview came in the meantime
+            _slideMeFile.url = URL.createObjectURL(new Blob([blob], {type: 'image/svg+xml'}));
+        })
+        .catch(() => {});
 }
 
-/* Dragging the icon gives the file under its name (Chromium browsers: "DownloadURL",
-   which the Finder and the desktop take). Apps such as xTool Studio take no file
+/* Dragging the icon gives the previewed file under its name (Chromium browsers:
+   "DownloadURL", which the Finder and the desktop take). Until the copy is ready,
+   the browser's own image drag goes on. Apps such as xTool Studio take no file
    from a browser drag: drop it on the desktop first, or download it. */
 function _onSlideMeDragStart(event) {
-    event.dataTransfer.setData('DownloadURL', 'image/svg+xml:' + _downloadFileName() + '.svg:' + _downloadUrl());
+    if (!_slideMeFile.url) return;
+    event.dataTransfer.setData('DownloadURL', 'image/svg+xml:' + _downloadFileName() + '.svg:' + _slideMeFile.url);
 }
 
 function _syncSlideMeIcon() {
@@ -115,6 +127,7 @@ function _syncSlideMeIcon() {
     const wrap = document.getElementById('slide-me-wrap');
     if (!img || !slideMe || !wrap) return;
     slideMe.src = img.src;
+    _keepSlideMeFile(img.src);
     // The stylesheet default is display:none -- '' would just clear the
     // inline style and fall back to that, so an explicit visible value is
     // needed here, not ''. Toggle the wrapper (not the <img> itself) so the

@@ -607,6 +607,10 @@ class MiniatureWorkshop(Boxes):
         return _compose_label(self.Character_resource, self.Pet_resource, self.Pet2_resource,
                               self.translations.gettext)
 
+    # Every text of the board (caption, date, scale labels) is a filled area:
+    # the laser fills the letters. Only the lines of the scale bar are etched.
+    TEXT_COLOR = Color.SOLID_FILL
+
     # Margin between the outer cut border and every other piece [mm].
     OUTER_BORDER_MARGIN = 5.0
     # Date stamp: height of its text, and distance above the bottom of the outer cut border [mm].
@@ -660,7 +664,7 @@ class MiniatureWorkshop(Boxes):
             # Stroke while the etching color is still set.
             cast(Context, self.ctx).stroke()
         self.text(label, x + length + self.SCALE_BAR_LABEL_GAP, y, align="bottom left",
-                  fontsize=self.DATE_SIZE, color=Color.ETCHING)
+                  fontsize=self.DATE_SIZE, color=self.TEXT_COLOR)
 
     # Artist gallery: how many characters and pets it shows, and the width of its rows [mm].
     GALLERY_CHARACTERS = 6
@@ -824,7 +828,7 @@ class MiniatureWorkshop(Boxes):
             # half: this band is sized to fit the text exactly, so there is
             # no slack to align within -- only the horizontal half matters.
             draw_text_block(self, (min_x + max_x) / 2, max_y + label_padding,
-                             color=Color.ETCHING, text_override=raw_label, valign_override="bottom")
+                             color=self.TEXT_COLOR, text_override=raw_label, valign_override="bottom")
 
         # Small date stamp, in the font of the caption, centered just above
         # the bottom of the outer cut border (below every piece: they keep
@@ -839,7 +843,7 @@ class MiniatureWorkshop(Boxes):
             y=min_y - margin + self.DATE_INSET,
             align="bottom center",
             fontsize=self.DATE_SIZE,
-            color=Color.ETCHING,
+            color=self.TEXT_COLOR,
         )
         # Vertical scale bar in the left margin, centered on the board's
         # height, read from bottom to top. Its ticks and label point to the
@@ -862,4 +866,4 @@ class MiniatureWorkshop(Boxes):
             with self.saved_context():
                 self.moveTo(x, (min_y + top_y) / 2, 90)
                 self.text(self.scale_label(), 0.0, 0.0, align="bottom center",
-                          fontsize=self.DATE_SIZE, color=Color.ETCHING)
+                          fontsize=self.DATE_SIZE, color=self.TEXT_COLOR)
