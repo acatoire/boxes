@@ -15,6 +15,7 @@
 
 from __future__ import annotations
 
+import datetime
 import math
 import pathlib
 import random
@@ -23,7 +24,7 @@ from types import SimpleNamespace
 from collections.abc import Callable
 from typing import Protocol, cast
 
-from boxes import Boxes, Color, FloatStepper, boolarg
+from boxes import Boxes, Color, FloatStepper, boolarg, file_slug
 from boxes.drawing import Context
 from boxes.fontmanager import text_advance
 from boxes.i18n import N_
@@ -592,6 +593,14 @@ class MiniatureWorkshop(Boxes):
             h - 2 * r, (90, r),
         )
 
+    def fileName(self) -> str:
+        """Name of the downloaded file: the main character (or the pets) and the date."""
+        subject = self._default_label().split("\n")[0]
+        slug = file_slug(subject)
+        creation_date = self.metadata["creation_date"]
+        date = creation_date.strftime("%Y-%m-%d") if isinstance(creation_date, datetime.datetime) else ""
+        return "-".join(part for part in (slug, date) if part) or super().fileName()
+
     def _default_label(self) -> str:
         """Auto-generate a caption from the selected character/pet names,
         e.g. "Dragon with Deer" or "Dragon with Deer and Barrel"."""
@@ -607,8 +616,6 @@ class MiniatureWorkshop(Boxes):
     # before its label [mm]. Its text is DATE_SIZE high, DATE_INSET from the border.
     SCALE_BAR_TICK = 0.65
     SCALE_BAR_LABEL_GAP = 1.0
-    # Height of a line of text as a share of its font size, as Context.text_extents says.
-    SCALE_TEXT_HEIGHT = 0.65
 
     def _text_width(self, text: str, size: float) -> float:
         """Estimated width of *text* at font *size*, as Context.text_extents does."""
@@ -848,10 +855,11 @@ class MiniatureWorkshop(Boxes):
                 self.moveTo(x, y, 90)
                 self.draw_scale_bar(0.0, 0.0, length, label)
         # Game scale in the right margin, centered on the board's height and
-        # read from top to bottom: the mirror of the scale bar.
+        # read from bottom to top like the scale bar: its baseline faces the
+        # border, DATE_INSET away from it.
         if self.Scale_label:
-            x = max_x + margin - self.DATE_INSET - self.SCALE_TEXT_HEIGHT * self.DATE_SIZE
+            x = max_x + margin - self.DATE_INSET
             with self.saved_context():
-                self.moveTo(x, (min_y + top_y) / 2, -90)
+                self.moveTo(x, (min_y + top_y) / 2, 90)
                 self.text(self.scale_label(), 0.0, 0.0, align="bottom center",
                           fontsize=self.DATE_SIZE, color=Color.ETCHING)
