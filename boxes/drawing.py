@@ -599,13 +599,6 @@ class SVGSurface(Surface):
                             else:
                                 t.set("stroke", "none")
                             t.tail = "\n  "
-                            if params.get('outline_rgb') is not None:
-                                # The outline of the letters as its own unfilled path.
-                                o = ET.SubElement(g, "path", d=path_d,
-                                                  transform=f"matrix( {tm} )", fill="none",
-                                                  stroke=rgb_to_svg_color(*params['outline_rgb']))
-                                o.set("stroke-width", f"{params['lw']:.2f}")
-                                o.tail = "\n  "
                         else:
                             # Built-in generic families – keep as <text> element.
                             # "monospaced" is not a valid CSS generic; map it to
@@ -639,10 +632,6 @@ class SVGSurface(Surface):
                             else:
                                 style = f"{font_style_base}; fill: {fill_color}"
                             t = _text_el(style)
-                            if params.get('outline_rgb') is not None:
-                                _text_el(f"{font_style_base}; fill: none;"
-                                         f" stroke: {rgb_to_svg_color(*params['outline_rgb'])};"
-                                         f" stroke-width: {params['lw']:.2f}px")
                     else:
                         print("Unknown", c)
 
