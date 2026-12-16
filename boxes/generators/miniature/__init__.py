@@ -15,7 +15,6 @@
 
 from __future__ import annotations
 
-import argparse
 import datetime
 import math
 import pathlib
@@ -429,9 +428,6 @@ class MiniatureWorkshop(Boxes):
         self.addSettingsArgs(TextSettings, text=initial_label)
         self.addSettingsArgs(FontSettings, size=8.0, font="unifrakturCook", secondary_size_coef=0.45)
         self.addSettingsArgs(FillOutlineSettings, enabled=True)
-        # Former name of FillOutline_enabled, kept for saved links (hidden).
-        self.argparser.add_argument("--Fill_outline", dest="FillOutline_enabled", type=boolarg,
-                                    default=argparse.SUPPRESS, help=argparse.SUPPRESS)
 
         others_group = self.argparser.add_argument_group("Others")
         others_group.collapsed = True  # type: ignore[attr-defined]
