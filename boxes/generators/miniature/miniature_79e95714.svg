@@ -45,17 +45,11 @@ Command line short: boxes MiniatureWorkshop --Artist=test --Artist_gallery=1
   <path d="M 74.161 40.062 H 75.825 V 43.062 H 81.025 V 40.062 H 82.689" stroke="rgb(255,0,0)" stroke-width="0.20" />
 </g>
 <g id="p-1" style="fill:none;stroke-linecap:round;stroke-linejoin:round;">
-  <path d="M 32.481 27.562 V 40.062 H 31.481 V 27.562 L 31.905 26.291" stroke="rgb(0,0,255)" stroke-width="0.20" />
-  <path d="M 32.057 26.291 L 32.481 27.562" stroke="rgb(0,0,255)" stroke-width="0.20" />
-  <path d="M 34.481 40.062 H 33.681 V 27.562 L 33.982 26.432" stroke="rgb(0,0,255)" stroke-width="0.20" />
-  <path d="M 34.180 26.432 L 34.481 27.562 V 40.062" stroke="rgb(0,0,255)" stroke-width="0.20" />
-  <path d="M 36.281 40.062 H 35.681 V 27.562 L 35.859 26.671" stroke="rgb(0,0,255)" stroke-width="0.20" />
-  <path d="M 36.103 26.671 L 36.281 27.562 V 40.062" stroke="rgb(0,0,255)" stroke-width="0.20" />
-  <path d="M 37.981 27.562 V 40.062 H 37.481 V 27.562 L 37.598 26.862" stroke="rgb(0,0,255)" stroke-width="0.20" />
-  <path d="M 37.864 26.862 L 37.981 27.562" stroke="rgb(0,0,255)" stroke-width="0.20" />
-  <path d="M 39.631 40.062 H 39.181 V 27.562 L 39.267 26.989" stroke="rgb(0,0,255)" stroke-width="0.20" />
-  <path d="M 39.545 26.989 L 39.631 27.562 V 40.062" stroke="rgb(0,0,255)" stroke-width="0.20" />
-  <path d="M 41.231 40.062 H 40.831 V 27.562 L 40.886 27.148" stroke="rgb(0,0,255)" stroke-width="0.20" />
-  <path d="M 41.176 27.148 L 41.231 27.562 V 40.062" stroke="rgb(0,0,255)" stroke-width="0.20" />
+  <path d="M 32.481 27.562 V 40.062 H 31.481 V 27.562 L 31.981 26.062 L 32.481 27.562 Z" stroke="rgb(0,0,255)" stroke-width="0.20" />
+  <path d="M 34.481 40.062 H 33.681 V 27.562 L 34.081 26.062 L 34.481 27.562 V 40.062 Z" stroke="rgb(0,0,255)" stroke-width="0.20" />
+  <path d="M 36.281 40.062 H 35.681 V 27.562 L 35.981 26.062 L 36.281 27.562 V 40.062 Z" stroke="rgb(0,0,255)" stroke-width="0.20" />
+  <path d="M 37.981 27.562 V 40.062 H 37.481 V 27.562 L 37.731 26.062 L 37.981 27.562 Z" stroke="rgb(0,0,255)" stroke-width="0.20" />
+  <path d="M 39.631 40.062 H 39.181 V 27.562 L 39.406 26.062 L 39.631 27.562 V 40.062 Z" stroke="rgb(0,0,255)" stroke-width="0.20" />
+  <path d="M 41.231 40.062 H 40.831 V 27.562 L 41.031 26.062 L 41.231 27.562 V 40.062 Z" stroke="rgb(0,0,255)" stroke-width="0.20" />
 </g>
 </svg>

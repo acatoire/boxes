@@ -70,3 +70,26 @@ def test_outline_of_a_text_hugs_its_letters() -> None:
     xs = [c[1] for part in box.surface.parts for path in part.pathes
           if path.params["rgb"] == tuple(Color.ETCHING) for c in path.path]
     assert 0 <= min(xs) < 2 and 15 < max(xs) < 30   # where the 8 mm "Hello" is written
+
+
+def test_outer_edge_of_a_thin_outline_keeps_only_its_outside() -> None:
+    from shapely.geometry import Polygon, box
+
+    ring = box(0, 0, 10, 10).difference(box(0.15, 0.15, 9.85, 9.85))   # outline 0.15 mm wide
+    stroke = box(20, 0, 20.15, 10)                                      # a lone thin stroke
+    area = ring.union(stroke)
+    assert wide_outline(area, 0.4) == []
+    lines = wide_outline(area, 0.4, outer_edge=True)
+    points = [p for line in lines for p in line]
+    assert points and all(x < 15 for x, _ in points)                    # not the lone stroke
+    inside = Polygon([(0.1, 0.1), (9.9, 0.1), (9.9, 9.9), (0.1, 9.9)])
+    assert not any(inside.contains(Polygon([(x, y), (x + 1e-3, y), (x, y + 1e-3)])) for x, y in points)
+    assert sum(1 for x, y in points if x in (0, 10) or y in (0, 10)) == len(points)
+
+
+def test_outer_edge_is_on_by_default() -> None:
+    box = Sample()
+    box.parseArgs([])
+    assert box.FillOutline_outer_edge is True  # type: ignore[attr-defined]
+    box.parseArgs(["--FillOutline_outer_edge=0"])
+    assert box.FillOutline_outer_edge is False  # type: ignore[attr-defined]

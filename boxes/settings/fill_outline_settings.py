@@ -24,7 +24,8 @@ Usage::
 
 Nothing else: ``Boxes.close()`` traces the border of every solid-fill
 (black) area at least ``FillOutline_min_width`` wide in the etching color,
-texts included, when ``FillOutline_enabled`` is on (see
+texts included, when ``FillOutline_enabled`` is on, and with
+``FillOutline_outer_edge`` the outer edge of the drawings (see
 :mod:`boxes.fill_outline`).
 """
 from __future__ import annotations
@@ -43,11 +44,13 @@ class FillOutlineSettings(Settings):
 
      * enabled   : False : Outline the black areas
      * min_width : 0.4   : Only black areas at least this wide are outlined [mm]
+     * outer_edge : True : Always trace the outer edge of the drawing
     """
 
     absolute_params: dict = {
         "enabled": False,
         "min_width": 0.4,
+        "outer_edge": True,
     }
     relative_params: dict = {}
 
@@ -68,6 +71,11 @@ class FillOutlineSettings(Settings):
             default=float(defaults.get("min_width", cls.absolute_params["min_width"])),  # type: ignore[arg-type]
             help="Only black areas at least this wide get the border [mm]: the two edges of a "
                  "thinner line are closer than the laser beam, tracing them would burn it")
+        group.add_argument(
+            f"--{prefix}_outer_edge", action="store", type=boolarg,
+            default=bool(defaults.get("outer_edge", cls.absolute_params["outer_edge"])),
+            help="Always trace the outer edge of the drawings, even along a line thinner than "
+                 "the minimum width: only its outer side, so the outline of the figure stays clean")
 
     def __init__(self, thickness: float, relative: bool = True, **kw: object) -> None:
         self.values: dict = {}

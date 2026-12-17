@@ -808,7 +808,8 @@ class Boxes:
         if getattr(self, "FillOutline_enabled", False):
             from boxes.fill_outline import outline_solid_fill
             outline_solid_fill(self.surface, Color.SOLID_FILL, Color.ETCHING,
-                               getattr(self, "FillOutline_min_width", 0.0))
+                               getattr(self, "FillOutline_min_width", 0.0),
+                               getattr(self, "FillOutline_outer_edge", False))
 
         self.surface.set_metadata(self.metadata)
 

@@ -7,7 +7,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: PACKAGE VERSION\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-16 21:37+0100\n"
+"POT-Creation-Date: 2026-12-17 08:17+0100\n"
 "PO-Revision-Date: 2026-07-28 00:00+0000\n"
 "Last-Translator: Richard Strauss <ristraus@hotmail.com>\n"
 "Language-Team: Portugues\n"
@@ -7893,6 +7893,19 @@ msgstr "Largura Mín"
 msgid ""
 "Only black areas at least this wide get the border [mm]: the two edges of a "
 "thinner line are closer than the laser beam, tracing them would burn it"
+msgstr ""
+
+#. parameter name for FillOutline
+#: boxes/generators/miniature.py
+msgid "outer_edge"
+msgstr ""
+
+#. help for parameter outer_edge
+#: boxes/generators/miniature.py
+msgid ""
+"Always trace the outer edge of the drawings, even along a line thinner than "
+"the minimum width: only its outer side, so the outline of the figure stays "
+"clean"
 msgstr ""
 
 msgid "Others"

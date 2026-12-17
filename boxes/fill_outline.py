@@ -141,21 +141,42 @@ def solid_fill_area(surface: Any, fill_rgb: Any) -> BaseGeometry | None:
     return unary_union(areas) if areas else None
 
 
-def wide_outline(area: BaseGeometry, min_width: float) -> list[list[tuple[float, float]]]:
+def silhouette_edge(area: BaseGeometry, min_width: float = 0.0) -> BaseGeometry:
+    """Outer edge of *area*: the border of its shapes with every hole filled.
+
+    The outer line of a drawing encloses its details, so only the outside of
+    that line is left, whatever its width. A shape still thinner than
+    *min_width* once filled (a lone thin stroke, a blade of grass) has no
+    inside: its outer edge would be both sides of the line, it is left out.
+    """
+    polygons = getattr(area, "geoms", [area])
+    filled = [Polygon(p.exterior) for p in polygons if isinstance(p, Polygon)]
+    radius = min_width / 2 - FLATNESS
+    if radius > 0:
+        filled = [p for p in filled if not p.buffer(-radius).is_empty]
+    return unary_union(filled).boundary
+
+
+def wide_outline(area: BaseGeometry, min_width: float,
+                 outer_edge: bool = False) -> list[list[tuple[float, float]]]:
     """Border of *area* where it is at least *min_width* wide, as polylines.
 
     The opening (shrink then grow by half the width) keeps the parts at least
     *min_width* wide; the original border is kept where it lies along them, so
-    corners stay sharp. Pieces shorter than the width are dropped.
+    corners stay sharp. With *outer_edge*, the outer edge of the drawing (see
+    :func:`silhouette_edge`) is kept too, even along thin lines: only their
+    outer side. Pieces shorter than the width are dropped.
     """
     # A hair under half the width, so an area exactly min_width wide is kept.
     radius = max(0.0, min_width / 2 - FLATNESS)
     border = area.boundary
     if radius > 0:
-        wide = area.buffer(-radius).buffer(radius)
-        if wide.is_empty:
+        keep = area.buffer(-radius).buffer(radius).buffer(radius)
+        if outer_edge:
+            keep = keep.union(silhouette_edge(area, min_width).buffer(FLATNESS))
+        if keep.is_empty:
             return []
-        border = border.intersection(wide.buffer(radius))
+        border = border.intersection(keep)
     lines = border.geoms if isinstance(border, MultiLineString) else [border]
     merged = unary_union([line for line in lines if isinstance(line, LineString)])
     pieces = merged.geoms if isinstance(merged, MultiLineString) else [merged]
@@ -167,9 +188,11 @@ def wide_outline(area: BaseGeometry, min_width: float) -> list[list[tuple[float,
     return polylines
 
 
-def outline_solid_fill(surface: Any, fill_rgb: Any, outline_rgb: Any, min_width: float) -> int:
+def outline_solid_fill(surface: Any, fill_rgb: Any, outline_rgb: Any, min_width: float,
+                       outer_edge: bool = False) -> int:
     """Trace in *outline_rgb* the border of the solid-fill areas of *surface*
-    that are at least *min_width* wide [mm]. Returns how many lines were added.
+    that are at least *min_width* wide [mm], and with *outer_edge* the outer
+    edge of the drawing whatever its width. Returns how many lines were added.
 
     Call it once the drawing is complete, before the surface is written
     (``Boxes.close()`` does it for :class:`FillOutlineSettings`).
@@ -177,7 +200,7 @@ def outline_solid_fill(surface: Any, fill_rgb: Any, outline_rgb: Any, min_width:
     area = solid_fill_area(surface, fill_rgb)
     if area is None or area.is_empty:
         return 0
-    polylines = wide_outline(area, min_width)
+    polylines = wide_outline(area, min_width, outer_edge)
     if not polylines:
         return 0
     line_width = next((path.params.get("lw", 0.0) for part in surface.parts for path in part.pathes
