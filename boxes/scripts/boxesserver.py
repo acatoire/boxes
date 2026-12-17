@@ -20,6 +20,7 @@ import gettext
 import html
 import inspect
 import io
+import json
 import mimetypes
 import os.path
 import re
@@ -41,6 +42,7 @@ except ImportError:
     sys.path.append(os.path.join(os.path.dirname(os.path.realpath(__file__)), "../.."))
     import boxes.generators
 import boxes
+import boxes.batch
 
 from boxes.scripts.pages.base import HTML_HEADERS
 from boxes.scripts.pages.categories import CategoriesUIMixin
@@ -110,6 +112,29 @@ def filter_url(url: str, non_default_args: Any) -> str:
         if a in non_default_args:
             new_args.append(arg)
     return f"{base}?{'&'.join(new_args)}" if new_args else base
+
+
+def short_query(query_string: str, non_default_args: Any,
+                always: set[str] | None = None, never: set[str] | None = None) -> str:
+    """The query of a generator page reduced to what differs from the defaults.
+
+    Keeps the language and the color overrides (they change the file), drops
+    what only says how to answer (render, format…). *always* and *never* come
+    from ``Boxes.link_args()``. Opening the generator with it gives the same
+    configuration; adding ``&image`` gives its svg.
+    """
+    always, never = always or set(), never or set()
+    kept = []
+    for arg in query_string.split("&"):
+        key = unquote_plus(arg.split("=")[0]).strip()
+        if key in never:
+            continue
+        if key in non_default_args or key in always or key == "language" or key.startswith("color_"):
+            kept.append(arg)
+    return "&".join(kept)
+
+
+MAX_BATCH_CARDS = 30  # rendering takes up to ~1 s a card
 
 
 class ArgumentParserError(Exception):
@@ -378,6 +403,35 @@ class BServer(
         ])
         return environ["wsgi.file_wrapper"](open(path, "rb"), 512 * 1024)
 
+    #  Batch: several configurations of one generator in one file
+
+    def serveBatch(self, environ: dict, start_response: Any, box_cls: Any, lang: Any) -> list[bytes]:
+        """POST {"cards": [query, …], "w": mm, "h": mm}: the svg of every card
+        (the query of a generator page each) laid out on plates of w × h."""
+        _ = lang.gettext
+        text_headers = [("Content-type", "text/plain; charset=utf-8"), ("X-Robots-Tag", "noindex,nofollow")]
+        try:
+            length = int(environ.get("CONTENT_LENGTH") or 0)
+            body = json.loads(environ["wsgi.input"].read(min(length, 1_000_000)) or b"{}")
+            queries = [str(q) for q in body.get("cards", [])]
+            if len(queries) > MAX_BATCH_CARDS:
+                raise ValueError(_("At most %d pieces in a batch") % MAX_BATCH_CARDS)
+            plate_w, plate_h = float(body.get("w", 297)), float(body.get("h", 210))
+            data = boxes.batch.pack_batch([_render_query(box_cls, lang, q) for q in queries],
+                                          plate_w, plate_h)
+        except (ValueError, TypeError, ArgumentParserError) as e:
+            start_response("400 Bad Request", text_headers)
+            return [str(e).encode()]
+        except Exception as e:
+            traceback.print_exc()
+            start_response("500 Internal Server Error", text_headers)
+            return [str(e).encode()]
+        filename = f"{boxes.file_slug(_('Batch'))}-{time.strftime('%Y-%m-%d')}.svg"
+        start_response("200 OK", [("Content-type", "image/svg+xml; charset=utf-8"),
+                                  ("Content-Disposition", f'attachment; filename="{filename}"'),
+                                  ("X-Robots-Tag", "noindex,nofollow")])
+        return [data.encode()]
+
     #  Main WSGI dispatcher
 
     def serve(self, environ: dict, start_response: Any) -> Any:
@@ -398,6 +452,10 @@ class BServer(
         for arg in args:
             if arg.startswith("render="):
                 render = arg[len("render="):]
+        # "&image" at the end of a generator link: its svg, as the preview gets it.
+        if "image" in args:
+            args = [arg for arg in args if arg != "image"]
+            render = "4"
 
         if not self.legal_url:
             host = environ.get("HTTP_HOST", "") or environ.get("SERVER_NAME", "")
@@ -456,6 +514,9 @@ class BServer(
         box = box_cls()
         box.translations = lang
 
+        if render == "6":
+            return self.serveBatch(environ, start_response, box_cls, lang)
+
         if render == "0":
             defaults: dict[str, str] = {}
             for a in args:
@@ -496,6 +557,13 @@ class BServer(
                 return self.genPageErrorSVG(name, e, lang)
             start_response(status, headers)
             return self.genPageError(name, e, lang)
+
+        if render == "5":
+            # The short query of this configuration, for the page's address and links.
+            start_response(status, [("Content-type", "text/plain; charset=utf-8"),
+                                    ("X-Robots-Tag", "noindex,nofollow")])
+            return [short_query(environ.get("QUERY_STRING", ""), box.non_default_args,
+                                *box.link_args()).encode()]
 
         try:
             box.metadata["url"] = self.getURL(environ)
@@ -542,6 +610,27 @@ class BServer(
             http_headers.append(("Cache-Control", "private, max-age=60"))
         start_response(status, http_headers)
         return environ["wsgi.file_wrapper"](data, 512 * 1024)
+
+
+def _render_query(box_cls: Any, lang: Any, query_string: str) -> bytes:
+    """The svg of one configuration of *box_cls*, given as the query of its page."""
+    args: list[str] = []
+    color_overrides: dict[str, str] = {}
+    for arg in (unquote_plus(a) for a in query_string.split("&") if a):
+        if arg.startswith("color_"):
+            role, _, hex_val = arg[len("color_"):].partition("=")
+            if role and hex_val:
+                color_overrides[role.upper()] = hex_val
+        elif not arg.startswith(("render=", "format=", "language=")) and arg != "image":
+            args.append("--" + arg)
+    box = box_cls()
+    box.translations = lang
+    box.parseArgs(args + ["--format=svg"])
+    from boxes.Color import Color as _Color
+    with _Color.overridden(color_overrides):
+        box.open()
+        box.render()
+    return box.close().getvalue()
 
 
 def get_qrcode(url: str, format: str) -> bytes:

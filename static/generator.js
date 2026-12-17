@@ -42,6 +42,9 @@ function initTouchArgs(numHide) {
     // Wire up the sticky action bar buttons
     _bindTouchActionBar();
 
+    // Batch: configurations kept aside, downloaded together.
+    _initBatch();
+
     // Machine config panel (localStorage-backed)
     if (typeof initMachineConfigPanel === 'function') initMachineConfigPanel();
 
@@ -121,6 +124,36 @@ function _onSlideMeDragStart(event) {
     event.dataTransfer.setData('DownloadURL', 'image/svg+xml:' + _downloadFileName() + '.svg:' + _slideMeFile.url);
 }
 
+/* Short address of the configuration (only what differs from the defaults,
+   from the server: render=5). The address bar follows it, so a link copied
+   from the browser opens the same configuration; adding "&image" to it gives
+   the svg alone. */
+let _shortQuery = {src: '', query: null};
+
+/** Short query of the configuration previewed by *src* (a render=4 url). */
+async function _fetchShortQuery(src) {
+    if (_shortQuery.src === src && _shortQuery.query !== null) return _shortQuery.query;
+    const resp = await fetch(src.replace(/([?&])render=4\b/, '$1render=5'));
+    if (!resp.ok) throw new Error('short query failed');
+    _shortQuery = {src: src, query: await resp.text()};
+    return _shortQuery.query;
+}
+
+/** Short url of the current configuration ("" when the preview is not ready). */
+async function shortConfigUrl() {
+    const img = document.getElementById('preview_img');
+    if (!img || !/[?&]render=4\b/.test(img.src)) return '';
+    const query = await _fetchShortQuery(img.src);
+    const form = document.getElementById('arguments');
+    return new URL(form.getAttribute('action') + (query ? '?' + query : ''), location.href).href;
+}
+
+function _syncAddress() {
+    shortConfigUrl().then(url => {
+        if (url) history.replaceState(history.state, '', url + location.hash);
+    }).catch(() => {});
+}
+
 function _syncSlideMeIcon() {
     const img = document.getElementById('preview_img');
     const slideMe = document.getElementById('slide-me-icon');
@@ -128,6 +161,7 @@ function _syncSlideMeIcon() {
     if (!img || !slideMe || !wrap) return;
     slideMe.src = img.src;
     _keepSlideMeFile(img.src);
+    if (/[?&]render=4\b/.test(img.src)) _syncAddress();
     // The stylesheet default is display:none -- '' would just clear the
     // inline style and fall back to that, so an explicit visible value is
     // needed here, not ''. Toggle the wrapper (not the <img> itself) so the
@@ -386,10 +420,20 @@ function _bindTouchActionBar() {
             // URL button (render=0, _self): build URL client-side and append
             // #configuration so the hash is preserved across the page reload.
             if (renderVal === '0' && target === '_self') {
-                if (typeof injectColorHiddenFields === 'function') injectColorHiddenFields(form);
-                const params = new URLSearchParams(new FormData(form));
-                params.set('render', '0');
-                window.location.href = form.action + '?' + params.toString() + '#configuration';
+                shortConfigUrl().then(url => {
+                    if (url) { window.location.href = url + '#configuration'; return; }
+                    if (typeof injectColorHiddenFields === 'function') injectColorHiddenFields(form);
+                    const params = new URLSearchParams(new FormData(form));
+                    params.set('render', '0');
+                    window.location.href = form.action + '?' + params.toString() + '#configuration';
+                });
+                return;
+            }
+            // Image link: the short address of the configuration, plus "&image".
+            if (renderVal === 'image') {
+                shortConfigUrl().then(url => {
+                    if (url) window.open(url + (url.includes('?') ? '&' : '?') + 'image', '_blank');
+                });
                 return;
             }
 
@@ -710,4 +754,132 @@ function _showArtistInfo() {
         }
         box.appendChild(list);
     }
+}
+
+/*** Batch ****************************************************************
+   "Add to batch" keeps the short address of the configuration (see
+   shortConfigUrl) in this browser, one list per generator. The batch is
+   rendered by the server (render=6) in one svg, laid out on plates of the
+   machine size. */
+
+function _batchKey() {
+    return 'boxes-batch-' + document.getElementById('arguments').getAttribute('action').replace(/^.*\//, '');
+}
+
+function _loadBatch() {
+    try {
+        const items = JSON.parse(localStorage.getItem(_batchKey()) || '[]');
+        return Array.isArray(items) ? items : [];
+    } catch (_) {
+        return [];
+    }
+}
+
+function _saveBatch(items) {
+    try { localStorage.setItem(_batchKey(), JSON.stringify(items)); } catch (_) { }
+    _renderBatch();
+}
+
+/** Name of the current configuration: its caption when it has one. */
+function _batchLabel() {
+    const text = document.querySelector('#arguments [name="Text_text"]');
+    const label = text && text.value.trim().split('\n')[0];
+    return label || document.getElementById('arguments').getAttribute('action').replace(/^.*\//, '');
+}
+
+function _batchStatus(text, isError) {
+    const status = document.getElementById('batch-status');
+    if (!status) return;
+    status.textContent = text || '';
+    status.classList.toggle('error', !!isError);
+}
+
+function _renderBatch() {
+    const panel = document.getElementById('batch-panel');
+    const list = document.getElementById('batch-list');
+    if (!panel || !list) return;
+    const items = _loadBatch();
+    panel.hidden = items.length === 0;
+    document.getElementById('batch-title').textContent = bxT('My batch ({count})', {count: items.length});
+    list.innerHTML = '';
+    items.forEach((item, index) => {
+        const li = document.createElement('li');
+        li.className = 'batch-item';
+        const link = document.createElement('a');
+        link.href = item.url + '#configuration';  // opens it in the form
+        link.title = item.label;
+        const img = document.createElement('img');
+        img.loading = 'lazy';
+        img.alt = '';
+        img.src = item.url + (item.url.includes('?') ? '&' : '?') + 'image';
+        const name = document.createElement('span');
+        name.textContent = item.label;
+        link.append(img, name);
+        const remove = document.createElement('button');
+        remove.type = 'button';
+        remove.className = 'batch-remove';
+        remove.textContent = '×';
+        remove.title = remove.ariaLabel = bxT('Remove');
+        remove.addEventListener('click', () => {
+            const kept = _loadBatch();
+            kept.splice(index, 1);
+            _saveBatch(kept);
+        });
+        li.append(link, remove);
+        list.appendChild(li);
+    });
+}
+
+async function _addToBatch() {
+    const url = await shortConfigUrl().catch(() => '');
+    if (!url) return;
+    const items = _loadBatch();
+    items.push({url: url, label: _batchLabel()});
+    _saveBatch(items);
+    _batchStatus(bxT('Added to the batch ({count})', {count: items.length}));
+}
+
+async function _downloadBatch() {
+    const items = _loadBatch();
+    if (!items.length) return;
+    const button = document.getElementById('batch-download');
+    const machine = typeof loadMachineConfig === 'function' ? loadMachineConfig() : {w: 297, h: 210};
+    button.disabled = true;
+    _batchStatus(bxT('Generating {count} pieces…', {count: items.length}));
+    try {
+        const action = document.getElementById('arguments').getAttribute('action');
+        const resp = await fetch(action + '?render=6', {
+            method: 'POST',
+            headers: {'Content-Type': 'application/json'},
+            body: JSON.stringify({
+                cards: items.map(item => new URL(item.url, location.href).search.slice(1)),
+                w: machine.w, h: machine.h,
+            }),
+        });
+        if (!resp.ok) throw new Error(await resp.text());
+        const match = /filename="([^"]+)"/.exec(resp.headers.get('Content-Disposition') || '');
+        const link = document.createElement('a');
+        link.href = URL.createObjectURL(await resp.blob());
+        link.download = match ? match[1] : 'batch.svg';
+        document.body.appendChild(link);
+        link.click();
+        link.remove();
+        setTimeout(() => URL.revokeObjectURL(link.href), 60000);
+        _batchStatus('');
+    } catch (e) {
+        _batchStatus(e.message, true);
+    } finally {
+        button.disabled = false;
+    }
+}
+
+function _initBatch() {
+    const add = document.getElementById('batch-add');
+    if (!add) return;
+    add.addEventListener('click', _addToBatch);
+    document.getElementById('batch-download').addEventListener('click', _downloadBatch);
+    document.getElementById('batch-clear').addEventListener('click', () => {
+        if (confirm(bxT('Empty the batch?'))) _saveBatch([]);
+    });
+    _renderBatch();
 }

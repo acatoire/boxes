@@ -262,6 +262,8 @@ class ResourceSettings(Settings):
         resource_action.display_name = ""  # type: ignore[attr-defined]
         # Drop-downs show the name of the dictionary instead of the file name.
         resource_action.choice_labels = labels  # type: ignore[attr-defined]
+        # A default drawn at random differs on every visit: a link must always name the choice.
+        resource_action.random_default = requested_default == "random"  # type: ignore[attr-defined]
 
         if height_default is not None:
             group.add_argument(

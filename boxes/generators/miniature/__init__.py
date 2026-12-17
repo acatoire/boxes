@@ -614,6 +614,12 @@ class MiniatureWorkshop(Boxes):
             h - 2 * r, (90, r),
         )
 
+    def link_args(self) -> tuple[set[str], set[str]]:
+        always, never = super().link_args()
+        if self.Auto_label:
+            never.add("Text_text")  # replaced by the names of the chosen drawings
+        return always, never
+
     def fileName(self) -> str:
         """Name of the downloaded file: the main character (or the pets) and the date."""
         subject = self._default_label().split("\n")[0]
