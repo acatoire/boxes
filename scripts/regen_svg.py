@@ -181,7 +181,7 @@ def regen_examples() -> None:
         print("examples.yml not found – skipping.", flush=True)
         return
 
-    with examples_file.open() as f:
+    with examples_file.open(encoding="utf-8") as f:
         config = yaml.safe_load(f)
 
     ok = skipped = failed = 0
