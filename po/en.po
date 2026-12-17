@@ -7,7 +7,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: PACKAGE VERSION\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-17 08:17+0100\n"
+"POT-Creation-Date: 2026-12-17 08:29+0100\n"
 "PO-Revision-Date: 2019-08-23 19:42+0200\n"
 "Last-Translator: Florian Festi <florian@festi.info>\n"
 "Language-Team: English\n"
@@ -7883,15 +7883,27 @@ msgstr ""
 
 #. parameter name for FillOutline
 #: boxes/generators/miniature.py
-msgid "outer_edge"
+msgid "force_outer_edge_drawing"
 msgstr ""
 
-#. help for parameter outer_edge
+#. help for parameter force_outer_edge_drawing
 #: boxes/generators/miniature.py
 msgid ""
 "Always trace the outer edge of the drawings, even along a line thinner than "
 "the minimum width: only its outer side, so the outline of the figure stays "
 "clean"
+msgstr ""
+
+#. parameter name for FillOutline
+#: boxes/generators/miniature.py
+msgid "force_outer_edge_text"
+msgstr ""
+
+#. help for parameter force_outer_edge_text
+#: boxes/generators/miniature.py
+msgid ""
+"Always trace the outer edge of the letters, even where they are thinner than "
+"the minimum width: only their outer side"
 msgstr ""
 
 msgid "Others"

@@ -809,7 +809,9 @@ class Boxes:
             from boxes.fill_outline import outline_solid_fill
             outline_solid_fill(self.surface, Color.SOLID_FILL, Color.ETCHING,
                                getattr(self, "FillOutline_min_width", 0.0),
-                               getattr(self, "FillOutline_outer_edge", False))
+                               getattr(self, "FillOutline_force_outer_edge_drawing", False),
+                               getattr(self, "FillOutline_force_outer_edge_text", False),
+                               cut_colors=[Color.OUTER_CUT, Color.INNER_CUT])
 
         self.surface.set_metadata(self.metadata)
 

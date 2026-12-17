@@ -122,9 +122,11 @@ def _text_area(command: list[Any]) -> BaseGeometry | None:
     return _even_odd(rings)
 
 
-def solid_fill_area(surface: Any, fill_rgb: Any) -> BaseGeometry | None:
-    """Area the laser fills on *surface*: every path and text drawn in *fill_rgb*."""
-    areas: list[BaseGeometry] = []
+def solid_fill_areas(surface: Any, fill_rgb: Any) -> tuple[BaseGeometry | None, BaseGeometry | None]:
+    """(drawing, texts): the area the laser fills on *surface*, every path and
+    every text drawn in *fill_rgb*, apart."""
+    drawing: list[BaseGeometry] = []
+    texts: list[BaseGeometry] = []
     for part in surface.parts:
         for path in part.pathes:
             # A text carries its own color; the path holding it, the pen's.
@@ -132,13 +134,27 @@ def solid_fill_area(surface: Any, fill_rgb: Any) -> BaseGeometry | None:
                 if command[0] == "T" and _same_color(command[5].get("rgb", ()), fill_rgb):
                     area = _text_area(command)
                     if area is not None:
-                        areas.append(area)
+                        texts.append(area)
             if not _same_color(path.params.get("rgb", ()), fill_rgb):
                 continue
             shapes = _even_odd(_path_rings([c for c in path.path if c[0] != "T"]))
             if shapes is not None:
-                areas.append(shapes)
+                drawing.append(shapes)
+    return (unary_union(drawing) if drawing else None), (unary_union(texts) if texts else None)
+
+
+def solid_fill_area(surface: Any, fill_rgb: Any) -> BaseGeometry | None:
+    """Area the laser fills on *surface*: every path and text drawn in *fill_rgb*."""
+    areas = [a for a in solid_fill_areas(surface, fill_rgb) if a is not None]
     return unary_union(areas) if areas else None
+
+
+def cut_lines(surface: Any, cut_colors: list[Any]) -> BaseGeometry | None:
+    """Every line of *surface* drawn in one of *cut_colors*."""
+    lines = [LineString(ring) for part in surface.parts for path in part.pathes
+             if any(_same_color(path.params.get("rgb", ()), color) for color in cut_colors)
+             for ring in _path_rings([c for c in path.path if c[0] != "T"]) if len(ring) > 1]
+    return unary_union(lines) if lines else None
 
 
 def silhouette_edge(area: BaseGeometry, min_width: float = 0.0) -> BaseGeometry:
@@ -157,26 +173,29 @@ def silhouette_edge(area: BaseGeometry, min_width: float = 0.0) -> BaseGeometry:
     return unary_union(filled).boundary
 
 
-def wide_outline(area: BaseGeometry, min_width: float,
-                 outer_edge: bool = False) -> list[list[tuple[float, float]]]:
+def wide_outline(area: BaseGeometry, min_width: float, forced: BaseGeometry | None = None,
+                 avoid: BaseGeometry | None = None) -> list[list[tuple[float, float]]]:
     """Border of *area* where it is at least *min_width* wide, as polylines.
 
     The opening (shrink then grow by half the width) keeps the parts at least
     *min_width* wide; the original border is kept where it lies along them, so
-    corners stay sharp. With *outer_edge*, the outer edge of the drawing (see
-    :func:`silhouette_edge`) is kept too, even along thin lines: only their
-    outer side. Pieces shorter than the width are dropped.
+    corners stay sharp. The border is also kept along *forced* (e.g. a
+    :func:`silhouette_edge`) whatever the width, and never within half the
+    width of *avoid* (the cut lines: the cut already makes that edge, a line
+    on it would burn it twice). Pieces shorter than the width are dropped.
     """
     # A hair under half the width, so an area exactly min_width wide is kept.
     radius = max(0.0, min_width / 2 - FLATNESS)
     border = area.boundary
     if radius > 0:
         keep = area.buffer(-radius).buffer(radius).buffer(radius)
-        if outer_edge:
-            keep = keep.union(silhouette_edge(area, min_width).buffer(FLATNESS))
+        if forced is not None and not forced.is_empty:
+            keep = keep.union(forced.buffer(FLATNESS))
         if keep.is_empty:
             return []
         border = border.intersection(keep)
+    if avoid is not None and not avoid.is_empty:
+        border = border.difference(avoid.buffer(max(radius, 2 * FLATNESS)))
     lines = border.geoms if isinstance(border, MultiLineString) else [border]
     merged = unary_union([line for line in lines if isinstance(line, LineString)])
     pieces = merged.geoms if isinstance(merged, MultiLineString) else [merged]
@@ -189,18 +208,28 @@ def wide_outline(area: BaseGeometry, min_width: float,
 
 
 def outline_solid_fill(surface: Any, fill_rgb: Any, outline_rgb: Any, min_width: float,
-                       outer_edge: bool = False) -> int:
+                       outer_edge_drawing: bool = False, outer_edge_text: bool = False,
+                       cut_colors: list[Any] | None = None) -> int:
     """Trace in *outline_rgb* the border of the solid-fill areas of *surface*
-    that are at least *min_width* wide [mm], and with *outer_edge* the outer
-    edge of the drawing whatever its width. Returns how many lines were added.
+    that are at least *min_width* wide [mm], and the outer edge (see
+    :func:`silhouette_edge`) of the drawings and of the texts whatever its
+    width, when asked. Nothing is traced along a line of *cut_colors*.
+    Returns how many lines were added.
 
     Call it once the drawing is complete, before the surface is written
     (``Boxes.close()`` does it for :class:`FillOutlineSettings`).
     """
-    area = solid_fill_area(surface, fill_rgb)
-    if area is None or area.is_empty:
+    drawing, texts = solid_fill_areas(surface, fill_rgb)
+    parts = [a for a in (drawing, texts) if a is not None]
+    if not parts:
         return 0
-    polylines = wide_outline(area, min_width, outer_edge)
+    area = unary_union(parts)
+    if area.is_empty:
+        return 0
+    forced = [silhouette_edge(a, min_width) for a, wanted in ((drawing, outer_edge_drawing), (texts, outer_edge_text))
+              if wanted and a is not None]
+    polylines = wide_outline(area, min_width, unary_union(forced) if forced else None,
+                             cut_lines(surface, cut_colors or []))
     if not polylines:
         return 0
     line_width = next((path.params.get("lw", 0.0) for part in surface.parts for path in part.pathes

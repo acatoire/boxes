@@ -139,7 +139,9 @@ def test_base_size_sets_the_base_diameter() -> None:
 
 
 def test_square_base_replaces_the_round_outline() -> None:
-    args = ("--Character_resource=test-dwarf", "--Base_resource=wood", "--Base_size=40mm")
+    # Without the fill outline: its lines stop along the cut, which differs between the two.
+    args = ("--Character_resource=test-dwarf", "--Base_resource=wood", "--Base_size=40mm",
+            "--FillOutline_enabled=0")
     _, round_svg = render(*args)
     _, square_svg = render(*args, "--Base_shape=square")
     rectangle = re.compile(r'd="M [\d.]+ [\d.]+ H [\d.]+ V [\d.]+ H [\d.]+ V [\d.]+ Z"')

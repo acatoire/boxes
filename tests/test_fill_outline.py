@@ -4,7 +4,7 @@ from __future__ import annotations
 import re
 
 from boxes import Boxes, Color
-from boxes.fill_outline import outline_solid_fill, solid_fill_area, wide_outline
+from boxes.fill_outline import outline_solid_fill, silhouette_edge, solid_fill_area, wide_outline
 from boxes.settings.fill_outline_settings import FillOutlineSettings
 
 BLUE = 'stroke="rgb(0,0,255)"'
@@ -79,7 +79,7 @@ def test_outer_edge_of_a_thin_outline_keeps_only_its_outside() -> None:
     stroke = box(20, 0, 20.15, 10)                                      # a lone thin stroke
     area = ring.union(stroke)
     assert wide_outline(area, 0.4) == []
-    lines = wide_outline(area, 0.4, outer_edge=True)
+    lines = wide_outline(area, 0.4, silhouette_edge(area, 0.4))
     points = [p for line in lines for p in line]
     assert points and all(x < 15 for x, _ in points)                    # not the lone stroke
     inside = Polygon([(0.1, 0.1), (9.9, 0.1), (9.9, 9.9), (0.1, 9.9)])
@@ -87,9 +87,20 @@ def test_outer_edge_of_a_thin_outline_keeps_only_its_outside() -> None:
     assert sum(1 for x, y in points if x in (0, 10) or y in (0, 10)) == len(points)
 
 
-def test_outer_edge_is_on_by_default() -> None:
+def test_force_outer_edge_is_on_by_default_for_drawing_and_text() -> None:
     box = Sample()
     box.parseArgs([])
-    assert box.FillOutline_outer_edge is True  # type: ignore[attr-defined]
-    box.parseArgs(["--FillOutline_outer_edge=0"])
-    assert box.FillOutline_outer_edge is False  # type: ignore[attr-defined]
+    assert box.FillOutline_force_outer_edge_drawing is True  # type: ignore[attr-defined]
+    assert box.FillOutline_force_outer_edge_text is True  # type: ignore[attr-defined]
+    box.parseArgs(["--FillOutline_force_outer_edge_text=0"])
+    assert box.FillOutline_force_outer_edge_text is False  # type: ignore[attr-defined]
+
+
+def test_no_outline_along_a_cut_line() -> None:
+    from shapely.geometry import LineString, box
+
+    square = box(0, 0, 8, 8)
+    assert wide_outline(square, 0.4)
+    cut = LineString([(-1, 0), (9, 0)])                   # the cut runs along the bottom edge
+    lines = wide_outline(square, 0.4, avoid=cut)
+    assert lines and all(y > 0.1 for line in lines for _, y in line)

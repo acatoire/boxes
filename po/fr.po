@@ -7,7 +7,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: PACKAGE VERSION\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-17 08:17+0100\n"
+"POT-Creation-Date: 2026-12-17 08:29+0100\n"
 "PO-Revision-Date: 2019-10-27 22:58+0100\n"
 "Last-Translator: Georges Khaznadar <georgesk@debian.org>\n"
 "Language-Team: French\n"
@@ -8916,16 +8916,28 @@ msgstr ""
 
 #. parameter name for FillOutline
 #: boxes/generators/miniature.py
-msgid "outer_edge"
-msgstr "bord extérieur"
+msgid "force_outer_edge_drawing"
+msgstr "forcer le bord extérieur (dessin)"
 
-#. help for parameter outer_edge
+#. help for parameter force_outer_edge_drawing
 #: boxes/generators/miniature.py
 msgid ""
 "Always trace the outer edge of the drawings, even along a line thinner than "
 "the minimum width: only its outer side, so the outline of the figure stays "
 "clean"
 msgstr "Toujours tracer le bord extérieur des dessins, même le long d'un trait plus fin que la largeur minimale : seulement son côté extérieur, pour que le contour de la figurine reste net"
+
+#. parameter name for FillOutline
+#: boxes/generators/miniature.py
+msgid "force_outer_edge_text"
+msgstr "forcer le bord extérieur (texte)"
+
+#. help for parameter force_outer_edge_text
+#: boxes/generators/miniature.py
+msgid ""
+"Always trace the outer edge of the letters, even where they are thinner than "
+"the minimum width: only their outer side"
+msgstr "Toujours tracer le bord extérieur des lettres, même là où elles sont plus fines que la largeur minimale : seulement leur côté extérieur"
 
 msgid "Others"
 msgstr "Autres"
@@ -17892,6 +17904,9 @@ msgstr "%d pièces au plus dans un lot"
 #: scripts/boxesserver:429
 msgid "Batch"
 msgstr "Lot"
+
+#~ msgid "outer_edge"
+#~ msgstr "bord extérieur"
 
 #~ msgid "Fill_outline"
 #~ msgstr "Contour bleu des zones noires"
