@@ -811,7 +811,8 @@ class Boxes:
                                getattr(self, "FillOutline_min_width", 0.0),
                                getattr(self, "FillOutline_force_outer_edge_drawing", False),
                                getattr(self, "FillOutline_force_outer_edge_text", False),
-                               cut_colors=[Color.OUTER_CUT, Color.INNER_CUT])
+                               cut_colors=[Color.OUTER_CUT, Color.INNER_CUT],
+                               thin_lines=getattr(self, "FillOutline_thin_lines", False))
 
         self.surface.set_metadata(self.metadata)
 

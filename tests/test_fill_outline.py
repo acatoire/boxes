@@ -52,7 +52,8 @@ def test_only_the_wide_black_areas_get_the_border() -> None:
 def test_border_follows_the_setting() -> None:
     assert BLUE in render()
     assert BLUE not in render("--FillOutline_enabled=0")
-    assert render("--FillOutline_min_width=0").count(BLUE) > render().count(BLUE)  # thin line too
+    no_thin = "--FillOutline_thin_lines=0"
+    assert render("--FillOutline_min_width=0", no_thin).count(BLUE) > render(no_thin).count(BLUE)  # thin line too
 
 
 def test_outline_of_a_text_hugs_its_letters() -> None:
@@ -104,3 +105,44 @@ def test_no_outline_along_a_cut_line() -> None:
     cut = LineString([(-1, 0), (9, 0)])                   # the cut runs along the bottom edge
     lines = wide_outline(square, 0.4, avoid=cut)
     assert lines and all(y > 0.1 for line in lines for _, y in line)
+
+
+def _blue_and_black(thin_lines: bool) -> tuple[list[tuple[float, float]], int]:
+    """Blue points and number of black commands of Sample, before it is written."""
+    box = Sample()
+    box.parseArgs(["--reference=0"])
+    box.open()
+    box.render()
+    box.ctx.stroke()
+    outline_solid_fill(box.surface, Color.SOLID_FILL, Color.ETCHING, 0.4, thin_lines=thin_lines)
+    blue = [(c[1], c[2]) for part in box.surface.parts for path in part.pathes
+            if path.params["rgb"] == tuple(Color.ETCHING) for c in path.path]
+    black = sum(len(path.path) for part in box.surface.parts for path in part.pathes
+                if path.params["rgb"] == tuple(Color.SOLID_FILL))
+    return blue, black
+
+
+def test_thin_black_line_becomes_one_centerline() -> None:
+    from shapely.geometry import box
+
+    from boxes.fill_outline import thin_centerline
+
+    # A 0.15 mm wide stroke, 10 mm long: its centerline runs along x = 0.075.
+    lines = thin_centerline(box(0, 0, 0.15, 10), 0.4)
+    assert lines.length > 9
+    points = [p for g in getattr(lines, "geoms", [lines]) for p in g.coords]
+    assert all(abs(x - 0.075) < 0.02 for x, _ in points)
+    # A wide square has none (its corners are pruned).
+    assert thin_centerline(box(0, 0, 8, 8), 0.4).is_empty
+
+
+def test_thin_lines_option_replaces_the_thin_black_by_a_line() -> None:
+    blue, black = _blue_and_black(thin_lines=True)
+    blue_off, black_off = _blue_and_black(thin_lines=False)
+    # One more line, inside Sample's thin stroke (x from 11 to 11.15 once
+    # the turtle has turned, 10 mm long) ...
+    extra = [p for p in blue if p not in blue_off]
+    assert extra and all(11 < x < 11.15 for x, _ in extra)
+    assert max(y for _, y in extra) - min(y for _, y in extra) > 9
+    # ... and the stroke is no longer filled.
+    assert black < black_off

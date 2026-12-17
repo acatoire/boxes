@@ -8,7 +8,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: PACKAGE VERSION\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-17 08:29+0100\n"
+"POT-Creation-Date: 2026-12-17 21:05+0100\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: LANGUAGE <LL@li.org>\n"
@@ -7892,6 +7892,19 @@ msgstr ""
 msgid ""
 "Always trace the outer edge of the letters, even where they are thinner than "
 "the minimum width: only their outer side"
+msgstr ""
+
+#. parameter name for FillOutline
+#: boxes/generators/miniature.py
+msgid "thin_lines"
+msgstr ""
+
+#. help for parameter thin_lines
+#: boxes/generators/miniature.py
+msgid ""
+"Replace the black lines of the drawings thinner than the minimum width by "
+"one blue line along their middle: too thin to be outlined, they are traced "
+"once"
 msgstr ""
 
 msgid "Others"
