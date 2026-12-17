@@ -24,7 +24,10 @@ Usage::
 
 Nothing else: ``Boxes.close()`` traces the border of every solid-fill
 (black) area at least ``FillOutline_min_width`` wide in the etching color,
-texts included, when ``FillOutline_enabled`` is on (see
+texts included, when ``FillOutline_enabled`` is on, and with
+``FillOutline_force_outer_edge_drawing`` / ``_text`` the outer edge of the
+drawings / texts whatever its width, and with ``FillOutline_thin_lines``
+the thinner black lines of the drawings become one centerline, never along a cut line (see
 :mod:`boxes.fill_outline`).
 """
 from __future__ import annotations
@@ -43,11 +46,17 @@ class FillOutlineSettings(Settings):
 
      * enabled   : False : Outline the black areas
      * min_width : 0.4   : Only black areas at least this wide are outlined [mm]
+     * force_outer_edge_drawing : True : Always trace the outer edge of the drawings
+     * force_outer_edge_text : True : Always trace the outer edge of the texts
+     * thin_lines : True : Replace the thin black lines of the drawings by one line
     """
 
     absolute_params: dict = {
         "enabled": False,
         "min_width": 0.4,
+        "force_outer_edge_drawing": True,
+        "force_outer_edge_text": True,
+        "thin_lines": True,
     }
     relative_params: dict = {}
 
@@ -68,6 +77,23 @@ class FillOutlineSettings(Settings):
             default=float(defaults.get("min_width", cls.absolute_params["min_width"])),  # type: ignore[arg-type]
             help="Only black areas at least this wide get the border [mm]: the two edges of a "
                  "thinner line are closer than the laser beam, tracing them would burn it")
+        group.add_argument(
+            f"--{prefix}_force_outer_edge_drawing", action="store", type=boolarg,
+            default=bool(defaults.get("force_outer_edge_drawing",
+                                      cls.absolute_params["force_outer_edge_drawing"])),
+            help="Always trace the outer edge of the drawings, even along a line thinner than "
+                 "the minimum width: only its outer side, so the outline of the figure stays clean")
+        group.add_argument(
+            f"--{prefix}_force_outer_edge_text", action="store", type=boolarg,
+            default=bool(defaults.get("force_outer_edge_text",
+                                      cls.absolute_params["force_outer_edge_text"])),
+            help="Always trace the outer edge of the letters, even where they are thinner than "
+                 "the minimum width: only their outer side")
+        group.add_argument(
+            f"--{prefix}_thin_lines", action="store", type=boolarg,
+            default=bool(defaults.get("thin_lines", cls.absolute_params["thin_lines"])),
+            help="Replace the black lines of the drawings thinner than the minimum width by one "
+                 "blue line along their middle: too thin to be outlined, they are traced once")
 
     def __init__(self, thickness: float, relative: bool = True, **kw: object) -> None:
         self.values: dict = {}

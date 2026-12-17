@@ -7,7 +7,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: PACKAGE VERSION\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-16 21:37+0100\n"
+"POT-Creation-Date: 2026-12-17 21:05+0100\n"
 "PO-Revision-Date: 2019-10-27 22:58+0100\n"
 "Last-Translator: Georges Khaznadar <georgesk@debian.org>\n"
 "Language-Team: French\n"
@@ -8914,6 +8914,52 @@ msgstr ""
 "deux bords d'un trait plus fin sont plus proches que le faisceau laser, les "
 "tracer le brûlerait"
 
+#. parameter name for FillOutline
+#: boxes/generators/miniature.py
+msgid "force_outer_edge_drawing"
+msgstr "forcer le bord extérieur (dessin)"
+
+#. help for parameter force_outer_edge_drawing
+#: boxes/generators/miniature.py
+msgid ""
+"Always trace the outer edge of the drawings, even along a line thinner than "
+"the minimum width: only its outer side, so the outline of the figure stays "
+"clean"
+msgstr ""
+"Toujours tracer le bord extérieur des dessins, même le long d'un trait plus "
+"fin que la largeur minimale : seulement son côté extérieur, pour que le "
+"contour de la figurine reste net"
+
+#. parameter name for FillOutline
+#: boxes/generators/miniature.py
+msgid "force_outer_edge_text"
+msgstr "forcer le bord extérieur (texte)"
+
+#. help for parameter force_outer_edge_text
+#: boxes/generators/miniature.py
+msgid ""
+"Always trace the outer edge of the letters, even where they are thinner than "
+"the minimum width: only their outer side"
+msgstr ""
+"Toujours tracer le bord extérieur des lettres, même là où elles sont plus "
+"fines que la largeur minimale : seulement leur côté extérieur"
+
+#. parameter name for FillOutline
+#: boxes/generators/miniature.py
+msgid "thin_lines"
+msgstr "traits fins en ligne"
+
+#. help for parameter thin_lines
+#: boxes/generators/miniature.py
+msgid ""
+"Replace the black lines of the drawings thinner than the minimum width by "
+"one blue line along their middle: too thin to be outlined, they are traced "
+"once"
+msgstr ""
+"Remplacer les traits noirs des dessins plus fins que la largeur minimale par "
+"une seule ligne bleue en leur milieu : trop fins pour être détourés, ils sont "
+"tracés une fois"
+
 msgid "Others"
 msgstr "Autres"
 
@@ -17132,7 +17178,9 @@ msgstr "Télécharger"
 msgid ""
 "Keeps this configuration aside, to download several of them in one file laid "
 "out on your plates"
-msgstr "Met cette configuration de côté, pour en télécharger plusieurs dans un seul fichier, rangées sur vos plaques"
+msgstr ""
+"Met cette configuration de côté, pour en télécharger plusieurs dans un seul "
+"fichier, rangées sur vos plaques"
 
 #: boxes/scripts/pages/templates/generator.html:142
 msgid "Add to batch"
@@ -17150,7 +17198,9 @@ msgstr "QR"
 msgid ""
 "Opens the svg alone: its address is the link of the configuration followed "
 "by &image"
-msgstr "Ouvre le svg seul : son adresse est le lien de la configuration suivi de &image"
+msgstr ""
+"Ouvre le svg seul : son adresse est le lien de la configuration suivi de "
+"&image"
 
 #: boxes/scripts/pages/templates/generator.html:146
 msgid "Image"
@@ -17875,6 +17925,9 @@ msgstr "%d pièces au plus dans un lot"
 #: scripts/boxesserver:429
 msgid "Batch"
 msgstr "Lot"
+
+#~ msgid "outer_edge"
+#~ msgstr "bord extérieur"
 
 #~ msgid "Fill_outline"
 #~ msgstr "Contour bleu des zones noires"

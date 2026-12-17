@@ -8,7 +8,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: PACKAGE VERSION\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-16 21:37+0100\n"
+"POT-Creation-Date: 2026-12-17 21:05+0100\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: LANGUAGE <LL@li.org>\n"
@@ -7867,6 +7867,44 @@ msgstr ""
 msgid ""
 "Only black areas at least this wide get the border [mm]: the two edges of a "
 "thinner line are closer than the laser beam, tracing them would burn it"
+msgstr ""
+
+#. parameter name for FillOutline
+#: boxes/generators/miniature.py
+msgid "force_outer_edge_drawing"
+msgstr ""
+
+#. help for parameter force_outer_edge_drawing
+#: boxes/generators/miniature.py
+msgid ""
+"Always trace the outer edge of the drawings, even along a line thinner than "
+"the minimum width: only its outer side, so the outline of the figure stays "
+"clean"
+msgstr ""
+
+#. parameter name for FillOutline
+#: boxes/generators/miniature.py
+msgid "force_outer_edge_text"
+msgstr ""
+
+#. help for parameter force_outer_edge_text
+#: boxes/generators/miniature.py
+msgid ""
+"Always trace the outer edge of the letters, even where they are thinner than "
+"the minimum width: only their outer side"
+msgstr ""
+
+#. parameter name for FillOutline
+#: boxes/generators/miniature.py
+msgid "thin_lines"
+msgstr ""
+
+#. help for parameter thin_lines
+#: boxes/generators/miniature.py
+msgid ""
+"Replace the black lines of the drawings thinner than the minimum width by "
+"one blue line along their middle: too thin to be outlined, they are traced "
+"once"
 msgstr ""
 
 msgid "Others"
